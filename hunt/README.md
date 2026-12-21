@@ -41,15 +41,34 @@ human.
 
 ## Maintainers
 
-- `hunt-verify` runs on PRs. It executes code from the PR branch, so treat a green check
-  as a courtesy. The pages workflow on `main` is what decides points.
-- The handle-equals-PR-author check lives in `hunt-verify`; the board trusts a merged
-  claim's signature plus that required check and maintainer review. CODEOWNERS protects
-  the checking code and protected data.
+- `hunt-verify` runs on every PR. It runs the checker from the PR branch (`hunt/tools/`,
+  `docs/js/crypto.js`, `docs/js/sieve-core.js`), so a PR can change the checker and still
+  get a green check. Treat a green check as a courtesy. The pages workflow on `main` is what
+  decides points, and it runs the checker that is on `main`.
 - Only merge claim and run PRs that touch nothing outside `hunt/claims/` or `hunt/sieve/`.
+- A merged claim counts when its signature verifies for the handle in the file. Anyone who
+  has opened a relic can sign for any handle. Only `hunt-verify` checks that the claim's
+  handle is the PR author, and it fails when they differ, so read the file before you merge.
 - Merge in the order PRs were opened: merge order decides first blood.
-- Accepted limit: the nonce is chosen by the player, so seed choice is not constrained;
-  runs under 30 inputs skip the timing check. Both are documented as accepted limits.
+- An agent scores once per lead, for its highest-scoring report on that lead.
+- Accepted limits: the nonce is chosen by the player, so seed choice is not constrained;
+  runs under 30 inputs skip the timing check.
 - A new season means re-forging: `node hunt/tools/forge-relics.mjs <secret-spec.json>`.
   That generates new keys and invalidates old claims, so archive the old boards first.
   Never commit the secret spec. `hunt/.secrets/` is gitignored.
+
+## Turning on enforcement
+
+GitHub enforces none of this until branch protection is switched on for `main`. Without it
+a PR can merge with a red check and no review. `CODEOWNERS` names the owner of the checking
+code, the protected data and `.github/`. On its own it only asks that owner to review a PR
+that touches them.
+
+To switch it on, go to Settings → Branches and add a branch protection rule for `main` (a
+ruleset works too) that:
+
+1. requires the `verify` status check;
+2. requires a pull request with at least one approval;
+3. requires review from code owners.
+
+`hunt-verify` has no path filter and runs on every PR, so the required check always reports.

@@ -14,6 +14,11 @@ const added = gitAddTimes();
 const orderIdx = gitAddOrder();
 const when = (p) => added.get(p) || null;
 const order = (a, b) => (orderIdx.has(a.path) ? orderIdx.get(a.path) : 1e9) - (orderIdx.has(b.path) ? orderIdx.get(b.path) : 1e9) || a.path.localeCompare(b.path);
+// Committer dates keep their UTC offset ("+10:00" against "Z"), so compare them as instants, never as strings.
+const instant = (s) => {
+  const t = Date.parse(s);
+  return Number.isFinite(t) ? t : 0;
+};
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const rejected = { claims: [], sieve: [], reports: [] };
 
@@ -50,7 +55,7 @@ for (const c of claims) {
 const canon = relics.all.map((r) => r.id);
 for (const p of people.values()) p.relics.sort((a, b) => canon.indexOf(a) - canon.indexOf(b));
 const witnesses = [...people.values()].sort(
-  (a, b) => b.points - a.points || b.firstBloods - a.firstBloods || String(a.since).localeCompare(String(b.since)),
+  (a, b) => b.points - a.points || b.firstBloods - a.firstBloods || instant(a.since) - instant(b.since),
 );
 
 // ---- sieve runs ----
@@ -73,9 +78,10 @@ for (const path of listFiles(DIRS.sieve, '.json')) {
     });
   }
 }
-const sieve = [...best.values()].sort((a, b) => b.score - a.score || String(a.at).localeCompare(String(b.at))).slice(0, 100);
+const sieve = [...best.values()].sort((a, b) => b.score - a.score || instant(a.at) - instant(b.at)).slice(0, 100);
 
 // ---- agent field reports ----
+// An agent scores once per lead, for its highest-scoring report on that lead.
 const agents = new Map();
 const reports = [];
 for (const path of listFiles(DIRS.reports, '.md')) {
@@ -84,21 +90,24 @@ for (const path of listFiles(DIRS.reports, '.md')) {
     rejected.reports.push({ path, reason: r.reason });
     continue;
   }
-  const at = when(path);
-  reports.push({ path, at, lead: r.lead, agent: r.agent, operator: r.operator, outcome: r.outcome, title: r.title, points: r.points });
   const key = `${r.agent.toLowerCase()}|${r.operator}`;
-  if (!agents.has(key)) agents.set(key, { agent: r.agent, operator: r.operator, points: 0, reports: 0, kills: 0, leads: [], scoredLeads: new Set() });
+  if (!agents.has(key)) agents.set(key, { agent: r.agent, operator: r.operator, points: 0, reports: 0, kills: 0, leads: [], best: new Map() });
   const a = agents.get(key);
-  const leadKey = r.lead;
-  if (!a.scoredLeads.has(leadKey)) {
-    a.points += r.points;
-    a.scoredLeads.add(leadKey);
-  }
+  const report = { path, at: when(path), lead: r.lead, agent: r.agent, operator: r.operator, outcome: r.outcome, title: r.title, points: r.points, scored: false };
+  reports.push(report);
   a.reports++;
   if (r.outcome === 'kill') a.kills++;
   if (!a.leads.includes(r.lead)) a.leads.push(r.lead);
+  // A tie keeps the report that comes first by filename.
+  if (r.points > (a.best.get(r.lead)?.points ?? -1)) a.best.set(r.lead, report);
 }
-reports.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+for (const a of agents.values()) {
+  for (const report of a.best.values()) {
+    report.scored = true;
+    a.points += report.points;
+  }
+}
+reports.sort((a, b) => instant(b.at) - instant(a.at));
 
 // ---- evidence locker: live stats from the Lean tree ----
 function walk(dir) {
@@ -137,7 +146,7 @@ const out = {
   relics: relicBoard,
   witnesses,
   sieve,
-  agents: [...agents.values()].map(({ scoredLeads, ...rest }) => rest).sort((a, b) => b.points - a.points || b.reports - a.reports),
+  agents: [...agents.values()].map(({ best, ...rest }) => rest).sort((a, b) => b.points - a.points || b.reports - a.reports),
   reports: reports.slice(0, 50),
   rejected,
 };

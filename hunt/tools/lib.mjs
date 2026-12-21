@@ -113,47 +113,45 @@ export function checkReport(path, text, leads) {
   };
 }
 
-/** First-parent position of each file's first appearance (lower = merged earlier). */
-export function gitAddOrder() {
-  const order = new Map();
-  try {
-    const log = execFileSync(
-      'git',
-      ['log', '--first-parent', '--diff-filter=A', '--name-only', '--format=HASH:%H', '--', ...Object.values(DIRS)],
-      { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
-    );
-    const commits = [];
-    let cur = null;
-    for (const line of log.split('\\n')) {
-      if (line.startsWith('HASH:')) { cur = { files: [] }; commits.push(cur); }
-      else if (line.trim() && cur) cur.files.push(line.trim());
-    }
-    commits.reverse(); // oldest first
-    commits.forEach((c, i) => {
-      for (const f of c.files) if (!order.has(f)) order.set(f, i);
-    });
-  } catch {
-    // not a git checkout: fall back to file order
-  }
-  return order;
-}
-
-/** When each file first landed on the current branch's first-parent history (merge order). */
-export function gitAddTimes() {
-  const times = new Map();
+/**
+ * Commits on the current branch's first-parent history that added a hunt file, oldest first.
+ * Each entry is { at: committer date, files: [paths added relative to the first parent] }.
+ * For a merge commit, git compares against the first parent only, so a file shows up in the
+ * commit that merged it. This is merge order, and it needs no date comparison.
+ */
+function gitAddCommits() {
   try {
     const log = execFileSync(
       'git',
       ['log', '--first-parent', '--diff-filter=A', '--name-only', '--format=@@%cI', '--', ...Object.values(DIRS)],
       { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
     );
-    let when = null;
+    const commits = [];
+    let cur = null;
     for (const line of log.split('\n')) {
-      if (line.startsWith('@@')) when = line.slice(2).trim();
-      else if (line.trim()) times.set(line.trim(), when); // log is newest-first: last write wins = earliest
+      if (line.startsWith('@@')) {
+        cur = { at: line.slice(2).trim(), files: [] };
+        commits.push(cur);
+      } else if (line.trim() && cur) cur.files.push(line.trim());
     }
+    return commits.reverse(); // git prints newest first
   } catch {
-    // not a git checkout: fall back to file order
+    return []; // not a git checkout: callers fall back to file order
   }
+}
+
+/** First-parent position of each file's first appearance (lower = merged earlier). */
+export function gitAddOrder() {
+  const order = new Map();
+  gitAddCommits().forEach((c, i) => {
+    for (const f of c.files) if (!order.has(f)) order.set(f, i);
+  });
+  return order;
+}
+
+/** When each file first landed on the current branch's first-parent history (merge order). */
+export function gitAddTimes() {
+  const times = new Map();
+  for (const c of gitAddCommits()) for (const f of c.files) if (!times.has(f)) times.set(f, c.at);
   return times;
 }

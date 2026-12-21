@@ -1,15 +1,11 @@
 # Checks relic claims, Sieve replays and agent field reports on every pull request.
 # Courtesy only: the scoreboard is re-verified on main by the pages workflow.
+# It runs on every PR, with no path filter, so "verify" can be made a required check:
+# a required check that a path filter skips never reports and blocks the merge.
 name: hunt-verify
 
 on:
   pull_request:
-    paths:
-      - 'hunt/**'
-      - 'docs/data/relics.json'
-      - 'docs/data/leads.json'
-      - 'docs/js/sieve-core.js'
-      - 'docs/js/crypto.js'
 
 permissions:
   contents: read
