@@ -38,9 +38,10 @@ Existence (`AdelicModel.nonempty`) is non-constructive. It uses Cantor circuit d
 | [PEELING_AND_FRONTIERS.md](PEELING_AND_FRONTIERS.md) | Four-stage structural peel, the four classical obstructions dissolved at bedrock, explicit obstructions `O1` to `O6`, and open third-branch directions with kill gates |
 | [PI_BASE_JOIN_REPORT.md](PI_BASE_JOIN_REPORT.md) | Mathematical analysis of joining continuous `log_π` scaling with discrete `x / π` (unitary `π`) denomination inside the root object and at its archimedean boundary, with transcendence and geometric obstructions |
 | [CONVERGENCE_SPIRAL_AND_CROSS_POLLINATION.md](CONVERGENCE_SPIRAL_AND_CROSS_POLLINATION.md) | Excavation of prior 3D golden-spiral and multidimensional recurring-pattern studies, exact bare-operator convergence and obstruction tests (including 2-base `(π, φ)` limits), and nine-pillar cross-pollination matrix |
+| [ITERATED_INCENTRE_CONVERGENCE.md](ITERATED_INCENTRE_CONVERGENCE.md) | Analysis of recursive incentre-lattice subdivision: centre disambiguation, 2D Sierpiński angle-simplex IFS and unique heptagonal fixed point, count-vs-area bifurcation, all-`d` diagonal-`L_II` Schur RG, 3D dihedral Niven obstruction, and `d = 2^m - 1` binary branching |
 | [alpoge.md](alpoge.md) | Paraphrased announcement notes on the transition from GRH to `abc` and "The Definition" |
 | [bridge.md](bridge.md) | Original exploratory conversation on "The Definition", `log_π`, and discrete `π`-interval steps |
-| [lean/](lean/) | Standalone zero-Mathlib Lean 4 (`v4.36.0`) formalization of the bare root axioms, derived contraction/CAT(0)/Bost-slope theorems, shared-base-`π` theorems (`PiBase.lean`), golden-spiral/quasicrystal/4-point-curvature convergence theorems (`SpiralConvergence.lean`), and concrete witnesses |
+| [lean/](lean/) | Standalone zero-Mathlib Lean 4 (`v4.36.0`) formalization of the bare root axioms, derived contraction/CAT(0)/Bost-slope theorems, shared-base-`π` theorems (`PiBase.lean`), golden-spiral/quasicrystal/4-point-curvature theorems (`SpiralConvergence.lean`), iterated incentre-subdivision theorems (`IncentreFractal.lean`), and concrete witnesses |
 
 ## Verify the standalone Lean 4 core
 
