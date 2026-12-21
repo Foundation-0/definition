@@ -6,3 +6,4 @@ import Definition.PiBase
 import Definition.SpiralConvergence
 import Definition.IncentreFractal
 import Definition.QuadRaySlide
+import Definition.TriadCerts
