@@ -16,3 +16,7 @@ import Definition.Lpi259PiCerts
 import Definition.S5HermitianUnitCerts
 import Definition.S5MilgramCerts
 import Definition.S6PhylogeneticCore
+import Definition.S6Parent.Covariant
+import Definition.S6Parent.Op2Duality
+import Definition.S6Parent.Barrier
+import Definition.S6Parent.Amplification
