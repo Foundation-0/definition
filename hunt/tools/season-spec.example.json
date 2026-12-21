@@ -1,0 +1,44 @@
+{
+  "season": "S2",
+  "title": "Season 2: <name>",
+  "kdf": {
+    "gateIterations": 150000,
+    "keyIterations": 300000
+  },
+  "relics": [
+    {
+      "id": "I",
+      "hint": "Public riddle shown on the card.",
+      "points": {
+        "first": 3,
+        "sighting": 1
+      },
+      "gate": "<prefix>:<exact state string the page will try, e.g. tripod:150-120-90>",
+      "word": "CODEWORD-STEM",
+      "title": "Revealed name",
+      "lore": [
+        "Line shown after the relic opens.",
+        "..."
+      ]
+    }
+  ],
+  "omega": {
+    "id": "OMEGA",
+    "hint": "Public riddle.",
+    "points": {
+      "first": 7,
+      "sighting": 2
+    },
+    "word": "CODEWORD-STEM",
+    "title": "Revealed name",
+    "lore": [
+      "..."
+    ]
+  },
+  "_notes": [
+    "Copy to hunt/.secrets/<season>.json (gitignored) and fill in. Never commit the filled-in file.",
+    "Gate strings must match what docs/js/relics.js tries: tripod:<gaps desc, 6-degree bins>, wind:<k>, glimpse:<n>, atoms:<digits>, depth:<0.xx>, ink:worn, whisper:<digits>.",
+    "Three random digits are appended to each word on first forge and written back as 'codeword'.",
+    "Re-forging creates new keys and invalidates every existing claim."
+  ]
+}

@@ -1,0 +1,27 @@
+# Checks relic claims, Sieve replays and agent field reports on every pull request.
+# Courtesy only: the scoreboard is re-verified on main by the pages workflow.
+# It runs on every PR, with no path filter, so "verify" can be made a required check:
+# a required check that a path filter skips never reports and blocks the merge.
+name: hunt-verify
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify hunt submissions
+        run: node hunt/tools/verify-pr.mjs
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}

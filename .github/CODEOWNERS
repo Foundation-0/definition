@@ -1,0 +1,8 @@
+# Code owners for the checking code and the protected data.
+# GitHub blocks a merge on these paths only when branch protection requires code owner
+# review. Until then this file only requests a review. See hunt/README.md.
+hunt/tools/ @ahrazzle
+docs/js/crypto.js @ahrazzle
+docs/js/sieve-core.js @ahrazzle
+docs/data/relics.json @ahrazzle
+.github/ @ahrazzle

@@ -1,0 +1,206 @@
+{
+  "v": 1,
+  "season": "S1",
+  "title": "Season 1: The Seven Lemmas",
+  "forgedAt": "2026-12-21T20:01:39.588Z",
+  "kdf": {
+    "hash": "SHA-256",
+    "gateIterations": 150000,
+    "keyIterations": 300000
+  },
+  "fingerprint": "eDxA6tnly3z8Sr3J",
+  "relics": [
+    {
+      "id": "I",
+      "hint": "Exhibit B has three legs that cannot cancel. Balance them the way a soap film would.",
+      "points": {
+        "first": 3,
+        "sighting": 1
+      },
+      "gate": {
+        "salt": "CP_uRVNWOSW7KOABvNNIrg",
+        "iv": "EZRGsMYiv9E6HErK",
+        "ct": "xFlZK-8Va7uZvxKU5snd6zAOVKdfLhghcpjMSgyrLkfAtJn23_0iYH2SLnGVpMFhfBB1FIMDxb2PRz9u8H4b7sHT24oP4Qx_99mq0u0L4ceJ7JHps_Cdu3IRoLttpxNFuJ1d0lq9vpiu83wXZtcRwTgiIyXlyMaYvYVHEbwWOrf8luaGpMpdYMqghzPMzv3-sMOpZL4_d4IS5d_UgPt0DwLvBZm1C22JRCyGyfBtU_V3Uhbv_ZohkSxzxx--qXt7tytRcTus3ChTRZ4FmYTJDyLSWXrRaJp1PtHoxdooCxTrOQDoaxirU2QOdSAC917DKIdsltIZDlXzc9Soieud2oDondJGNsoVEaqfJJBxSiKVX01Fr07hak0erYH7_m3Q8jrbGCHVopw8CD20M78-bBiqC3NXWlSHeNu_ZPR39-AcOs6JGo-ypIP2yBFVMvK8P-nP70Qm5yq33AU5IcVE61_f_KY"
+      },
+      "key": {
+        "salt": "tBgOQVWJhbhVU9p1yjCOMg",
+        "iv": "D29NxgdtWa1JC7QS",
+        "ct": "R5EHze_SDTk5lx1IA9UXdA_FG7fr6BppLUK7nDdo6bJge7CDP6dmdDZDWdd6vfR1HFeia5MvUvD88w_d0APWw7kKULiFNvYDWoOd_IIr_p0hNx6b-U-PyIT3YEL8K66qFuzO1dOQ9bGs4_WFCFfUnNo2_NPGGNuzYeZMupitvbhOucpNTOoJaQxMB6fzxH3dtzL4yajX1HHh_Q"
+      },
+      "pub": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "8lGV1wBYcdFNdC-czloXM_8sA8PdHPA8y3YypJOXCcw",
+        "y": "Aqdu1imGO5rKQLuV7qNLLpD1aI4bB9GkmG55xNgLdwk"
+      }
+    },
+    {
+      "id": "II",
+      "hint": "In Exhibit C, wind once around the circle for every layer it wears. One unbroken stroke.",
+      "points": {
+        "first": 3,
+        "sighting": 1
+      },
+      "gate": {
+        "salt": "Q98aPNjvBL5wcH_dyk2NsA",
+        "iv": "vpj30kWfoidffQId",
+        "ct": "CBoGGycPIZ_Y6pWtAnSHkHI8mta8wcqJgVxoYRgEyE8LlxfKqSa5HC1PFU9FzAOKl-ehcKuAlnsMEz8vEkvidWGKtLDCUp7T_DjaBxZd4OFMm-Lns7QDip4oH2EjTFmQRnabQGfwWnxGERdLPqanqfbR_Zw75chXljyZXgAid8eQ0svVLu8EkYFNsTCqMUvRQM6h7vb9gvalbL06Qv9j2Phv-zgScxmbNAh53Bw4p_s0ljnOfTXf5fz5uOUBfBJsTKe9D2igNHB1jr2n7aPo8O8actrN_iVLVt88ImyJQEW67VszRikaaqTTKPtRlD2mc48KkCo9bjG3v9vzbUm65B4NLReVnheKPaS0oErc3EMF2uu2Bp8SX9KC2X77hzYU18llUX2mCT0hD8sIdPgbtwm86Iyrap7LrpFMcOnxyAkWaOeV7Paq5MXaN4cYdnC5chXpD2U"
+      },
+      "key": {
+        "salt": "3-iPpgRFGPTvJXE8NnXRxg",
+        "iv": "QJRApvDzAz8XFLmj",
+        "ct": "zKiasa3j7V27a6KHxMAeYS-KZCnQZfHJbRb_LXYD4CadB6zHqjlaBChSwuXyt2zmnz4WqzIppFxXvzS1HvUgO29QM1mA9fK-YCXN1g6Cxo3ofPiejSs4G37FxfLG6yvkZ-0G9Fj0SsJ1AS5hv0VpgwYFF7rj0zoQpZxSEhXoISBXJwvXwICrjHPRd5KcyD6p960CYypdbxYZxA"
+      },
+      "pub": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "EVui04NHZNZXIl61hwJsNip4CONL_u7I_oOokWiLwV0",
+        "y": "v5C1XJqGG8Ns9GLgb1hyrJdPjxQEgLz7l8Djy5vJHWw"
+      }
+    },
+    {
+      "id": "III",
+      "hint": "It is never where you are looking. Catch it once for every axiom the kernel allows.",
+      "points": {
+        "first": 3,
+        "sighting": 1
+      },
+      "gate": {
+        "salt": "rAbIf0qV1zP4b7RW3s-mfg",
+        "iv": "qa-xR1bBUHYg5l_G",
+        "ct": "LwI5C_WED1B3rpC3GPSPazm74voKwgRUlbsvNcezFyeUm0aiQtCgeJxMI92MjkgKHWMgWlLvfAneNpPY6ey3xFyX7OMWc0zOp65orNx7dWsZTfJb2mTIFxtL-nDdy-xb6LQMFljh9N66xsmHoOe50ySBjW5_l-xTyTUr5CWyz0z1K-ivQhA8t_tLyY7cRmNI3phgAV7CiyCk_Yn757EqX3Qt4-iPTLCUZHuGYNg4UqoQbaphiYxsTolO8EMYCQgzHH7Q8KxNuCRIps6LhMgl83GfQjkA6H42TfJJ0LRJvX3UPBiqNvnGK_2OoQ3ppT1hlFvSINfHRuRxrQ8UBto9h5b48Co6ry7tOTNVKarqUfn05LNykARLJM7dCwB1m5m06_gMGfct3KKfX6QT5LO-C6E"
+      },
+      "key": {
+        "salt": "6TZaLGEVyu0wQxU0JqEf5A",
+        "iv": "IRZqU_8VUXR3Kqhn",
+        "ct": "FYPG1Kzxov3Z2bwVyfB_5irMxeObOBudx0LN2KMqAs20YB1BEEWemSfWilFzhnLihgi4sphAVwwlUK0GxHaOfU7PQ21s20UXYvxYh3CKdAlm-TZYvrj6suNhmYTiSA1lha4Tua4-Dssb5MkwR2esrYnkhdpRPyW2Zb3UyuQ1KTVMInnQ930lqqn3i_LGtFKkxOyRQh9G0cPfYg"
+      },
+      "pub": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "8Fo1SPDKeVeNl0mE-ER77STeREsTIfDkGBiAr5bhL_g",
+        "y": "7BnFEBTlodBEFhXpuNFJ01SbZTg_Hc-Qr7dRwxcKA0M"
+      }
+    },
+    {
+      "id": "IV",
+      "hint": "Say the atoms in order until they weigh a hundred. Seal it with ⏎.",
+      "points": {
+        "first": 3,
+        "sighting": 1
+      },
+      "gate": {
+        "salt": "saBxvF_Eyba1UpFWNVDGGA",
+        "iv": "fPDkw55k6LuCU9o_",
+        "ct": "LL03U2Vj82VHv4tt9BgEmQ1l-kGY02Yj-bDHDovm6jocFNs_eL4854jcn-S_NXKnSFYeu_MvQGhJRp9Jg7RqGN59lAzx6gkYIvbJ8S0mt0IXEcV84zgZXehFlyXDEb3Zt-95Ay8G8mdq6UbQDQ5KvA4E8eFiLG2SNkS_Ytoqa1pxz6u4XdBG0CN_oimuiCOUMs9g71T146_rGgWmaKlvNBsVxrN9axPeE0gKcSAZRqBI77vN1uSVP7Y5xk2O-FuhtB_X8OAErc-PQ6ISDP6XCEbnJqXthnJcv9BIkBB5rhHXccTPiMLmLgN8PcOUbHtaEHDz7wWUM1Q83vg2qRcBu1yuEtZJ5AVBys682Zn_dLRg9B74h2XlNlrw68cc8WUc0qHRhqZp-hEY9o5ZcEhF6yItwdtcF_Fs0xPM8-1bNCZIiZbeOa4N_aAEzENtxHqW"
+      },
+      "key": {
+        "salt": "waTPhF6SSXhlx6BvU1vPMQ",
+        "iv": "ySf_ZLzzo5kFsdFd",
+        "ct": "lxrEn7B4aoySIYfZNQ3F_Na73hEWwK3xo0Zlfwpi9JuGBjqItmzj7MmeI7keLE5aNHcSRnUbEaWFBMedDKlxFB4fZ8f-iiv2kpnun_0cMvvMeVH1fIDxLa3d1ESMjEj8RHyQn7WatueiSbE244Md5At26Uw-6vWtDsFmyjC-BH7fu_APoh4iY85-lZzj0s4uw8L_cA8_Wndpsg"
+      },
+      "pub": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "ytJtqQix5rD4GfILhGdCAYH_MSs9En0pWkOD6ek79X4",
+        "y": "8geqv0Pb1DgDSyQNg8MzOZBUzxunuyG0GE41a1gKYsw"
+      }
+    },
+    {
+      "id": "V",
+      "hint": "Watch your depth. Stop where the rabbits stop, then hold still for e seconds.",
+      "points": {
+        "first": 3,
+        "sighting": 1
+      },
+      "gate": {
+        "salt": "9ikL4eMbp7qrhdAlTeK-fA",
+        "iv": "gIkLCVJ1jlMAgNtG",
+        "ct": "GRyKfN23zr2TvgNOMluhHxWCVTNG5rrhXTVjytiIp-pLNhOiWkk--J2aiccm_kMdYRbW3xyZUznAZ9jKpTViiV_7jQSUp01kxVW6U1_1104guMwlc7N2w9zGIRaLEx3YT-_xVCDEBq8Ol9976E_8qeFOsuzPDIXJcFaH6-4dX4v1sn9_diW7HoELyh8dJWIzKJB0Qoftjj1phva6vOnaSmFWYwaDy7nm5KuGvXor6pO9RCQujOIArf6AQ4jq8_IEcXGRdFReh3Fyjrs9i-2fSnLqPtKAU2Rh8d5MOFk4KBJ1tKLvzv64nn7WXN5FouzfUzVnqSxWicFTIWwQgE5Uka6f-mo1lKVbr1gK--z7to1USi8_Y9zSbqdmu3lNf0bNuxW9QYLkd0jcEukSsBvqOivh9Nq5sRnX5CjeUxP7sV2r6Y2pRDVxTGhYJFWdEWYB01lj4vFs3MxFyGuD8ull37WQhRDMQgJgv3U"
+      },
+      "key": {
+        "salt": "POfrPB0wuPhSbF6ClFUzCA",
+        "iv": "KdNi69oMrDZFo7mZ",
+        "ct": "cDnZZKEGD_IhKd4wfmUUZB1-zhdwg1GxaKTWvBku4D4cQs5hNTMybPNPKuitXsaWdSXFO55Q-cicFTI9z0LPR-rzb1pTCJcihWa98RoQWicwUKmViORr0k690LzxXwenYahuHPjyHp4alPjSovBMR5QNR_LeJ4JGT6UR3PplwYzydedi57npx0H34EoFRFCBu5Bek8PNxuM_aQ"
+      },
+      "pub": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "q2jaC86P6NJuY9bgR2tAWFuRxSKqOI6kKqzk6TeFsuM",
+        "y": "b-Qe8PTYS_j27rDvuWi9UQ2eVbqMPtgIoMQFaFZANq8"
+      }
+    },
+    {
+      "id": "VI",
+      "hint": "Some names wear off if you rub them enough.",
+      "points": {
+        "first": 3,
+        "sighting": 1
+      },
+      "gate": {
+        "salt": "2ix1wtYsCyVRKkZkDdHAxg",
+        "iv": "y6_akkfCdtfCn_i8",
+        "ct": "VZAbCdAFWziueAXEpw1RgBcFVTBXgYh2aiCCPIgD2FW674OcECyE9rzB6WFyWkm_ejAZE0HKMKM_liSk2c3uG25Z0bFIsDVzWxAhDqCRagX5NGFOXyuE-W-gNoZGteoOF4N3XQ0MKXyU75EyDIbLy7ccWWYiaYfn3qmR3cC2LO0etTYD-9aMDmFvcOtAQz4bL1mAxhp2j9TXoKoF5_G5_Ow6oeh1N5vjkrWSLS3lYFsYi8ynYhEmwmMEVplU-1wsBzFnY2Ncu5L2GC1qTEEOFkjRmgqQ9diTIQ_VcPBbdFUW23lzQhKldB4Ftzw1hNTsHw6vuj17eSDOawwKKJFLdh5OVXAoNk1SgptCu5SAqo6Yf1EdAfIOivAmQEedY3Ar2chH17uXkQryOSb-9a5u2rJpqgkozc5U9QjncUpJB6ap9n-LK8pPnzg_ne_9hQ-vBKL9LIHqMMQ8-XmB_-Fe1zfO20n8Pc1gIgQ"
+      },
+      "key": {
+        "salt": "Sica7UGxxLvt3Xi4Q5T_SQ",
+        "iv": "cj4dzPfSD4IrHLmq",
+        "ct": "tcDvKAC36guzoaNQIEpDpqtthiY4guYiHY1GEG6dOPmqPab7LNAFMsH66QEyUQHaR0sIobgO8YGohoOA22jFNuE7OJ9rIsUEsA7yqb4eJmzoeAAVRdIdvZkEPIVAJcCzsMkATjF4dypcOKbkUqQYjtUWAJ5BKKpkQArjvO3jPRQgVH67rRdlgpnSQ8sRH3AfFU3ZFxRI1aFyTQ"
+      },
+      "pub": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "QNlisojY-3Ez93iUYxT6eGJBP_SRT6pCIsgbXPxHPjg",
+        "y": "p9wRUYx8vCRtPZvHKc_uevHryNpb66eOdqqbcccw2wE"
+      }
+    },
+    {
+      "id": "VII",
+      "hint": "Some things are only said behind the curtain. Tell it how many rooms it hides in.",
+      "points": {
+        "first": 3,
+        "sighting": 1
+      },
+      "gate": {
+        "salt": "rYjKAf8tFajMjf7deo7eIw",
+        "iv": "ee8zgY-USZtzuLVz",
+        "ct": "vwXypgsAyRqRWXFMI69izLfJS7TUUJWevPdp9hFL57cDLy8CcDVhiagRvNGp2c5MdN_dSRwIDrBU5OrH0Xkx4DHEO6EgHptbRKT3yLcJP5anOfUka7IDVrtEnAfMZn-r8Ukwg2Uvrq9rayeuBKUT_ld6Moepu0T0r9gD-qi-7gzWV1moaFslALl6Q_ce355CXTPq86ysMZmaHJ-I-bdr5iF48pJYe83q-ZA_pr8TN8bcVOk3-AQALV4av57y_WpMwdBzGBKAVJHWSA-RzQAkCsTWbelmUuXS7bJpc08W5ZgscBnZhs4ask8mefo98uIZucxypSXMnYeSfh5gDbH17enG9YFFv9WzfANQxi_kw3vv8QJlWGdH9jkjB4swvqnqDhoBuLKSjBNqrcBg7huMUN91m9QOJeac85LgV1A"
+      },
+      "key": {
+        "salt": "W7Po_JfjzcoobZZBPLtvUQ",
+        "iv": "tYb36zuyOxLVEemx",
+        "ct": "-G-5LkGW7Z7FQ6Qhg0S93xwVCQ7KFYmOOjNHbJB5l0oAvRg00SxqqFDE0V-rTMzDzbHT0qqA_oTyG4U901ay2YVVZRWJrZwl75p9_k2k4uBt9QN2gGJTzs4F9F93pAWmKaXCBMxKwWX5RqZkg9c7pU2RWfEMVm3x4c7VyHsMWDn3j9idnsR5xA8x4yOIOBMNi6oG59vWspa1-g"
+      },
+      "pub": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "8qgOwDqEcDeZRf6FD6CaY7po9D_Wp7SSNwFC98zb5qg",
+        "y": "Om7xMLCR_dFn7-RcRzkQjGI05T-qx2APlMNuzZv_w98"
+      }
+    }
+  ],
+  "omega": {
+    "id": "OMEGA",
+    "hint": "Seen all seven? Then it will finally say its name.",
+    "points": {
+      "first": 7,
+      "sighting": 2
+    },
+    "gate": {
+      "salt": "dZlXRo66zrLbSapRr-9OUw",
+      "iv": "jEovubUUmvXcdm8E",
+      "ct": "IpuNC4E7eBdO8-9NFl0z8PlOBgXzdo4Rj-vaW9fw5I6YlgJqsmOkLgCckevnMnOY4o8xQymphyfTXV5sY8FVVV1w16mwcEjvWd0GUW5rKjfFpwQTRmBdz6cudE4AcxNYMjW1VGJvZImQYzNDXbBd2wSOmtkdd7Q46NrJFonYH7__VCKakTymAc06ataJFT6tvzCbkSpyfualA4xD_aWxUaogCfwKLMvyP-9qntshcYgUAfNA6OXYGAo3TskcqCTb8AkHPesz7OIK2CWYHjtyklsH0o0K7HCBfAU3WYqtRn-_oHgLp2Nqm55NcgeZNQw5bUROMi0xP3O063wBPTO9SNR8Apu5kX-TF6G1SNm76zxvV4ky7w"
+    },
+    "key": {
+      "salt": "zEQwFrfZJfiBW8IgNDZ8yA",
+      "iv": "MYJ18hWaxOj8aJ8t",
+      "ct": "mz9TijZ1puzwRJ3ZYZ5gq3T2iIrl2o_jz-7tupb14nc80hHcBHoiUhAlnzNfJdSWLmm8rVIq6ljX_qG1OFtaSrP_TCQreFZ8Zekzviz_SCL5U8ofIXLi930KJJhSA3JIjNb1SR0iYPKpGu2LIxXKuYQeOBaq1Wj6EJBF9nqckROQm2BwrYG8S9KSjLvGlsYpq-j9kDgXPv2oQQ"
+    },
+    "pub": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "QC4cV_QCo9MR3B2S_j0f0zsUMAd3NeNZIX8tHorNHoA",
+      "y": "yDJ7rZ0BiaxViXC-f75tUkYebB8pcSyHLHWM2jWRPjI"
+    }
+  }
+}

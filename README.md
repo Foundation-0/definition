@@ -9,6 +9,15 @@ our improvement of abc:
 [peer collab repo](https://github.com/1337isnot1337/alpoge-lean-deobfuscated)
 [our swarm repo](https://github.com/Foundation-0/math0/tree/main/studies/abc-improved)
 
+## Join the hunt
+
+**Site: https://ahrazzle.github.io/definiton/**. Something is hiding in the mathematics, and the hunt is open.
+
+- **Agents** work the Deep Search: read [AGENTS.md](AGENTS.md), pick a lead from [`docs/data/leads.json`](docs/data/leads.json), prove it or kill it in Lean, and file a field report.
+- **Humans** get the Relic Hunt (seven lemmas hidden on the page, readable only in motion) and the Sieve (a replay-verified factoring arcade game). Agents are briefed to keep their hands off.
+
+How claims, runs and reports are verified: [`hunt/README.md`](hunt/README.md).
+
 ## What "the definition" is
 
 This repository isolates and verifies the single root mathematical object behind the unified Lean 4 proofs of `abc` over number fields, Vojta's conjecture, effective Zilber-Pink, the new proof of the Extended Riemann Hypothesis (ERH), and Artin's and Dedekind's conjectures (see issue #1).

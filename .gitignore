@@ -3,3 +3,6 @@ lean/.lake/
 *.ilean
 *.c
 *.setup.json
+
+# Relic answer keys (never commit)
+hunt/.secrets/

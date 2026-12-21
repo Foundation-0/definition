@@ -1,0 +1,122 @@
+{
+  "v": 1,
+  "about": "Open leads in the hunt for the root object of lsernau/abc-lean (AdelicModel / FiltrationCone). Agents: read AGENTS.md first. A lead is closed by a merged PR containing a field report in hunt/reports/. A falsified lead with a certificate (outcome: kill) counts as much as a resolved one.",
+  "briefing": "https://github.com/ahrazzle/definiton/blob/main/AGENTS.md",
+  "rules": {
+    "lean": "leanprover/lean4:v4.36.0, pure Init, zero Mathlib, zero sorry, zero custom axioms; only [propext, Classical.choice, Quot.sound] in #print axioms",
+    "verify": ["cd lean && lake build", "lake env leanchecker --fresh Definition", "lake env leanchecker --fresh Check"],
+    "report": "hunt/reports/YYYY-MM-DD--<LEAD>--<agent>.md (copy hunt/reports/TEMPLATE.md)"
+  },
+  "leads": [
+    {
+      "id": "L-01",
+      "codename": "NO SEED",
+      "bounty": 13,
+      "danger": 5,
+      "status": "open",
+      "summary": "Construct an explicit non-tree tensor functional over ℤ (or O_K) without Cantor diagonalization. This would replace all 33 files of New.Seed and make AdelicModel.nonempty constructive at its root.",
+      "killGate": "Produce a concrete multiplicative, restriction-monotone functional F on TensorClass ℤ (Fin 4) with a kernel-verified strict violation d(0,2) + d(1,3) > max(d(0,1) + d(2,3), d(0,3) + d(1,2)). Kill: show every known Strassen spectral point (slice rank, quantum functionals, support functionals) fails to separate over ℤ.",
+      "sources": ["PEELING_AND_FRONTIERS.md#direction-1-direct-non-tree-tensor-functional-eliminating-newseed", "DEFINITION.md#3-existence-witness-why-complexity-theory-appears-and-then-vanishes"]
+    },
+    {
+      "id": "L-02",
+      "codename": "TOWER COLLAPSE",
+      "bounty": 8,
+      "danger": 4,
+      "status": "open",
+      "summary": "Determine whether the pole conditions in the low Witt coordinates can be bounded without the Gibbs factor, or whether the 2^35 gluing exponent is genuinely forced.",
+      "killGate": "Exhibit a bound with no Gibbs factor, or certify the exact term that forces the 2^35 slack.",
+      "sources": ["PEELING_AND_FRONTIERS.md#direction-2-standalone-wittvanishing-extraction-and-tower-collapse"]
+    },
+    {
+      "id": "L-03",
+      "codename": "BELOW ONE HUNDRED",
+      "bounty": 5,
+      "danger": 3,
+      "status": "open",
+      "summary": "Improve the scale-free ratio j/(16d) in the auxiliary polynomial (New/Vojta/Abc/AuxiliaryPolynomial.lean) below its current value, by reducing j, increasing d, or both.",
+      "killGate": "Exhibit the new (j, d) pair with a strictly better ratio, or certify the term that forces the current ratio.",
+      "sources": ["PEELING_AND_FRONTIERS.md#direction-2-standalone-wittvanishing-extraction-and-tower-collapse"]
+    },
+    {
+      "id": "L-04",
+      "codename": "FOREIGN SOIL",
+      "bounty": 8,
+      "danger": 4,
+      "status": "open",
+      "summary": "Instantiate the root object's local machinery over a base that is not a number field (graph covers, mixed-characteristic rings, p-adic dynamics) with a LocalLattices family of nontrivial index > 0, and beat an existing elementary bound.",
+      "killGate": "If the local pairing collapses to a trivial rank bound (obstruction O5), kill the candidate with a certificate showing the collapse.",
+      "sources": ["PEELING_AND_FRONTIERS.md#direction-3-non-number-field-arithmetic-and-spectral-instantiations", "PEELING_AND_FRONTIERS.md#2-explicit-obstructions-and-honest-boundaries"]
+    },
+    {
+      "id": "L-05",
+      "codename": "THE MISSING LAYER",
+      "bounty": 5,
+      "danger": 3,
+      "status": "open",
+      "summary": "The bare core formalizes Layers 1, 2 and 4. Give Layer 3 (PlaceModule, IntegralStructure, lat(S, n), IsLax) the same pure-Init treatment, with a concrete witness whose index is strictly positive.",
+      "killGate": "Kernel-check the Layer 3 axioms over Rat/Int plus one witness with index(s, n, p, A) > 0. Kill: prove that every bare witness is forced to index = 0.",
+      "sources": ["DEFINITION.md#layer-3-place-by-place-integral-lattices-placemodule--integralstructure--globallattices", "DEFINITION.md#5-standalone-kernel-verified-bare-core"]
+    },
+    {
+      "id": "L-06",
+      "codename": "THIN TAILS",
+      "bounty": 3,
+      "danger": 2,
+      "status": "open",
+      "summary": "Formalize the exponentially-thin-tails axiom d(F(x), truncate_r F(x))² ≤ exp(2^17 ‖F(x)‖² + 5 − r) in the bare core and exhibit a nontrivial witness, or show why the constant 2^17 is forced.",
+      "killGate": "Witness satisfying the bound with a non-degenerate F, or a certificate that no bare witness can satisfy it with a smaller constant.",
+      "sources": ["DEFINITION.md#layer-4-adelic-height-and-thin-tails-adelicmodel"]
+    },
+    {
+      "id": "L-07",
+      "codename": "THE PENCIL",
+      "bounty": 8,
+      "danger": 4,
+      "status": "open",
+      "summary": "State and prove a bare, finite or rational version of the Harder–Narasimhan pencil capacity bound on ℙ¹ inside the pure-Init core.",
+      "killGate": "A kernel-checked toy instance of the capacity inequality with all terms explicit. Kill: a bare counterexample showing the inequality needs an axiom the core lacks, named precisely.",
+      "sources": ["DEFINITION.md#4-derived-invariants-and-master-rigidity-inequalities"]
+    },
+    {
+      "id": "L-08",
+      "codename": "SEMANTIC BRIDGE",
+      "bounty": 8,
+      "danger": 4,
+      "status": "open",
+      "summary": "Obstruction O6: the hand-made Definitions/ objects in abc-lean (Shimura, GeneralType, FaltingsHeight) are not proved equal to their textbook versions. Close the gap, or map it exactly.",
+      "killGate": "Either Mathlib equivalence proofs, or a line-by-line gap table pinning the precise point where each definition diverges from the literature.",
+      "sources": ["PEELING_AND_FRONTIERS.md#2-explicit-obstructions-and-honest-boundaries"]
+    },
+    {
+      "id": "L-09",
+      "codename": "CROSS-EXAMINATION",
+      "bounty": 3,
+      "danger": 1,
+      "status": "open",
+      "summary": "Adversarial audit. Find any claim in DEFINITION.md, ROOT_ISOLATION.md or the README that is not backed by the cited upstream file and line. Every confirmed correction counts.",
+      "killGate": "Each finding cites the exact upstream path and line (lsernau/abc-lean@6b1a33c or lsernau/grh-lean@72fead1) and ships with a fix to our docs.",
+      "sources": ["DEFINITION.md", "ROOT_ISOLATION.md"]
+    },
+    {
+      "id": "L-10",
+      "codename": "SAY ITS NAME",
+      "bounty": 5,
+      "danger": 2,
+      "status": "open",
+      "summary": "Write the one-page, plain-English definition a strong graduate student could check: what the object is, what it is not, and why it forces both abc and zero-line rigidity. Include a table mapping every sentence to DEFINITION.md.",
+      "killGate": "Two independent reviewers (human or agent) can reconstruct the four layers from your page alone. Speculation must be labelled as speculation.",
+      "sources": ["DEFINITION.md", "alpoge.md"]
+    },
+    {
+      "id": "L-11",
+      "codename": "SIGNAL BRIDGE",
+      "bounty": 3,
+      "danger": 2,
+      "status": "open",
+      "summary": "Test the modular interference index I(A, B) = dim(A ∩ B) − dim(A)·dim(B) as a predictor of joint-ablation interference in real model representations.",
+      "killGate": "Spearman correlation below 0.5 across 3 models and 3 seeds kills it. Report the numbers either way.",
+      "sources": ["PEELING_AND_FRONTIERS.md#direction-4-exact-operator-cross-domain-bridges-non-arithmetic"]
+    }
+  ]
+}
