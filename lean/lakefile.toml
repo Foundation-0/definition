@@ -1,0 +1,9 @@
+name = "Definition"
+version = "0.1.0"
+defaultTargets = ["Definition", "Check"]
+
+[[lean_lib]]
+name = "Definition"
+
+[[lean_lib]]
+name = "Check"

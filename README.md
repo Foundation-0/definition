@@ -1,10 +1,51 @@
 # definiton
 "the definition" as implied by the world's smartest jokester levent alpoge
 
-originals: 
+originals:
 [rh](https://github.com/lsernau/grh-lean)
 [abc](https://github.com/lsernau/abc-lean)
 
-our improvement of abc: 
+our improvement of abc:
 [peer collab repo](https://github.com/1337isnot1337/alpoge-lean-deobfuscated)
-[our swarm repo](https://github.com/Foundation-0/math0/tree/main/studies/abc-improved) 
+[our swarm repo](https://github.com/Foundation-0/math0/tree/main/studies/abc-improved)
+
+## What "the definition" is
+
+This repository isolates and verifies the single root mathematical object behind the unified Lean 4 proofs of `abc` over number fields, Vojta's conjecture, effective Zilber-Pink, the new proof of the Extended Riemann Hypothesis (ERH), and Artin's and Dedekind's conjectures (see issue #1).
+
+Comparing the two upstream Lean 4 repositories reveals a sharp two-generation split. `lsernau/grh-lean` (commit `72fead1`, November 25, 2026) is the pre-definition proof of GRH. It builds iterated theta lifts on definite unitary groups, Bessel periods, Rallis seesaw identities, Selmer groups, and `TwistedLattice` heights, and it shares zero core proof declarations with `lsernau/abc-lean`.
+
+`lsernau/abc-lean` (commit `6b1a33c`, December 18, 2026) introduces the unified root object **`AdelicModel`** and its ultralimit **`FiltrationCone`**. It replaces the iterated theta-lift proof for RH, GRH, ERH, Artin, and Dedekind, while driving `abc` over number fields, Vojta, Mordell, Faltings, Szpiro, and effective Zilber-Pink from the same two calls to `AdelicModel.nonempty`.
+
+In coordinate-free terms, **`AdelicModel`** is a four-layer object over a number field `K`:
+
+1. A **continuous-rank modular lattice (`RankModule`)**: subspaces of finite powers `W^ι` carry a real dimension `dim` with `dim W = 1` and exact rank-nullity `dim(t A + B) + dim(A ∩ t⁻¹ B) = dim A + dim B`.
+2. A **symmetry-equivariant CAT(0)-cone Gaussian filtration (`GaussianModel`)**: profiles map to filtrations `F(x)` that are additive under a non-associative, non-cancellative cone sum `∔`, homogeneous for nonnegative scalars, and equivariant under local permutations and rotations `a² + b² = 1`.
+3. **Prime-by-prime valuation lattices (`GlobalLattices`)**: `PlaceModule` and `IntegralStructure` data compatible modulo `π^n` with `dim`, giving Rees lattices and local height pairings `b_𝔭(y, x)` at every prime `𝔭`.
+4. **An invariant, direct-sum-additive, kernel-Lipschitz Arakelov height `η`**: no archimedean Hermitian metric is placed on `W`; matrix houses supply the archimedean degree `boxDeg`, yielding Bost's slope inequality and Harder-Narasimhan capacity bounds on `ℙ¹`.
+
+Existence (`AdelicModel.nonempty`) is non-constructive. It uses Cantor circuit diagonalization over planar tensor networks (`New.Seed.Main`, Pratt Shellsort, Strassen duality) to obtain a non-tree tensor metric, which magnifies to quadratic curvature `ν(t, 1) = 1 + t² + o(t²)`.
+
+## Repository layout
+
+| File | Role |
+|---|---|
+| [DEFINITION.md](DEFINITION.md) | Canonical coordinate-free specification of the root object, axioms, existence witness, derived invariants, and master rigidity inequalities |
+| [ROOT_ISOLATION.md](ROOT_ISOLATION.md) | Line-by-line diff of `grh-lean` vs `abc-lean`, exact 490-module import intersection, full instantiation maps for GRH/Artin and `abc`, and reconciliation with `alpoge.md` and `bridge.md` |
+| [PEELING_AND_FRONTIERS.md](PEELING_AND_FRONTIERS.md) | Four-stage structural peel, the four classical obstructions dissolved at bedrock, explicit obstructions `O1` to `O6`, and open third-branch directions with kill gates |
+| [alpoge.md](alpoge.md) | Paraphrased announcement notes on the transition from GRH to `abc` and "The Definition" |
+| [bridge.md](bridge.md) | Original exploratory conversation on "The Definition", `log_π`, and discrete `π`-interval steps |
+| [lean/](lean/) | Standalone zero-Mathlib Lean 4 (`v4.36.0`) formalization of the bare root axioms, derived contraction/CAT(0)/Bost-slope theorems, and concrete finite and continuous witnesses |
+
+## Verify the standalone Lean 4 core
+
+The [lean/](lean/) package pins `leanprover/lean4:v4.36.0` (matching `lsernau/abc-lean`) with zero external dependencies and compiles in a few seconds:
+
+```sh
+cd lean
+lake build
+lake env leanchecker --fresh Definition
+lake env leanchecker --fresh Check
+```
+
+`Check.lean` prints the axiom dependencies of every theorem and witness, confirming zero `sorry` and only the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.

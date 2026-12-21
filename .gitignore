@@ -1,0 +1,5 @@
+lean/.lake/
+*.olean
+*.ilean
+*.c
+*.setup.json
