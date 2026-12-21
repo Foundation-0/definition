@@ -8,3 +8,4 @@ import Definition.IncentreFractal
 import Definition.QuadRaySlide
 import Definition.TriadCerts
 import Definition.ResidualEqualizer
+import Definition.S2BarrierCerts
