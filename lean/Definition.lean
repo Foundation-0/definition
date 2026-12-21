@@ -7,3 +7,4 @@ import Definition.SpiralConvergence
 import Definition.IncentreFractal
 import Definition.QuadRaySlide
 import Definition.TriadCerts
+import Definition.ResidualEqualizer
