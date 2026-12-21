@@ -113,6 +113,31 @@ export function checkReport(path, text, leads) {
   };
 }
 
+/** First-parent position of each file's first appearance (lower = merged earlier). */
+export function gitAddOrder() {
+  const order = new Map();
+  try {
+    const log = execFileSync(
+      'git',
+      ['log', '--first-parent', '--diff-filter=A', '--name-only', '--format=HASH:%H', '--', ...Object.values(DIRS)],
+      { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+    );
+    const commits = [];
+    let cur = null;
+    for (const line of log.split('\\n')) {
+      if (line.startsWith('HASH:')) { cur = { files: [] }; commits.push(cur); }
+      else if (line.trim() && cur) cur.files.push(line.trim());
+    }
+    commits.reverse(); // oldest first
+    commits.forEach((c, i) => {
+      for (const f of c.files) if (!order.has(f)) order.set(f, i);
+    });
+  } catch {
+    // not a git checkout: fall back to file order
+  }
+  return order;
+}
+
 /** When each file first landed on the current branch's first-parent history (merge order). */
 export function gitAddTimes() {
   const times = new Map();

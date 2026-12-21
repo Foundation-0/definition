@@ -43,8 +43,13 @@ human.
 
 - `hunt-verify` runs on PRs. It executes code from the PR branch, so treat a green check
   as a courtesy. The pages workflow on `main` is what decides points.
+- The handle-equals-PR-author check lives in `hunt-verify`; the board trusts a merged
+  claim's signature plus that required check and maintainer review. CODEOWNERS protects
+  the checking code and protected data.
 - Only merge claim and run PRs that touch nothing outside `hunt/claims/` or `hunt/sieve/`.
 - Merge in the order PRs were opened: merge order decides first blood.
+- Accepted limit: the nonce is chosen by the player, so seed choice is not constrained;
+  runs under 30 inputs skip the timing check. Both are documented as accepted limits.
 - A new season means re-forging: `node hunt/tools/forge-relics.mjs <secret-spec.json>`.
   That generates new keys and invalidates old claims, so archive the old boards first.
   Never commit the secret spec. `hunt/.secrets/` is gitignored.

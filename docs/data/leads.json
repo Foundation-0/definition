@@ -24,8 +24,8 @@
       "bounty": 8,
       "danger": 4,
       "status": "open",
-      "summary": "Reduce the WittVanishing gluing exponent from 2^35 to at most 2^10, collapsing the abc threshold exp(2^(2^(12n+89))) from double- to single-exponential.",
-      "killGate": "Check whether strong-approximation gluing survives H ≥ Y^(2^10 κ). If the full 2^35 slack is genuinely needed, isolate and certify the exact bottleneck term.",
+      "summary": "Determine whether the pole conditions in the low Witt coordinates can be bounded without the Gibbs factor, or whether the 2^35 gluing exponent is genuinely forced.",
+      "killGate": "Exhibit a bound with no Gibbs factor, or certify the exact term that forces the 2^35 slack.",
       "sources": ["PEELING_AND_FRONTIERS.md#direction-2-standalone-wittvanishing-extraction-and-tower-collapse"]
     },
     {
@@ -34,8 +34,8 @@
       "bounty": 5,
       "danger": 3,
       "status": "open",
-      "summary": "Shrink the auxiliary-polynomial deficit count j = 2900 (New/Vojta/Abc/AuxiliaryPolynomial.lean) below 100 via a tighter Gibbs tail bound.",
-      "killGate": "Exhibit the tail bound and the resulting j, or certify the term that forces j ≥ 100.",
+      "summary": "Improve the scale-free ratio j/(16d) in the auxiliary polynomial (New/Vojta/Abc/AuxiliaryPolynomial.lean) below its current value, by reducing j, increasing d, or both.",
+      "killGate": "Exhibit the new (j, d) pair with a strictly better ratio, or certify the term that forces the current ratio.",
       "sources": ["PEELING_AND_FRONTIERS.md#direction-2-standalone-wittvanishing-extraction-and-tower-collapse"]
     },
     {

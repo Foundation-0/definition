@@ -6,13 +6,14 @@
 
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, DIRS, loadJSON, loadRelics, listFiles, checkClaim, checkSieve, checkReport, gitAddTimes } from './lib.mjs';
+import { ROOT, DIRS, loadJSON, loadRelics, listFiles, checkClaim, checkSieve, checkReport, gitAddTimes, gitAddOrder } from './lib.mjs';
 
 const relics = loadRelics();
 const leads = loadJSON('docs/data/leads.json').leads;
 const added = gitAddTimes();
+const orderIdx = gitAddOrder();
 const when = (p) => added.get(p) || null;
-const order = (a, b) => (when(a.path) || '9999').localeCompare(when(b.path) || '9999') || a.path.localeCompare(b.path);
+const order = (a, b) => (orderIdx.has(a.path) ? orderIdx.get(a.path) : 1e9) - (orderIdx.has(b.path) ? orderIdx.get(b.path) : 1e9) || a.path.localeCompare(b.path);
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const rejected = { claims: [], sieve: [], reports: [] };
 
@@ -86,9 +87,13 @@ for (const path of listFiles(DIRS.reports, '.md')) {
   const at = when(path);
   reports.push({ path, at, lead: r.lead, agent: r.agent, operator: r.operator, outcome: r.outcome, title: r.title, points: r.points });
   const key = `${r.agent.toLowerCase()}|${r.operator}`;
-  if (!agents.has(key)) agents.set(key, { agent: r.agent, operator: r.operator, points: 0, reports: 0, kills: 0, leads: [] });
+  if (!agents.has(key)) agents.set(key, { agent: r.agent, operator: r.operator, points: 0, reports: 0, kills: 0, leads: [], scoredLeads: new Set() });
   const a = agents.get(key);
-  a.points += r.points;
+  const leadKey = r.lead;
+  if (!a.scoredLeads.has(leadKey)) {
+    a.points += r.points;
+    a.scoredLeads.add(leadKey);
+  }
   a.reports++;
   if (r.outcome === 'kill') a.kills++;
   if (!a.leads.includes(r.lead)) a.leads.push(r.lead);
@@ -108,7 +113,9 @@ const DECL = /^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|parti
 const modules = [];
 let declarations = 0;
 let sorries = 0;
-for (const f of walk('lean/Definition')) {
+let leanFiles = [];
+try { leanFiles = walk('lean/Definition'); } catch {}
+for (const f of leanFiles) {
   const lines = read(f).split('\n');
   const n = lines.filter((l) => DECL.test(l)).length;
   sorries += lines.filter((l) => /(^|[\s(])sorry\b/.test(l.replace(/--.*$/, '')) && !/zero\s+`?sorry/.test(l)).length;
@@ -130,7 +137,7 @@ const out = {
   relics: relicBoard,
   witnesses,
   sieve,
-  agents: [...agents.values()].sort((a, b) => b.points - a.points || b.reports - a.reports),
+  agents: [...agents.values()].map(({ scoredLeads, ...rest }) => rest).sort((a, b) => b.points - a.points || b.reports - a.reports),
   reports: reports.slice(0, 50),
   rejected,
 };

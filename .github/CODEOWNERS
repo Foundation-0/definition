@@ -1,0 +1,6 @@
+# Review required for changes to checking code and protected data.
+hunt/tools/ @ahrazzle
+docs/js/crypto.js @ahrazzle
+docs/js/sieve-core.js @ahrazzle
+docs/data/relics.json @ahrazzle
+.github/ @ahrazzle
