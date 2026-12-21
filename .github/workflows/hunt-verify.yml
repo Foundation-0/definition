@@ -1,0 +1,31 @@
+# Checks relic claims, Sieve replays and agent field reports on every pull request.
+# Courtesy only: the scoreboard is re-verified on main by the pages workflow.
+name: hunt-verify
+
+on:
+  pull_request:
+    paths:
+      - 'hunt/**'
+      - 'docs/data/relics.json'
+      - 'docs/data/leads.json'
+      - 'docs/js/sieve-core.js'
+      - 'docs/js/crypto.js'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify hunt submissions
+        run: node hunt/tools/verify-pr.mjs
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}

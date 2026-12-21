@@ -1,0 +1,199 @@
+{
+  "v": 1,
+  "generatedAt": "2026-12-21T20:14:08.937Z",
+  "season": "S1",
+  "stats": {
+    "declarations": 823,
+    "modules": 26,
+    "audited": 348,
+    "sorry": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "modules": [
+    {
+      "path": "lean/Definition/S6PhylogeneticCore.lean",
+      "name": "Definition.S6PhylogeneticCore",
+      "declarations": 73
+    },
+    {
+      "path": "lean/Definition/S3SeamCerts.lean",
+      "name": "Definition.S3SeamCerts",
+      "declarations": 55
+    },
+    {
+      "path": "lean/Definition/S3UnifiedCerts.lean",
+      "name": "Definition.S3UnifiedCerts",
+      "declarations": 48
+    },
+    {
+      "path": "lean/Definition/S6Parent/P3Join.lean",
+      "name": "Definition.S6Parent.P3Join",
+      "declarations": 48
+    },
+    {
+      "path": "lean/Definition/ResidualEqualizer.lean",
+      "name": "Definition.ResidualEqualizer",
+      "declarations": 46
+    },
+    {
+      "path": "lean/Definition/S5HermitianUnitCerts.lean",
+      "name": "Definition.S5HermitianUnitCerts",
+      "declarations": 41
+    },
+    {
+      "path": "lean/Definition/SpiralConvergence.lean",
+      "name": "Definition.SpiralConvergence",
+      "declarations": 41
+    },
+    {
+      "path": "lean/Definition/S6Parent/AdelicAlignment.lean",
+      "name": "Definition.S6Parent.AdelicAlignment",
+      "declarations": 40
+    },
+    {
+      "path": "lean/Definition/S6Parent/TowerObstruction.lean",
+      "name": "Definition.S6Parent.TowerObstruction",
+      "declarations": 36
+    },
+    {
+      "path": "lean/Definition/Witnesses.lean",
+      "name": "Definition.Witnesses",
+      "declarations": 34
+    },
+    {
+      "path": "lean/Definition/S2BarrierCerts.lean",
+      "name": "Definition.S2BarrierCerts",
+      "declarations": 33
+    },
+    {
+      "path": "lean/Definition/Premodule.lean",
+      "name": "Definition.Premodule",
+      "declarations": 32
+    },
+    {
+      "path": "lean/Definition/TriadCerts.lean",
+      "name": "Definition.TriadCerts",
+      "declarations": 32
+    },
+    {
+      "path": "lean/Definition/S5MilgramCerts.lean",
+      "name": "Definition.S5MilgramCerts",
+      "declarations": 30
+    },
+    {
+      "path": "lean/Definition/IncentreFractal.lean",
+      "name": "Definition.IncentreFractal",
+      "declarations": 28
+    },
+    {
+      "path": "lean/Definition/S6Parent/Covariant.lean",
+      "name": "Definition.S6Parent.Covariant",
+      "declarations": 27
+    },
+    {
+      "path": "lean/Definition/Lpi259PiCerts.lean",
+      "name": "Definition.Lpi259PiCerts",
+      "declarations": 26
+    },
+    {
+      "path": "lean/Definition/S6Parent/Amplification.lean",
+      "name": "Definition.S6Parent.Amplification",
+      "declarations": 26
+    },
+    {
+      "path": "lean/Definition/QuadRaySlide.lean",
+      "name": "Definition.QuadRaySlide",
+      "declarations": 24
+    },
+    {
+      "path": "lean/Definition/PiBase.lean",
+      "name": "Definition.PiBase",
+      "declarations": 23
+    },
+    {
+      "path": "lean/Definition/S6Parent/Barrier.lean",
+      "name": "Definition.S6Parent.Barrier",
+      "declarations": 23
+    },
+    {
+      "path": "lean/Definition/S4SeamCerts.lean",
+      "name": "Definition.S4SeamCerts",
+      "declarations": 21
+    },
+    {
+      "path": "lean/Definition/CatZero.lean",
+      "name": "Definition.CatZero",
+      "declarations": 16
+    },
+    {
+      "path": "lean/Definition/S6Parent/Op2Duality.lean",
+      "name": "Definition.S6Parent.Op2Duality",
+      "declarations": 12
+    },
+    {
+      "path": "lean/Definition/AdelicSlope.lean",
+      "name": "Definition.AdelicSlope",
+      "declarations": 8
+    },
+    {
+      "path": "lean/Definition/S6Parent.lean",
+      "name": "Definition.S6Parent",
+      "declarations": 0
+    }
+  ],
+  "relics": {
+    "I": {
+      "firstBlood": null,
+      "sightings": 0,
+      "witnesses": []
+    },
+    "II": {
+      "firstBlood": null,
+      "sightings": 0,
+      "witnesses": []
+    },
+    "III": {
+      "firstBlood": null,
+      "sightings": 0,
+      "witnesses": []
+    },
+    "IV": {
+      "firstBlood": null,
+      "sightings": 0,
+      "witnesses": []
+    },
+    "V": {
+      "firstBlood": null,
+      "sightings": 0,
+      "witnesses": []
+    },
+    "VI": {
+      "firstBlood": null,
+      "sightings": 0,
+      "witnesses": []
+    },
+    "VII": {
+      "firstBlood": null,
+      "sightings": 0,
+      "witnesses": []
+    },
+    "OMEGA": {
+      "firstBlood": null,
+      "sightings": 0,
+      "witnesses": []
+    }
+  },
+  "witnesses": [],
+  "sieve": [],
+  "agents": [],
+  "reports": [],
+  "rejected": {
+    "claims": [],
+    "sieve": [],
+    "reports": []
+  }
+}
