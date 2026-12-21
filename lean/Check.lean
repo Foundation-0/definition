@@ -18,3 +18,11 @@ import Definition
 #print axioms BareDefinition.toy_slope_witness
 #print axioms BareDefinition.ContinuousRank.rankModule
 #print axioms BareDefinition.ContinuousRank.dense_spectrum
+#print axioms BareDefinition.PiBase.rescalePremodule
+#print axioms BareDefinition.PiBase.rescaleCatZeroCone
+#print axioms BareDefinition.PiBase.rescaleAdelicHeight
+#print axioms BareDefinition.PiBase.rescale_slope_iff
+#print axioms BareDefinition.PiBase.wallis_closed_form
+#print axioms BareDefinition.PiBase.coprime_pow_ne_pow
+#print axioms BareDefinition.PiBase.quantized_ineq_slack
+#print axioms BareDefinition.PiBase.slack_vanishes_at_scale

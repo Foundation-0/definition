@@ -33,9 +33,10 @@ Existence (`AdelicModel.nonempty`) is non-constructive. It uses Cantor circuit d
 | [DEFINITION.md](DEFINITION.md) | Canonical coordinate-free specification of the root object, axioms, existence witness, derived invariants, and master rigidity inequalities |
 | [ROOT_ISOLATION.md](ROOT_ISOLATION.md) | Line-by-line diff of `grh-lean` vs `abc-lean`, exact 490-module import intersection, full instantiation maps for GRH/Artin and `abc`, and reconciliation with `alpoge.md` and `bridge.md` |
 | [PEELING_AND_FRONTIERS.md](PEELING_AND_FRONTIERS.md) | Four-stage structural peel, the four classical obstructions dissolved at bedrock, explicit obstructions `O1` to `O6`, and open third-branch directions with kill gates |
+| [PI_BASE_JOIN_REPORT.md](PI_BASE_JOIN_REPORT.md) | Mathematical analysis of joining continuous `log_π` scaling with discrete `x / π` (unitary `π`) denomination inside the root object and at its archimedean boundary, with transcendence and geometric obstructions |
 | [alpoge.md](alpoge.md) | Paraphrased announcement notes on the transition from GRH to `abc` and "The Definition" |
 | [bridge.md](bridge.md) | Original exploratory conversation on "The Definition", `log_π`, and discrete `π`-interval steps |
-| [lean/](lean/) | Standalone zero-Mathlib Lean 4 (`v4.36.0`) formalization of the bare root axioms, derived contraction/CAT(0)/Bost-slope theorems, and concrete finite and continuous witnesses |
+| [lean/](lean/) | Standalone zero-Mathlib Lean 4 (`v4.36.0`) formalization of the bare root axioms, derived contraction/CAT(0)/Bost-slope theorems, shared-base-`π` gauge/Wallis/incommensurability theorems (`PiBase.lean`), and concrete finite and continuous witnesses |
 
 ## Verify the standalone Lean 4 core
 
