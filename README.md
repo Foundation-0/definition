@@ -20,8 +20,11 @@ Comparing the two upstream Lean 4 repositories reveals a sharp two-generation sp
 In coordinate-free terms, **`AdelicModel`** is a four-layer object over a number field `K`:
 
 1. A **continuous-rank modular lattice (`RankModule`)**: subspaces of finite powers `W^ι` carry a real dimension `dim` with `dim W = 1` and exact rank-nullity `dim(t A + B) + dim(A ∩ t⁻¹ B) = dim A + dim B`.
+
 2. A **symmetry-equivariant CAT(0)-cone Gaussian filtration (`GaussianModel`)**: profiles map to filtrations `F(x)` that are additive under a non-associative, non-cancellative cone sum `∔`, homogeneous for nonnegative scalars, and equivariant under local permutations and rotations `a² + b² = 1`.
+
 3. **Prime-by-prime valuation lattices (`GlobalLattices`)**: `PlaceModule` and `IntegralStructure` data compatible modulo `π^n` with `dim`, giving Rees lattices and local height pairings `b_𝔭(y, x)` at every prime `𝔭`.
+
 4. **An invariant, direct-sum-additive, kernel-Lipschitz Arakelov height `η`**: no archimedean Hermitian metric is placed on `W`; matrix houses supply the archimedean degree `boxDeg`, yielding Bost's slope inequality and Harder-Narasimhan capacity bounds on `ℙ¹`.
 
 Existence (`AdelicModel.nonempty`) is non-constructive. It uses Cantor circuit diagonalization over planar tensor networks (`New.Seed.Main`, Pratt Shellsort, Strassen duality) to obtain a non-tree tensor metric, which magnifies to quadratic curvature `ν(t, 1) = 1 + t² + o(t²)`.
@@ -34,9 +37,10 @@ Existence (`AdelicModel.nonempty`) is non-constructive. It uses Cantor circuit d
 | [ROOT_ISOLATION.md](ROOT_ISOLATION.md) | Line-by-line diff of `grh-lean` vs `abc-lean`, exact 490-module import intersection, full instantiation maps for GRH/Artin and `abc`, and reconciliation with `alpoge.md` and `bridge.md` |
 | [PEELING_AND_FRONTIERS.md](PEELING_AND_FRONTIERS.md) | Four-stage structural peel, the four classical obstructions dissolved at bedrock, explicit obstructions `O1` to `O6`, and open third-branch directions with kill gates |
 | [PI_BASE_JOIN_REPORT.md](PI_BASE_JOIN_REPORT.md) | Mathematical analysis of joining continuous `log_π` scaling with discrete `x / π` (unitary `π`) denomination inside the root object and at its archimedean boundary, with transcendence and geometric obstructions |
+| [CONVERGENCE_SPIRAL_AND_CROSS_POLLINATION.md](CONVERGENCE_SPIRAL_AND_CROSS_POLLINATION.md) | Excavation of prior 3D golden-spiral and multidimensional recurring-pattern studies, exact bare-operator convergence and obstruction tests (including 2-base `(π, φ)` limits), and nine-pillar cross-pollination matrix |
 | [alpoge.md](alpoge.md) | Paraphrased announcement notes on the transition from GRH to `abc` and "The Definition" |
 | [bridge.md](bridge.md) | Original exploratory conversation on "The Definition", `log_π`, and discrete `π`-interval steps |
-| [lean/](lean/) | Standalone zero-Mathlib Lean 4 (`v4.36.0`) formalization of the bare root axioms, derived contraction/CAT(0)/Bost-slope theorems, shared-base-`π` gauge/Wallis/incommensurability theorems (`PiBase.lean`), and concrete finite and continuous witnesses |
+| [lean/](lean/) | Standalone zero-Mathlib Lean 4 (`v4.36.0`) formalization of the bare root axioms, derived contraction/CAT(0)/Bost-slope theorems, shared-base-`π` theorems (`PiBase.lean`), golden-spiral/quasicrystal/4-point-curvature convergence theorems (`SpiralConvergence.lean`), and concrete witnesses |
 
 ## Verify the standalone Lean 4 core
 
