@@ -67,3 +67,17 @@ import Definition
 #print axioms BareDefinition.IncentreFractal.kleetope_binary_branching
 #print axioms BareDefinition.IncentreFractal.kleetope_binary_branching_dims
 #print axioms BareDefinition.IncentreFractal.three_pow_ne_two_pow
+#print axioms BareDefinition.QuadRaySlide.quad_heptagon_at_most_two
+#print axioms BareDefinition.QuadRaySlide.nonconvex_dart_exterior_crossing
+#print axioms BareDefinition.QuadRaySlide.rect_cotangent_4pt_excess
+#print axioms BareDefinition.QuadRaySlide.rect_cotangent_4pt_excess_pos
+#print axioms BareDefinition.QuadRaySlide.flat_cotangent_schur_invariant
+#print axioms BareDefinition.QuadRaySlide.incentre_maximizes_min_corner_angle
+#print axioms BareDefinition.QuadRaySlide.spoke_opposite_edge_contact
+#print axioms BareDefinition.QuadRaySlide.rayWalk_half_eq_angleIFS
+#print axioms BareDefinition.QuadRaySlide.rayWalk_zero_hole_cover
+#print axioms BareDefinition.QuadRaySlide.rayWalk_barycentre_hole
+#print axioms BareDefinition.QuadRaySlide.rayWalk_cantor_disjoint
+#print axioms BareDefinition.QuadRaySlide.d_volume_balance_lower_bound
+#print axioms BareDefinition.QuadRaySlide.d_volume_balance_upper_bound
+#print axioms BareDefinition.QuadRaySlide.kuhn_gen1_not_monic_int
