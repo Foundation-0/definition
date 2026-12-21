@@ -5,3 +5,6 @@ import Definition.S6Parent.Amplification
 import Definition.S6Parent.P3Join
 import Definition.S6Parent.AdelicAlignment
 import Definition.S6Parent.TowerObstruction
+import Definition.S6Parent.AdamsSurvival
+import Definition.S6Parent.TriadIndependence
+import Definition.S6Parent.OrdaRefinements
