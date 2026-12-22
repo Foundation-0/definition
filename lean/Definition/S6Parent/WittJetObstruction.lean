@@ -6,8 +6,16 @@ import Definition.S6Parent.PlainCountFloor
 
 Pure-`Init` (zero-Mathlib, zero-`Classical.choice`, zero-`Quot.sound`) formalization of the
 sharp multi-coordinate Witt two-centre obstruction, its lifting across every Witt length `m >= 1`,
-its consequence for true `IsAuxiliary` ranks at large primes, and the exact Q3/Q4 contrast
-between monomial cuts, collective `k = -1` pole cancellation, and dropped carry cuts:
+its consequence for true `IsAuxiliary` ranks, the small-prime `g_p` kernel family, and the exact
+Q3/Q4 contrast between monomial cuts, collective `k = -1` pole cancellation, and dropped carry cuts.
+
+**Exact formalization boundary (explicit hypotheses):** The algebraic Bezout intersection bound
+`2 * a * (a - 1) + 2 * b * (b - 1) + (2 * d - e) * (2 * d - e - 1) <= 2 * d * (d - 1)` at `m = 1`
+and the triangular-lifting inequalities (`v_j <= v_j' + q`, `d' + q <= d`, `e' + (m + 1) * q <= e`)
+at `m >= 2` are taken as explicit hypotheses in pure `Init`; the theorems below prove the exact
+arithmetic optimization, uniqueness, and true-rank consequences after those hypotheses. They also
+separate full two-centre vanishing (`v_0, v_1 >= D * p^m`, all `p >= 3`) from bounded-shift
+`IsAuxiliary` (`0 < |k| < p`, which forces `p > 4 * D + 1` at `m = 1` or `p > 5 * D + 1` for all `m`).
 
 1. **General-`m` Linear-Cut Volume Monotonicity & All-Integer Shell No-Go (`3` theorems):**
    - Exact cleared-denominator threshold `critNum n = 2 * n! + n` (`rho_crit(m) = (critNum (m+1))^{1/(m+1)} - 2`):
@@ -25,14 +33,21 @@ between monomial cuts, collective `k = -1` pole cancellation, and dropped carry 
      `p = 3` boundary polynomial `f(x_0, x_1) = (x_0 + 1) x_1 - x_0^3 (x_0 - 1)` (`v_0 = v_1 = 3, d = 4, e = 7`)
      including its exact involution invariance `f(1 - x_0, -x_1 + x_0 - x_0^2) = f(x_0, x_1)` mod `3`.
    - Proves the one-level `m = 1` bound `3 * d >= 2 * (a + b)` without using the `e` carry cut (`[]`).
-3. **All-`m` Inductive Lifting, Boundary Uniqueness, & `IsAuxiliary` True-Rank Kill (`2` theorems):**
-   - Proves the triangular lifting inequality `4 * d + 2 * e >= 5 * (v_0 + v_1) + 2 * (m - 2) * q`
-     for every `m >= 2`, injectivity (`kerJ = 0`) for EVERY `3 * j < N`, and exact `q = 0`
-     elimination at the `3 * j = N` boundary across all `m >= 2` (including `3*l + q = N, 4*l + q = 4*N/3 => q = 0`
-     at `m = 2`) (`[]` zero axioms).
-   - Joins `(p - 1) * v_j >= (p - 2) * D * p^m` (`IsAuxiliary` lowest-weight bound) to prove
-     true-rank `kerJ = 0` whenever `3 * j < D` and `p > 4 * D + 1` (at `m = 1`, no `W + L` cut)
-     or `p > 5 * D + 1` (at all `m >= 1`, with `W + L` cut) (`[]` zero axioms).
+3. **All-`m` Inductive Lifting, Boundary Uniqueness, `IsAuxiliary` True-Rank Kill, `g_p` Family, &
+   Quantifier / Teichmuller `k = r` Bounds (`4` theorems):**
+   - Given the lifting hypotheses, proves `4 * d + 2 * e >= 5 * (v_0 + v_1) + 2 * (m - 2) * q`
+     for every `m >= 2`, injectivity (`kerJ = 0`) for EVERY `3 * j < N` under full vanishing
+     `v_0, v_1 >= N`, and exact `q = 0` elimination at `3 * j = N` across all `m >= 2` (`[]`).
+   - Joins `(p - 1) * v_j >= (p - 2) * D * p^m` (`IsAuxiliary`, `0 < |k| < p`) with the
+     intersection inequality hypothesis to prove `kerJ = 0` when `3 * j < D` and `p > 4 * D + 1`
+     (`m = 1`, no `W + L` cut) or `p > 5 * D + 1` (all `m >= 1`, with `W + L` cut) (`[]`).
+   - Proves the universal odd-prime `g_p^{D * p^(m-1)}` small-prime `IsAuxiliary` family obeys
+     all `1 <= k <= p`, obeys `5 * (v + v) < 4 * d + 2 * e` and `2 * (v + v) < 3 * d` with exact
+     `m = 1` Bezout gap `t^2 + 5 * t - 2`, beats `4/3` only for `p < 9`, and fails at `k = p + 1` (`[]`).
+   - Proves the exact quantifier polarity for fixed `(D, j, r)` (`forall p > r` refuted by all
+     `p > max(r, 5 * D + 1)`) and the Teichmuller `k = r` bound `r * (D - 3 * j) <= 5 * D`,
+     refuting `125 * j <= 41 * D` (`rho <= 0.328`) for EVERY prime `p >= 3` under the `PlainCount`
+     slope condition (`[]`).
 4. **Q3 Rank-Defect Contrast Without `W + L` & Q4 Collective / Multi-Vector Synthesis (`4` theorems):**
    - Proves without `W + L` that `m = 3, rho = 3/10 < 1/3, u_3 < 1/10` gives `7825 > 6878` and
      `a_m = 0` gives `13 ^ m > 2 * 10 ^ m` for ALL `m >= 3` (`[]` zero axioms).
@@ -1198,16 +1213,16 @@ theorem m1_one_level_bound_without_carry_cut_universal :
 /-! ### 3. All-`m` Inductive Lifting, Boundary Uniqueness, & `IsAuxiliary` True-Rank Kill -/
 
 /-- Theorem 7 (All-`m` Triangular Lifting `4 * d + 2 * e >= 5 * (v_0 + v_1) + 2 * (m - 2) * q`,
-    Injectivity Below `1/3`, & Exact `q = 0` Boundary Uniqueness for ALL `m >= 2`, `[]` Zero Axioms):
-    (1) Lifting step for ANY `m >= 2`: if `4 * d' + 2 * e' >= 5 * (v0' + v1')` and
-        `v0 <= v0' + q`, `v1 <= v1' + q`, `d' + q <= d`, `e' + (m + 1) * q <= e`, then
-        `5 * (v0 + v1) + 2 * (m - 2) * q <= 4 * d + 2 * e` (hence `5 * (v0 + v1) <= 4 * d + 2 * e`).
-    (2) Injectivity below `1/3`: NO nonzero polynomial obeying `5 * (v0 + v1) <= 4 * d + 2 * e`
-        can satisfy `N <= v0`, `N <= v1`, `d <= N + j`, `e <= 2 * N + j` with `3 * j < N`.
-    (3) Boundary `q = 0` elimination (`3 * j = N`):
+    Injectivity Below `1/3` Under Full Vanishing, & Exact `q = 0` Boundary Uniqueness, `[]` Zero Axioms):
+    Given the base intersection inequality `5 * (v0' + v1') <= 4 * d' + 2 * e'` and the triangular
+    lifting hypotheses `v0 <= v0' + q`, `v1 <= v1' + q`, `d' + q <= d`, `e' + (m + 1) * q <= e`:
+    (1) Lifting step for ANY `m >= 2`: `5 * (v0 + v1) + 2 * (m - 2) * q <= 4 * d + 2 * e`.
+    (2) Injectivity below `1/3` under full two-centre vanishing (`N <= v0, N <= v1`, e.g. `exists_plain`):
+        given `5 * (v0 + v1) <= 4 * d + 2 * e`, `d <= N + j`, `e <= 2 * N + j`, `3 * j < N` is impossible.
+    (3) Boundary `q = 0` elimination (`3 * j = N`) across all `m >= 2`:
         - For `m >= 3`: `5 * (v0 + v1) + 2 * (m - 2) * q <= 4 * d + 2 * e` with `N <= v0, N <= v1,
           3 * d <= 4 * N, 3 * e <= 7 * N` forces **`q = 0`**.
-        - For `m = 2`: `3 * l + q = N` and `3 * (4 * l + q) = 4 * N` force **`q = 0`** (and `3 * l = N`)! -/
+        - For `m = 2`: `3 * l + q = N` and `3 * (4 * l + q) = 4 * N` force **`q = 0`** (and `3 * l = N`). -/
 theorem all_m_lifting_inequality_and_boundary_uniqueness_universal :
     (∀ m v0 v1 d e v0' v1' d' e' q : Nat, 2 ≤ m →
       5 * (v0' + v1') ≤ 4 * d' + 2 * e' →
@@ -1323,15 +1338,15 @@ theorem all_m_lifting_inequality_and_boundary_uniqueness_universal :
     rw [hq0, Nat.add_zero] at h1
     exact ⟨hq0, h1⟩
 
-/-- Theorem 8 (`IsAuxiliary` True-Rank Kill for All Large Primes When `3 * j < D`, `[]` Zero Axioms):
-    Joining the universal lowest-weight bound `(p - 1) * v_j >= (p - 2) * D * pm` (`j = 0, 1`)
-    with Theorems 6 & 7:
-    (1) At `m = 1` (EVEN WITHOUT ANY `W + L` CARRY CUT, via `2 * (v0 + v1) <= 3 * d`):
-        for EVERY `p >= 3, D >= 1, j, pm >= 1`, `3 * j < D` and `4 * D + 2 <= p` (`p > 4 * D + 1`)
-        force **`False`** (i.e., `kerJ = 0`!).
-    (2) Across ALL `m >= 1` (WITH `W + L` carry cut, via `5 * (v0 + v1) <= 4 * d + 2 * e`):
-        for EVERY `p >= 3, D >= 1, j, pm >= 1`, `3 * j < D` and `5 * D + 2 <= p` (`p > 5 * D + 1`)
-        force **`False`** (i.e., `kerJ = 0`!). -/
+/-- Theorem 8 (`IsAuxiliary` (`0 < |k| < p`) True-Rank Kill Given the Intersection Inequality for
+    `p > 4 * D + 1` (`m = 1`) and `p > 5 * D + 1` (All `m >= 1`), `[]` Zero Axioms):
+    Joining the bounded-shift `IsAuxiliary` lowest-weight bound `(p - 1) * v_j >= (p - 2) * D * pm`
+    (`j = 0, 1`) with the intersection-inequality hypothesis (`2 * (v0 + v1) <= 3 * d` at `m = 1`,
+    or `5 * (v0 + v1) <= 4 * d + 2 * e` for all `m >= 1`):
+    (1) At `m = 1` (without any `W + L` carry cut): for EVERY `p >= 3, D >= 1, j, pm >= 1`,
+        `3 * j < D` and `4 * D + 2 <= p` (`p > 4 * D + 1`) force **`False`** (`kerJ = 0`).
+    (2) Across ALL `m >= 1` (with monomial `W + L` carry cut): for EVERY `p >= 3, D >= 1, j, pm >= 1`,
+        `3 * j < D` and `5 * D + 2 <= p` (`p > 5 * D + 1`) force **`False`** (`kerJ = 0`). -/
 theorem is_auxiliary_true_rank_kill_for_large_primes_universal :
     (∀ p D j pm v0 v1 d : Nat, 3 ≤ p → 1 ≤ pm →
       (p - 2) * D * pm ≤ (p - 1) * v0 →
@@ -1539,20 +1554,438 @@ theorem q4_multivector_asymmetric_and_tau_symmetry_obstruction_universal :
     fun k N j v0 v1 d e ⟨idx, _, hmain, h2N, hd, he⟩ h3j =>
     hasym N j (v0 idx) (v1 idx) (d idx) (e idx) hmain h2N hd he h3j⟩
 
-/-- Theorem 12 (Unified Multi-Coordinate Witt-Jet Obstruction & Q3/Q4 Audit, `[]` Zero Axioms):
+/-- Theorem 12 (Universal Odd-Prime `g_p^{D * p^(m-1)}` Small-Prime `IsAuxiliary` Family and
+    Immediate `k = p + 1` Failure, `[]` Zero Axioms):
+    For every odd prime `p = 2 * t + 1` (`t >= 1`), `D >= 1`, `pm1 >= 1` (`pm1 = p^(m-1)`), the
+    degree-1-in-`x_1` Witt polynomial `g_p(x_0, x_1)` (`d = 3*t, e = 5*t + 1, v_0 = v_1 = 2*t`)
+    raised to `D * pm1` has invariants `d = 3 * t * D * pm1`, `e = (5 * t + 1) * D * pm1`,
+    `v = 2 * t * D * pm1`. Proves universally:
+    (1) Exact positive slacks `4 * d + 2 * e = 5 * (v + v) + 2 * (t + 1) * D * pm1` and
+        `3 * d = 2 * (v + v) + t * D * pm1`, plus exact `m = 1` Bezout gap
+        `2 * (2*t) * (2*t - 1) + 2 * (2*t) * (2*t - 1) + (t - 1) * (t - 2) + (t * t + 5 * t - 2) = 2 * (3*t) * (3*t - 1)`.
+    (2) Passes ALL `1 <= k <= p`: `(k - 1) * D * ((2 * t + 1) * pm1) <= k * (2 * t * D * pm1)`.
+    (3) FAILS `ImitatesDifferential` at `k = p + 1`:
+        `(2 * t + 2) * (2 * t * D * pm1) < (2 * t + 1) * D * ((2 * t + 1) * pm1)`.
+    (4) For every `p >= 11` (`5 <= t`), `3 * t * D <= (2 * t + 1) * M` forces `15 * D <= 11 * M`
+        (and hence `4 * D < 3 * M` for `D >= 1`, so `g_p` only beats `M/D = 4/3` at `p in {3, 5, 7}`). -/
+theorem is_auxiliary_gp_family_and_kp1_kill_universal :
+    (∀ t D pm1 : Nat,
+      4 * (3 * t * D * pm1) + 2 * ((5 * t + 1) * D * pm1) =
+        5 * (2 * t * D * pm1 + 2 * t * D * pm1) + 2 * (t + 1) * D * pm1 ∧
+      3 * (3 * t * D * pm1) =
+        2 * (2 * t * D * pm1 + 2 * t * D * pm1) + t * D * pm1) ∧
+    (∀ t : Nat, 1 ≤ t →
+      2 * (2 * t) * (2 * t - 1) + 2 * (2 * t) * (2 * t - 1) + (t - 1) * (t - 2) + (t * t + 5 * t - 2) =
+        2 * (3 * t) * (3 * t - 1)) ∧
+    (∀ t D pm1 k : Nat, 1 ≤ k → k ≤ 2 * t + 1 →
+      (k - 1) * D * ((2 * t + 1) * pm1) ≤ k * (2 * t * D * pm1)) ∧
+    (∀ t D pm1 : Nat, 1 ≤ D → 1 ≤ pm1 →
+      (2 * t + 2) * (2 * t * D * pm1) < (2 * t + 1) * D * ((2 * t + 1) * pm1)) ∧
+    (∀ t D M : Nat, 5 ≤ t → 3 * t * D ≤ (2 * t + 1) * M →
+      15 * D ≤ 11 * M ∧ (1 ≤ D → 4 * D < 3 * M)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro t D pm1
+    let S := D * pm1
+    have h1 : 4 * (3 * t * D * pm1) + 2 * ((5 * t + 1) * D * pm1) =
+        (12 * t + (10 * t + 2)) * S := by
+      rw [w_mul_assoc (3 * t) D pm1, w_mul_assoc (5 * t + 1) D pm1,
+          ← w_mul_assoc 4 (3 * t) S, ← w_mul_assoc 2 (5 * t + 1) S,
+          ← w_add_mul (4 * (3 * t)) (2 * (5 * t + 1)) S,
+          ← w_mul_assoc 4 3 t, show (4 * 3 : Nat) = 12 from rfl,
+          Nat.mul_add 2 (5 * t) 1, ← w_mul_assoc 2 5 t, show (2 * 5 : Nat) = 10 from rfl, Nat.mul_one]
+    have h2 : 5 * (2 * t * D * pm1 + 2 * t * D * pm1) + 2 * (t + 1) * D * pm1 =
+        (20 * t + (2 * t + 2)) * S := by
+      rw [w_mul_assoc (2 * t) D pm1, ← w_add_mul (2 * t) (2 * t) S,
+          ← w_add_mul 2 2 t, show (2 + 2 : Nat) = 4 from rfl,
+          ← w_mul_assoc 5 (4 * t) S, ← w_mul_assoc 5 4 t, show (5 * 4 : Nat) = 20 from rfl,
+          w_mul_assoc (2 * (t + 1)) D pm1, ← w_add_mul (20 * t) (2 * (t + 1)) S,
+          Nat.mul_add 2 t 1, Nat.mul_one]
+    have hcoef1 : 12 * t + (10 * t + 2) = 20 * t + (2 * t + 2) := by
+      rw [← Nat.add_assoc (12 * t) (10 * t) 2, ← w_add_mul 12 10 t,
+          ← Nat.add_assoc (20 * t) (2 * t) 2, ← w_add_mul 20 2 t]
+    have ha : 4 * (3 * t * D * pm1) + 2 * ((5 * t + 1) * D * pm1) =
+        5 * (2 * t * D * pm1 + 2 * t * D * pm1) + 2 * (t + 1) * D * pm1 := by
+      rw [h1, h2, hcoef1]
+    have hb : 3 * (3 * t * D * pm1) =
+        2 * (2 * t * D * pm1 + 2 * t * D * pm1) + t * D * pm1 := by
+      rw [w_mul_assoc (3 * t) D pm1, w_mul_assoc (2 * t) D pm1, w_mul_assoc t D pm1,
+          ← w_mul_assoc 3 (3 * t) S, ← w_mul_assoc 3 3 t, show (3 * 3 : Nat) = 9 from rfl,
+          ← w_add_mul (2 * t) (2 * t) S, ← w_add_mul 2 2 t, show (2 + 2 : Nat) = 4 from rfl,
+          ← w_mul_assoc 2 (4 * t) S, ← w_mul_assoc 2 4 t, show (2 * 4 : Nat) = 8 from rfl,
+          ← w_add_mul (8 * t) t S, show (9 : Nat) = 8 + 1 from rfl, w_add_mul 8 1 t, Nat.one_mul]
+    exact ⟨ha, hb⟩
+  · intro t ht
+    cases t with
+    | zero => exact absurd ht (Nat.not_le_of_gt (Nat.succ_pos 0))
+    | succ r =>
+      cases r with
+      | zero => rfl
+      | succ u =>
+        -- t = u + 2
+        have h2t : 2 * (u + 2) - 1 = 2 * u + 3 := by
+          rw [Nat.mul_add 2 u 2]; exact w_add_sub_cancel (2 * u + 3) 1
+        have h3t : 3 * (u + 2) - 1 = 3 * u + 5 := by
+          rw [Nat.mul_add 3 u 2]; exact w_add_sub_cancel (3 * u + 5) 1
+        have ht1 : (u + 2) - 1 = u + 1 := w_add_sub_cancel (u + 1) 1
+        have ht2 : (u + 2) - 2 = u := w_add_sub_cancel u 2
+        have hgap : (u + 2) * (u + 2) + 5 * (u + 2) - 2 = u * u + 9 * u + 12 := by
+          rw [w_add_mul u 2 (u + 2), Nat.mul_add u u 2, Nat.mul_add 2 u 2, Nat.mul_comm 2 u,
+              Nat.add_assoc (u * u), ← Nat.add_assoc (u * 2) (u * 2), ← Nat.two_mul (u * 2),
+              Nat.mul_comm u 2, ← w_mul_assoc 2 2 u, show (2 * 2 : Nat) = 4 from rfl,
+              Nat.mul_add 5 u 2, ← Nat.add_assoc (u * u) (4 * u) 4,
+              Nat.add_assoc (u * u + 4 * u) 4 (5 * u + 10), ← Nat.add_assoc 4 (5 * u) 10,
+              Nat.add_comm 4 (5 * u), Nat.add_assoc (5 * u) 4 10,
+              ← Nat.add_assoc (u * u + 4 * u) (5 * u) 14, Nat.add_assoc (u * u) (4 * u) (5 * u),
+              ← w_add_mul 4 5 u, show (14 : Nat) = 12 + 2 from rfl,
+              ← Nat.add_assoc (u * u + 9 * u) 12 2, w_add_sub_cancel]
+        rw [h2t, h3t, ht1, ht2, hgap,
+            ← Nat.two_mul (2 * (2 * (u + 2)) * (2 * u + 3)),
+            ← w_mul_assoc 2 (2 * (2 * (u + 2))) (2 * u + 3),
+            ← w_mul_assoc 2 2 (2 * (u + 2)), ← w_mul_assoc 4 2 (u + 2),
+            show (4 * 2 : Nat) = 8 from rfl, Nat.mul_add 8 u 2, show (8 * 2 : Nat) = 16 from rfl,
+            w_add_mul (8 * u) 16 (2 * u + 3), Nat.mul_add (8 * u) (2 * u) 3, Nat.mul_add 16 (2 * u) 3,
+            w_mul_assoc 8 u (2 * u), Nat.mul_comm u (2 * u), w_mul_assoc 2 u u, ← w_mul_assoc 8 2 (u * u),
+            show (8 * 2 : Nat) = 16 from rfl, Nat.mul_comm (8 * u) 3, ← w_mul_assoc 3 8 u,
+            show (3 * 8 : Nat) = 24 from rfl, ← w_mul_assoc 16 2 u, show (16 * 2 : Nat) = 32 from rfl,
+            show (16 * 3 : Nat) = 48 from rfl,
+            w_add_mul u 1 u, Nat.one_mul,
+            ← w_mul_assoc 2 3 (u + 2), show (2 * 3 : Nat) = 6 from rfl,
+            Nat.mul_add 6 u 2, show (6 * 2 : Nat) = 12 from rfl,
+            w_add_mul (6 * u) 12 (3 * u + 5), Nat.mul_add (6 * u) (3 * u) 5, Nat.mul_add 12 (3 * u) 5,
+            w_mul_assoc 6 u (3 * u), Nat.mul_comm u (3 * u), w_mul_assoc 3 u u, ← w_mul_assoc 6 3 (u * u),
+            show (6 * 3 : Nat) = 18 from rfl, Nat.mul_comm (6 * u) 5, ← w_mul_assoc 5 6 u,
+            show (5 * 6 : Nat) = 30 from rfl, ← w_mul_assoc 12 3 u, show (12 * 3 : Nat) = 36 from rfl,
+            show (12 * 5 : Nat) = 60 from rfl]
+        -- LHS: (16*u^2 + 24*u + (32*u + 48)) + (u^2 + u) + (u^2 + 9*u + 12)
+        -- RHS: 18*u^2 + 30*u + (36*u + 60)
+        have hL : 16 * (u * u) + 24 * u + (32 * u + 48) + (u * u + u) + (u * u + 9 * u + 12) =
+            18 * (u * u) + 66 * u + 60 := by
+          rw [← Nat.add_assoc (16 * (u * u) + 24 * u) (32 * u) 48,
+              Nat.add_assoc (16 * (u * u)) (24 * u) (32 * u), ← w_add_mul 24 32 u,
+              show (24 + 32 : Nat) = 56 from rfl,
+              Nat.add_assoc (16 * (u * u) + 56 * u) 48 (u * u + u),
+              Nat.add_comm 48 (u * u + u), ← Nat.add_assoc (16 * (u * u) + 56 * u) (u * u + u) 48,
+              ← Nat.add_assoc (16 * (u * u) + 56 * u) (u * u) u,
+              Nat.add_assoc (16 * (u * u)) (56 * u) (u * u), Nat.add_comm (56 * u) (u * u),
+              ← Nat.add_assoc (16 * (u * u)) (u * u) (56 * u),
+              show 16 * (u * u) + u * u = 17 * (u * u) from by
+                rw [show (17 : Nat) = 16 + 1 from rfl, w_add_mul 16 1 (u * u), Nat.one_mul],
+              Nat.add_assoc (17 * (u * u)) (56 * u) u,
+              show 56 * u + u = 57 * u from by
+                rw [show (57 : Nat) = 56 + 1 from rfl, w_add_mul 56 1 u, Nat.one_mul],
+              Nat.add_assoc (17 * (u * u) + 57 * u) 48 (u * u + 9 * u + 12),
+              Nat.add_comm 48 (u * u + 9 * u + 12),
+              Nat.add_assoc (u * u + 9 * u) 12 48, show (12 + 48 : Nat) = 60 from rfl,
+              ← Nat.add_assoc (17 * (u * u) + 57 * u) (u * u + 9 * u) 60,
+              ← Nat.add_assoc (17 * (u * u) + 57 * u) (u * u) (9 * u),
+              Nat.add_assoc (17 * (u * u)) (57 * u) (u * u), Nat.add_comm (57 * u) (u * u),
+              ← Nat.add_assoc (17 * (u * u)) (u * u) (57 * u),
+              show 17 * (u * u) + u * u = 18 * (u * u) from by
+                rw [show (18 : Nat) = 17 + 1 from rfl, w_add_mul 17 1 (u * u), Nat.one_mul],
+              Nat.add_assoc (18 * (u * u)) (57 * u) (9 * u), ← w_add_mul 57 9 u]
+        have hR : 18 * (u * u) + 30 * u + (36 * u + 60) = 18 * (u * u) + 66 * u + 60 := by
+          rw [← Nat.add_assoc (18 * (u * u) + 30 * u) (36 * u) 60,
+              Nat.add_assoc (18 * (u * u)) (30 * u) (36 * u), ← w_add_mul 30 36 u]
+        rw [hL, hR]
+  · intro t D pm1 k hk1 hkp
+    cases k with
+    | zero => exact absurd hk1 (Nat.not_le_of_gt (Nat.succ_pos 0))
+    | succ r =>
+      rw [w_add_sub_cancel r 1]
+      have hr : r ≤ 2 * t := Nat.le_of_succ_le_succ hkp
+      have hcoef : r * (2 * t + 1) ≤ (r + 1) * (2 * t) := by
+        rw [Nat.mul_add r (2 * t) 1, Nat.mul_one, w_add_mul r 1 (2 * t), Nat.one_mul]
+        exact Nat.add_le_add_left hr (r * (2 * t))
+      have hmul := Nat.mul_le_mul_right (D * pm1) hcoef
+      have hl : r * (2 * t + 1) * (D * pm1) = r * D * ((2 * t + 1) * pm1) := by
+        rw [w_mul_assoc r (2 * t + 1) (D * pm1), ← w_mul_assoc (2 * t + 1) D pm1,
+            Nat.mul_comm (2 * t + 1) D, w_mul_assoc D (2 * t + 1) pm1, ← w_mul_assoc r D ((2 * t + 1) * pm1)]
+      have hrr : (r + 1) * (2 * t) * (D * pm1) = (r + 1) * (2 * t * D * pm1) := by
+        rw [w_mul_assoc (r + 1) (2 * t) (D * pm1), ← w_mul_assoc (2 * t) D pm1]
+      rw [hl, hrr] at hmul
+      exact hmul
+  · intro t D pm1 hD hpm1
+    have hlt : (2 * t + 2) * (2 * t) < (2 * t + 1) * (2 * t + 1) := by
+      have h1 : (2 * t + 1) * (2 * t + 1) = (2 * t + 2) * (2 * t) + 1 := by
+        rw [w_add_mul (2 * t) 1 (2 * t + 1), Nat.mul_add (2 * t) (2 * t) 1, Nat.mul_one, Nat.one_mul,
+            w_add_mul (2 * t) 2 (2 * t), Nat.add_assoc (2 * t * (2 * t)) (2 * t) (2 * t + 1),
+            ← Nat.add_assoc (2 * t) (2 * t) 1, ← Nat.two_mul (2 * t), Nat.mul_comm 2 (2 * t),
+            ← Nat.add_assoc (2 * t * (2 * t))]
+      rw [h1]
+      exact Nat.lt_succ_self _
+    have hpos : 0 < D * pm1 :=
+      Nat.mul_pos (Nat.lt_of_lt_of_le (Nat.succ_pos 0) hD) (Nat.lt_of_lt_of_le (Nat.succ_pos 0) hpm1)
+    have hmul := Nat.mul_lt_mul_of_pos_right hlt hpos
+    have hl : (2 * t + 2) * (2 * t) * (D * pm1) = (2 * t + 2) * (2 * t * D * pm1) := by
+      rw [w_mul_assoc (2 * t + 2) (2 * t) (D * pm1), ← w_mul_assoc (2 * t) D pm1]
+    have hr : (2 * t + 1) * (2 * t + 1) * (D * pm1) = (2 * t + 1) * D * ((2 * t + 1) * pm1) := by
+      rw [w_mul_assoc (2 * t + 1) (2 * t + 1) (D * pm1), ← w_mul_assoc (2 * t + 1) D pm1,
+          Nat.mul_comm (2 * t + 1) D, w_mul_assoc D (2 * t + 1) pm1,
+          ← w_mul_assoc (2 * t + 1) D ((2 * t + 1) * pm1)]
+      exact congrArg (· * ((2 * t + 1) * pm1)) (Nat.mul_comm (2 * t + 1) D)
+    rw [hl, hr] at hmul
+    exact hmul
+  · intro t D M ht5 hle
+    have h15_11 : 15 * D ≤ 11 * M := by
+      have hcoef : 15 * (2 * t + 1) ≤ 33 * t := by
+        rw [Nat.mul_add 15 (2 * t) 1, ← w_mul_assoc 15 2 t, show (15 * 2 : Nat) = 30 from rfl,
+            Nat.mul_one, show (33 : Nat) = 30 + 3 from rfl, w_add_mul 30 3 t]
+        exact Nat.add_le_add_left (Nat.mul_le_mul_left 3 ht5) (30 * t)
+      have h1 : 15 * (2 * t + 1) * D ≤ 11 * (3 * t * D) := by
+        rw [← w_mul_assoc 11 (3 * t) D, ← w_mul_assoc 11 3 t, show (11 * 3 : Nat) = 33 from rfl]
+        exact Nat.mul_le_mul_right D hcoef
+      have h2 := Nat.le_trans h1 (Nat.mul_le_mul_left 11 hle)
+      have hl : (2 * t + 1) * (15 * D) = 15 * (2 * t + 1) * D := by
+        rw [← w_mul_assoc (2 * t + 1) 15 D, Nat.mul_comm (2 * t + 1) 15]
+      have hr : (2 * t + 1) * (11 * M) = 11 * ((2 * t + 1) * M) := by
+        rw [← w_mul_assoc (2 * t + 1) 11 M, Nat.mul_comm (2 * t + 1) 11, w_mul_assoc 11 (2 * t + 1) M]
+      rw [← hl, ← hr] at h2
+      exact w_le_of_mul_le_mul_left (Nat.succ_pos (2 * t)) h2
+    refine ⟨h15_11, fun hD => ?_⟩
+    have h3 : 44 * D < 33 * M := by
+      have hlt : 44 * D < 45 * D := by
+        rw [show (45 : Nat) = 44 + 1 from rfl, w_add_mul 44 1 D, Nat.one_mul]
+        exact Nat.lt_add_of_pos_right (Nat.lt_of_lt_of_le (Nat.succ_pos 0) hD)
+      have h45 : 45 * D ≤ 33 * M := by
+        have h := Nat.mul_le_mul_left 3 h15_11
+        rw [← w_mul_assoc 3 15 D, ← w_mul_assoc 3 11 M] at h
+        exact h
+      exact Nat.lt_of_lt_of_le hlt h45
+    cases Nat.lt_or_ge (4 * D) (3 * M) with
+    | inl hok => exact hok
+    | inr hbad =>
+      have h11 := Nat.mul_le_mul_left 11 hbad
+      rw [← w_mul_assoc 11 3 M, ← w_mul_assoc 11 4 D] at h11
+      exact absurd h11 (Nat.not_le_of_gt h3)
+
+/-- Theorem 13 (Fixed-`(D, j)` Quantifier Polarity & Teichmuller `k = r` Universal All-Prime Bound,
+    `[]` Zero Axioms):
+    (1) Quantifier polarity for fixed `(D, j, r)`: for ANY `D, r`, every `p` with `r < p` and
+        `5 * D + 2 <= p` (for instance `p = max r (5 * D + 1) + 1`) simultaneously satisfies `r < p`
+        and `5 * D + 2 <= p`, refuting any universal `forall p > r` `IsAuxiliary` family at `3 * j < D`
+        (given `5 * (v0 + v1) <= 4 * d + 2 * e`).
+    (2) Teichmuller `k = r` bound for EVERY prime `p >= 3` (including `p in (r, 5 * D + 1]`):
+        if `1 <= r`, `1 <= pm`, `(r - 1) * D * pm <= r * v0`, `(r - 1) * D * pm <= r * v1`,
+        `d <= (D + j) * pm`, `e <= (2 * D + j) * pm`, and `5 * (v0 + v1) <= 4 * d + 2 * e`, then
+        `r * D <= 3 * r * j + 5 * D` (hence `r <= 5 * D` whenever `3 * j < D`).
+    (3) Combined with the `PlainCount` slope condition `(r * j + 48 * (D + j) + 2) * 2 <= r * D`,
+        `r * D <= 3 * r * j + 5 * D` is IMPOSSIBLE (`False`) for EVERY `D >= 1`, EVERY `r >= 1`,
+        and EVERY `j` with `125 * j <= 41 * D` (`rho <= 41/125 = 0.328`), across EVERY prime `p >= 3`! -/
+theorem fixed_dj_quantifier_and_teichmuller_r_bound_universal :
+    (∀ D r : Nat, ∃ p : Nat, r < p ∧ 5 * D + 2 ≤ p) ∧
+    (∀ r D j pm v0 v1 d e : Nat, 1 ≤ r → 1 ≤ pm →
+      (r - 1) * D * pm ≤ r * v0 →
+      (r - 1) * D * pm ≤ r * v1 →
+      d ≤ (D + j) * pm → e ≤ (2 * D + j) * pm →
+      5 * (v0 + v1) ≤ 4 * d + 2 * e →
+      r * D ≤ 3 * r * j + 5 * D ∧ (3 * j < D → r ≤ 5 * D)) ∧
+    (∀ r D j : Nat, 1 ≤ D → 1 ≤ r →
+      (r * j + 48 * (D + j) + 2) * 2 ≤ r * D →
+      r * D ≤ 3 * r * j + 5 * D →
+      125 * j ≤ 41 * D → False) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro D r
+    refine ⟨r + (5 * D + 2), ?_, Nat.le_add_left (5 * D + 2) r⟩
+    exact Nat.lt_add_of_pos_right (Nat.succ_pos (5 * D + 1))
+  · intro r D j pm v0 v1 d e hr1 hpm hv0 hv1 hd he h542
+    have hpm_pos : 0 < pm := Nat.lt_of_lt_of_le (Nat.succ_pos 0) hpm
+    have hl : 10 * (r - 1) * D * pm ≤ r * ((8 * D + 6 * j) * pm) := by
+      have hsum := Nat.add_le_add hv0 hv1
+      rw [← Nat.mul_add r, ← Nat.two_mul ((r - 1) * D * pm)] at hsum
+      have hm5 := Nat.mul_le_mul_left 5 hsum
+      rw [← w_mul_assoc 5 2, ← w_mul_assoc 5 r, Nat.mul_comm 5 r, w_mul_assoc r 5] at hm5
+      have hstep := Nat.le_trans hm5 (Nat.mul_le_mul_left r h542)
+      rw [← w_mul_assoc (5 * 2) ((r - 1) * D) pm, ← w_mul_assoc (5 * 2) (r - 1) D] at hstep
+      have hrr : 4 * d + 2 * e ≤ (8 * D + 6 * j) * pm := by
+        have h := Nat.add_le_add (Nat.mul_le_mul_left 4 hd) (Nat.mul_le_mul_left 2 he)
+        rw [← w_mul_assoc 4 (D + j) pm, ← w_mul_assoc 2 (2 * D + j) pm, ← w_add_mul,
+            Nat.mul_add 4 D j, Nat.mul_add 2 (2 * D) j, ← w_mul_assoc 2 2 D,
+            Nat.add_assoc (4 * D) (4 * j), ← Nat.add_assoc (4 * j) (4 * D),
+            Nat.add_comm (4 * j) (4 * D), Nat.add_assoc (4 * D) (4 * j),
+            ← Nat.add_assoc (4 * D) (4 * D), ← w_add_mul 4 4 D, ← w_add_mul 4 2 j] at h
+        exact h
+      exact Nat.le_trans hstep (Nat.mul_le_mul_left r hrr)
+    have hno_pm : 10 * (r - 1) * D ≤ r * (8 * D + 6 * j) := by
+      apply w_le_of_mul_le_mul_left hpm_pos
+      rw [Nat.mul_comm pm (10 * (r - 1) * D), Nat.mul_comm pm (r * (8 * D + 6 * j)),
+          w_mul_assoc r (8 * D + 6 * j) pm]
+      exact hl
+    have hr_sub : r = (r - 1) + 1 := (w_sub_add_cancel hr1).symm
+    have h10r : 10 * r * D = 10 * (r - 1) * D + 10 * D := by
+      conv => lhs; rw [hr_sub]
+      rw [Nat.mul_add 10 (r - 1) 1, Nat.mul_one, w_add_mul (10 * (r - 1)) 10 D]
+    have hadd10 := Nat.add_le_add_right hno_pm (10 * D)
+    rw [← h10r, Nat.mul_add r (8 * D) (6 * j),
+        show 10 * r * D = 8 * (r * D) + 2 * (r * D) from by
+          rw [show (10 : Nat) = 8 + 2 from rfl, w_add_mul 8 2 r, w_add_mul (8 * r) (2 * r) D,
+              w_mul_assoc 8 r D, w_mul_assoc 2 r D],
+        show r * (8 * D) = 8 * (r * D) from by
+          rw [Nat.mul_comm r (8 * D), w_mul_assoc 8 D r, Nat.mul_comm D r],
+        Nat.add_assoc (8 * (r * D)) (r * (6 * j)) (10 * D),
+        Nat.add_comm (8 * (r * D)) (2 * (r * D)),
+        Nat.add_comm (8 * (r * D)) (r * (6 * j) + 10 * D)] at hadd10
+    have h2le := w_le_of_add_le_add_right hadd10
+    have h2eq : r * (6 * j) + 10 * D = 2 * (3 * r * j + 5 * D) := by
+      rw [Nat.mul_add 2 (3 * r * j) (5 * D), ← w_mul_assoc 2 (3 * r) j, ← w_mul_assoc 2 3 r,
+          show (2 * 3 : Nat) = 6 from rfl, ← w_mul_assoc 2 5 D, show (2 * 5 : Nat) = 10 from rfl,
+          Nat.mul_comm 6 r, w_mul_assoc r 6 j]
+    rw [h2eq] at h2le
+    have hmain : r * D ≤ 3 * r * j + 5 * D := w_le_of_mul_le_mul_left (Nat.succ_pos 1) h2le
+    refine ⟨hmain, fun h3j => ?_⟩
+    have hstep : r * (3 * j + 1) ≤ 3 * r * j + 5 * D :=
+      Nat.le_trans (Nat.mul_le_mul_left r h3j) hmain
+    rw [Nat.mul_add r (3 * j) 1, Nat.mul_one,
+        show r * (3 * j) = 3 * r * j from by rw [Nat.mul_comm r (3 * j), w_mul_assoc 3 j r, Nat.mul_comm j r, ← w_mul_assoc 3 r j],
+        Nat.add_comm (3 * r * j) r, Nat.add_comm (3 * r * j) (5 * D)] at hstep
+    exact w_le_of_add_le_add_right hstep
+  · intro r D j hD _hr1 hslope hbound hj41
+    -- From 125 * j <= 41 * D: 3 * j < D and 2 * j < D
+    have h3j_lt : 3 * j < D := by
+      have h125 : 125 * (3 * j) < 125 * D := by
+        have h1 := Nat.mul_le_mul_left 3 hj41
+        rw [← w_mul_assoc 3 125 j, Nat.mul_comm 3 125, w_mul_assoc 125 3 j, ← w_mul_assoc 3 41 D,
+            show (3 * 41 : Nat) = 123 from rfl] at h1
+        have h2 : 123 * D < 125 * D := by
+          rw [show (125 : Nat) = 123 + 2 from rfl, w_add_mul 123 2 D]
+          exact Nat.lt_add_of_pos_right (Nat.mul_pos (Nat.succ_pos 1) (Nat.lt_of_lt_of_le (Nat.succ_pos 0) hD))
+        exact Nat.lt_of_le_of_lt h1 h2
+      cases Nat.lt_or_ge (3 * j) D with
+      | inl hok => exact hok
+      | inr hbad => exact absurd (Nat.mul_le_mul_left 125 hbad) (Nat.not_le_of_gt h125)
+    have h2j_le : 2 * j ≤ D :=
+      Nat.le_trans (Nat.mul_le_mul_right j (Nat.le_succ 2)) (Nat.le_of_lt h3j_lt)
+    have h3j_le : 3 * j ≤ D := Nat.le_of_lt h3j_lt
+    -- Rewrite slope as 96 * (D + j) + 4 <= r * (D - 2 * j)
+    have hslope_sub : 96 * (D + j) + 4 ≤ r * (D - 2 * j) := by
+      have h1 : 2 * (r * j) + (96 * (D + j) + 4) ≤ 2 * (r * j) + r * (D - 2 * j) := by
+        have hL : (r * j + 48 * (D + j) + 2) * 2 = 2 * (r * j) + (96 * (D + j) + 4) := by
+          rw [Nat.mul_comm _ 2, Nat.mul_add 2, Nat.mul_add 2, ← w_mul_assoc 2 48 (D + j),
+              show (2 * 48 : Nat) = 96 from rfl, Nat.add_assoc (2 * (r * j))]
+        have hR : r * D = 2 * (r * j) + r * (D - 2 * j) := by
+          have hsub : D = 2 * j + (D - 2 * j) := by rw [Nat.add_comm]; exact (w_sub_add_cancel h2j_le).symm
+          conv => lhs; rw [hsub]
+          rw [Nat.mul_add r (2 * j), ← w_mul_assoc r 2 j, Nat.mul_comm r 2, w_mul_assoc 2 r j]
+        rw [← hL, ← hR]; exact hslope
+      rw [Nat.add_comm (2 * (r * j)), Nat.add_comm (2 * (r * j))] at h1
+      exact w_le_of_add_le_add_right h1
+    -- Rewrite hbound as r * (D - 3 * j) <= 5 * D
+    have hbound_sub : r * (D - 3 * j) ≤ 5 * D := by
+      have h1 : 3 * r * j + r * (D - 3 * j) ≤ 3 * r * j + 5 * D := by
+        have hL : r * D = 3 * r * j + r * (D - 3 * j) := by
+          have hsub : D = 3 * j + (D - 3 * j) := by rw [Nat.add_comm]; exact (w_sub_add_cancel h3j_le).symm
+          conv => lhs; rw [hsub]
+          rw [Nat.mul_add r (3 * j), ← w_mul_assoc r 3 j, Nat.mul_comm r 3]
+        rw [← hL]; exact hbound
+      rw [Nat.add_comm (3 * r * j), Nat.add_comm (3 * r * j)] at h1
+      exact w_le_of_add_le_add_right h1
+    -- Combine: 96 * (D + j) * (D - 3 * j) <= 5 * D * (D - 2 * j)
+    have hprod : 96 * (D + j) * (D - 3 * j) ≤ 5 * D * (D - 2 * j) := by
+      have h1 := Nat.mul_le_mul_right (D - 3 * j) (Nat.le_trans (Nat.le_add_right _ 4) hslope_sub)
+      have h2 := Nat.mul_le_mul_right (D - 2 * j) hbound_sub
+      have hmid : r * (D - 2 * j) * (D - 3 * j) = r * (D - 3 * j) * (D - 2 * j) := by
+        rw [w_mul_assoc r (D - 2 * j) (D - 3 * j), Nat.mul_comm (D - 2 * j) (D - 3 * j), ← w_mul_assoc]
+      rw [hmid] at h1
+      exact Nat.le_trans h1 h2
+    -- Clear subtractions: add 288*j*(D+j) + 10*D*j? Better: expand directly with D = (D - 3*j) + 3*j!
+    -- Even cleaner: 96*(D+j)*(D-3*j) + 288*(D+j)*j = 96*(D+j)*D = 96*D^2 + 96*D*j,
+    -- and 5*D*(D-2*j) + 10*D*j = 5*D^2.
+    -- So 96*D^2 + 96*D*j + 10*D*j? Wait: add 288*(D+j)*j to hprod, then add 10*D*j!
+    have hcleared : 91 * (D * D) ≤ 182 * D * j + 288 * (j * j) := by
+      have h1 := Nat.add_le_add_right hprod (288 * (D + j) * j + 10 * D * j)
+      have hL : 96 * (D + j) * (D - 3 * j) + (288 * (D + j) * j + 10 * D * j) =
+          (5 * (D * D) + 106 * D * j) + 91 * (D * D) := by
+        rw [← Nat.add_assoc,
+            show 288 * (D + j) * j = 96 * (D + j) * (3 * j) from by
+              rw [Nat.mul_comm (3 : Nat) j, ← w_mul_assoc (96 * (D + j)) j 3,
+                  Nat.mul_comm (96 * (D + j) * j) 3, ← w_mul_assoc 3 (96 * (D + j)) j,
+                  ← w_mul_assoc 3 96 (D + j), show (3 * 96 : Nat) = 288 from rfl],
+            ← Nat.mul_add (96 * (D + j)) (D - 3 * j) (3 * j), w_sub_add_cancel h3j_le,
+            Nat.mul_add 96 D j, w_add_mul (96 * D) (96 * j) D, w_mul_assoc 96 D D,
+            w_mul_assoc 96 j D, Nat.mul_comm j D, ← w_mul_assoc 96 D j,
+            Nat.add_assoc (96 * (D * D)) (96 * D * j) (10 * D * j),
+            ← w_add_mul (96 * D) (10 * D) j, ← w_add_mul 96 10 D,
+            show (96 + 10 : Nat) = 106 from rfl,
+            show (96 : Nat) = 5 + 91 from rfl, w_add_mul 5 91 (D * D),
+            Nat.add_assoc (5 * (D * D)) (91 * (D * D)) (106 * D * j),
+            Nat.add_comm (91 * (D * D)) (106 * D * j),
+            ← Nat.add_assoc (5 * (D * D)) (106 * D * j) (91 * (D * D))]
+      have hR : 5 * D * (D - 2 * j) + (288 * (D + j) * j + 10 * D * j) =
+          (5 * (D * D) + 106 * D * j) + (182 * D * j + 288 * (j * j)) := by
+        rw [Nat.add_comm (288 * (D + j) * j) (10 * D * j), ← Nat.add_assoc,
+            show 10 * D * j = 5 * D * (2 * j) from by
+              rw [Nat.mul_comm (2 : Nat) j, ← w_mul_assoc (5 * D) j 2,
+                  Nat.mul_comm (5 * D * j) 2, ← w_mul_assoc 2 (5 * D) j,
+                  ← w_mul_assoc 2 5 D, show (2 * 5 : Nat) = 10 from rfl],
+            ← Nat.mul_add (5 * D) (D - 2 * j) (2 * j), w_sub_add_cancel h2j_le, w_mul_assoc 5 D D,
+            Nat.mul_add 288 D j, w_add_mul (288 * D) (288 * j) j, w_mul_assoc 288 j j,
+            show (288 : Nat) = 106 + 182 from rfl, w_add_mul 106 182 D,
+            w_add_mul (106 * D) (182 * D) j,
+            ← Nat.add_assoc (5 * (D * D)) (106 * D * j + 182 * D * j) (288 * (j * j)),
+            ← Nat.add_assoc (5 * (D * D)) (106 * D * j) (182 * D * j),
+            Nat.add_assoc (5 * (D * D) + 106 * D * j) (182 * D * j) (288 * (j * j))]
+      rw [hL, hR, Nat.add_comm (5 * (D * D) + 106 * D * j),
+          Nat.add_comm (5 * (D * D) + 106 * D * j)] at h1
+      exact w_le_of_add_le_add_right h1
+    -- Multiply by 15625 = 125 * 125 and use 125 * j <= 41 * D!
+    have h15625 := Nat.mul_le_mul_left 15625 hcleared
+    have hupper : 15625 * (182 * D * j + 288 * (j * j)) ≤ 1416878 * (D * D) := by
+      rw [Nat.mul_add 15625]
+      have ha : 15625 * (182 * D * j) ≤ 932750 * (D * D) := by
+        have h := Nat.mul_le_mul_left (22750 * D) hj41
+        have hL : 22750 * D * (125 * j) = 15625 * (182 * D * j) := by
+          rw [w_mul_assoc 22750 D (125 * j), ← w_mul_assoc D 125 j, Nat.mul_comm D 125,
+              w_mul_assoc 125 D j, ← w_mul_assoc 22750 125 (D * j),
+              show (22750 * 125 : Nat) = 15625 * 182 from rfl,
+              w_mul_assoc 15625 182 (D * j), ← w_mul_assoc 182 D j]
+        have hR : 22750 * D * (41 * D) = 932750 * (D * D) := by
+          rw [w_mul_assoc 22750 D (41 * D), ← w_mul_assoc D 41 D, Nat.mul_comm D 41,
+              w_mul_assoc 41 D D, ← w_mul_assoc 22750 41 (D * D),
+              show (22750 * 41 : Nat) = 932750 from rfl]
+        rw [hL, hR] at h; exact h
+      have hb : 15625 * (288 * (j * j)) ≤ 484128 * (D * D) := by
+        have hsq := Nat.mul_le_mul hj41 hj41
+        have h := Nat.mul_le_mul_left 288 hsq
+        have hL : 288 * (125 * j * (125 * j)) = 15625 * (288 * (j * j)) := by
+          rw [w_mul_sq 125 j, show (125 * 125 : Nat) = 15625 from rfl,
+              ← w_mul_assoc 288 15625 (j * j), Nat.mul_comm 288 15625, w_mul_assoc 15625 288 (j * j)]
+        have hR : 288 * (41 * D * (41 * D)) = 484128 * (D * D) := by
+          rw [w_mul_sq 41 D, ← w_mul_assoc 288 (41 * 41) (D * D),
+              show (288 * (41 * 41) : Nat) = 484128 from rfl]
+        rw [hL, hR] at h; exact h
+      have hs := Nat.add_le_add ha hb
+      rw [← w_add_mul 932750 484128 (D * D), show (932750 + 484128 : Nat) = 1416878 from rfl] at hs
+      exact hs
+    have htot := Nat.le_trans h15625 hupper
+    rw [← w_mul_assoc 15625 91 (D * D), show (15625 * 91 : Nat) = 1421875 from rfl] at htot
+    have hD2pos : 0 < D * D :=
+      Nat.mul_pos (Nat.lt_of_lt_of_le (Nat.succ_pos 0) hD) (Nat.lt_of_lt_of_le (Nat.succ_pos 0) hD)
+    have hbad : 1416878 * (D * D) < 1421875 * (D * D) :=
+      Nat.mul_lt_mul_of_pos_right (Nat.le_of_ble_eq_true (rfl : Nat.ble 1416879 1421875 = true)) hD2pos
+    exact Nat.not_le_of_gt hbad htot
+
+/-- Theorem 14 (Unified Multi-Coordinate Witt-Jet Obstruction, `g_p` Family, Teichmuller `k = r`,
+    & Q3/Q4 Audit, `[]` Zero Axioms):
     Packages all headline zero-axiom theorems of `WittJetObstruction` cleanly into one declaration. -/
 theorem witt_jet_obstruction_unified_audit :
     (∀ n : Nat, 2 ≤ n → critNum n ^ (n + 1) < critNum (n + 1) ^ n ∧ 7 ^ n < 3 ^ n * critNum n) ∧
     (∀ n : Nat, 2 ≤ n → 2 * (7 ^ n - 6 ^ n) < nFact (n - 1) * 6 ^ n) ∧
     (m1ExceptionSurvivors = [(3, 3, 4, 7), (4, 4, 6, 8)] ∧ checkF3BoundaryAndTauPoly = true) ∧
     (∀ m : Nat, 3 ≤ m → 2 * 10 ^ m < 13 ^ m) ∧
-    (∀ N l q : Nat, 3 * l + q = N → 3 * (4 * l + q) = 4 * N → q = 0 ∧ 3 * l = N) :=
+    (∀ N l q : Nat, 3 * l + q = N → 3 * (4 * l + q) = 4 * N → q = 0 ∧ 3 * l = N) ∧
+    (∀ t D pm1 : Nat, 1 ≤ D → 1 ≤ pm1 →
+      (2 * t + 2) * (2 * t * D * pm1) < (2 * t + 1) * D * ((2 * t + 1) * pm1)) ∧
+    (∀ r D j : Nat, 1 ≤ D → 1 ≤ r →
+      (r * j + 48 * (D + j) + 2) * 2 ≤ r * D →
+      r * D ≤ 3 * r * j + 5 * D →
+      125 * j ≤ 41 * D → False) :=
   ⟨fun n hn => ⟨all_m_polytope_threshold_strictly_increasing_universal.1 n hn,
                 all_m_polytope_threshold_strictly_increasing_universal.2.1 n hn⟩,
    fun n hn => (all_m_integer_shell_volume_fails_below_one_third_universal n hn).2,
    ⟨m1_finite_exceptions_exact_classification_and_f3_witness.1,
     m1_finite_exceptions_exact_classification_and_f3_witness.2.1⟩,
    q3_rank_defect_escape_without_carry_cut_universal.2,
-   all_m_lifting_inequality_and_boundary_uniqueness_universal.2.2.2⟩
+   all_m_lifting_inequality_and_boundary_uniqueness_universal.2.2.2,
+   is_auxiliary_gp_family_and_kp1_kill_universal.2.2.2.1,
+   fixed_dj_quantifier_and_teichmuller_r_bound_universal.2.2⟩
 
 end BareDefinition.S6Parent.WittJetObstruction
