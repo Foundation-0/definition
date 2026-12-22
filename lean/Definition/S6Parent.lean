@@ -11,3 +11,4 @@ import Definition.S6Parent.OrdaRefinements
 import Definition.S6Parent.GuidedFlow
 import Definition.S6Parent.GrowthWitness
 import Definition.S6Parent.PlainCountFloor
+import Definition.S6Parent.WittJetObstruction

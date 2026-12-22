@@ -6,7 +6,8 @@ import Definition.S6Parent.GrowthWitness
 
 Pure-`Init` (zero-Mathlib, zero-`Classical.choice`, zero-`Quot.sound`) formalization providing
 the zero-Mathlib counterpart and global floor closure for the two-coordinate (`m = 1`) non-Gibbs
-plain-count family (`Abc.PlainCount.abc_quadratic`, inner exponent `59` at exponent `2`):
+plain-count family (`Abc.PlainCount.abc_quadratic` and `Abc.PlainCount.sharp_rat_two_of_certificate`
+at `Foundation-0/math0@7aa2c2c`, inner exponent `59` at exponent `2`):
 
 1. **`L0` Level-0 Kill Criterion, Pascal Consecutive-Shift Full-Rank Proof, & Tightened `m = 1` Rank (`4` theorems):**
    - Proves the sharp level-0 kill criterion (`e = p - 1` binds universally across all `m`):
