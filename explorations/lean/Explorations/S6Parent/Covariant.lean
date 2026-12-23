@@ -92,7 +92,7 @@ private theorem int_four_plus_one_mul (z : Int) : 4 * z + z = 5 * z := by
 
 /-- Theorem 1: Universally over `Int`, the Hessian determinant of `F(X, Y)` equals `-4 * H(X, Y)`
     and `-Jac(F, H) = F_Y * H_X - F_X * H_Y` equals `Q(X, Y)`. -/
-theorem hessian_det_and_jacobian_covariant_universal (X Y : Int) :
+theorem hessian_det_and_jacobian_covariant (X Y : Int) :
     ((2 * Y) * (2 * X) - (2 * X + 2 * Y) * (2 * X + 2 * Y) = -4 * H_hess X Y) ∧
     ((X * X + 2 * X * Y) * (2 * X + Y) - (2 * X * Y + Y * Y) * (X + 2 * Y) = Q_cov X Y) := by
   constructor
@@ -265,7 +265,7 @@ private theorem syzygy_reduced (u p : Int) :
   rw [hre, Int.add_left_neg, Int.zero_add]
 
 /-- Theorem 2: Universal exact invariant-theory syzygy `4 * H^3 = Q^2 + 27 * F^2` over `Int`. -/
-theorem cubic_covariant_syzygy_universal (X Y : Int) :
+theorem cubic_covariant_syzygy (X Y : Int) :
     4 * (H_hess X Y * H_hess X Y * H_hess X Y) =
       Q_cov X Y * Q_cov X Y + 27 * (F_form X Y * F_form X Y) := by
   let s := X + Y
@@ -391,7 +391,7 @@ private theorem dvd_three_of_triple_prod (u : Int) : ∃ k : Int, u * (2 * u + 1
 
 /-- Theorem 4: Universally over all `u : Int`, `81` divides `Q_cov (1 + 3*u) 1`, and `5` divides
     `Q_cov r 1` on every good class `r in {1, 2, 3}` mod `5`. -/
-theorem cubic_good_residue_divisibility_405_universal :
+theorem cubic_good_residue_divisibility_405 :
     (∀ u : Int, 81 ∣ Q_cov (1 + 3 * u) 1) ∧
     (5 ∣ Q_cov 1 1 ∧ 5 ∣ Q_cov 2 1 ∧ 5 ∣ Q_cov 3 1) := by
   refine ⟨fun u => ?_, ⟨0, by decide⟩, ⟨4, by decide⟩, ⟨14, by decide⟩⟩
@@ -433,7 +433,7 @@ theorem t2_unimodular_shear_changes_l1_cost :
       Q_cov (X + Y) Y = 2 * (X * X * X) + 9 * (X * X * Y) + 9 * (X * Y * Y) ∧
       4 * (H_hess (X + Y) Y * H_hess (X + Y) Y * H_hess (X + Y) Y) =
         Q_cov (X + Y) Y * Q_cov (X + Y) Y + 27 * (F_form (X + Y) Y * F_form (X + Y) Y)) := by
-  refine ⟨by decide, by decide, by decide, by decide, fun X Y => ⟨?_, cubic_covariant_syzygy_universal (X + Y) Y⟩⟩
+  refine ⟨by decide, by decide, by decide, by decide, fun X Y => ⟨?_, cubic_covariant_syzygy (X + Y) Y⟩⟩
   unfold Q_cov
   have f1 : X + Y - Y = X := Int.add_sub_cancel X Y
   have f2 : 2 * (X + Y) + Y = 2 * X + 3 * Y := by

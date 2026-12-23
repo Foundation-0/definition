@@ -1,7 +1,7 @@
 /-
-  Definition/S3UnifiedCerts.lean
+  Explorations/S3UnifiedCerts.lean
 
-  Pure-Init Lean 4 (v4.36.0, zero Mathlib, zero sorry, zero custom axioms)
+  Pure-Init Lean 4 (v4.36.0, zero Mathlib, no proof holes or custom axioms)
   certificates for the unified Round S3 moving-hyperplane, equivariant
   class-group, relative K_0 decoupling, and Hermitian Grothendieck-Witt
   constructions:

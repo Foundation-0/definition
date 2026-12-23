@@ -2,7 +2,7 @@
 
 This report evaluates what happens mathematically when continuous `log_π` scaling is joined with discrete `π`-denomination (`x / π`, or unitary `π`) inside the single root object (`AdelicModel` and `FiltrationCone`) that proves the six targets of issue #1: `abc` over number fields, Vojta's conjecture, effective Zilber-Pink, the new proof of ERH, Artin's conjecture, and Dedekind's conjecture.
 
-Every claim is tested by separating genuine canonical cancellations from pure base-change rescaling and checking exact arithmetic, transcendence, and geometric obstructions. The algebraic invariance, Wallis cancellation core, prime-frequency incommensurability, and discretization-erasure theorems are formally verified in [lean/Definition/PiBase.lean](lean/Definition/PiBase.lean).
+The local proofs cover positive rational rescaling and rounding in [PiBase](../../lean/Definition/PiBase.lean). The finite Wallis product and coprime powers now live in [ScaleArithmetic](../lean/Explorations/ScaleArithmetic.lean). The transcendence arguments below are in prose.
 
 ## 1. Re-anchoring on issue #1 and PR #3
 
@@ -12,7 +12,7 @@ PR #3 completes the opening half of [bridge.md](bridge.md) and frames why the si
 2. **Cross-branch unification:** generating `abc` over number fields, Vojta, effective Zilber-Pink, ERH, Artin, and Dedekind from one structure.
 3. **The shared-base-`π` inquiry:** asking whether measuring continuous heights in `log_π` while stepping discretely in intervals of `π` reveals structural mechanics inside that root object.
 
-As documented in [DEFINITION.md](DEFINITION.md) and [ROOT_ISOLATION.md](ROOT_ISOLATION.md), the verified Lean 4 source (`lsernau/abc-lean`, commit `6b1a33c`) identifies this root object as **`AdelicModel`** (`src/New/Model/Adelic/Defs.lean:52`) together with its ultralimit **`FiltrationCone`** (`src/New/Lift/FiltrationCone/Defs.lean:135`). All six targets of issue #1 intersect in the exact same 490 modules and enter the root through two call sites of `AdelicModel.nonempty` (`New.Zeta.CastelnuovoSeveri:122` and `New.WittVanishing.DigitHeight.Scales:82`), with effective Zilber-Pink (`Theorems.ZilberPink`) consuming both branches.
+As documented in [DEFINITION.md](../../DEFINITION.md) and [ROOT_ISOLATION.md](../../ROOT_ISOLATION.md), the verified Lean 4 source (`lsernau/abc-lean`, commit `6b1a33c`) identifies this root object as **`AdelicModel`** (`src/New/Model/Adelic/Defs.lean:52`) together with its ultralimit **`FiltrationCone`** (`src/New/Lift/FiltrationCone/Defs.lean:135`). All six targets of issue #1 intersect in the exact same 490 modules and enter the root through two call sites of `AdelicModel.nonempty` (`New.Zeta.CastelnuovoSeveri:122` and `New.WittVanishing.DigitHeight.Scales:82`), with effective Zilber-Pink (`Theorems.ZilberPink`) consuming both branches.
 
 Crucially, `AdelicModel` has **zero archimedean inner product** on its module `W`. Unlike the pre-definition GRH proof (`lsernau/grh-lean`, commit `72fead1`), which relied on archimedean theta kernels `e^{-π x²}` and Chowla-Selberg periods `Ω ∝ 2π / rd_E`, `AdelicModel` replaces archimedean metrics by matrix houses (`boxDeg`) and gets its Gaussian curvature `t² / 2` from non-tree tensor networks (`New.Seed.Main`).
 
@@ -52,7 +52,7 @@ Four exact identities simplify canonically under the shared base of `π`, all li
 
    `Γ_ℝ(2m) / Γ_ℝ(2m + 1) = 4^m / (m * C(2m, m)) ∈ ℚ`,
 
-   leaving the exact Wallis rational product `∏_{k=1}^m (4k² / (4k² - 1)) = 16^m / ((2m + 1) * C(2m, m)²)`. This rational core is formally proved with zero external dependencies in [lean/Definition/PiBase.lean](lean/Definition/PiBase.lean) (`PiBase.wallis_closed_form`).
+   leaving the exact Wallis rational product `∏_{k=1}^m (4k² / (4k² - 1)) = 16^m / ((2m + 1) * C(2m, m)²)`. `PiBase.wallis_closed_form` in `ScaleArithmetic` proves the finite identity.
 
 3. **Euler-Basel even-zeta closure:**
    From `ζ(2k) = |B_{2k}| (2π)^{2k} / (2 (2k)!)`, taking `log_π` extracts the exact integer `2k`:
@@ -91,7 +91,7 @@ In the canonical joined coordinate `t̃ = (ln π / π) t`, the archimedean facto
 
 **Theorem:** The set `{1} ∪ {log_π(p) : p prime}` is unconditionally linearly independent over `ℚ`.
 
-**Proof:** Suppose `c_0 + ∑_{i=1}^k c_i log_π(p_i) = 0` with `c_0, ..., c_k ∈ ℚ` not all zero. Clear denominators so `c_j ∈ ℤ`, multiply by `ln(π)`, and exponentiate to get `π^{c_0} ∏ p_i^{c_i} = 1`, hence `π^{c_0} = ∏ p_i^{-c_i} ∈ ℚ_{>0}`. If `c_0 ≠ 0`, then `π` satisfies a nontrivial integer equation `A X^{|c_0|} - B = 0`, contradicting Lindemann's theorem (1882) that `π` is transcendental. Thus `c_0 = 0`, and unique factorization in `ℤ` forces every `c_i = 0`. The pairwise coprime-power case `p^a ≠ q^b` (`log_π p / log_π q ∉ ℚ`) is proved directly in [lean/Definition/PiBase.lean](lean/Definition/PiBase.lean) (`PiBase.coprime_pow_ne_pow`).
+**Proof:** Suppose `c_0 + ∑_{i=1}^k c_i log_π(p_i) = 0` with `c_0, ..., c_k ∈ ℚ` not all zero. Clear denominators so `c_j ∈ ℤ`, multiply by `ln(π)`, and exponentiate to get `π^{c_0} ∏ p_i^{c_i} = 1`, hence `π^{c_0} = ∏ p_i^{-c_i} ∈ ℚ_{>0}`. If `c_0 ≠ 0`, then `π` satisfies a nontrivial integer equation `A X^{|c_0|} - B = 0`, contradicting Lindemann's theorem (1882) that `π` is transcendental. Thus `c_0 = 0`, and unique factorization in `ℤ` forces every `c_i = 0`. The pairwise coprime-power case `p^a ≠ q^b` (`log_π p / log_π q ∉ ℚ`) uses `PiBase.coprime_pow_ne_pow` in `ScaleArithmetic` for the integer inequality.
 
 Two immediate consequences follow. First, no integer `n ≥ 2` ever lands on a `π^k` boundary (confirming the non-degeneracy observation in [bridge.md](bridge.md)) or an `e^{k π}` boundary (by Gelfond-Schneider). Second, no finite product of prime factors ever achieves rational phase resonance with `π^{-s/2}` on the critical line.
 

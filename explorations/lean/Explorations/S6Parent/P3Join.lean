@@ -1,32 +1,10 @@
 import Explorations.S6Parent.Amplification
 
 /-!
-# Directed Three-Stage Fibered Relay, Estimate-vs-Divisor Wall, Covariant Transport, and Rate Gates
+# Flip invariance, integer bounds and finite examples
 
-Pure-`Init` (zero-Mathlib) formalization of the algebraic join between the integral and averaged
-terminal arms:
-1. Directed 3-stage fibered relay `T_int1 -> [flip-invariant interface] -> T_avg -> [place p] -> T_int2`
-   factoring through the `(Z/2)^k` root-flip quotient: proves `select_flip`, `no_coarse_fusion`,
-   and `jet_not_interface` (zero axioms `[]`), plus concrete autocorrelation-vs-multiplicity
-   witness, bad-place `p = 3` vs good-place `p = 5`, CRT discriminant `D = 214037` non-split
-   through `p = 47`, two-place vanishing `P3JoinCore.vanish` (`[]` axioms) with boundary
-   counterexamples, and `GrowthScale` budget separation (`poly_offset_one` vs `exp_offset_escapes`).
-2. Estimate-mode versus divisor-mode wall (`classKernelRequired = false` vs `true`):
-   proves the cyclic generator indicator on `Z/n` is non-PSD for every `n >= 2` (yet harmless in
-   estimate mode), negative multiplicities force poles in divisor mode, and every homomorphism
-   `SL_2(F_3) -> Z/2` vanishes identically on generators `i, j, rho` (no index-2 subgroup).
-3. Boundary specialization and covariant transport: universal SOS equivalence
-   `88*r*x^2 - 33*p*x*y + 48*r*y^2 >= 0 <-> 33*p^2 <= 512*r^2` (`r > 0`), rescaling failure of
-   the fixed-basis literal constants `33, 512` versus universal invariance of `rho^2 <= 1`,
-   exact `e = 197/50` relaxed-vs-lattice boundary slack (`-1458/11`, `+522`, `-162`), and
-   bidirectional boundary failure when deleting either arm.
-4. `psi^m` dual-arm compatibility and auxiliary power-of-2 rate separation: `PsiRelay` flip
-   descent (`[]`), fixed-place Fermat collapse across odd primes `3..23`, exact `m = 1, 5 mod 10`
-   simultaneous lattice+generator survival, finite-pool `{3, 7}` composition failure (`15, 35` pass
-   while `525` fails), universal moving-prime jet-etality `p > m -> !(p | m)`, standalone
-   logarithmic-vs-polynomial auxiliary power-of-2 rate kill gate (`r(l) = 512*(l + 3)` at
-   `m = 2^l`, `l <= 2` fails vs `l >= 3` passes, `l + 3 < 2^l` for all `l >= 4`), and the
-   `AdamsSurvivalSlot` interface slot for downstream alignment.
+The relay calculations concern functions constant on the fibres of a map.
+The last estimates compare linear growth in the exponent with powers of two.
 -/
 
 namespace BareDefinition.S6Parent.P3Join
@@ -176,7 +154,6 @@ theorem p3_join_relay_budget_rh_vs_unconditional :
     exact Nat.add_le_add_left (Nat.succ_le_succ hs) _
   · exact Nat.lt_of_le_of_lt (growthT_mono (Nat.add_le_add_left hk 6)) (by decide)
 
-/-- Concrete two-state flip relay coupled with `toyWeilDualArmCompat` (`classKernelRequired = false`). -/
 def toyFiberRelay : Relay Bool Nat Nat :=
   { flip := Bool.not
     flip_invol := fun b => by cases b <;> rfl
@@ -185,15 +162,11 @@ def toyFiberRelay : Relay Bool Nat Nat :=
     select := fun p => p
     jet := fun b p => if p == 5 then (if b then 1 else 0) else 0 }
 
-/-- Theorem 7 (Concrete `DualArmCompat` + `Relay` 3-stage handoff): Pairs `toyWeilDualArmCompat`
-    (`classKernelRequired = false`) with `toyFiberRelay`, proving no interface function computes
-    the fibre jet at selected place `p = 5`. -/
-theorem p3_join_dual_arm_relay_instantiation :
-    toyWeilDualArmCompat.classKernelRequired = false ∧
+theorem two_state_relay :
     toyFiberRelay.select (toyFiberRelay.iface true) = 5 ∧
     ¬ ∃ g : Nat → Nat, ∀ y : Bool,
       toyFiberRelay.jet y (toyFiberRelay.select (toyFiberRelay.iface y)) = g (toyFiberRelay.iface y) :=
-  ⟨rfl, rfl, relay_jet_not_interface toyFiberRelay true (by decide)⟩
+  ⟨rfl, relay_jet_not_interface toyFiberRelay true (by decide)⟩
 
 /-! ### 2. Estimate Mode vs Divisor Mode (`K` Wall) -/
 
@@ -331,7 +304,7 @@ private theorem mixed_sos_identity (p r x y : Int) :
 /-- Theorem 11 (Exact cleared-denominator `33 e^2 <= 512` SOS equivalence):
     For `e = p / r` (`0 < r`), `88*r*x^2 - 33*p*x*y + 48*r*y^2 >= 0` holds for all `x, y : Int`
     IF AND ONLY IF `33 * p^2 <= 512 * r^2`. -/
-theorem boundary_mixed_form_33e2_le_512_iff_universal (p r : Int) (hr : 0 < r) :
+theorem boundary_mixed_form_33e2_le_512_iff (p r : Int) (hr : 0 < r) :
     (∀ x y : Int, 0 ≤ 88 * r * (x * x) - 33 * p * x * y + 48 * r * (y * y)) ↔
       33 * (p * p) ≤ 512 * (r * r) := by
   have h352r : 0 < 352 * r := Int.mul_pos (by decide) hr
@@ -379,7 +352,7 @@ theorem boundary_mixed_form_33e2_le_512_iff_universal (p r : Int) (hr : 0 < r) :
     For any nonzero diagonal rescaling `(alpha, beta)`, the transported form
     `(g11 * alpha^2, g22 * beta^2, e * alpha * beta)` scales the discriminant by `(alpha*beta)^2`,
     preserving `e^2 <= 4 * g11 * g22` identically. -/
-theorem boundary_covariant_rho2_invariant_universal (g11 g22 e alpha beta : Int)
+theorem boundary_covariant_rho2_invariant (g11 g22 e alpha beta : Int)
     (ha : alpha ≠ 0) (hb : beta ≠ 0) :
     (4 * (g11 * (alpha * alpha)) * (g22 * (beta * beta)) - (e * alpha * beta) * (e * alpha * beta) =
       (alpha * beta) * (alpha * beta) * (4 * g11 * g22 - e * e)) ∧
@@ -502,7 +475,7 @@ theorem psi_finite_pool_15_35_pass_525_fails :
 /-- Theorem 17 (Universal moving-prime jet-etality `p > m -> !(p | m)`):
     For every level `m >= 1` and any finite avoid bound `B`, choosing any prime `p > max m B`
     simultaneously avoids the bad set `<= B` and guarantees jet-etality `!(p | m)`. -/
-theorem psi_adams_moving_prime_survival_universal (m B p : Nat) (hm : 1 ≤ m)
+theorem psi_adams_moving_prime_survival (m B p : Nat) (hm : 1 ≤ m)
     (hp : Nat.max m B < p) :
     B < p ∧ ¬ (p ∣ m) := by
   have hmp : m < p := Nat.lt_of_le_of_lt (Nat.le_max_left m B) hp
@@ -532,7 +505,7 @@ def canonicalTwoPowBridge : AuxiliaryTwoPowBridge :=
     For `r(l) = 512 * (l + 3)` against `C = 3000`, `l <= 2` fails (`r(2) = 2560 <= 3000`),
     every `l >= 3` passes (`r(3) = 3072 > 3000`), and for EVERY `l >= 3` any inequality
     `r(l) * (h - rad) <= 3000 * h` yields `(r(l) - 3000) * h <= r(l) * rad`. -/
-theorem aux_two_pow_slope_threshold_universal :
+theorem aux_two_pow_slope_threshold :
     (canonicalTwoPowBridge.rank 2 ≤ canonicalTwoPowBridge.cConst) ∧
     (∀ l : Nat, 3 ≤ l → canonicalTwoPowBridge.cConst < canonicalTwoPowBridge.rank l) ∧
     (∀ (l : Nat) (h rad : Int),
@@ -602,29 +575,9 @@ theorem aux_two_pow_log_vs_poly_rate_kill_gate :
       have hlt := nat_add_three_lt_pow2 k
       exact Nat.le_trans (Nat.le_of_lt hlt) (Nat.le_add_right _ 2)
 
-/-- Extensible Wave-4 slot combining `DualArmCompat` and `AuxiliaryTwoPowBridge`
-    for downstream `AdamsSurvival.lean`.
-    Note: the former `AdelicCarrierInterface` / `trivialAdelicCarrier` placeholder
-    was removed during the core/explorations cleanup because two of its fields
-    (`eta_add`, `eta_infKer_add_le`) were tautologies and its sole instance was
-    all-zero on `Unit`. -/
-structure AdamsSurvivalSlot (Obj : Type) where
-  dualArm : DualArmCompat
-  auxBridge : AuxiliaryTwoPowBridge
-  movingPrimeEtale : ∀ m p : Nat, 1 ≤ m → m < p → ¬ (p ∣ m)
-
-def toyAdamsSurvivalSlot : AdamsSurvivalSlot Unit :=
-  { dualArm := toyWeilDualArmCompat
-    auxBridge := canonicalTwoPowBridge
-    movingPrimeEtale := fun _ _ hm hmp hdvd => Nat.not_lt_of_ge (Nat.le_of_dvd hm hdvd) hmp }
-
-/-- Theorem 20 (`AdamsSurvivalSlot` Wave-4 handoff realized): Verifies the clean modular slot
-    linking `DualArmCompat` (`classKernelRequired = false`), `canonicalTwoPowBridge`,
-    and universal moving-prime jet-etality with zero custom axioms. -/
-theorem adams_survival_wave4_slot_ready :
-    toyAdamsSurvivalSlot.dualArm.classKernelRequired = false ∧
-    toyAdamsSurvivalSlot.auxBridge.rank 3 = 3072 ∧
+theorem rank_three_and_divisibility :
+    canonicalTwoPowBridge.rank 3 = 3072 ∧
     ∀ m p : Nat, 1 ≤ m → m < p → ¬ (p ∣ m) :=
-  ⟨rfl, rfl, toyAdamsSurvivalSlot.movingPrimeEtale⟩
+  ⟨rfl, fun _ _ hm hmp hdvd => Nat.not_lt_of_ge (Nat.le_of_dvd hm hdvd) hmp⟩
 
 end BareDefinition.S6Parent.P3Join

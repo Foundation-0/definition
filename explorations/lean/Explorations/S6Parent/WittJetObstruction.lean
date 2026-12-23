@@ -1,62 +1,11 @@
 import Explorations.S6Parent.PlainCountFloor
 
 /-!
-# General-`m` Witt-Jet Obstruction (`2 d + e >= (5/2)(v_0 + v_1)`),
-# All-`m` Polytope Monotonicity, `IsAuxiliary` True-Rank Kill, and Collective Pole Analysis
+# Conditional inequalities on degrees and orders
 
-Pure-`Init` (zero-Mathlib, zero-`Classical.choice`, zero-`Quot.sound`) formalization of the
-sharp multi-coordinate Witt two-centre obstruction, its lifting across every Witt length `m >= 1`,
-its consequence for true `IsAuxiliary` ranks, the small-prime `g_p` kernel family, and the exact
-Q3/Q4 contrast between monomial cuts, collective `k = -1` pole cancellation, and dropped carry cuts.
-
-**Exact formalization boundary (explicit hypotheses):** The algebraic Bezout intersection bound
-`2 * a * (a - 1) + 2 * b * (b - 1) + (2 * d - e) * (2 * d - e - 1) <= 2 * d * (d - 1)` at `m = 1`
-and the triangular-lifting inequalities (`v_j <= v_j' + q`, `d' + q <= d`, `e' + (m + 1) * q <= e`)
-at `m >= 2` are taken as explicit hypotheses in pure `Init`; the theorems below prove the exact
-arithmetic optimization, uniqueness, and true-rank consequences after those hypotheses. They also
-separate full two-centre vanishing (`v_0, v_1 >= D * p^m`, all `p >= 3`) from bounded-shift
-`IsAuxiliary` (`0 < |k| < p`, which forces `p > 4 * D + 1` at `m = 1` or `p > 5 * D + 1` for all `m`).
-
-1. **General-`m` Linear-Cut Volume Monotonicity & All-Integer Shell No-Go (`3` theorems):**
-   - Exact cleared-denominator threshold `critNum n = 2 * n! + n` (`rho_crit(m) = (critNum (m+1))^{1/(m+1)} - 2`):
-     proves `critNum n ^ (n + 1) < critNum (n + 1) ^ n` AND `7 ^ n < 3 ^ n * critNum n`
-     for EVERY `n >= 2` (`[]` zero axioms), showing `rho_crit(m)` is strictly increasing in `m`
-     and strictly exceeds `1/3` for all `m >= 1`.
-   - Proves the all-integer shell volume `V_all(m, 1/3) = 2 * ((7/6)^n - 1) / (n! * (n-1)!)`
-     satisfies `2 * (7 ^ n - 6 ^ n) < (n - 1)! * 6 ^ n` (`V_all < 1 / n!`) for EVERY `n >= 2`
-     (`[]` zero axioms), plus the exact all-`k` (`k in Z \ {0}`) four-inequality shell equivalence.
-2. **Sharp `m = 1` Intersection Optimization, Finite Exceptions, & `tau`-Invariant `F_3` Witness (`3` theorems):**
-   - From `2 * d * (d - 1) >= 2 * a * (a - 1) + 2 * b * (b - 1) + h * (h - 1)` (`h = 2 * d - e`),
-     proves `2 * (2 * d + e) <= 5 * s` (`s = a + b`) forces `3 * s^2 <= 26 * s + 2` and `s <= 8` (`[]`).
-   - Exhaustively enumerates `1 <= s <= 8` (`[]`), showing ONLY `(3, 3, 4, 7)` and `(4, 4, 6, 8)`
-     survive, refutes `(4, 4, 6, 8)` mod `3` (`t^3` coeff `2 != 0`), and certifies the unique
-     `p = 3` boundary polynomial `f(x_0, x_1) = (x_0 + 1) x_1 - x_0^3 (x_0 - 1)` (`v_0 = v_1 = 3, d = 4, e = 7`)
-     including its exact involution invariance `f(1 - x_0, -x_1 + x_0 - x_0^2) = f(x_0, x_1)` mod `3`.
-   - Proves the one-level `m = 1` bound `3 * d >= 2 * (a + b)` without using the `e` carry cut (`[]`).
-3. **All-`m` Inductive Lifting, Boundary Uniqueness, `IsAuxiliary` True-Rank Kill, `g_p` Family, &
-   Quantifier / Teichmuller `k = r` Bounds (`4` theorems):**
-   - Given the lifting hypotheses, proves `4 * d + 2 * e >= 5 * (v_0 + v_1) + 2 * (m - 2) * q`
-     for every `m >= 2`, injectivity (`kerJ = 0`) for EVERY `3 * j < N` under full vanishing
-     `v_0, v_1 >= N`, and exact `q = 0` elimination at `3 * j = N` across all `m >= 2` (`[]`).
-   - Joins `(p - 1) * v_j >= (p - 2) * D * p^m` (`IsAuxiliary`, `0 < |k| < p`) with the
-     intersection inequality hypothesis to prove `kerJ = 0` when `3 * j < D` and `p > 4 * D + 1`
-     (`m = 1`, no `W + L` cut) or `p > 5 * D + 1` (all `m >= 1`, with `W + L` cut) (`[]`).
-   - Proves the universal odd-prime `g_p^{D * p^(m-1)}` small-prime `IsAuxiliary` family obeys
-     all `1 <= k <= p`, obeys `5 * (v + v) < 4 * d + 2 * e` and `2 * (v + v) < 3 * d` with exact
-     `m = 1` Bezout gap `t^2 + 5 * t - 2`, beats `4/3` only for `p < 9`, and fails at `k = p + 1` (`[]`).
-   - Proves the exact quantifier polarity for fixed `(D, j, r)` (`forall p > r` refuted by all
-     `p > max(r, 5 * D + 1)`) and the Teichmuller `k = r` bound `r * (D - 3 * j) <= 5 * D`,
-     refuting `125 * j <= 41 * D` (`rho <= 0.328`) for EVERY prime `p >= 3` under the `PlainCount`
-     slope condition (`[]`).
-4. **Q3 Rank-Defect Contrast Without `W + L` & Q4 Collective / Multi-Vector Synthesis (`4` theorems):**
-   - Proves without `W + L` that `m = 3, rho = 3/10 < 1/3, u_3 < 1/10` gives `7825 > 6878` and
-     `a_m = 0` gives `13 ^ m > 2 * 10 ^ m` for ALL `m >= 3` (`[]` zero axioms).
-   - Proves `k = -1` vs `k = -2` linear independence (`4 - 3 = 1 != 0 mod p` for all `p >= 2`) for
-     `P = x_1^{2p} - x_0^{p^2} x_2` and certifies the exact `m = 2` collective volume hierarchy:
-     `k = -1` alone (`2 rho (1 + rho) = 1`: fails at `1/3`, passes at `2/5`) versus all-`k`
-     (`rho^3 + 9 rho^2 + 9 rho = 6`: still fails at `9/20 = 0.45 > sqrt(6) - 2` and `113/250 = 0.452`) (`[]`).
-   - Proves multi-vector `d`-tuple, asymmetric `(v_0, v_1)`, and `tau`-symmetry closures under
-     `4 * d + 2 * e >= 5 * (v_0 + v_1)` (`[]`), plus a unified zero-axiom audit theorem (`[]`).
+These are statements about natural numbers and integers. The intersection
+and lifting estimates are hypotheses. No Witt ring, polynomial space,
+intersection theory or map to the upstream auxiliary system is constructed.
 -/
 
 namespace BareDefinition.S6Parent.WittJetObstruction
@@ -301,14 +250,7 @@ private theorem three_mul_five_pow_lt_eight_pow (n : Nat) (hn : 3 ≤ n) : 3 * 5
         Nat.mul_le_mul_left (8 ^ k) (Nat.le_of_ble_eq_true (rfl : Nat.ble 5 8 = true))
       exact Nat.lt_of_lt_of_le h1 h2
 
-/-- Theorem 1 (General-`m` Linear-Cut Threshold `rho_crit(m) = (2(m+1)! + m+1)^{1/(m+1)} - 2`
-    Is Strictly Increasing in `m` and Exceeds `1/3` for ALL `m >= 1`, `[]` Zero Axioms):
-    For EVERY `n = m + 1 >= 2`:
-    (1) `critNum n ^ (n + 1) < critNum (n + 1) ^ n` (strictly increasing `rho_crit(m) < rho_crit(m + 1)`),
-    (2) `7 ^ n < 3 ^ n * critNum n` (strictly `1/3 < rho_crit(m)` for every `m >= 1`),
-    (3) Concrete values: `critNum 2 = 6` (`sqrt(6) - 2`), `critNum 3 = 15` (`15^(1/3) - 2`),
-        `critNum 4 = 52` (`52^(1/4) - 2`), `critNum 5 = 245` (`245^(1/5) - 2`). -/
-theorem all_m_polytope_threshold_strictly_increasing_universal :
+theorem all_m_polytope_threshold_strictly_increasing :
     (∀ n : Nat, 2 ≤ n → critNum n ^ (n + 1) < critNum (n + 1) ^ n) ∧
     (∀ n : Nat, 2 ≤ n → 7 ^ n < 3 ^ n * critNum n) ∧
     (critNum 2 = 6 ∧ critNum 3 = 15 ∧ critNum 4 = 52 ∧ critNum 5 = 245) := by
@@ -428,11 +370,7 @@ theorem all_m_polytope_threshold_strictly_increasing_universal :
         exact Nat.lt_of_lt_of_le h1 h2
   exact ⟨hmono, hgt13, ⟨rfl, rfl, rfl, rfl⟩⟩
 
-/-- Theorem 2 (All-Integer Shell Volume `V_all(m, 1/3) < 1 / n!` for ALL `m >= 1`, `[]` Zero Axioms):
-    Proves `2 * (7 ^ n - 6 ^ n) < nFact (n - 1) * 6 ^ n` (equivalently `2 * 7 ^ n < (nFact (n - 1) + 2) * 6 ^ n`)
-    for EVERY `n = m + 1 >= 2`! Even against a SINGLE centre's `1 / n!` equation budget, the
-    all-integer monomial shell fails to reach existence at `rho = 1/3` for every Witt length `m >= 1`. -/
-theorem all_m_integer_shell_volume_fails_below_one_third_universal (n : Nat) (hn : 2 ≤ n) :
+theorem all_m_integer_shell_volume_fails_below_one_third (n : Nat) (hn : 2 ≤ n) :
     2 * 7 ^ n < (nFact (n - 1) + 2) * 6 ^ n ∧
     2 * (7 ^ n - 6 ^ n) < nFact (n - 1) * 6 ^ n := by
   have hmain : 2 * 7 ^ n < (nFact (n - 1) + 2) * 6 ^ n := by
@@ -483,13 +421,7 @@ theorem all_m_integer_shell_volume_fails_below_one_third_universal (n : Nat) (hn
   rw [w_add_mul (nFact (n - 1)) 2 (6 ^ n), ← hsum] at hmain
   exact Nat.lt_of_add_lt_add_right hmain
 
-/-- Theorem 3 (Exact All-Integer Pole Inequality Equivalence Across All `k in Z \ {0}`):
-    For EVERY `N >= 1, W, Phi, j : Nat` (`A_cut = N + j`, `B_cut = 2 * N + j`), the all-integer
-    shift-pole inequality
-      `forall k : Int, k != 0 -> (Phi : Int) + min (N * k) (A_cut * k) <= W * k + N`
-    holds if and only if the exact four-inequality shell holds:
-      `N <= W ∧ W <= N + j ∧ Phi <= W ∧ W + Phi <= 2 * N + j`! -/
-theorem all_integer_pole_inequality_iff_four_cuts_universal (N W Phi j : Nat) :
+theorem all_integer_pole_inequality_iff_four_cuts (N W Phi j : Nat) :
     (∀ k : Int, k ≠ 0 →
       (Phi : Int) + min ((N : Int) * k) (((N + j : Nat) : Int) * k) ≤
         (W : Int) * k + (N : Int)) ↔
@@ -725,14 +657,7 @@ private theorem two_a_b_pred_ge (a b : Nat) :
   rw [hsum]
   exact sum_sq_sub_ge_half a b
 
-/-- Theorem 4 (Sharp `m = 1` Intersection Optimization Forces `3 * s^2 <= 26 * s + 2` and `s <= 8`,
-    `[]` Zero Axioms):
-    For EVERY `a, b, d, e : Nat` (`s = a + b`) satisfying:
-    - `3 <= d`, `s <= e`, `e <= 2 * d`,
-    - `2 * (2 * d + e) <= 5 * s`,
-    - the cleared 3-point intersection bound `2 * a * (a - 1) + 2 * b * (b - 1) + (2 * d - e) * (2 * d - e - 1) <= 2 * d * (d - 1)`,
-    we have unconditionally **`3 * s * s <= 26 * s + 2`** AND **`s <= 8`**! -/
-theorem m1_intersection_bound_forces_s_le_8_universal (a b d e : Nat)
+theorem m1_intersection_bound_forces_s_le_8 (a b d e : Nat)
     (hd3 : 3 ≤ d) (hse : a + b ≤ e) (he2d : e ≤ 2 * d)
     (hcut : 2 * (2 * d + e) ≤ 5 * (a + b))
     (hbez : 2 * a * (a - 1) + 2 * b * (b - 1) + (2 * d - e) * (2 * d - e - 1) ≤ 2 * d * (d - 1)) :
@@ -1085,11 +1010,6 @@ def checkF3BoundaryAndTauPoly : Bool :=
   Nat.beq tau_z0 1 && Nat.beq tau_z1 1 && Nat.beq tau_x0 0 && Nat.beq tau_x1 0 &&
   Nat.beq tau_x2 0 && Nat.beq tau_x3 1 && Nat.beq tau_x4 2
 
-/-- Theorem 5 (Exact Finite Exception Classification, `(4, 4, 6, 8)` Refutation, & `tau`-Invariant
-    `F_3` Boundary Witness, `[]` Zero Axioms):
-    (1) Exhaustive kernel check over `1 <= s <= 8` yields ONLY `[(3, 3, 4, 7), (4, 4, 6, 8)]`.
-    (2) `(4, 4, 6, 8)` fails at `t^3` (`4 - 2 = 2 != 0 mod 3`), while `f(x_0, x_1) = (x_0 + 1) x_1 - x_0^3 (x_0 - 1)`
-        achieves `v_0 = v_1 = 3, d = 4, e = 7` AND is strictly `tau`-invariant (`tau(f) = f` mod `3`)! -/
 theorem m1_finite_exceptions_exact_classification_and_f3_witness :
     m1ExceptionSurvivors = [(3, 3, 4, 7), (4, 4, 6, 8)] ∧
     checkF3BoundaryAndTauPoly = true ∧
@@ -1098,13 +1018,7 @@ theorem m1_finite_exceptions_exact_classification_and_f3_witness :
       Nat.beq (f3BoundaryEval p.1 p.2) (f3BoundaryEval x0 x1))) = true :=
   ⟨rfl, rfl, rfl⟩
 
-/-- Theorem 6 (One-Level `m = 1` Inequality `3 * d >= 2 * (a + b)` Without the `e` Carry Cut,
-    `[]` Zero Axioms):
-    (1) For EVERY `a, b, d : Nat` with `3 <= d` and `2 * a * (a - 1) + 2 * b * (b - 1) <= 2 * d * (d - 1)`:
-        **`2 * (a + b) <= 3 * d`**!
-    (2) Additivity on products: if `2 * s1 <= 3 * d1` and `2 * s2 <= 3 * d2`, then
-        `2 * (s1 + s2) <= 3 * (d1 + d2)`. -/
-theorem m1_one_level_bound_without_carry_cut_universal :
+theorem m1_one_level_bound_without_carry_cut :
     (∀ a b d : Nat, 3 ≤ d →
       2 * a * (a - 1) + 2 * b * (b - 1) ≤ 2 * d * (d - 1) →
       2 * (a + b) ≤ 3 * d) ∧
@@ -1212,18 +1126,7 @@ theorem m1_one_level_bound_without_carry_cut_universal :
 
 /-! ### 3. All-`m` Inductive Lifting, Boundary Uniqueness, & `IsAuxiliary` True-Rank Kill -/
 
-/-- Theorem 7 (All-`m` Triangular Lifting `4 * d + 2 * e >= 5 * (v_0 + v_1) + 2 * (m - 2) * q`,
-    Injectivity Below `1/3` Under Full Vanishing, & Exact `q = 0` Boundary Uniqueness, `[]` Zero Axioms):
-    Given the base intersection inequality `5 * (v0' + v1') <= 4 * d' + 2 * e'` and the triangular
-    lifting hypotheses `v0 <= v0' + q`, `v1 <= v1' + q`, `d' + q <= d`, `e' + (m + 1) * q <= e`:
-    (1) Lifting step for ANY `m >= 2`: `5 * (v0 + v1) + 2 * (m - 2) * q <= 4 * d + 2 * e`.
-    (2) Injectivity below `1/3` under full two-centre vanishing (`N <= v0, N <= v1`, e.g. `exists_plain`):
-        given `5 * (v0 + v1) <= 4 * d + 2 * e`, `d <= N + j`, `e <= 2 * N + j`, `3 * j < N` is impossible.
-    (3) Boundary `q = 0` elimination (`3 * j = N`) across all `m >= 2`:
-        - For `m >= 3`: `5 * (v0 + v1) + 2 * (m - 2) * q <= 4 * d + 2 * e` with `N <= v0, N <= v1,
-          3 * d <= 4 * N, 3 * e <= 7 * N` forces **`q = 0`**.
-        - For `m = 2`: `3 * l + q = N` and `3 * (4 * l + q) = 4 * N` force **`q = 0`** (and `3 * l = N`). -/
-theorem all_m_lifting_inequality_and_boundary_uniqueness_universal :
+theorem all_m_lifting_inequality_and_boundary_uniqueness :
     (∀ m v0 v1 d e v0' v1' d' e' q : Nat, 2 ≤ m →
       5 * (v0' + v1') ≤ 4 * d' + 2 * e' →
       v0 ≤ v0' + q → v1 ≤ v1' + q → d' + q ≤ d → e' + (m + 1) * q ≤ e →
@@ -1338,16 +1241,7 @@ theorem all_m_lifting_inequality_and_boundary_uniqueness_universal :
     rw [hq0, Nat.add_zero] at h1
     exact ⟨hq0, h1⟩
 
-/-- Theorem 8 (`IsAuxiliary` (`0 < |k| < p`) True-Rank Kill Given the Intersection Inequality for
-    `p > 4 * D + 1` (`m = 1`) and `p > 5 * D + 1` (All `m >= 1`), `[]` Zero Axioms):
-    Joining the bounded-shift `IsAuxiliary` lowest-weight bound `(p - 1) * v_j >= (p - 2) * D * pm`
-    (`j = 0, 1`) with the intersection-inequality hypothesis (`2 * (v0 + v1) <= 3 * d` at `m = 1`,
-    or `5 * (v0 + v1) <= 4 * d + 2 * e` for all `m >= 1`):
-    (1) At `m = 1` (without any `W + L` carry cut): for EVERY `p >= 3, D >= 1, j, pm >= 1`,
-        `3 * j < D` and `4 * D + 2 <= p` (`p > 4 * D + 1`) force **`False`** (`kerJ = 0`).
-    (2) Across ALL `m >= 1` (with monomial `W + L` carry cut): for EVERY `p >= 3, D >= 1, j, pm >= 1`,
-        `3 * j < D` and `5 * D + 2 <= p` (`p > 5 * D + 1`) force **`False`** (`kerJ = 0`). -/
-theorem is_auxiliary_true_rank_kill_for_large_primes_universal :
+theorem incompatible_degree_and_order_bounds :
     (∀ p D j pm v0 v1 d : Nat, 3 ≤ p → 1 ≤ pm →
       (p - 2) * D * pm ≤ (p - 1) * v0 →
       (p - 2) * D * pm ≤ (p - 1) * v1 →
@@ -1458,15 +1352,7 @@ theorem is_auxiliary_true_rank_kill_for_large_primes_universal :
 
 /-! ### 4. Q3 Rank-Defect Contrast Without `W + L` & Q4 Collective / Multi-Vector Synthesis -/
 
-/-- Theorem 9 (Q3 Rank-Defect Contrast Without `W + L`: Nonzero Kernels Below `1/3` for ALL `m >= 3`,
-    `[]` Zero Axioms):
-    When the `W + L` carry cut is dropped (keeping only `W <= (1 + rho) N`), Witt triangularity
-    kills a macroscopic fraction of rows at BOTH centres:
-    (1) At `m = 3` (`n = 4`), `rho = 3/10 < 1/3`, `u_3 < 1/10`:
-        columns `13^4 - 12^4 = 7825 > 6878 = 2 * (10^4 - 9^4)` rows!
-    (2) Restricting `a_m = 0` at `rho = 3/10 < 1/3` gives `2 * 10 ^ m < 13 ^ m` for EVERY `m >= 3`
-        (proving `rho < 1/3` is reachable for all `m >= 3` whenever the `W + L` carry cut is absent). -/
-theorem q3_rank_defect_escape_without_carry_cut_universal :
+theorem q3_rank_defect_escape_without_carry_cut :
     (13 ^ 4 - 12 ^ 4 = 7825 ∧ 2 * (10 ^ 4 - 9 ^ 4) = 6878 ∧ 6878 < 7825) ∧
     (∀ m : Nat, 3 ≤ m → 2 * 10 ^ m < 13 ^ m) := by
   refine ⟨⟨rfl, rfl, Nat.le_of_ble_eq_true (rfl : Nat.ble 6879 7825 = true)⟩, ?_⟩
@@ -1486,19 +1372,7 @@ theorem q3_rank_defect_escape_without_carry_cut_universal :
       have h2 := Nat.mul_le_mul_left (13 ^ k) (Nat.le_of_ble_eq_true (rfl : Nat.ble 10 13 = true))
       exact Nat.lt_of_lt_of_le h1 h2
 
-/-- Theorem 10 (Q4 Collective `k = -1` Pole Cancellation vs `k = -2` Obstruction & Exact `m = 2`
-    Five-Tier Volume Hierarchy, `[]` Zero Axioms):
-    (1) Linear independence of `k^2` and `k*(k-1)/2` at `k = -1` vs `k = -2`:
-        at `k = -1`, `(-1)^2 = (-1)*(-2)/2 = 1` (enabling `P = x_1^{2p} - x_0^{p^2} x_2` to drop
-        pole order `4*p^2 -> 3*p^2`), while at `k = -2`, `(-2)^2 = 4` vs `(-2)*(-3)/2 = 3` (`4 - 3 = 1 != 0 mod p`
-        for EVERY prime `p >= 2`), ruling out simultaneous cancellation at `k = -1` and `k = -2`.
-    (2) Exact `m = 2` collective volume hierarchy (normalized to `C_2 = 1/6`):
-        - Single-shift `k = -1` collective (`2 * rho * (1 + rho) = 1`): fails at `rho = 1/3` (`8 < 9`),
-          beats `sqrt(6) - 2` at `rho = 2/5` (`28 > 25`),
-        - ALL-`k` collective (`rho^3 + 9 * rho^2 + 9 * rho = 6`): STILL fails at `rho = 9/20 = 0.45 > sqrt(6) - 2`
-          (`47709 < 48000`) and at `rho = 113/250 = 0.452` (`93735647 < 93750000`), while `m = 1` already
-          succeeds at `9/20` (`49^2 = 2401 > 2400 = 6 * 20^2`)! -/
-theorem q4_m2_collective_pole_cancellation_and_k2_obstruction_universal :
+theorem q4_m2_collective_pole_cancellation_and_k2_obstruction :
     (1 * 1 = 1 ∧ 1 * 2 / 2 = 1 ∧ 2 * 2 = 4 ∧ 2 * 3 / 2 = 3 ∧ 4 - 3 = 1) ∧
     (2 * 1 * (3 + 1) < 3 * 3 ∧ 5 * 5 < 2 * 2 * (5 + 2)) ∧
     (9 ^ 3 + 9 * 9 ^ 2 * 20 + 9 * 9 * 20 ^ 2 = 47709 ∧ 47709 < 6 * 20 ^ 3) ∧
@@ -1510,16 +1384,7 @@ theorem q4_m2_collective_pole_cancellation_and_k2_obstruction_universal :
    ⟨rfl, Nat.le_of_ble_eq_true (rfl : Nat.ble 93735648 93750000 = true)⟩,
    Nat.le_of_ble_eq_true (rfl : Nat.ble 2401 2401 = true)⟩
 
-/-- Theorem 11 (Q4 Multi-Vector `d`-Tuple, Asymmetric `(v_0, v_1)`, & `tau`-Symmetry Closures,
-    `[]` Zero Axioms):
-    Under `5 * (v_0 + v_1) <= 4 * d + 2 * e`:
-    (1) Arbitrary asymmetric vanishing split `2 * N <= v_0 + v_1` with `d <= N + j, e <= 2 * N + j`
-        and `3 * j < N` is impossible (`False`).
-    (2) Any `tau`-symmetric polynomial (`v_1 = v_0 >= N`) with `d <= N + j, e <= 2 * N + j` and
-        `3 * j < N` is impossible (`False`).
-    (3) Any `d`-tuple of polynomials indexed by `idx` with a nonzero component obeying
-        `5 * (v0 idx + v1 idx) <= 4 * d idx + 2 * e idx` and the same cuts is impossible (`False`). -/
-theorem q4_multivector_asymmetric_and_tau_symmetry_obstruction_universal :
+theorem q4_multivector_asymmetric_and_tau_symmetry_obstruction :
     (∀ N j v0 v1 d e : Nat,
       5 * (v0 + v1) ≤ 4 * d + 2 * e →
       2 * N ≤ v0 + v1 → d ≤ N + j → e ≤ 2 * N + j → 3 * j < N → False) ∧
@@ -1554,21 +1419,7 @@ theorem q4_multivector_asymmetric_and_tau_symmetry_obstruction_universal :
     fun k N j v0 v1 d e ⟨idx, _, hmain, h2N, hd, he⟩ h3j =>
     hasym N j (v0 idx) (v1 idx) (d idx) (e idx) hmain h2N hd he h3j⟩
 
-/-- Theorem 12 (Universal Odd-Prime `g_p^{D * p^(m-1)}` Small-Prime `IsAuxiliary` Family and
-    Immediate `k = p + 1` Failure, `[]` Zero Axioms):
-    For every odd prime `p = 2 * t + 1` (`t >= 1`), `D >= 1`, `pm1 >= 1` (`pm1 = p^(m-1)`), the
-    degree-1-in-`x_1` Witt polynomial `g_p(x_0, x_1)` (`d = 3*t, e = 5*t + 1, v_0 = v_1 = 2*t`)
-    raised to `D * pm1` has invariants `d = 3 * t * D * pm1`, `e = (5 * t + 1) * D * pm1`,
-    `v = 2 * t * D * pm1`. Proves universally:
-    (1) Exact positive slacks `4 * d + 2 * e = 5 * (v + v) + 2 * (t + 1) * D * pm1` and
-        `3 * d = 2 * (v + v) + t * D * pm1`, plus exact `m = 1` Bezout gap
-        `2 * (2*t) * (2*t - 1) + 2 * (2*t) * (2*t - 1) + (t - 1) * (t - 2) + (t * t + 5 * t - 2) = 2 * (3*t) * (3*t - 1)`.
-    (2) Passes ALL `1 <= k <= p`: `(k - 1) * D * ((2 * t + 1) * pm1) <= k * (2 * t * D * pm1)`.
-    (3) FAILS `ImitatesDifferential` at `k = p + 1`:
-        `(2 * t + 2) * (2 * t * D * pm1) < (2 * t + 1) * D * ((2 * t + 1) * pm1)`.
-    (4) For every `p >= 11` (`5 <= t`), `3 * t * D <= (2 * t + 1) * M` forces `15 * D <= 11 * M`
-        (and hence `4 * D < 3 * M` for `D >= 1`, so `g_p` only beats `M/D = 4/3` at `p in {3, 5, 7}`). -/
-theorem is_auxiliary_gp_family_and_kp1_kill_universal :
+theorem gp_parameters_and_shift_bound :
     (∀ t D pm1 : Nat,
       4 * (3 * t * D * pm1) + 2 * ((5 * t + 1) * D * pm1) =
         5 * (2 * t * D * pm1 + 2 * t * D * pm1) + 2 * (t + 1) * D * pm1 ∧
@@ -1758,20 +1609,7 @@ theorem is_auxiliary_gp_family_and_kp1_kill_universal :
       rw [← w_mul_assoc 11 3 M, ← w_mul_assoc 11 4 D] at h11
       exact absurd h11 (Nat.not_le_of_gt h3)
 
-/-- Theorem 13 (Fixed-`(D, j)` Quantifier Polarity & Teichmuller `k = r` Universal All-Prime Bound,
-    `[]` Zero Axioms):
-    (1) Quantifier polarity for fixed `(D, j, r)`: for ANY `D, r`, every `p` with `r < p` and
-        `5 * D + 2 <= p` (for instance `p = max r (5 * D + 1) + 1`) simultaneously satisfies `r < p`
-        and `5 * D + 2 <= p`, refuting any universal `forall p > r` `IsAuxiliary` family at `3 * j < D`
-        (given `5 * (v0 + v1) <= 4 * d + 2 * e`).
-    (2) Teichmuller `k = r` bound for EVERY prime `p >= 3` (including `p in (r, 5 * D + 1]`):
-        if `1 <= r`, `1 <= pm`, `(r - 1) * D * pm <= r * v0`, `(r - 1) * D * pm <= r * v1`,
-        `d <= (D + j) * pm`, `e <= (2 * D + j) * pm`, and `5 * (v0 + v1) <= 4 * d + 2 * e`, then
-        `r * D <= 3 * r * j + 5 * D` (hence `r <= 5 * D` whenever `3 * j < D`).
-    (3) Combined with the `PlainCount` slope condition `(r * j + 48 * (D + j) + 2) * 2 <= r * D`,
-        `r * D <= 3 * r * j + 5 * D` is IMPOSSIBLE (`False`) for EVERY `D >= 1`, EVERY `r >= 1`,
-        and EVERY `j` with `125 * j <= 41 * D` (`rho <= 41/125 = 0.328`), across EVERY prime `p >= 3`! -/
-theorem fixed_dj_quantifier_and_teichmuller_r_bound_universal :
+theorem fixed_dj_quantifier_and_teichmuller_r_bound :
     (∀ D r : Nat, ∃ p : Nat, r < p ∧ 5 * D + 2 ≤ p) ∧
     (∀ r D j pm v0 v1 d e : Nat, 1 ≤ r → 1 ≤ pm →
       (r - 1) * D * pm ≤ r * v0 →
@@ -1963,9 +1801,6 @@ theorem fixed_dj_quantifier_and_teichmuller_r_bound_universal :
       Nat.mul_lt_mul_of_pos_right (Nat.le_of_ble_eq_true (rfl : Nat.ble 1416879 1421875 = true)) hD2pos
     exact Nat.not_le_of_gt hbad htot
 
-/-- Theorem 14 (Unified Multi-Coordinate Witt-Jet Obstruction, `g_p` Family, Teichmuller `k = r`,
-    & Q3/Q4 Audit, `[]` Zero Axioms):
-    Packages all headline zero-axiom theorems of `WittJetObstruction` cleanly into one declaration. -/
 theorem witt_jet_obstruction_unified_audit :
     (∀ n : Nat, 2 ≤ n → critNum n ^ (n + 1) < critNum (n + 1) ^ n ∧ 7 ^ n < 3 ^ n * critNum n) ∧
     (∀ n : Nat, 2 ≤ n → 2 * (7 ^ n - 6 ^ n) < nFact (n - 1) * 6 ^ n) ∧
@@ -1978,14 +1813,14 @@ theorem witt_jet_obstruction_unified_audit :
       (r * j + 48 * (D + j) + 2) * 2 ≤ r * D →
       r * D ≤ 3 * r * j + 5 * D →
       125 * j ≤ 41 * D → False) :=
-  ⟨fun n hn => ⟨all_m_polytope_threshold_strictly_increasing_universal.1 n hn,
-                all_m_polytope_threshold_strictly_increasing_universal.2.1 n hn⟩,
-   fun n hn => (all_m_integer_shell_volume_fails_below_one_third_universal n hn).2,
+  ⟨fun n hn => ⟨all_m_polytope_threshold_strictly_increasing.1 n hn,
+                all_m_polytope_threshold_strictly_increasing.2.1 n hn⟩,
+   fun n hn => (all_m_integer_shell_volume_fails_below_one_third n hn).2,
    ⟨m1_finite_exceptions_exact_classification_and_f3_witness.1,
     m1_finite_exceptions_exact_classification_and_f3_witness.2.1⟩,
-   q3_rank_defect_escape_without_carry_cut_universal.2,
-   all_m_lifting_inequality_and_boundary_uniqueness_universal.2.2.2,
-   is_auxiliary_gp_family_and_kp1_kill_universal.2.2.2.1,
-   fixed_dj_quantifier_and_teichmuller_r_bound_universal.2.2⟩
+   q3_rank_defect_escape_without_carry_cut.2,
+   all_m_lifting_inequality_and_boundary_uniqueness.2.2.2,
+   gp_parameters_and_shift_bound.2.2.2.1,
+   fixed_dj_quantifier_and_teichmuller_r_bound.2.2⟩
 
 end BareDefinition.S6Parent.WittJetObstruction

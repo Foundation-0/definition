@@ -1,22 +1,8 @@
 /-!
-# Future-Back `psi^m` Amplification Uniformity, Lucas/Pell Escape Wall, and `DualArmCompat` Hook
+# Integer Lucas sequences and growth estimates
 
-Pure-`Init` (zero-Mathlib) formalization of the global amplification wall and uniformity
-semigroup architecture:
-1. Universal Lucas/Pell recurrence identity `V_m^2 - D * U_m^2 = 4 * q^m` for all `t, q : Int`
-   and `m : Nat` (where `D = t^2 - 4 * q`).
-2. Exact Lucas doubling law `V_{2*m} = V_m^2 - 2 * q^m` and residual growth
-   `R_{2*m} = 4 * q^m * R_m + R_m^2`, yielding `R_{2^k} >= 4^k * D * q^{2^k - 1}` for `D >= 0, q >= 1`.
-3. Full universal characterization over all `t, q : Int` with `0 < q`:
-   an `m`-independent bound `V_m^2 <= K * q^m` holds for all `m : Nat` IF AND ONLY IF `t^2 <= 4 * q`
-   (`D <= 0`).
-4. Explicit escape family `t = 2*s + 1, q = s*(s + 1)` (`D = 1`) with closed form
-   `V_m = (s + 1)^m + s^m` and exact first escape levels `3, 21, 117, 232` for `s = 1, 10, 60, 120`
-   (passing `V_m^2 <= 9 * q^m` at `m - 1` and failing at `m`).
-5. Fixed-conductor collision `(121, 4, -125) == (1, 4, -5) (mod 24)` and translation conservation.
-6. Typed `PsiSemigroup` (`R1-R4`) structure encoding a slope-rigid self-amplifying semigroup with
-   `m`-independent constants glued by a product formula, plus the `DualArmCompat` interface hook
-   (`classKernelRequired = false`) prepared for `S6Parent/P3Join.lean`.
+The discriminant controls the growth of the sequences. The final
+inequality assumes two estimates at each scale.
 -/
 
 namespace BareDefinition.S6Parent.Amplification
@@ -125,7 +111,7 @@ private theorem lucas_one_step_coupling (t q : Int) (m : Nat) :
 
 /-- Theorem 1: Universal Lucas/Pell recurrence identity `V_m^2 - D * U_m^2 = 4 * q^m` over all
     `t, q : Int` and `m : Nat`, where `D = t^2 - 4 * q`. -/
-theorem lucas_fundamental_identity_universal (t q : Int) (m : Nat) :
+theorem lucas_fundamental_identity (t q : Int) (m : Nat) :
     lucasV t q m * lucasV t q m - (t * t - 4 * q) * (lucasU t q m * lucasU t q m) = 4 * q ^ m := by
   induction m with
   | zero =>
@@ -311,7 +297,7 @@ private theorem int_pow_nonneg {q : Int} (hq : 0 ≤ q) (m : Nat) : 0 ≤ q ^ m 
 
 /-- Theorem 2: Exact Lucas doubling identity `V_{2*m} = V_m^2 - 2 * q^m` and exponential residual
     growth `V_{2^k}^2 - 4 * q^{2^k} >= 4^k * D * q^{2^k - 1}` for all `D >= 0` and `q >= 1`. -/
-theorem lucas_doubling_and_residual_growth_universal (t q : Int) :
+theorem lucas_doubling_and_residual_growth (t q : Int) :
     (∀ m : Nat, lucasV t q (2 * m) = lucasV t q m * lucasV t q m - 2 * q ^ m) ∧
     (0 ≤ t * t - 4 * q → 1 ≤ q → ∀ k : Nat,
       (4 : Int) ^ k * (t * t - 4 * q) * q ^ (2 ^ k - 1) ≤
@@ -357,10 +343,28 @@ private theorem nat_le_pow_four (n : Nat) : n ≤ 4 ^ n := by
     rw [Nat.pow_succ]
     exact Nat.le_trans h2 h3
 
+/-- A nonpositive discriminant gives the explicit constant four. -/
+theorem lucas_bound_four (t q : Int) (hle : t * t ≤ 4 * q) (m : Nat) :
+    lucasV t q m * lucasV t q m ≤ 4 * q ^ m := by
+  have hid := lucas_fundamental_identity t q m
+  have hD : t * t - 4 * q ≤ 0 := Int.sub_nonpos_of_le hle
+  have hDu : (t * t - 4 * q) * (lucasU t q m * lucasU t q m) ≤ 0 := by
+    have hu2 : 0 ≤ lucasU t q m * lucasU t q m := int_sq_nonneg _
+    have h := Int.mul_le_mul_of_nonneg_right hD hu2
+    rw [Int.zero_mul] at h
+    exact h
+  have hveq : lucasV t q m * lucasV t q m =
+      4 * q ^ m + (t * t - 4 * q) * (lucasU t q m * lucasU t q m) := by
+    rw [← hid, Int.sub_add_cancel]
+  rw [hveq]
+  have hadd := Int.add_le_add_left hDu (4 * q ^ m)
+  rw [Int.add_zero] at hadd
+  exact hadd
+
 /-- Theorem 3 (Full universal amplification-uniformity equivalence): For EVERY `t, q : Int` with
     `1 <= q`, an `m`-independent bound `V_m^2 <= K * q^m` holds for all `m : Nat` IF AND ONLY IF
     `t^2 <= 4 * q` (`D <= 0`). -/
-theorem amplification_uniform_bound_iff_disc_nonpos_universal (t q : Int) (hq : 1 ≤ q) :
+theorem amplification_uniform_bound_iff_disc_nonpos (t q : Int) (hq : 1 ≤ q) :
     (∃ K : Int, ∀ m : Nat, lucasV t q m * lucasV t q m ≤ K * q ^ m) ↔ t * t ≤ 4 * q := by
   have hq0 : 0 ≤ q := Int.le_trans (by decide) hq
   constructor
@@ -398,7 +402,7 @@ theorem amplification_uniform_bound_iff_disc_nonpos_universal (t q : Int) (hq : 
             (Int.natCast_mul (Int.natAbs K + 1) (Int.natAbs q)).symm
           rw [h2] at h1
           exact Int.le_trans h1 h4k_int
-        have hgrow := (lucas_doubling_and_residual_growth_universal t q).2 hD0 hq k
+        have hgrow := (lucas_doubling_and_residual_growth t q).2 hD0 hq k
         have hpow_ge1 : 1 ≤ 2 ^ k := Nat.one_le_pow k 2 (by decide)
         have hqm_pos : 0 < q ^ (2 ^ k) := by
           have hpow1 : (1 : Int) ≤ q ^ (2 ^ k) := by
@@ -449,20 +453,7 @@ theorem amplification_uniform_bound_iff_disc_nonpos_universal (t q : Int) (hq : 
         exact absurd h5le (Int.not_le.mpr h5pos)
   · intro hle
     refine ⟨4, fun m => ?_⟩
-    have hid := lucas_fundamental_identity_universal t q m
-    have hD : t * t - 4 * q ≤ 0 := Int.sub_nonpos_of_le hle
-    have hDu : (t * t - 4 * q) * (lucasU t q m * lucasU t q m) ≤ 0 := by
-      have hu2 : 0 ≤ lucasU t q m * lucasU t q m := int_sq_nonneg _
-      have h := Int.mul_le_mul_of_nonneg_right hD hu2
-      rw [Int.zero_mul] at h
-      exact h
-    have hveq : lucasV t q m * lucasV t q m =
-        4 * q ^ m + (t * t - 4 * q) * (lucasU t q m * lucasU t q m) := by
-      rw [← hid, Int.sub_add_cancel]
-    rw [hveq]
-    have hadd := Int.add_le_add_left hDu (4 * q ^ m)
-    rw [Int.add_zero] at hadd
-    exact hadd
+    exact lucas_bound_four t q hle m
 
 /-- Exact closed form for the escape family `t = 2*s + 1, q = s*(s + 1)` (`D = 1`):
     `lucasV (2*s + 1) (s*(s + 1)) m = (s + 1)^m + s^m`. -/
@@ -576,7 +567,7 @@ structure PsiSemigroup where
 /-- Theorem 6 (`PsiSemigroup` universal uniform squeeze): For EVERY `PsiSemigroup`, the forced
     main term cancels identically at every level `m : Nat`, yielding
     `scale m * residualGain m <= 2 * errBound` with constant `2 * errBound` independent of `m`. -/
-theorem psi_semigroup_uniform_squeeze_universal (S : PsiSemigroup) (m : Nat) :
+theorem psi_semigroup_uniform_squeeze (S : PsiSemigroup) (m : Nat) :
     S.scale m * S.residualGain m ≤ 2 * S.errBound := by
   have h1 := S.finite_decomp m
   have h2 := S.ledger_lower m
@@ -606,93 +597,35 @@ theorem psi_semigroup_uniform_squeeze_universal (S : PsiSemigroup) (m : Nat) :
   rw [hsimp] at hsub
   exact Int.le_of_sub_nonpos hsub
 
-/-- Clean Wave-3 drop-in interface (`DualArmCompat`) prepared for `S6Parent/P3Join.lean`:
-    couples a `PsiSemigroup` simultaneously to the integral terminal arm (`T_int`: discrete
-    positive lattice gap) and the averaged terminal arm (`T_avg`: Lucas/Weil `D <= 0` uniform
-    bound across all `m`) WITHOUT requiring the class-function kernel `K`. -/
-structure DualArmCompat where
-  semigroup : PsiSemigroup
-  /-- Integral arm (`T_int`): discrete lattice gap `0 < x -> 1 <= x`. -/
-  intGapOk : ∀ x : Int, 0 < x → 1 ≤ x
-  /-- Averaged arm (`T_avg`): Frobenius trace/norm `(t, q)` obeying `D <= 0` uniformity. -/
-  frobTrace : Int
-  frobNorm : Int
-  frobNorm_pos : 1 ≤ frobNorm
-  frob_disc_nonpos : frobTrace * frobTrace ≤ 4 * frobNorm
-  /-- Explicit record that `P3` joins `T_int` and `T_avg` without requiring class kernel `K`. -/
-  classKernelRequired : Bool
+/-- Doubling the scale with a fixed cost of three. -/
+def doublingExample : PsiSemigroup :=
+  { scale := fun m => (2 : Int) ^ m
+    scale_zero := rfl
+    scale_add := fun m n => Int.pow_add 2 m n
+    scale_pos := fun m => by
+      have hp : ((2 ^ m : Nat) : Int) = (2 : Int) ^ m := Int.natCast_pow 2 m
+      rw [← hp]
+      exact Int.ofNat_le.mpr (Nat.one_le_pow m 2 (by decide))
+    errBound := 3
+    errBound_nonneg := by decide
+    height := fun m => 7 * (2 : Int) ^ m
+    archCost := fun m => 7 * (2 : Int) ^ m
+    finiteGain := fun m => 7 * (2 : Int) ^ m - 3
+    ledger_lower := fun m => by
+      have h := Int.sub_le_self (7 * (2 : Int) ^ m) (by decide : (0 : Int) ≤ 3)
+      exact h
+    ledger_upper := fun m => Int.le_add_of_nonneg_right (by decide : (0 : Int) ≤ 3)
+    forcedMain := 7
+    residualGain := fun _ => 0
+    arch_decomp := fun _ => rfl
+    finite_decomp := fun m => by
+      rw [Int.mul_zero, Int.add_zero]
+      exact Int.le_refl _ }
 
-/-- Concrete finite realization of `DualArmCompat` (`q = 5`, `t = 2`, `D = -16 <= 0`, `scale m = 2^m`,
-    `classKernelRequired = false`). -/
-def toyWeilDualArmCompat : DualArmCompat :=
-  { semigroup :=
-      { scale := fun m => (2 : Int) ^ m
-        scale_zero := rfl
-        scale_add := fun m n => Int.pow_add 2 m n
-        scale_pos := fun m => by
-          have hp : ((2 ^ m : Nat) : Int) = (2 : Int) ^ m := Int.natCast_pow 2 m
-          rw [← hp]
-          exact Int.ofNat_le.mpr (Nat.one_le_pow m 2 (by decide))
-        errBound := 3
-        errBound_nonneg := by decide
-        height := fun m => 7 * (2 : Int) ^ m
-        archCost := fun m => 7 * (2 : Int) ^ m
-        finiteGain := fun m => 7 * (2 : Int) ^ m - 3
-        ledger_lower := fun m => by
-          have h := Int.sub_le_self (7 * (2 : Int) ^ m) (by decide : (0 : Int) ≤ 3)
-          exact h
-        ledger_upper := fun m => Int.le_add_of_nonneg_right (by decide : (0 : Int) ≤ 3)
-        forcedMain := 7
-        residualGain := fun _ => 0
-        arch_decomp := fun _ => rfl
-        finite_decomp := fun m => by
-          rw [Int.mul_zero, Int.add_zero]
-          exact Int.le_refl _ }
-    intGapOk := fun _ hx => hx
-    frobTrace := 2
-    frobNorm := 5
-    frobNorm_pos := by decide
-    frob_disc_nonpos := by decide
-    classKernelRequired := false }
-
-/-- Theorem 7 (`DualArmCompat` Wave-3 hook verified): `toyWeilDualArmCompat` realizes both
-    `T_int` gap and `T_avg` all-level uniformity `V_m^2 <= 4 * 5^m` with `classKernelRequired = false`,
-    and obeys the universal `PsiSemigroup` squeeze at every level `m`. -/
-theorem dual_arm_compat_wave3_hook_realized :
-    toyWeilDualArmCompat.classKernelRequired = false ∧
-    (∀ m : Nat,
-      lucasV toyWeilDualArmCompat.frobTrace toyWeilDualArmCompat.frobNorm m *
-      lucasV toyWeilDualArmCompat.frobTrace toyWeilDualArmCompat.frobNorm m ≤
-        4 * toyWeilDualArmCompat.frobNorm ^ m) ∧
-    (∀ m : Nat,
-      toyWeilDualArmCompat.semigroup.scale m * toyWeilDualArmCompat.semigroup.residualGain m ≤
-        2 * toyWeilDualArmCompat.semigroup.errBound) := by
-  refine ⟨rfl, fun m => ?_, fun m => psi_semigroup_uniform_squeeze_universal toyWeilDualArmCompat.semigroup m⟩
-  have hid := lucas_fundamental_identity_universal
-    toyWeilDualArmCompat.frobTrace toyWeilDualArmCompat.frobNorm m
-  have hD : toyWeilDualArmCompat.frobTrace * toyWeilDualArmCompat.frobTrace -
-      4 * toyWeilDualArmCompat.frobNorm ≤ 0 :=
-    Int.sub_nonpos_of_le toyWeilDualArmCompat.frob_disc_nonpos
-  have hu2 : 0 ≤ lucasU toyWeilDualArmCompat.frobTrace toyWeilDualArmCompat.frobNorm m *
-      lucasU toyWeilDualArmCompat.frobTrace toyWeilDualArmCompat.frobNorm m := int_sq_nonneg _
-  have hDu : (toyWeilDualArmCompat.frobTrace * toyWeilDualArmCompat.frobTrace -
-      4 * toyWeilDualArmCompat.frobNorm) *
-      (lucasU toyWeilDualArmCompat.frobTrace toyWeilDualArmCompat.frobNorm m *
-       lucasU toyWeilDualArmCompat.frobTrace toyWeilDualArmCompat.frobNorm m) ≤ 0 := by
-    have h := Int.mul_le_mul_of_nonneg_right hD hu2
-    rw [Int.zero_mul] at h
-    exact h
-  have hveq : lucasV toyWeilDualArmCompat.frobTrace toyWeilDualArmCompat.frobNorm m *
-      lucasV toyWeilDualArmCompat.frobTrace toyWeilDualArmCompat.frobNorm m =
-      4 * toyWeilDualArmCompat.frobNorm ^ m +
-      (toyWeilDualArmCompat.frobTrace * toyWeilDualArmCompat.frobTrace -
-        4 * toyWeilDualArmCompat.frobNorm) *
-      (lucasU toyWeilDualArmCompat.frobTrace toyWeilDualArmCompat.frobNorm m *
-       lucasU toyWeilDualArmCompat.frobTrace toyWeilDualArmCompat.frobNorm m) := by
-    rw [← hid, Int.sub_add_cancel]
-  rw [hveq]
-  have hadd := Int.add_le_add_left hDu (4 * toyWeilDualArmCompat.frobNorm ^ m)
-  rw [Int.add_zero] at hadd
-  exact hadd
+theorem lucas_and_doubling_bounds :
+    (∀ m : Nat, lucasV 2 5 m * lucasV 2 5 m ≤ 4 * (5 : Int) ^ m) ∧
+    (∀ m : Nat, doublingExample.scale m * doublingExample.residualGain m ≤
+      2 * doublingExample.errBound) :=
+  ⟨lucas_bound_four 2 5 (by decide), psi_semigroup_uniform_squeeze doublingExample⟩
 
 end BareDefinition.S6Parent.Amplification

@@ -1,10 +1,10 @@
 # 3D Golden Spiral, Multidimensional Recurring Patterns, and Portfolio Cross-Pollination
 
-This note connects the root object (`AdelicModel` and `FiltrationCone`, see [DEFINITION.md](DEFINITION.md)) and the shared-base-`π` analysis ([PI_BASE_JOIN_REPORT.md](PI_BASE_JOIN_REPORT.md)) to two concrete questions.
+This note connects the root object (`AdelicModel` and `FiltrationCone`, see [DEFINITION.md](../../DEFINITION.md)) and the shared-base-`π` analysis ([PI_BASE_JOIN_REPORT.md](PI_BASE_JOIN_REPORT.md)) to two concrete questions.
 
 First, it locates every prior study across our repositories matching the earlier 3D golden-spiral and multidimensional recurring-pattern work, citing exact paths, commits, and equations before testing convergence.
 
-Second, it runs bare-operator transfer tests across nine research repositories to separate verified structural bridges from sharp mathematical obstructions. Every new algebraic identity and obstruction in this note is machine-checked in [lean/Definition/SpiralConvergence.lean](lean/Definition/SpiralConvergence.lean) with zero external Lean dependencies.
+Second, it runs bare-operator transfer tests across nine research repositories to separate verified structural bridges from sharp mathematical obstructions. Every new algebraic identity and obstruction in this note is machine-checked in [SpiralConvergence.lean](../lean/Explorations/SpiralConvergence.lean) with zero external Lean dependencies.
 
 ## 1. Prior findings: 3D golden spiral and multidimensional recurring patterns
 
@@ -165,7 +165,7 @@ Testing the Wave 1-2 root object (`AdelicModel`, `FiltrationCone`, `boxDeg`, `Se
 
 ## 5. Machine-checked Lean 4 verification (`SpiralConvergence.lean`)
 
-[lean/Definition/SpiralConvergence.lean](lean/Definition/SpiralConvergence.lean) extends the standalone zero-Mathlib Lean 4 (`v4.36.0`) package with 23 audited declarations (bringing [lean/Check.lean](lean/Check.lean) to 49 total kernel-checked declarations with zero `sorry` and only standard Lean axioms).
+The current [exploration audit](../lean/ExplorationsCheck.lean) checks the public theorems in `SpiralConvergence` with Lean 4.36.0.
 
 | Group | Verified Declarations in `BareDefinition.SpiralConvergence` | Mathematical Role |
 | :--- | :--- | :--- |

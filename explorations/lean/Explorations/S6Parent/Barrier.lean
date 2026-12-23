@@ -93,7 +93,7 @@ private theorem int_neg_mul_both (a b : Int) : (-a) * (-b) = a * b := Int.neg_mu
     all four root-flips `(x - r1)(x - r2)`, `(1 - r1*x)(x - r2)`, `(x - r1)(1 - r2*x)`, and
     `(1 - r1*x)(1 - r2*x)` have the EXACT SAME autocorrelation vector, while flipping `(x - r)`
     to `(1 - r*x)` breaks vanishing at `x = r` (`1 - r^2 != 0` for `r >= 2`). -/
-theorem barrier_root_flip_z2_autocorrelation_invariance_universal (r1 r2 : Int) :
+theorem barrier_root_flip_z2_autocorrelation_invariance (r1 r2 : Int) :
     -- (x - r1)(x - r2) = (r1*r2) + (-(r1 + r2))*x + 1*x^2
     -- (1 - r1*x)(x - r2) = (-r2) + (1 + r1*r2)*x + (-r1)*x^2
     -- (x - r1)(1 - r2*x) = (-r1) + (1 + r1*r2)*x + (-r2)*x^2
@@ -217,7 +217,7 @@ theorem barrier_root_flip_marked_jet_hierarchy :
     `p = (1, 0, 1)` and `q = (0, 2, 0)` agree identically on EVERY affine observable `a + b * x`
     (matching orders `0, 1`), differ by the second-difference kernel `(1, -2, 1)`, and are
     strictly separated at order `2` (`2 != 0`). -/
-theorem barrier_moment_kernel_affine_blindness_universal (a b : Int) :
+theorem barrier_moment_kernel_affine_blindness (a b : Int) :
     (1 * (a + b * (-1)) + 0 * (a + b * 0) + 1 * (a + b * 1) =
      0 * (a + b * (-1)) + 2 * (a + b * 0) + 0 * (a + b * 1)) ∧
     ((1 : Int) - 0 = 1 ∧ (0 : Int) - 2 = -2 ∧ (1 : Int) - 0 = 1) ∧
@@ -238,7 +238,7 @@ theorem barrier_moment_kernel_affine_blindness_universal (a b : Int) :
     Universally over `w0, w1, w2 : Int`, moments `(m0, m1, m2)` on `{-1, 0, 1}` reconstruct
     `(2*w0, 2*w1, 2*w2)` uniquely via exact determinant `2`, and the 4-point third difference
     `(1, -3, 3, -1)` on `{-1, 0, 1, 2}` kills orders `0, 1, 2` with Vandermonde `det = 12`. -/
-theorem barrier_vandermonde_det2_exact_reconstruction_universal (w0 w1 w2 : Int) :
+theorem barrier_vandermonde_det2_exact_reconstruction (w0 w1 w2 : Int) :
     let m0 := w0 + w1 + w2
     let m1 := -w0 + w2
     let m2 := w0 + w2
@@ -271,7 +271,7 @@ theorem barrier_vandermonde_det2_exact_reconstruction_universal (w0 w1 w2 : Int)
 /-- Theorem 5 (`Z/4` perfect sequence PSD preservation): `u = (1, 1, 1, -1)` has flat cyclic
     autocorrelation `(4, 0, 0, 0)` and universally preserves cyclic autocorrelation under
     convolution: `cycAuto4 (convU4 f) = 4 * cycAuto4 f` for EVERY `(f0, f1, f2, f3) : Int^4`. -/
-theorem barrier_z4_perfect_sequence_preserves_psd_universal (f0 f1 f2 f3 : Int) :
+theorem barrier_z4_perfect_sequence_preserves_psd (f0 f1 f2 f3 : Int) :
     cycAuto4 1 1 1 (-1) = (4, 0, 0, 0) ∧
     let (g0, g1, g2, g3) := convU4 f0 f1 f2 f3
     let (a0, a1, a2, a3) := cycAuto4 f0 f1 f2 f3
@@ -383,7 +383,7 @@ theorem barrier_z4_perfect_sequence_preserves_psd_universal (f0 f1 f2 f3 : Int) 
     Every coordinate `g_k` of `convU4 f` satisfies `g_k = s - 2 * f_{k+1}` where
     `s = f0 + f1 + f2 + f3`, so `2 | g_k <-> 2 | s`; hence whenever `s` is odd (e.g.
     `f = (1, 0, 0, 0)`), `(1/2) * (f * u)` is strictly non-integral while preserving PSD! -/
-theorem barrier_z4_perfect_sequence_breaks_integrality_universal (f0 f1 f2 f3 : Int) :
+theorem barrier_z4_perfect_sequence_breaks_integrality (f0 f1 f2 f3 : Int) :
     let (g0, g1, g2, g3) := convU4 f0 f1 f2 f3
     let s := f0 + f1 + f2 + f3
     (s - g0 = 2 * f1 ∧ s - g1 = 2 * f2 ∧ s - g2 = 2 * f3 ∧ s - g3 = 2 * f0) ∧

@@ -1,41 +1,7 @@
 import Explorations.S6Parent.TowerObstruction
 
 /-!
-# Adams Survival Filter, Finite-Pool Channel Split, Dyadic Stabilization, and Twist Classification
-
-Pure-`Init` (zero-Mathlib, zero-`Classical.choice`) formalization of the dual-arm operator
-survival filter and moving-prime place laws:
-
-1. **Rank-1 & Rank-2 Adams Structure and Conditional Uniqueness (`U5` Flagged):**
-   - Rank-1 Adams `psi1 m x = x ^ m` is a commuting unital multiplicative semigroup descending
-     to the root-flip quotient (`psiPair_flip`, trace flip invariance, norm power identity).
-   - Uniqueness of Adams on split spectral lists: any additive, nil-preserving operator extending
-     `[x] -> [x ^ m]` (`U5`) equals `List.map (· ^ m)` universally; dropping `U5` admits identity
-     and dilation counterexamples preserving additivity, rank, and Arm A Weil positivity.
-   - Exact coordinate isomorphism: updated Dickson `dickson q m t = lucasV t q m` universally for
-     all `t, q : Int` and `m : Nat`, whereas frozen Dickson `dickson 2` breaks composition.
-2. **Obstruction Vector `(loc, char)` and Higher-Rank Abelian vs Non-Abelian Twists:**
-   - Explicit algebraic obstructions for fixed-prime periodic collapse, dilation, tensor/Sym/pullback
-     rank explosion, and Buium `delta_p` non-additivity.
-   - Minimal 2-component obstruction vector `(loc, char)` separating all 12 genuine non-Adams
-     losers (plus `place` for fixed-prime selector, with updated Dickson isomorphic to Adams).
-   - Universal abelian-image theorem for multiplicative semigroups of root permutations: rules out
-     non-abelian `S_3` and `D_4` twists (`psi^2 o psi^3 != psi^3 o psi^2`) while abelian `C_3`,
-     `C_4`, and `V_4` twists preserve elementary symmetric invariants across both arms.
-3. **Finite-Pool Channel-1 vs Channel-2 (`rad(m)` vs `r(p)`) Split & Dyadic Stabilization:**
-   - Channel-1 `{3, 7}` pool dies iff `21 | m` (least killer `21`, least `5 | m` killer `105`,
-     `525 = 21 * 5^2`), and every finite pool is killed by the product of its members.
-   - Universal Channel-2 non-squarefree rank split: any `r = q * q * k` (`q >= 2, k >= 1`) splits
-     the equal-radical pair `(q * k, q * q * k)`, witnessed by `(2, 5)` `r(101) = 25` (101 survives
-     `105`, dies at `525`) and Fibonacci `(1, -1)` `r(7) = 8` (7 survives `2`, dies at `8`).
-   - Universal dyadic moving-prime stabilization: any odd divisor `d >= 3` never divides `2 ^ l`
-     for any `l : Nat`, so good primes whose rank has an odd factor (e.g. Fibonacci `p = 11, r = 10`
-     or `(1, 2)` `p = 5, r = 6`) survive every dyadic level `2 ^ l` (`p(2^l) = O(1)`), confirming
-     dyadic tower growth does not arise from `p(2^l)` while `235/21` persists.
-4. **MovingPrime Interface & Wave-4 Slot Integration:**
-   - Typed `MovingPrime` interface (zero custom axioms), universal core Weil positivity and
-     Frobenius congruences, non-Weil lambda escape witnesses `(3, 1)` and `(5, 1)` (`V_2^2 = 529 > 4`),
-     and clean integration with `AdamsSurvivalSlot` and `AmplificationLedger`.
+# Power maps, divisibility and Lucas bounds
 -/
 
 namespace BareDefinition.S6Parent.AdamsSurvival
@@ -78,7 +44,7 @@ private theorem psi1_semigroup_aux (m n : Nat) (x : Int) :
 /-- Theorem 1 (Rank-1 Adams semigroup and root-flip quotient descent):
     `psi1` is a commuting unital multiplicative semigroup on `Int`, and `psiPair` commutes with
     root flip, preserving trace and raising norm to the `m`-th power. -/
-theorem adams_rank1_semigroup_and_flip_descent_universal :
+theorem adams_rank1_semigroup_and_flip_descent :
     (∀ x : Int, psi1 1 x = x) ∧
     (∀ m : Nat, ∀ x y : Int, psi1 m (x * y) = psi1 m x * psi1 m y) ∧
     (∀ m n : Nat, ∀ x : Int, psi1 m (psi1 n x) = psi1 (n * m) x) ∧
@@ -100,7 +66,7 @@ theorem adams_rank1_semigroup_and_flip_descent_universal :
     (2) Removing `U5` admits both `id` and scalar dilation `List.map (fun x => m * x)`: both are
         additive, rank-preserving, and preserve the Arm A quadratic Weil inequality `t^2 <= 4 * q`
         under `(t, q) -> (m * t, m^2 * q)`, while disagreeing with Adams at `m = 2, x = 3`. -/
-theorem adams_uniqueness_conditional_on_u5_universal :
+theorem adams_uniqueness_conditional_on_u5 :
     (∀ (m : Nat) (f : List Int → List Int),
       f [] = [] →
       (∀ xs ys, f (xs ++ ys) = f xs ++ f ys) →
@@ -140,7 +106,7 @@ private theorem dickson_pair_eq_lucasPairV (t q : Int) (m : Nat) :
 /-- Theorem 3 (Updated Dickson is universally isomorphic to Adams trace, while frozen Dickson fails):
     `dickson q m t = lucasV t q m` for EVERY `t, q : Int` and EVERY `m : Nat`, whereas keeping
     parameter `a = 2` frozen breaks semigroup composition (`D_2(D_2(0, 2), 2) = 12 != 8 = D_4(0, 2)`). -/
-theorem dickson_updated_equals_lucasV_universal :
+theorem dickson_updated_equals_lucasV :
     (∀ (t q : Int) (m : Nat), dickson q m t = lucasV t q m) ∧
     (dickson 2 2 (dickson 2 2 0) = 12 ∧ dickson 2 4 0 = 8) := by
   refine ⟨fun t q m => ?_, by decide⟩
@@ -270,7 +236,7 @@ def sym4 (a b c d : Int) : Int × Int × Int × Int :=
 /-- Theorem 7 (Abelian `C_3`, `C_4`, and `V_4` root-permutation twists preserve symmetric arms):
     Proves universally over `Int` that `C_3` cyclic shift preserves `(e_1, e_2, e_3)` and both `C_4`
     cyclic shift and `V_4` double-transposition preserve `(e_1, e_2, e_3, e_4)` identically. -/
-theorem abelian_c3_c4_v4_twists_preserve_symmetric_arms_universal
+theorem abelian_c3_c4_v4_twists_preserve_symmetric_arms
     (a b c d : Int) :
     sym3 b c a = sym3 a b c ∧
     sym4 b c d a = sym4 a b c d ∧
@@ -431,7 +397,7 @@ theorem pool_3_7_kills_at_21_and_525_diagnosis :
     Whenever a rank of apparition `r = q * q * k` has a squared factor (`2 <= q`, `1 <= k`),
     the pair `m1 = q * k` and `m2 = q * q * k` have identical radical (`m1 | m2` and `m2 | m1^2`),
     yet `!(r | m1)` while `r | m2`, refuting any `rad(m)`-only law whenever `r(p)` is not squarefree. -/
-theorem channel2_rad_vs_rank_squarefree_obstruction_universal (q k : Nat)
+theorem channel2_rad_vs_rank_squarefree_obstruction (q k : Nat)
     (hq : 2 ≤ q) (hk : 1 ≤ k) :
     let r := q * q * k
     let m1 := q * k
@@ -580,7 +546,7 @@ private theorem odd_ge3_not_dvd_pow2 (d : Nat) (hge : 3 ≤ d) (hodd : d % 2 = 1
     (3) Applied to Fibonacci (`p = 11`, `r(11) = 10`, odd factor `d = 5`) and core `(1, 2)`
         (`p = 5`, `r(5) = 6`, odd factor `d = 3`), `p(2^l)` stabilizes to `O(1)` for ALL `l : Nat`
         while the `235/21` necessary slope persists on the archimedean/gluing side. -/
-theorem dyadic_moving_prime_stabilizes_universal :
+theorem dyadic_moving_prime_stabilizes :
     (∀ d l : Nat, 3 ≤ d → d % 2 = 1 → ¬ (d ∣ 2 ^ l)) ∧
     (∀ p r d l : Nat, 3 ≤ p → p % 2 = 1 → 3 ≤ d → d % 2 = 1 → d ∣ r →
       ¬ (p ∣ 2 ^ l) ∧ ¬ (r ∣ 2 ^ l)) ∧
@@ -645,7 +611,7 @@ theorem adams2_core_weil_and_semigroup_certified :
       intEqb ((lucasV 3 7 p - 3) % (p : Int)) 0 && intEqb (((7 : Int) ^ p - 7) % (p : Int)) 0 &&
       intEqb ((lucasV 3 1 p - 3) % (p : Int)) 0 && intEqb ((lucasV 5 1 p - 5) % (p : Int)) 0) = true) := by
   refine ⟨fun m => ⟨?_, ?_, ?_⟩, by decide, by decide⟩
-  · have hid := lucas_fundamental_identity_universal 1 2 m
+  · have hid := lucas_fundamental_identity 1 2 m
     have hD : (1 : Int) * 1 - 4 * 2 ≤ 0 := by decide
     have hu2 : 0 ≤ lucasU 1 2 m * lucasU 1 2 m := by
       cases lucasU 1 2 m with
@@ -660,7 +626,7 @@ theorem adams2_core_weil_and_semigroup_certified :
     have hadd := Int.add_le_add_left hmul (4 * (2 : Int) ^ m)
     rw [Int.add_zero] at hadd
     exact hadd
-  · have hid := lucas_fundamental_identity_universal 3 7 m
+  · have hid := lucas_fundamental_identity 3 7 m
     have hD : (3 : Int) * 3 - 4 * 7 ≤ 0 := by decide
     have hu2 : 0 ≤ lucasU 3 7 m * lucasU 3 7 m := by
       cases lucasU 3 7 m with
@@ -675,7 +641,7 @@ theorem adams2_core_weil_and_semigroup_certified :
     have hadd := Int.add_le_add_left hmul (4 * (7 : Int) ^ m)
     rw [Int.add_zero] at hadd
     exact hadd
-  · have hid := lucas_fundamental_identity_universal 5 13 m
+  · have hid := lucas_fundamental_identity 5 13 m
     have hD : (5 : Int) * 5 - 4 * 13 ≤ 0 := by decide
     have hu2 : 0 ≤ lucasU 5 13 m * lucasU 5 13 m := by
       cases lucasU 5 13 m with
@@ -691,21 +657,16 @@ theorem adams2_core_weil_and_semigroup_certified :
     rw [Int.add_zero] at hadd
     exact hadd
 
-/-- Theorem 14 (Lambda-structure independence from archimedean `T_avg` cone & `AdamsSurvivalSlot` hook):
-    The non-Weil lambda elements `(3, 1)` and `(5, 1)` (`V_2(5, 1) = 23`, `V_2^2 = 529 > 4`) escape
-    EVERY uniform archimedean bound `V_m^2 <= K * q^m` universally (`D > 0`), while `toyAdamsSurvivalSlot`
-    realizes the clean Wave-4/5 dual-arm interface without requiring class kernel `K`. -/
-theorem adams_survival_realizes_wave4_slot :
+theorem lucas_unbounded_examples :
     (¬ ∃ K : Int, ∀ m : Nat, lucasV 3 1 m * lucasV 3 1 m ≤ K * (1 : Int) ^ m) ∧
     (¬ ∃ K : Int, ∀ m : Nat, lucasV 5 1 m * lucasV 5 1 m ≤ K * (1 : Int) ^ m) ∧
-    (lucasV 5 1 2 = 23 ∧ lucasV 5 1 2 * lucasV 5 1 2 = 529 ∧ 4 * (1 : Int) ^ 2 < 529) ∧
-    toyAdamsSurvivalSlot.dualArm.classKernelRequired = false := by
-  refine ⟨?_, ?_, by decide, rfl⟩
+    (lucasV 5 1 2 = 23 ∧ lucasV 5 1 2 * lucasV 5 1 2 = 529 ∧ 4 * (1 : Int) ^ 2 < 529) := by
+  refine ⟨?_, ?_, by decide⟩
   · intro h
-    have hle := (amplification_uniform_bound_iff_disc_nonpos_universal 3 1 (by decide)).mp h
+    have hle := (amplification_uniform_bound_iff_disc_nonpos 3 1 (by decide)).mp h
     exact absurd hle (by decide)
   · intro h
-    have hle := (amplification_uniform_bound_iff_disc_nonpos_universal 5 1 (by decide)).mp h
+    have hle := (amplification_uniform_bound_iff_disc_nonpos 5 1 (by decide)).mp h
     exact absurd hle (by decide)
 
 end BareDefinition.S6Parent.AdamsSurvival

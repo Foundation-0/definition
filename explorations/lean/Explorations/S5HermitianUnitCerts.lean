@@ -1,7 +1,7 @@
 /-
-  Definition/S5HermitianUnitCerts.lean
+  Explorations/S5HermitianUnitCerts.lean
 
-  Pure-Init Lean 4 (v4.36.0, zero Mathlib, zero sorry, zero custom axioms)
+  Pure-Init Lean 4 (v4.36.0, zero Mathlib, no proof holes or custom axioms)
   certificates for non-central Hermitian units in Z[SL_2(F_3)], exact
   Wedderburn trace congruences, divisible-Archimedean Ext^1 splitting versus
   non-divisible torsion extensions, CRT discriminant orthogonality, universal
@@ -44,6 +44,13 @@ def sl2List : List M2 :=
    (1, 2, 0, 1), (1, 2, 1, 0), (1, 2, 2, 2), (2, 0, 0, 2),
    (2, 0, 1, 2), (2, 0, 2, 2), (2, 1, 0, 2), (2, 1, 1, 1),
    (2, 1, 2, 0), (2, 2, 0, 2), (2, 2, 1, 0), (2, 2, 2, 1)]
+
+/-- Check completeness and order of the table by enumerating all 81 matrices. -/
+theorem sl2List_eq_filter :
+    sl2List = ((List.range 81).map fun n =>
+      (n / 27, n / 9 % 3, n / 3 % 3, n % 3)).filter fun (a, b, c, d) =>
+        (a * d + 3 - b * c % 3) % 3 == 1 := by
+  decide
 
 /-- Membership in the commutator subgroup `Q_8` of `SL_2(F_3)`. -/
 def isQ8 (m : M2) : Bool :=

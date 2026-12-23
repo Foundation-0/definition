@@ -1,37 +1,10 @@
 import Explorations.S6Parent.P3Join
 
 /-!
-# Tower Obstruction: Exact `235/21` Necessary Slope, Unconditional `e(0) = 75` Floor, and Degree-Rate Dichotomy
+# Integer bounds for a family of numerical certificates
 
-Pure-`Init` (zero-Mathlib, zero-`Classical.choice`) formalization of the exact arithmetic
-obstructions governing effective `abc` tower constants under Witt-jet amplification:
-
-1. **Period-63 Room Reduction & Exact `235/21` Necessary Slope:**
-   - Proves the exact period-63 reduction of the unbounded room inequality
-     `(48*d + 2)*a + 2 + 64*((33*d*a)/63 + 1) <= u*a` for all `a >= 512`, showing both
-     necessity and sufficiency of `5136*d + 126 <= 63*u` plus the 63-value window `a in [512, 574]`.
-   - From `D = 16*d*(l + 3)`, `j = u + 8*d + 1` (`63*j >= 5640*d + 189`), and the slope inequality
-     `(r*j + 48*(D + j) + 2)*(t + 2) <= r*D`, proves exact cleared-denominator lower bounds
-     `235*(t + 2) < 42*(l + 3)` and `235*t + 345 <= 42*l`, and via the two factors linear in
-     `m = 2^l` in the threshold product proves the exact necessary leading binary-log slope
-     `235 / 21` (`235*t + 387 <= 21*e`, strictly below `23/2` and `12`).
-2. **Exact `e(0) = 75` Sharpness (`3.85%` Margin) and Unconditional Global Floor `e(0) >= 75`:**
-   - Proves `2^74 < 19 * 1031 * 211815584 * 4000 * 2304 * 513 < 2^75` with exact reduced ratio
-     `74832470812360125 / 72057594037927936` (`3.85% < ratio - 1 < 3.86% < 4%`).
-   - Proves UNIVERSALLY FOR ALL `(d, u, b, l, n, e) : Nat` obeying the `t = 0` certificate
-     inequalities that `75 <= e` (via 4 exhaustive cases: `l <= 8` impossible, `l >= 11`, `l = 10`,
-     `l = 9` with `b*d >= 13`, and the 35 pairs `l = 9, 1 <= b*d <= 12`). This proves optimality
-     strictly within the stated certificate system, not across unrestricted future proof methods.
-3. **Ledger-vs-Rate Split (`R1` Kill Gate) and Logarithmic-vs-Polynomial `D(m)` Tower Dichotomy:**
-   - Splits `AmplificationLedger` (`R2-R4`) from multiplicative rate (`R1`), confirming that the
-     squeeze `scale m * residualGain m <= 2 * errBound` holds for arbitrary `scale` while NO
-     nonzero-slope affine scale satisfies `R1`.
-   - Proves that replacing a fixed power-of-2 gluing/range factor `2^k1` by `2^k2` shifts the
-     inner binary exponent `e` by `k1 - k2` ONLY, leaving the linear slope in `t` unchanged.
-   - Proves why logarithmic auxiliary degree `D(l) = c*(l + 3)` forces `m = 2^l` exponential in
-     `t` (double-exponential tower), whereas polynomial degree `D(m) >= c*m^a` (`a >= 1`) achieves
-     polynomial `m = J0*(t + 2) + 1 < 2^t` for all `t >= max 6 J0` (collapsing one exponential
-     level), while preserving `AdamsSurvivalSlot` continuity for downstream `AdamsSurvival.lean`.
+The parameter restrictions in these statements matter. A lower bound for
+this family need not apply to other ways of bounding heights.
 -/
 
 namespace BareDefinition.S6Parent.TowerObstruction
@@ -99,7 +72,7 @@ private theorem roomLHS_iter63 (d a q : Nat) :
     For EVERY `d, u : Nat`, the unbounded room inequality `forall a >= 512, roomLHS d a <= u * a`
     holds IF AND ONLY IF the asymptotic floor `5136 * d + 126 <= 63 * u` holds AND the 63
     consecutive values `a = 512 + k` (`k < 63`) satisfy `roomLHS d (512 + k) <= u * (512 + k)`. -/
-theorem room_period63_exact_equivalence_universal (d u : Nat) :
+theorem room_period63_exact_equivalence (d u : Nat) :
     (∀ a : Nat, 512 ≤ a → roomLHS d a ≤ u * a) ↔
     (5136 * d + 126 ≤ 63 * u ∧ ∀ k : Nat, k < 63 → roomLHS d (512 + k) ≤ u * (512 + k)) := by
   constructor
@@ -173,7 +146,7 @@ private theorem nat_le_of_mul_le_mul_left {k a b : Nat} (hk : 0 < k) (h : k * a 
     (2) `(t + 2)*j < D`,
     (3) `235*(t + 2) < 42*(l + 3)` (cleared-denominator `l + 3 > (235/42)*(t + 2)`), and
     (4) `235*t + 345 <= 42*l`. -/
-theorem slope_and_room_force_235_over_42_l_bound_universal (t d u b l : Nat)
+theorem slope_and_room_force_235_over_42_l_bound (t d u b l : Nat)
     (hd : 1 ≤ d) (hb : 1 ≤ b)
     (hroom : 5136 * d + 126 ≤ 63 * u)
     (hslope : (certR b d l * certJ d u + 48 * (certD d l + certJ d u) + 2) * (t + 2) ≤
@@ -264,7 +237,7 @@ private theorem pow2_lt_implies_lt {a b : Nat} (h : 2 ^ a < 2 ^ b) : a < b := by
     `m = 2^l`, every feasible tuple with `certProd d b l n <= 2^e` satisfies `2^(2*l + 1) < certProd`,
     forcing `2*l + 2 <= e` and the exact necessary binary-log slope `235*t + 387 <= 21*e`
     (`e / t >= 235 / 21`, strictly below `23/2` and `12`). -/
-theorem necessary_binary_log_slope_235_over_21_universal (t d u b l n e : Nat)
+theorem necessary_binary_log_slope_235_over_21 (t d u b l n e : Nat)
     (hd : 1 ≤ d) (hb : 1 ≤ b) (hn : 1 ≤ n)
     (hroom : 5136 * d + 126 ≤ 63 * u)
     (hslope : (certR b d l * certJ d u + 48 * (certD d l + certJ d u) + 2) * (t + 2) ≤
@@ -274,7 +247,7 @@ theorem necessary_binary_log_slope_235_over_21_universal (t d u b l n e : Nat)
     2 * l + 2 ≤ e ∧
     235 * t + 387 ≤ 21 * e ∧
     (235 * 2 < 23 * 21 ∧ 23 * 21 < 24 * 21) := by
-  have h42l := (slope_and_room_force_235_over_42_l_bound_universal t d u b l hd hb hroom hslope).2.2.2
+  have h42l := (slope_and_room_force_235_over_42_l_bound t d u b l hd hb hroom hslope).2.2.2
   have hDge1 : 1 ≤ certD d l := by
     unfold certD
     exact Nat.mul_le_mul (Nat.mul_le_mul (by decide : 1 ≤ 16) hd) (Nat.le_add_left 1 (l + 2))
@@ -365,7 +338,7 @@ theorem t0_forces_l_ge_9_and_row0_feasible :
      64 * (certR 1 12 9 + 2 ^ 9 + certD 12 9 + certJ 12 981) ≤ 2 ^ 19) := by
   refine ⟨?_, ?_, by decide⟩
   · intro d u b l hd hb hroom hslope
-    have h42l := (slope_and_room_force_235_over_42_l_bound_universal 0 d u b l hd hb hroom hslope).2.2.2
+    have h42l := (slope_and_room_force_235_over_42_l_bound 0 d u b l hd hb hroom hslope).2.2.2
     cases Nat.lt_or_ge l 9 with
     | inr hge => exact hge
     | inl hlt =>
@@ -373,7 +346,7 @@ theorem t0_forces_l_ge_9_and_row0_feasible :
       have hm := Nat.mul_le_mul_left 42 hle8
       have hbad := Nat.le_trans h42l hm
       exact absurd hbad (by decide)
-  · exact (room_period63_exact_equivalence_universal 12 981).mpr
+  · exact (room_period63_exact_equivalence 12 981).mpr
       ⟨by decide, checkRoomWindow_sound 12 981 (by decide)⟩
 
 /-! ### 2. Exact `e(0) = 75` Sharpness Witness (`3.85%` Margin) & Global `e(0) >= 75` Proof -/
@@ -411,7 +384,7 @@ private theorem certProd_mono {d1 b1 l1 n1 d2 b2 l2 n2 : Nat}
     For EVERY `d, u, b, l, n : Nat` obeying `1 <= d`, `1 <= b`, `512 <= r`, `5136*d + 126 <= 63*u`,
     `64*(r + 2^l + D + j) <= 2^n`, and `9 <= l`, whenever `10 <= l` OR `13 <= b * d`
     (strictly covering all `d >= 97` or `b >= 257`), we have `2^74 < certProd d b l n`. -/
-theorem t0_outside_box_global_lower_bound_universal (d u b l n : Nat)
+theorem t0_outside_box_global_lower_bound (d u b l n : Nat)
     (hd : 1 ≤ d) (_hb : 1 ≤ b)
     (hR512 : 512 ≤ certR b d l)
     (hroom : 5136 * d + 126 ≤ 63 * u)
@@ -640,7 +613,7 @@ private theorem checkLowBoxInfeasible_sound :
     and `certProd d b l n <= 2^e`), we have `2^74 < certProd d b l n` and **`75 <= e`**.
     Combined with Theorems 4 and 5, `e(0) = 75` is the exact global minimum of the certificate
     system (strictly within this numerical certificate system, not unrestricted proof methods). -/
-theorem t0_global_floor_e_ge_75_universal (d u b l n e : Nat)
+theorem t0_global_floor_e_ge_75 (d u b l n e : Nat)
     (hd : 1 ≤ d) (hb : 1 ≤ b)
     (hR512 : 512 ≤ certR b d l)
     (hroomAll : ∀ a : Nat, 512 ≤ a → roomLHS d a ≤ u * a)
@@ -650,17 +623,17 @@ theorem t0_global_floor_e_ge_75_universal (d u b l n e : Nat)
     (hthresh : certProd d b l n ≤ 2 ^ e) :
     2 ^ 74 < certProd d b l n ∧ 75 ≤ e := by
   have hroom : 5136 * d + 126 ≤ 63 * u :=
-    ((room_period63_exact_equivalence_universal d u).mp hroomAll).1
+    ((room_period63_exact_equivalence d u).mp hroomAll).1
   have hl9 : 9 ≤ l := t0_forces_l_ge_9_and_row0_feasible.1 d u b l hd hb hroom hslope
   have hPgt : 2 ^ 74 < certProd d b l n := by
     cases Nat.lt_or_ge l 10 with
     | inr hl10 =>
-      exact t0_outside_box_global_lower_bound_universal d u b l n hd hb hR512 hroom hnBound hl9 (Or.inl hl10)
+      exact t0_outside_box_global_lower_bound d u b l n hd hb hR512 hroom hnBound hl9 (Or.inl hl10)
     | inl hlt10 =>
       have hl_eq : l = 9 := Nat.le_antisymm (Nat.le_of_lt_succ hlt10) hl9
       cases Nat.lt_or_ge (b * d) 13 with
       | inr hbd13 =>
-        exact t0_outside_box_global_lower_bound_universal d u b l n hd hb hR512 hroom hnBound hl9 (Or.inr hbd13)
+        exact t0_outside_box_global_lower_bound d u b l n hd hb hR512 hroom hnBound hl9 (Or.inr hbd13)
       | inl hbd_lt =>
         have hbd12 : b * d ≤ 12 := Nat.le_of_lt_succ hbd_lt
         have hd12 : d ≤ 12 := Nat.le_trans (by
@@ -671,7 +644,7 @@ theorem t0_global_floor_e_ge_75_universal (d u b l n e : Nat)
           have h := Nat.mul_le_mul_left b hd
           rw [Nat.mul_one] at h
           exact h) hbd12
-        have hjf := (slope_and_room_force_235_over_42_l_bound_universal 0 d u b l hd hb hroom hslope).1
+        have hjf := (slope_and_room_force_235_over_42_l_bound 0 d u b l hd hb hroom hslope).1
         have hjmin : minJFloor d ≤ certJ d u := minJFloor_le_of_mul d (certJ d u) hjf
         rw [hl_eq] at hslope hnBound ⊢
         have hD_eq : certD d 9 = 192 * d := by
@@ -852,7 +825,7 @@ theorem amplification_ledger_squeeze_and_affine_refutes_r1 :
     Replacing a power-of-2 gluing factor `2^k1` by `2^k2` (`k2 <= k1`, `k1 - k2 < e`) shifts the
     binary ceiling exponent `e` by `k1 - k2` ONLY (`2^35 -> 2^10` shifts `e` by `-25` and cannot
     change linear slope in `t` or collapse a tower level). -/
-theorem gluing_constant_shift_preserves_tower_slope_universal
+theorem gluing_constant_shift_preserves_tower_slope
     (Q k1 k2 e : Nat) (hk : k2 ≤ k1) (he : k1 - k2 < e) :
     (2 ^ (e - 1) < 2 ^ k1 * Q ∧ 2 ^ k1 * Q ≤ 2 ^ e) ↔
     (2 ^ (e - (k1 - k2) - 1) < 2 ^ k2 * Q ∧ 2 ^ k2 * Q ≤ 2 ^ (e - (k1 - k2))) := by
@@ -893,7 +866,7 @@ theorem gluing_constant_shift_preserves_tower_slope_universal
     If `D(l) = c * (l + 3)` (`c >= 1`) satisfies `rhoDen * D(l) > (t + 2) * (rhoNum * c)` with
     `rhoDen >= 1`, then `rhoDen * (l + 3) > rhoNum * (t + 2)` and hence
     `2 ^ ((rhoNum * (t + 2)) / rhoDen) <= 8 * 2 ^ l` (exponential lower bound on `m = 2^l` in `t`). -/
-theorem log_degree_forces_exp_level_universal (c rhoNum rhoDen t l : Nat)
+theorem log_degree_forces_exp_level (c rhoNum rhoDen t l : Nat)
     (_hc : 1 ≤ c) (_hrd : 1 ≤ rhoDen)
     (hsl : (t + 2) * (rhoNum * c) < rhoDen * (c * (l + 3))) :
     rhoNum * (t + 2) < rhoDen * (l + 3) ∧
@@ -957,7 +930,7 @@ private theorem sq_succ_lt_pow2_from6 (k : Nat) :
     (2) For EVERY `t >= 6`, `(t + 1) * (t + 1) < 2^t`; hence for EVERY `J0 >= 1` and EVERY
         `t >= max 6 J0`, the polynomial level `m_poly = J0 * (t + 2) + 1` satisfies
         `m_poly < 2^t` (dropping `2^m` from double-exponential `2^(2^t)` to single-exponential `2^(O(t))`). -/
-theorem poly_degree_achieves_poly_level_and_collapses_tower_universal :
+theorem poly_degree_achieves_poly_level_and_collapses_tower :
     (∀ c a J0 t j D : Nat,
       1 ≤ c → 1 ≤ a → 1 ≤ J0 →
       j ≤ J0 * c →
@@ -1008,12 +981,7 @@ theorem poly_degree_achieves_poly_level_and_collapses_tower_universal :
       exact hadd
     exact Nat.lt_of_le_of_lt hle hsq
 
-/-- Theorem 12 (`AdamsSurvivalSlot` Wave-5 handoff continuity):
-    Packages Wave 3's `toyAdamsSurvivalSlot` alongside BOTH the affine `SlopeOne` ledger
-    (constant `2996 * h`, failing `R1`) and the geometric `2^l` ledger (satisfying `R1`),
-    confirming exact compatibility for downstream `Definition/S6Parent/AdamsSurvival.lean`. -/
-theorem wave5_adams_survival_slot_continuity :
-    toyAdamsSurvivalSlot.dualArm.classKernelRequired = false ∧
+theorem divisibility_and_affine_bounds :
     (∀ m p : Nat, 1 ≤ m → m < p → ¬ (p ∣ m)) ∧
     (∀ (h rad : Int) (hstep : ∀ l : Nat, (512 * ((l + 3 : Nat) : Int)) * (h - rad) ≤ 2996 * h)
       (l : Nat),
@@ -1021,7 +989,7 @@ theorem wave5_adams_survival_slot_continuity :
           (affineSlopeOneLedger h rad hstep).residualGain l ≤
           2 * (affineSlopeOneLedger h rad hstep).errBound) ∧
     (235 * 2 < 23 * 21 ∧ 35 - 10 = 25) := by
-  refine ⟨rfl, toyAdamsSurvivalSlot.movingPrimeEtale, ?_, by decide⟩
+  refine ⟨rank_three_and_divisibility.2, ?_, by decide⟩
   intro h rad hstep l
   exact amplification_ledger_squeeze_and_affine_refutes_r1.1 (affineSlopeOneLedger h rad hstep) l
 

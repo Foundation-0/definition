@@ -35,7 +35,7 @@ private theorem int_pow_succ_mul (r : Int) (n : Nat) : r ^ (n + 1) = r * r ^ n :
 
 /-- Theorem 1: Universally over `Int`, the sequence shift-strip `(S - r2)` annihilates the
     forced mode `B * r2^n` identically and leaves `A * (r1 - r2) * r1^n`. -/
-theorem op2_sequence_strip_kills_forced_mode_universal (A B r1 r2 : Int) (n : Nat) :
+theorem op2_sequence_strip_kills_forced_mode (A B r1 r2 : Int) (n : Nat) :
     shiftStrip r2 (seq2 A B r1 r2) n = A * (r1 - r2) * r1 ^ n := by
   unfold shiftStrip seq2
   rw [int_pow_succ_mul r1 n, int_pow_succ_mul r2 n, Int.mul_add]
@@ -52,7 +52,7 @@ theorem op2_sequence_strip_kills_forced_mode_universal (A B r1 r2 : Int) (n : Na
 /-- Theorem 2: Characteristic-polynomial division by `(x - r2)` leaves exact quotient `(x - r1)`
     with remainder `0`, and the stripped sequence satisfies the exact order-1 recurrence
     `(S - r1)(b) = 0`. -/
-theorem op2_charpoly_division_matches_sequence_strip_universal (A B r1 r2 x : Int) (n : Nat) :
+theorem op2_charpoly_division_matches_sequence_strip (A B r1 r2 x : Int) (n : Nat) :
     (charPoly2 r1 r2 x = (x - r2) * (x - r1) + 0 ∧ charPoly2 r1 r2 r2 = 0) ∧
     shiftStrip r1 (shiftStrip r2 (seq2 A B r1 r2)) n = 0 := by
   refine ⟨⟨?_, ?_⟩, ?_⟩
@@ -61,8 +61,8 @@ theorem op2_charpoly_division_matches_sequence_strip_universal (A B r1 r2 x : In
   · unfold charPoly2
     rw [Int.sub_self, Int.mul_zero]
   · change shiftStrip r2 (seq2 A B r1 r2) (n + 1) - r1 * shiftStrip r2 (seq2 A B r1 r2) n = 0
-    rw [op2_sequence_strip_kills_forced_mode_universal,
-        op2_sequence_strip_kills_forced_mode_universal, int_pow_succ_mul r1 n]
+    rw [op2_sequence_strip_kills_forced_mode,
+        op2_sequence_strip_kills_forced_mode, int_pow_succ_mul r1 n]
     have heq : A * (r1 - r2) * (r1 * r1 ^ n) = r1 * (A * (r1 - r2) * r1 ^ n) := by ac_rfl
     rw [heq, Int.sub_self]
 
@@ -70,13 +70,13 @@ theorem op2_charpoly_division_matches_sequence_strip_universal (A B r1 r2 x : In
     `shiftStrip r2` at every degree `k + 1`, clearing both poles `(1 - r1 * t)(1 - r2 * t) U(t)`
     annihilates every coefficient at degree `n + 2`, and the cleared residue at `r2 * t = 1`
     recovers the forced main-term coefficient `B * (r2 - r1)`. -/
-theorem op2_genfunc_mul_cancels_pole_and_recovers_residue_universal (A B r1 r2 : Int) (n : Nat) :
+theorem op2_genfunc_mul_cancels_pole_and_recovers_residue (A B r1 r2 : Int) (n : Nat) :
     (gfMulLinear r2 (seq2 A B r1 r2) (n + 1) = shiftStrip r2 (seq2 A B r1 r2) n) ∧
     (gfMulLinear r1 (gfMulLinear r2 (seq2 A B r1 r2)) (n + 2) = 0) ∧
     (r2 * (A + B) - (A * r2 + B * r1) = B * (r2 - r1)) := by
   refine ⟨rfl, ?_, ?_⟩
   · dsimp [gfMulLinear]
-    exact (op2_charpoly_division_matches_sequence_strip_universal A B r1 r2 0 n).2
+    exact (op2_charpoly_division_matches_sequence_strip A B r1 r2 0 n).2
   · rw [Int.mul_add, Int.mul_comm r2 A, Int.mul_comm r2 B, Int.sub_eq_add_neg, Int.neg_add]
     have hre : A * r2 + B * r2 + (-(A * r2) + -(B * r1)) =
         (A * r2 + -(A * r2)) + (B * r2 + -(B * r1)) := by ac_rfl
@@ -85,7 +85,7 @@ theorem op2_genfunc_mul_cancels_pole_and_recovers_residue_universal (A B r1 r2 :
 /-- Theorem 4: For linear growth `v_n = A * n + B`, applying `(1 - t)^2` kills every coefficient
     at degree `n + 2`, and the cleared numerator `Num(x) = B + (A - B) * x` evaluates to
     `Num(1) = A`, extracting the main-term slope identically. -/
-theorem op2_linear_growth_residue_extracts_main_term_universal (A B : Int) (n : Nat) :
+theorem op2_linear_growth_residue_extracts_main_term (A B : Int) (n : Nat) :
     (gfMulLinear 1 (gfMulLinear 1 (seqLin A B)) (n + 2) = 0) ∧
     (let num0 := seqLin A B 0
      let num1 := seqLin A B 1 - 2 * seqLin A B 0

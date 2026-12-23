@@ -44,8 +44,8 @@ at `Foundation-0/math0@7aa2c2c`, inner exponent `59` at exponent `2`):
    - Proves `(15, 7)` is the first feasible pair (`r = 2116, n = 18, e = 60`), and `(24, 11)`
      (`r = 1682, n = 17, e = 59`) has the exact least `D` attaining `e = 59` (all `D < 24` force `60 <= e`).
 4. **Gibbs `75` vs Plain `59` Side-by-Side & `m = 2` Plain-Count Cubic Barrier `(rho + 2)^3 = 15` (`2` theorems):**
-   - Records `TowerObstruction.t0_global_floor_e_ge_75_universal` (`e >= 75`) alongside
-     `plain_count_m1_global_floor_e_ge_59_universal` (`e >= 59`), and proves that extending the
+   - Records `TowerObstruction.t0_global_floor_e_ge_75` (`e >= 75`) alongside
+     `plain_count_m1_global_floor_e_ge_59` (`e >= 59`), and proves that extending the
      naive linear `W + L <= (2 * D + j)` plain count to `m = 2` (three Witt coordinates) yields
      the exact cubic threshold `(2 * D + j)^3 >= 15 * D^3`, strictly worse than `m = 1`
      (`15^(1/3) - 2 > 9/20 > sqrt(6) - 2`) and still unable to reach `3 * j <= D`.
@@ -218,7 +218,7 @@ private theorem n_euclid_lt_ceil {num den k : Nat} (hden : 1 ≤ den) :
     (1) `e = p - 1` is universally the binding exponent among `1 <= e < p`:
         `(exists e, 1 <= e /\ e < p /\ e * k < (e - 1) * D * p^m) <-> (p - 1) * k < (p - 2) * D * p^m`.
     (2) Equivalently, `(p - 1) * k < (p - 2) * D * p^m <-> k < level0Kill p m D`. -/
-theorem l0_level0_kill_criterion_universal (p m D k : Nat) (hp : 3 ≤ p) :
+theorem l0_level0_kill_criterion (p m D k : Nat) (hp : 3 ≤ p) :
     ((∃ e : Nat, 1 ≤ e ∧ e < p ∧ e * k < (e - 1) * D * p ^ m) ↔
       (p - 1) * k < (p - 2) * D * p ^ m) ∧
     ((p - 1) * k < (p - 2) * D * p ^ m ↔ k < level0Kill p m D) := by
@@ -445,7 +445,7 @@ private theorem vandermonde_binom (s i e : Nat) :
     (3) Consequently, whenever `2 * L0 <= p * M + 1`, the `L0` centre-0 solutions
         `x_0^{L0}, ..., x_0^{2*L0 - 1}` have full-rank `L0` translates at level 0, proving
         `rkJ >= rk0 + L0` (`kerJ <= ker0 - L0`) unconditionally! -/
-theorem pascal_consecutive_shift_matrix_unit_det_universal :
+theorem pascal_consecutive_shift_matrix_unit_det :
     (∀ s i e : Nat, binom (s + i) e = natSum (fun j => binom i j * binom s (e - j)) (e + 1)) ∧
     (∀ (s n p : Nat) (c : Nat → Nat),
       (∀ e : Nat, e < n → natSum (fun i => c i * binom (s + i) e) n % p = 0) →
@@ -683,7 +683,7 @@ private theorem m1NegRowCount_exact (p D j s : Nat) (hp : 1 ≤ p) (_hs : s < j)
 
 /-- Theorem 3 (Exact Closed Form of `m1NegCount` for ALL `p >= 1, D, j : Nat`):
     `m1NegCount p D (D + j) = (j - j / 2) + p * (j / 2) * (j - j / 2)`! -/
-theorem m1_neg_count_exact_closed_form_universal (p D j : Nat) (hp : 1 ≤ p) :
+theorem m1_neg_count_exact_closed_form (p D j : Nat) (hp : 1 ≤ p) :
     m1NegCount p D (D + j) = (j - j / 2) + p * (j / 2) * (j - j / 2) := by
   unfold m1NegCount
   rw [n_add_sub_cancel_left]
@@ -881,7 +881,7 @@ theorem m1_neg_count_exact_closed_form_universal (p D j : Nat) (hp : 1 ≤ p) :
         improves `GrowthWitness.m1_non_gibbs_universal_kernel_at_M_eq_2D` by `+ m1NegCount`,
         giving `2 * (2 * m1PosCount p D (2*D) + m1NegCount p D (2*D)) + (3 * p * D * D / 2) ...`,
         written division-free as `4 * (2 * m1PosCount + m1NegCount) + (3 * p * D * D + 4 * D + 4) <= 4 * m1NVar`! -/
-theorem m1_tightened_joint_rank_and_p2_p3_laws_universal :
+theorem m1_tightened_joint_rank_and_p2_p3_laws :
     (∀ D M : Nat, m1PosCount 2 D M = 0) ∧
     (∀ D j : Nat, m1NegCount 3 D (D + j) = j + (3 * j * j) / 4 - j / 2) ∧
     (∀ p D : Nat, 2 ≤ p →
@@ -908,7 +908,7 @@ theorem m1_tightened_joint_rank_and_p2_p3_laws_universal :
             rw [countBelow_succ_false (P := fun a0 => natLtB ((2 - 1) * a0) ((2 - 2) * (D - r) * 2)) hf, ihm]
         exact hz _
     exact hgo D
-  · rw [m1_neg_count_exact_closed_form_universal 3 D j (Nat.succ_pos 2)]
+  · rw [m1_neg_count_exact_closed_form 3 D j (Nat.succ_pos 2)]
     have hdiv4 : 3 * (j / 2) * (j - j / 2) = (3 * j * j) / 4 := by
       let h := j / 2
       change 3 * h * (j - h) = (3 * j * j) / 4
@@ -1029,12 +1029,12 @@ theorem m1_tightened_joint_rank_and_p2_p3_laws_universal :
       exact Nat.mul_le_mul_left 4 hpos2
     have hneg_b : 4 * m1NegCount p D (2 * D) ≤ 4 * D + p * (D * D) := by
       have h2D : 2 * D = D + D := Nat.two_mul D
-      rw [h2D, m1_neg_count_exact_closed_form_universal p D D (Nat.le_trans (Nat.succ_le_succ (Nat.zero_le 1)) hp)]
+      rw [h2D, m1_neg_count_exact_closed_form p D D (Nat.le_trans (Nat.succ_le_succ (Nat.zero_le 1)) hp)]
       rw [Nat.mul_add]
       have h1 : 4 * (D - D / 2) ≤ 4 * D := Nat.mul_le_mul_left 4 (Nat.sub_le D (D / 2))
       have h4hh : 4 * ((D / 2) * (D - D / 2)) ≤ D * D := by
         have h2 : 4 * ((D / 2) * (D - D / 2)) ≤ (D / 2 + (D - D / 2)) ^ 2 := by
-          have hst := schur_star_budget_floor_four_and_equality_iff_universal.1
+          have hst := schur_star_budget_floor_four_and_equality_iff.1
           cases hD0 : D / 2 with
           | zero => rw [Nat.zero_mul, Nat.mul_zero]; exact Nat.zero_le _
           | succ h' =>
@@ -1052,7 +1052,7 @@ theorem m1_tightened_joint_rank_and_p2_p3_laws_universal :
         exact Nat.mul_le_mul_left p h4hh
       exact Nat.add_le_add h1 h2
     have hnv : 4 * m1NVar p (2 * D) = 4 * (2 * D + 1) + 2 * (p * (2 * D * (2 * D + 1))) := by
-      have h2 := (m1_monomial_count_and_pole_bands_universal p D (2 * D) hp).1.2
+      have h2 := (m1_monomial_count_and_pole_bands p D (2 * D) hp).1.2
       have h4 := congrArg (2 * ·) h2
       rw [← n_mul_assoc 2 2, Nat.mul_add 2, ← n_mul_assoc 2 2] at h4
       exact h4
@@ -1138,14 +1138,14 @@ private theorem plainConds_closed (p D : Nat) : 2 * plainConds p D = p * (D * (D
         over `Int`,
     (3) Specialization at `(D, j) = (24, 11)`: `plainUnknowns p 24 11 = 600 * p + 30`,
         `plainConds p 24 = 300 * p`, so `2 * plainConds p 24 < plainUnknowns p 24 11` for EVERY `p >= 1`! -/
-theorem plain_count_unknowns_and_conditions_closed_form_universal (p D j : Nat) (hp : 1 ≤ p) :
+theorem plain_count_unknowns_and_conditions_closed_form (p D j : Nat) (hp : 1 ≤ p) :
     2 * plainConds p D = p * (D * (D + 1)) ∧
     2 * ((plainUnknowns p D j : Int) - 2 * (plainConds p D : Int)) =
       (p : Int) * countSlopeM1 D j + 2 * ((D + 1 + j / 2 : Nat) : Int) ∧
     (plainUnknowns p 24 11 = 600 * p + 30 ∧ plainConds p 24 = 300 * p ∧
      2 * plainConds p 24 < plainUnknowns p 24 11) := by
   have hpc := plainConds_closed p D
-  have hneg := m1_neg_count_exact_closed_form_universal p D j hp
+  have hneg := m1_neg_count_exact_closed_form p D j hp
   have hnv : 2 * m1NVar p (D + j) = 2 * (D + j + 1) + p * ((D + j) * (D + j + 1)) := by
     unfold m1NVar
     have heven : ∀ M : Nat, 2 * (M * (M + 1) / 2) = M * (M + 1) := by
@@ -1303,7 +1303,7 @@ theorem plain_count_unknowns_and_conditions_closed_form_universal (p D j : Nat) 
   refine ⟨hpc, hmain_int, ?_⟩
   have hu24 : plainUnknowns p 24 11 = 600 * p + 30 := by
     unfold plainUnknowns m1NVar
-    rw [m1_neg_count_exact_closed_form_universal p 24 11 hp]
+    rw [m1_neg_count_exact_closed_form p 24 11 hp]
     change (36 + p * 630) - (6 + p * 5 * 6) = 600 * p + 30
     rw [n_mul_assoc p 5 6, show (5 * 6 : Nat) = 30 from rfl, Nat.mul_comm p 630, Nat.mul_comm p 30]
     have h1 : 36 + 630 * p = (600 * p + 30) + (6 + 30 * p) := by
@@ -1365,7 +1365,7 @@ private theorem m1_pos_row_exact_p_gt (p D M a1 : Nat) (_hr_pos : 1 ≤ D - a1)
     For EVERY `p >= D + 2` and `D, j : Nat`:
     (1) `2 * m1PosCount p D (D + j) = (p - 1) * (D * (D + 1))` (so `plainConds p D - m1PosCount p D (D + j) = D * (D + 1) / 2`),
     (2) `2 * ((m1NVar p (D + j) : Int) - 2 * (m1PosCount p D (D + j) : Int) - (m1NegCount p D (D + j) : Int)) = (p : Int) * countSlopeM1 D j + 2 * (((D + 1) * (D + 1) + j / 2 : Nat) : Int)`! -/
-theorem exact_m1_count_closed_form_for_p_gt_D_plus_1_universal (p D j : Nat) (hp : D + 2 ≤ p) :
+theorem exact_m1_count_closed_form_for_p_gt_D_plus_1 (p D j : Nat) (hp : D + 2 ≤ p) :
     2 * m1PosCount p D (D + j) = (p - 1) * (D * (D + 1)) ∧
     2 * ((m1NVar p (D + j) : Int) - 2 * (m1PosCount p D (D + j) : Int) -
       (m1NegCount p D (D + j) : Int)) =
@@ -1414,8 +1414,8 @@ theorem exact_m1_count_closed_form_for_p_gt_D_plus_1_universal (p D j : Nat) (hp
     rw [h2D] at hD
     exact hD
   refine ⟨hpos_eq, ?_⟩
-  have hpc := (plain_count_unknowns_and_conditions_closed_form_universal p D j hp1).1
-  have hplain := (plain_count_unknowns_and_conditions_closed_form_universal p D j hp1).2.1
+  have hpc := (plain_count_unknowns_and_conditions_closed_form p D j hp1).1
+  have hplain := (plain_count_unknowns_and_conditions_closed_form p D j hp1).2.1
   have hdiff_pc : 2 * plainConds p D = 2 * m1PosCount p D (D + j) + D * (D + 1) := by
     rw [hpc, hpos_eq,
         show (p - 1) * (D * (D + 1)) + D * (D + 1) = (p - 1) * (D * (D + 1)) + 1 * (D * (D + 1))
@@ -1434,7 +1434,7 @@ theorem exact_m1_count_closed_form_for_p_gt_D_plus_1_universal (p D j : Nat) (hp
             rw [Nat.mul_add, Nat.mul_comm (k + 1) k, Nat.mul_comm (k + 1) 2]
           rw [h1, Nat.add_mul_div_left _ _ (Nat.succ_pos 1), Nat.mul_add, ihk]
       rw [Nat.mul_add 2, ← n_mul_assoc 2 p, Nat.mul_comm 2 p, n_mul_assoc p 2, heven (D + j)]
-    rw [hnv, m1_neg_count_exact_closed_form_universal p D j hp1, Nat.mul_add]
+    rw [hnv, m1_neg_count_exact_closed_form p D j hp1, Nat.mul_add]
     have h1 : 2 * (j - j / 2) ≤ 2 * (D + j + 1) :=
       Nat.mul_le_mul_left 2 (Nat.le_trans (Nat.sub_le j (j / 2))
         (Nat.le_trans (Nat.le_add_left j D) (Nat.le_succ _)))
@@ -1551,7 +1551,7 @@ private theorem four_h_j_sub_h_sub_1_le_sq (j h : Nat) (hj : 1 ≤ j) :
         **`6 * D * D < (2 * D + j) * (2 * D + j)`** (with ZERO small-`D` exceptions!).
     (3) **Unconditional `n >= 1` Impossibility:** NO `(D, j)` with `1 <= D` and `9 * j <= 4 * D`
         (and in particular NO `(D, j)` with `3 * j <= D`!) satisfies `countSlopeM1Nonneg D j`! -/
-theorem count_slope_m1_sqrt6_barrier_and_n_ge_1_impossibility_universal (D j : Nat) (hD : 1 ≤ D) :
+theorem count_slope_m1_sqrt6_barrier_and_n_ge_1_impossibility (D j : Nat) (hD : 1 ≤ D) :
     (countSlopeM1Nonneg D j → 1 ≤ j) ∧
     (countSlopeM1Nonneg D j → 2 * j < D →
       6 * D * D + D ≤ (2 * D + j) * (2 * D + j) ∧ 6 * D * D < (2 * D + j) * (2 * D + j)) ∧
@@ -1661,7 +1661,7 @@ def chartMu (k : Int) : Int := if k = 0 then 0 else 1
     For EVERY `p, D, j, W, L : Nat` and `k : Int` satisfying the three `PlainCount` term invariants
     `(T1) W <= (D + j) * p`, `(T2) W + L <= (2 * D + j) * p`, `(T3) D * p <= W`, plus `L <= W`:
     `(L : Int) * chartMu k + (p : Int) * min ((D : Int) * k) (((D + j : Nat) : Int) * k) <= (W : Int) * k + ((D * p : Nat) : Int) * chartMu k`! -/
-theorem plain_count_m1_pole_inequality_zero_mathlib_universal (p D j W L : Nat) (k : Int)
+theorem plain_count_m1_pole_inequality_zero_mathlib (p D j W L : Nat) (k : Int)
     (hT1 : W ≤ (D + j) * p) (hT2 : W + L ≤ (2 * D + j) * p)
     (hT3 : D * p ≤ W) (hLW : L ≤ W) :
     (L : Int) * chartMu k + (p : Int) * min ((D : Int) * k) (((D + j : Nat) : Int) * k) ≤
@@ -1813,7 +1813,7 @@ theorem plain_count_m1_first_feasible_15_7_and_24_11_witnesses :
     **`1378 <= r`**!
     Proof: `6 * D^2 < (2 * D + j)^2` (Theorem 7), while `r <= 1377` implies `950 * j < 427 * D`,
     hence `950 * (2 * D + j) < 2327 * D`, squaring to `950^2 * (2*D+j)^2 < 2327^2 * D^2 = 5414929 * D^2 < 5415000 * D^2 = 6 * 950^2 * D^2`, contradiction! -/
-theorem plain_count_m1_forces_r_ge_1378_universal (D j r : Nat) (hD : 1 ≤ D)
+theorem plain_count_m1_forces_r_ge_1378 (D j r : Nat) (hD : 1 ≤ D)
     (hs : countSlopeM1Nonneg D j)
     (hslope : (r * j + 48 * (D + j) + 2) * 2 ≤ r * D) :
     1378 ≤ r := by
@@ -1827,7 +1827,7 @@ theorem plain_count_m1_forces_r_ge_1378_universal (D j r : Nat) (hD : 1 ≤ D)
         (Nat.le_trans (Nat.add_le_add_right (Nat.le_add_right _ (96 * (D + j))) 4) hslope_exp)
     exact n_lt_of_mul_lt_mul_left hlt
   have hgt6 : 6 * D * D < (2 * D + j) * (2 * D + j) :=
-    (count_slope_m1_sqrt6_barrier_and_n_ge_1_impossibility_universal D j hD).2.1 hs h2j_lt |>.2
+    (count_slope_m1_sqrt6_barrier_and_n_ge_1_impossibility D j hD).2.1 hs h2j_lt |>.2
   cases Nat.lt_or_ge r 1378 with
   | inr hok => exact hok
   | inl hlt1378 =>
@@ -1892,14 +1892,14 @@ theorem plain_count_m1_forces_r_ge_1378_universal (D j r : Nat) (hD : 1 ≤ D)
     **`1378 <= r`**, **`17 <= n`**, **`2^58 < plainProd r n`**, AND **`59 <= e`**!
     Combined with `Abc.PlainCount.abc_quadratic` / Theorem 9 at `(24, 11, 1682, 17, 59)`,
     `e = 59` is the EXACT global minimum of the two-coordinate plain-count certificate system! -/
-theorem plain_count_m1_global_floor_e_ge_59_universal (D j r n e : Nat)
+theorem plain_count_m1_global_floor_e_ge_59 (D j r n e : Nat)
     (hD : 1 ≤ D)
     (hs : countSlopeM1Nonneg D j)
     (hslope : (r * j + 48 * (D + j) + 2) * 2 ≤ r * D)
     (hnBound : 64 * (r + 1 + D + j) ≤ 2 ^ n)
     (hthresh : plainProd r n ≤ 2 ^ e) :
     1378 ≤ r ∧ 17 ≤ n ∧ 2 ^ 58 < plainProd r n ∧ 59 ≤ e := by
-  have hr1378 : 1378 ≤ r := plain_count_m1_forces_r_ge_1378_universal D j r hD hs hslope
+  have hr1378 : 1378 ≤ r := plain_count_m1_forces_r_ge_1378 D j r hD hs hslope
   have h2n : 2 ^ 16 < 2 ^ n := by
     have h1 : 1379 ≤ r + 1 + D + j :=
       Nat.le_trans (Nat.add_le_add_right hr1378 1)
@@ -1960,8 +1960,8 @@ def m2PlainExcessCleared (D j : Nat) : Int :=
   2 * ((((2 * D + j) * (2 * D + j) * (2 * D + j) : Nat) : Int) - 15 * ((D * D * D : Nat) : Int))
 
 /-- Theorem 13 (Gibbs `75` vs Plain `59` Side-by-Side & `m = 2` Plain-Count Cubic Barrier `(rho + 2)^3 = 15`):
-    (1) Side-by-side record: `TowerObstruction.t0_global_floor_e_ge_75_universal` (`e >= 75`, Gibbs room)
-        vs `plain_count_m1_global_floor_e_ge_59_universal` (`e >= 59`, two-coordinate non-Gibbs),
+    (1) Side-by-side record: `TowerObstruction.t0_global_floor_e_ge_75` (`e >= 75`, Gibbs room)
+        vs `plain_count_m1_global_floor_e_ge_59` (`e >= 59`, two-coordinate non-Gibbs),
         an exact `16`-bit inner exponent drop (`75 - 59 = 16`).
     (2) Exact `m = 2` three-coordinate plain-count barrier (`W <= (D + j)*p^2`, `W + L <= (2*D + j)*p^2`
         with `L = b*p + 2*c*p^2` vs `2 * (D^3/6) = D^3/3`):
@@ -2003,7 +2003,7 @@ theorem gibbs_75_vs_plain_59_side_by_side_and_m2_cubic_15_barrier :
     exact n_lt_of_mul_lt_mul_left hlt_8000
   refine ⟨⟨rfl, rfl⟩, hm2_920, fun D j hD h3j => hm2_920 D j hD ?_,
     fun D j r n e hD hs hslope hn hth =>
-      (plain_count_m1_global_floor_e_ge_59_universal D j r n e hD hs hslope hn hth).2.2.2⟩
+      (plain_count_m1_global_floor_e_ge_59 D j r n e hD hs hslope hn hth).2.2.2⟩
   have h1 : 3 * (20 * j) ≤ 3 * (9 * D) := by
     have ha := Nat.mul_le_mul_left 20 h3j
     rw [← n_mul_assoc 20 3 j, Nat.mul_comm 20 3, n_mul_assoc 3 20 j] at ha
@@ -2027,10 +2027,10 @@ theorem plain_count_floor_collaboration_audit :
     (∀ D j : Nat, 1 ≤ D → 3 * j ≤ D → ¬ countSlopeM1Nonneg D j) ∧
     (∀ s i e : Nat, binom (s + i) e = natSum (fun j => binom i j * binom s (e - j)) (e + 1)) :=
   ⟨fun D j r n e hD hs hslope hn hth =>
-     let h := plain_count_m1_global_floor_e_ge_59_universal D j r n e hD hs hslope hn hth
+     let h := plain_count_m1_global_floor_e_ge_59 D j r n e hD hs hslope hn hth
      ⟨h.1, h.2.1, h.2.2.2⟩,
    ⟨rfl, rfl, rfl⟩,
-   fun D j hD => (count_slope_m1_sqrt6_barrier_and_n_ge_1_impossibility_universal D j hD).2.2.2,
+   fun D j hD => (count_slope_m1_sqrt6_barrier_and_n_ge_1_impossibility D j hD).2.2.2,
    vandermonde_binom⟩
 
 end BareDefinition.S6Parent.PlainCountFloor

@@ -1,52 +1,11 @@
 import Explorations.S6Parent.OrdaRefinements
 
 /-!
-# Guided-Flow Invariance, Single-Point Room Collapse, Star Budget, Growth Transfer,
-# and Exact `F_5` `IsAuxiliary` Rank-Collapse Certificates
+# Recurrences, scale estimates and sparse matrix tests
 
-Pure-`Init` (zero-Mathlib, zero-`Classical.choice`, zero-`Quot.sound`) formalization covering
-four tightly linked structural frontiers on the parent carrier:
-
-1. **Unified Pell / Wave-Packet Conservation (`3` theorems):**
-   - Proves the exact algebraic conservation identity
-     `(2 * a + P * b)^2 - 4 * (a^2 + P * a * b + Q * b^2) = (P^2 - 4 * Q) * b^2`, connecting
-     linear wave-packet observables directly to `Amplification.lucas_fundamental_identity_universal`
-     and proving strict failure of the intrinsic cone `W^2 <= 4 * N` whenever `D = P^2 - 4 * Q > 0`
-     and `b != 0`.
-   - Proves for negative discriminant `D < 0` that `0 <= N`, `N = 0 <-> W = 0 /\ b = 0`, and
-     `W != 0 \/ b != 0 -> 1 <= N` (no free-lunch norm annihilation), contrasted with the split
-     `D > 0` `(3, 2)` exception where `b = 1` yet `N = 0`.
-   - Proves linear packets commute with Adams index multiplication and reproduce `(a, b) = (0, 1)`
-     modulo `X^2 - P * X + Q`, while explicitly falsifying Frobenius-lift status (`2 * X - X^2`
-     fails `X^3` mod `3` and multiplicativity).
-2. **Single-Point `room525` Equivalence, Mixed-Level `235/21` Floor, & Exact `r_min` Coupling (`4` theorems):**
-   - Collapses the 63-value period window of `TowerObstruction.room_period63_exact_equivalence_universal`
-     to the SINGLE point `a = 525`: `(forall a >= 512, roomLHS d a <= u * a) <-> 1712 * d + 45 <= 21 * u`.
-   - Extends the necessary binary-log slope `235 * t + 387 <= 21 * e` universally to arbitrary
-     mixed-level integers `2^h <= m < 2^(h + 1)` by monotonic dyadic projection.
-   - Proves the exact universal `r_min` ceiling coupling equivalence
-     `(512 <= r /\ (r * j + 48 * (D + j) + 2) * (t + 2) <= r * D) <-> rMin <= r` whenever
-     `(t + 2) * j < D`, plus unconditional infeasibility when `D <= (t + 2) * j`, verified sharply
-     at row 0 (`rMin = 2194`, `r = 2193` fails, `r = 2194` passes).
-3. **Schur-Complement Star-Budget Floor (`B * R >= 4`) & `GrowthTransfer` Bridge (`4` theorems):**
-   - Proves `4 * a * b <= (a + b)^2` with exact equality iff `a = b`, plus the grounded-star
-     unit-product counterexample `(q, q, q^(-2))` whose resistance `R < 2 / q` tends to `0`.
-   - Proves the `GrowthTransfer` polynomial-threshold bridge from explicit `GrowthInput` (and
-     provenance-aware `GrowthInputRealized` carrying `realizedAt m x`), together with a negative
-     control proving uniformly degree-bounded families cannot satisfy `GrowthInput`.
-   - Certifies the `s = 10` shaped-star counterfactual factor `40 / 121` shifts the `t = 0`
-     intercept from `75` to `73` ONLY, leaving the leading binary-log slope `235/21` invariant.
-4. **Certified Exact `F_5` `IsAuxiliary` Rank-Collapse Witness (`p = 5, m = 1, D = 1, M = 2`, `3` theorems):**
-   - Encodes the exact `30 x 18` `F_5` joint centre-0 + centre-1 `IsAuxiliary` linear system on
-     the `18` weight-`<= 10` monomials of `F_5[x_0, x_1]`, proving both the minimal RREF witness
-     and the explicit Witt polynomial `(x^2 - x)_1` are nonzero kernel solutions annihilating all
-     `30` equations mod `5`.
-   - Certifies exact `rank = 9` and `ker_dim = 9` (`21`-row rank deficit `30 - 9 = 21`) via a
-     9-row RREF basis spanning all `30` equations, an explicit `F_5`-invertible `4 x 4` subblock
-     with `5` unit centre-0 rows giving `rank >= 9`, and `9` linearly independent kernel basis
-     vectors spanning `w_vec = 2*K[1] + 3*K[3] + K[5] + 2*K[8] (mod 5)`.
-   - Connects this finite-field rank-collapse witness to `OrdaRefinements.ParentFourPillarModel`
-     (`IV_rate`) while keeping global analytic realization obligations explicitly open.
+The last section tests a two-centre coefficient rule for three small
+primes. The row operations are finite checks. Identifying the rule with
+upstream polynomial conditions requires a separate argument.
 -/
 
 namespace BareDefinition.S6Parent.GuidedFlow
@@ -216,12 +175,12 @@ private theorem wave_packet_identity_core (P Q a b : Int) :
 
 /-- Theorem 1 (Unified Pell / Wave-Packet Conservation & Positive-Discriminant Cone Obstruction):
     (1) Proves `PacketIdentityStatement` universally for all `P, Q, a, b : Int`.
-    (2) Connects directly to `Amplification.lucas_fundamental_identity_universal`: every Lucas
+    (2) Connects directly to `Amplification.lucas_fundamental_identity`: every Lucas
         level `(V_m, U_m)` satisfies `V_m^2 - (P^2 - 4 * Q) * U_m^2 = 4 * Q^m`, and setting
         `a = -Q * U_m`, `b = U_{m+1}` gives `2 * a + P * b = V_{m+1}` and `a^2 + P*a*b + Q*b^2 = Q^(m+1)`.
     (3) For any `P, Q` with positive discriminant `P^2 - 4 * Q > 0` and any nonzero signal `b != 0`,
         the intrinsic cone `W^2 <= 4 * N` FAILS strictly (`4 * N < W^2`). -/
-theorem unified_pell_and_wave_packet_conservation_universal :
+theorem unified_pell_and_wave_packet_conservation :
     PacketIdentityStatement ∧
     (∀ (P Q : Int) (m : Nat),
       lucasV P Q m * lucasV P Q m - (P * P - 4 * Q) * (lucasU P Q m * lucasU P Q m) =
@@ -229,7 +188,7 @@ theorem unified_pell_and_wave_packet_conservation_universal :
     (∀ P Q a b : Int,
       0 < P * P - 4 * Q → b ≠ 0 →
       4 * (a * a + P * a * b + Q * b * b) < (2 * a + P * b) ^ 2) := by
-  refine ⟨fun P Q a b => ?_, lucas_fundamental_identity_universal, fun P Q a b hD hb => ?_⟩
+  refine ⟨fun P Q a b => ?_, lucas_fundamental_identity, fun P Q a b hD hb => ?_⟩
   · rw [int_sq_eq_pow2, int_sq_eq_pow2]
     exact wave_packet_identity_core P Q a b
   · rw [int_sq_eq_pow2]
@@ -249,7 +208,7 @@ theorem unified_pell_and_wave_packet_conservation_universal :
         - `(W != 0 \/ b != 0) -> 1 <= N` (strict positive integer norm floor).
     (2) Split positive-discriminant exception at `(P, Q) = (3, 2)`: `(a, b) = (-2, 1)` gives
         nonzero signal `b = 1` yet norm `N = 0` (`X^2 - 2 * X` modulo `X^2 - 3 * X + 2`). -/
-theorem negative_disc_norm_floor_and_annihilation_iff_universal :
+theorem negative_disc_norm_floor_and_annihilation_iff :
     (∀ P Q a b : Int, P * P - 4 * Q < 0 →
       let W := 2 * a + P * b
       let N := a * a + P * a * b + Q * b * b
@@ -366,10 +325,10 @@ def Room525Statement : Prop :=
 
 /-- Theorem 4 (Single-Point `room525` Exact Equivalence):
     Pure-`Init` proof collapsing the entire unbounded room inequality `forall a >= 512, roomLHS d a <= u * a`
-    (and the 63-value period window of `TowerObstruction.room_period63_exact_equivalence_universal`)
+    (and the 63-value period window of `TowerObstruction.room_period63_exact_equivalence`)
     to the single linear inequality `1712 * d + 45 <= 21 * u`, equivalent to the SINGLE test point
     `a = 525`! -/
-theorem room525_single_point_exact_equivalence_universal :
+theorem room525_single_point_exact_equivalence :
     Room525Statement ∧
     (∀ d u : Nat, roomLHS d 525 ≤ u * 525 ↔ 1712 * d + 45 ≤ 21 * u) := by
   have h525_eval : ∀ d : Nat, roomLHS d 525 = 25 * (1712 * d) + 1116 := by
@@ -490,7 +449,7 @@ def MixedLowerStatement : Prop :=
     For ANY mixed-level integer `m` with `2^h <= m < 2^(h + 1)`, monotonic dyadic projection
     `2^h <= m` forces `certProd d b h n <= 2^e` and `235 * t + 387 <= 21 * e` identically,
     proving the `235/21` slope floor is independent of the choice of prime path or step order. -/
-theorem mixed_ray_independent_235_over_21_floor_universal :
+theorem mixed_ray_independent_235_over_21_floor :
     MixedLowerStatement ∧
     (∀ d b h m n e : Nat,
       2 ^ h ≤ m →
@@ -528,7 +487,7 @@ theorem mixed_ray_independent_235_over_21_floor_universal :
       certR b d h * certD d h := by
     rw [Nat.mul_comm]
     exact hslope
-  exact (necessary_binary_log_slope_235_over_21_universal t d u b h n e
+  exact (necessary_binary_log_slope_235_over_21 t d u b h n e
     hd hb hn hroom63 hslope' hbase).2.2.1
 
 /-- Exact ceiling threshold `r_min(t, D, j)` for the slope inequality with `512 <= r`. -/
@@ -573,7 +532,7 @@ private theorem nat_ceil_div_le_iff {num den r : Nat} (hden : 1 ≤ den) :
     (1) If `D <= (t + 2) * j`, NO `r : Nat` satisfies `(r * j + 48 * (D + j) + 2) * (t + 2) <= r * D`.
     (2) If `(t + 2) * j < D`, then for EVERY `r : Nat`:
         `(512 <= r /\ (r * j + 48 * (D + j) + 2) * (t + 2) <= r * D) <-> rMinBound t D j <= r`. -/
-theorem r_min_exact_ceiling_coupling_iff_universal (t D j : Nat) :
+theorem r_min_exact_ceiling_coupling_iff (t D j : Nat) :
     (D ≤ (t + 2) * j →
       ∀ r : Nat, ¬ ((r * j + 48 * (D + j) + 2) * (t + 2) ≤ r * D)) ∧
     ((t + 2) * j < D →
@@ -637,7 +596,7 @@ theorem r_min_row0_sharp_and_infeasible_witnesses :
     ((2194 * 1078 + 48 * (2304 + 1078) + 2) * 2 ≤ 2194 * 2304) ∧
     (∀ r : Nat, ¬ ((r * 1078 + 48 * (2156 + 1078) + 2) * 2 ≤ r * 2156)) :=
   ⟨by decide, by decide, by decide, by decide,
-    (r_min_exact_ceiling_coupling_iff_universal 0 2156 1078).1 (by decide)⟩
+    (r_min_exact_ceiling_coupling_iff 0 2156 1078).1 (by decide)⟩
 
 /-! ### 3. Schur-Complement Star-Budget Floor (`B * R >= 4`) & `GrowthTransfer` Bridge -/
 
@@ -670,7 +629,7 @@ private theorem nat_sum_sq_eq_four_mul_add_diff_sq {x y : Nat} (h : x ≤ y) :
     (3) Unit-product topology divergence: with `s = 2` grounded leaves `(a, g1, g2) = (q, q, 1 / q^2)`
         (`a * g1 * g2 = 1`), the exact resistance `R = 1/q + 1/(q + 1/q^2) = (2*q^3 + 1)/(q*(q^3 + 1))`
         satisfies `q * R < 2` (`2 * q^3 + 1 < 2 * (q^3 + 1)`) for EVERY `q >= 1` (`inf R = 0`)! -/
-theorem schur_star_budget_floor_four_and_equality_iff_universal :
+theorem schur_star_budget_floor_four_and_equality_iff :
     StarBudgetStatement ∧
     (∀ a b : Nat, (a + b) ^ 2 = 4 * a * b ↔ a = b) ∧
     (∀ q : Nat, 1 ≤ q → 2 * q ^ 3 + 1 < 2 * (q ^ 3 + 1)) := by
@@ -755,7 +714,7 @@ def GrowthTransferStatement : Prop :=
 /-- Theorem 9 (Pure-`Init` `GrowthTransfer` Polynomial-Threshold Bridge & Provenance-Aware Variant):
     Proves `GrowthTransferStatement` cleanly with zero `Classical.choice` and zero `Quot.sound`,
     plus the exact provenance-aware corollary under `GrowthInputRealized`. -/
-theorem growth_transfer_bridge_universal :
+theorem growth_transfer_bridge :
     GrowthTransferStatement ∧
     (∀ (realizedAt : Nat → PricedRow → Prop) (C k q m0 : Nat),
       1 ≤ C → 1 ≤ k → 1 ≤ q → GrowthInputRealized realizedAt C k q m0 →
@@ -866,31 +825,50 @@ theorem shaped_star_intercept_shift_vs_unchanged_slope :
       rw [Nat.mul_comm, ← Nat.pow_add]
     rw [hpow] at h2
     exact Nat.le_trans h1 (Nat.le_trans hscaled h2)
-  exact (necessary_binary_log_slope_235_over_21_universal t d u b l n (e + s)
+  exact (necessary_binary_log_slope_235_over_21 t d u b l n (e + s)
     hd hb hn hroom hslope hthresh).2.2.1
 
-/-! ### 4. Certified Exact `F_5` `IsAuxiliary` Rank-Collapse Witness (`p = 5, m = 1, D = 1, M = 2`) -/
+/-! ### Two-centre matrices for D = 1, M = 2
 
-/-- Exact 18 monomials `(a0, a1)` of weight `a0 + 5 * a1 <= 10` in `F_5[x_0, x_1]`. -/
-def f5Monoms : List (Nat × Nat) :=
-  [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (0, 1), (6, 0), (1, 1),
-   (7, 0), (2, 1), (8, 0), (3, 1), (9, 0), (4, 1), (10, 0), (5, 1), (0, 2)]
+Columns enumerate x^a y^b in increasing weight a + p b ≤ 2p.
+At the second centre substitute x ↦ 1+x, y ↦ y+C(x) where
+C(x) = (1+x^p-(1+x)^p)/p. Only coefficients of x^i with i < p-1
+and the coefficient of y² are needed. For each k from 1 to p-1,
+retain the low coefficients with k i < (k-1)p and weight the last
+coefficient by k². These rules specify the matrices tested here.
+-/
 
-/-- Exact 15 sparse centre-0 equations of `IsAuxiliary` over `F_5` (`m = 1, D = 1, M = 2`). -/
-def f5M0 : List (List (Nat × Nat)) :=
-  [[(0, 1)], [(0, 1)], [(0, 1)],
-   [(1, 1)], [(1, 1)], [(1, 1)],
-   [(2, 1)], [(2, 1)], [(2, 1)],
-   [(3, 1)], [(3, 1)],
-   [(17, 1)], [(17, 4)], [(17, 4)], [(17, 1)]]
+def monomialColumns (p : Nat) : List (Nat × Nat) :=
+  (List.range (2*p+1)).flatMap fun w =>
+    (List.range (w / p + 1)).map fun b => (w - p*b, b)
 
-/-- Exact 15 sparse centre-1 equations of `IsAuxiliary` over `F_5` (`m = 1, D = 1, M = 2`). -/
-def f5M1 : List (List (Nat × Nat)) :=
-  let rA := [(0, 1), (1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (7, 1), (9, 1), (11, 1), (13, 1), (15, 1)]
-  let rB := [(1, 1), (2, 2), (3, 3), (4, 4), (6, 4), (7, 1), (8, 4), (9, 2), (10, 4), (11, 3), (12, 4), (13, 4), (14, 4), (16, 4)]
-  let rC := [(2, 1), (3, 3), (4, 1), (6, 3), (8, 2), (9, 1), (10, 1), (11, 3), (13, 1), (14, 4), (16, 3), (17, 1)]
-  let rD := [(3, 1), (4, 4), (6, 3), (8, 1), (10, 3), (11, 1), (12, 4), (13, 4), (14, 4), (16, 3), (17, 4)]
-  [rA, rA, rA, rB, rB, rB, rC, rC, rC, rD, rD, [(17, 1)], [(17, 4)], [(17, 4)], [(17, 1)]]
+private def chooseCoeff (a i : Nat) : Nat :=
+  (List.range i).foldl (fun v j => v * (a-j) / (j+1)) 1
+
+private def carryCoeff (p i : Nat) : Nat :=
+  (p - (chooseCoeff p i / p) % p) % p
+
+private def translatedCoeff (p a b i : Nat) : Nat :=
+  match b with
+  | 0 => chooseCoeff a i % p
+  | 1 => ((List.range (i+1)).map fun j => chooseCoeff a (i-j) * carryCoeff p j).sum % p
+  | _ => ((List.range (i+1)).map fun j => carryCoeff p (i-j) * carryCoeff p j).sum % p
+
+def centreRows (p : Nat) (translate : Bool) : List (List (Nat × Nat)) :=
+  (List.range (p-1)).map fun i =>
+    (monomialColumns p).zipIdx.filterMap fun ((a,b),j) =>
+      let c := if translate then translatedCoeff p a b i else if a == i && b == 0 then 1 else 0
+      if c == 0 then none else some (j,c)
+
+def coefficientMatrix (p : Nat) (translate : Bool) : List (List (Nat × Nat)) :=
+  let ks := (List.range (p-1)).map (· + 1)
+  let rows := (centreRows p translate).zipIdx.flatMap fun (row,i) =>
+    List.replicate (ks.countP fun k => k*i < (k-1)*p) row
+  rows ++ ks.map fun k => [((monomialColumns p).length - 1, k*k % p)]
+
+def f5Monoms := monomialColumns 5
+def f5M0 := coefficientMatrix 5 false
+def f5M1 := coefficientMatrix 5 true
 
 /-- Full 30-equation joint system `f5MJ = f5M0 ++ f5M1` (`30` equations in `18` unknowns over `F_5`). -/
 def f5MJ : List (List (Nat × Nat)) := f5M0 ++ f5M1
@@ -1007,13 +985,8 @@ def checkWittInKerBasis : Bool :=
        2 * vecAt (f5KerBasis.getD 8 []) j) % 5
     comb = vecAt f5WittVec j % 5)
 
-/-- Theorem 12 (Certified Nonzero `F_5` `IsAuxiliary` Kernel Witnesses at `p = 5, m = 1, D = 1, M = 2`):
-    Proves by exact kernel evaluation (`[]` axioms) that on the `18` weight-`<= 10` monomials
-    of `F_5[x_0, x_1]`, the `30`-equation joint system `f5MJ` (`30 > 18`) admits BOTH:
-    (1) the minimal 4-term RREF kernel vector `f5Ker0` (`f5Ker0[8] = 1 != 0`), AND
-    (2) the explicit Witt polynomial `(x^2 - x)_1` vector `f5WittVec` (`f5WittVec[16] = 2 != 0`),
-    each annihilating ALL `30` centre-0 and centre-1 equations identically mod `5`. -/
-theorem f5_isAuxiliary_nonzero_kernel_witnesses :
+/-- Two nonzero vectors satisfy all 30 generated equations modulo five. -/
+theorem f5_nonzero_kernel_vectors :
     f5Monoms.length = 18 ∧
     f5M0.length = 15 ∧
     f5M1.length = 15 ∧
@@ -1026,17 +999,9 @@ theorem f5_isAuxiliary_nonzero_kernel_witnesses :
     inKernelMod5 f5MJ f5WittVec = true := by
   decide
 
-/-- Theorem 13 (Certified Exact `F_5` Rank Collapse `rkJ = 9` of `30` Equations, `kerJ = 9`):
-    Certifies BOTH upper and lower rank bounds over `F_5` (`[]` axioms):
-    - `rank <= 9`: all `30` equations lie in the `F_5`-span of the `9` rows of `f5RREF9`
-      (`allRowsInRREF9Span = true`),
-    - `rank >= 9`: the `5` unit centre-0 rows `e_0, e_1, e_2, e_3, e_17` together with centre-1
-      rows `[0, 3, 6, 9]` form a block-triangular `9 x 9` submatrix whose `[4, 5, 6, 7]` block
-      `f5Block4` has exact `F_5`-inverse `f5Block4Inv` (`checkBlock4MatchesM1 = true` and
-      `checkBlock4InvMod5 = true`),
-    - `ker_dim = 9`: all `9` vectors of `f5KerBasis` restrict to `I_9` on `f5FreeCols = [8..16]`
-      and annihilate all `30` equations mod `5`, with `f5WittVec = 2*K[1] + 3*K[3] + K[5] + 2*K[8]`. -/
-theorem f5_isAuxiliary_exact_rank_collapse_9_of_30 :
+/-- Check the row expansions, one inverse block, nine kernel vectors and the
+coordinates of `f5WittVec` in that list. These are Boolean matrix tests. -/
+theorem f5_row_span_and_inverse_block :
     f5RREF9.length = 9 ∧
     isIdentityOnCols f5RREF9 f5PivCols = true ∧
     allRowsInRREF9Span = true ∧
@@ -1049,7 +1014,8 @@ theorem f5_isAuxiliary_exact_rank_collapse_9_of_30 :
     f5MJ.length - f5RREF9.length = 21 := by
   decide
 
-/-- Explicit finite-field rank-collapse certificate record feeding the 4th-pillar rate slot. -/
+/-- Sizes of the supplied lists. The record checks the arithmetic
+relations between the sizes. It has no field for a linear map. -/
 structure F5RankCollapseCert where
   prime : Nat
   nVar : Nat
@@ -1075,13 +1041,8 @@ def f5RankCollapseCertInstance : F5RankCollapseCert where
   rank_deficit := by decide
   rank_nullity := by decide
 
-/-- Theorem 14 (`F_5` Rank Collapse Bridges to 4th-Pillar `IV_rate` Slot):
-    Packages `f5RankCollapseCertInstance` alongside `OrdaRefinements.ParentFourPillarModel`:
-    naive equation counting (`30 > 18`) fails to annihilate the auxiliary kernel (`kerJ = 9`),
-    confirming count lossiness on the concrete `F_5` instance while `IV_rate` (`modelLogRate` vs
-    `modelFlatRate`) remains independent of algebraic invariants and global analytic realization
-    remains an explicit open obligation. -/
-theorem f5_rank_collapse_bridges_to_fourth_pillar_slot :
+/-- The finite matrix checks and the two unequal rate functions hold together. -/
+theorem f5_counts_and_rate_separation :
     f5RankCollapseCertInstance.nEqJ = 30 ∧
     f5RankCollapseCertInstance.nVar = 18 ∧
     f5RankCollapseCertInstance.rkJ = 9 ∧
@@ -1091,7 +1052,7 @@ theorem f5_rank_collapse_bridges_to_fourth_pillar_slot :
     modelLogRate.q = modelFlatRate.q ∧
     modelLogRate.kappa 1 ≠ modelFlatRate.kappa 1 :=
   ⟨rfl, rfl, rfl, rfl,
-    f5_isAuxiliary_nonzero_kernel_witnesses.2.2.2.2.2.2.2.2.2,
+    f5_nonzero_kernel_vectors.2.2.2.2.2.2.2.2.2,
     fourth_pillar_rate_independence_from_I_nondeg_and_III.1,
     fourth_pillar_rate_independence_from_I_nondeg_and_III.2.1,
     fourth_pillar_rate_independence_from_I_nondeg_and_III.2.2.2.2.2.1⟩

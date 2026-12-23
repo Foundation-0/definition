@@ -134,7 +134,7 @@ def fallPow (k : Int) : Nat → Int
     (2) Unfolding invariance: for EVERY reparameterization `phi : Int -> Int` (covering affine unfoldings
         `a * k + b`, moving-prime shifts `k + p^j * t`, and Adams powers `k^m`), the exact same syzygy holds
         identically at `phi k`. -/
-theorem syzygy_unfolding_invariant_universal :
+theorem syzygy_unfolding_invariant :
     (∀ (r : Nat) (k : Int), 3 ≤ r →
       k * fallPow k r + Int.ofNat (r - 2) * (k * k) * fallPow k (r - 1) =
         Int.ofNat (r - 1) * (k * (k - 1)) * fallPow k (r - 1)) ∧
@@ -186,7 +186,7 @@ theorem syzygy_unfolding_invariant_universal :
         `c0p * c0p * x1 - (b0p * a1 - a0p * b1) = (a0p + p * a1) * sCarry - p * c0p * c1 * x1`.
     (2) Exact `O(1)` cubic count slack for EVERY `p : Nat`:
         `((3 * p + 1) + (2 * p + 1) + (p + 1)) - 2 * (2 * p + p) = 3`. -/
-theorem witt_homogenize_carry_identity_universal :
+theorem witt_homogenize_carry_identity :
     (∀ p a0p b0p c0p x0p a1 b1 c1 x1 sCarry : Int,
       c0p = a0p + b0p + p * sCarry →
       c1 = a1 + b1 - sCarry →
@@ -270,7 +270,7 @@ theorem witt_homogenize_carry_identity_universal :
 /-- Theorem 3 (Exact Power-Amplification Slope Invariance `P -> P^N`, `[]` Zero Axioms):
     Under additive scaling of `(d, e, v0, v1)` under `P -> P^N` (`N >= 1`), all three core
     Witt-jet slope inequalities are strictly invariant (bidirectionally equivalent). -/
-theorem power_amplification_slope_invariance_universal :
+theorem power_amplification_slope_invariance :
     ∀ N d e v0 v1 j D : Nat, 1 ≤ N →
       (5 * (v0 + v1) ≤ 4 * d + 2 * e ↔ 5 * (N * v0 + N * v1) ≤ 4 * (N * d) + 2 * (N * e)) ∧
       (2 * (v0 + v1) ≤ 3 * d ↔ 2 * (N * v0 + N * v1) ≤ 3 * (N * d)) ∧
@@ -309,7 +309,7 @@ def lvlEsc (p j : Nat) : Nat := (j - 1) * p ^ j
     (3) Conversely, `lvlEsc p j = (j - 1) * p^j` satisfies `lvlEsc p 1 = 0` and obeys the
         superadditivity recursion `p * lvlEsc p j + p^j * lvlEsc p 1 <= lvlEsc p (j + 1)`,
         yet strictly fails `j * p^j <= lvlEsc p j` (`lvlEsc p j < j * p^j`) for EVERY `p >= 1, j >= 1`. -/
-theorem stable_level_carrycut_inadmissibility_universal :
+theorem stable_level_carrycut_inadmissibility :
     (∀ (p : Nat) (lvl : Nat → Nat), 1 ≤ p →
       (∀ j : Nat, 1 ≤ j → p * lvl j + p ^ j * lvl 1 ≤ lvl (j + 1)) →
       ∀ j : Nat, 1 ≤ j → j * p ^ (j - 1) * lvl 1 ≤ lvl j) ∧
@@ -379,7 +379,7 @@ theorem stable_level_carrycut_inadmissibility_universal :
     (2) The exact same identity holds over `Int` for arbitrary signed weights `t0, t1, t2, t3 : Int`.
     (3) For any single bipartite cut `C1 = (0,1)|(2,3)` with `d01 = d23 = 0` and `d02 = d13 = d03 = d12 = c`,
         the two largest pair sums coincide (`c + c = c + c`), so no single cut violates the four-point law. -/
-theorem star_tree_metric_four_point_obstruction_universal :
+theorem star_tree_metric_four_point_obstruction :
     (∀ t0 t1 t2 t3 : Nat,
       (t0 + t1) + (t2 + t3) = (t0 + t2) + (t1 + t3) ∧
       (t0 + t2) + (t1 + t3) = (t0 + t3) + (t1 + t2)) ∧
@@ -416,7 +416,7 @@ theorem star_tree_metric_four_point_obstruction_universal :
         weighted geometric mean of crossing bipartite cuts as an additive Strassen spectral point.
     (3) Symmetric square case (`a = 1, b = 2`, geometric mean `sqrt(r1 * r3)`): `4 * m < (1 + m)^2`
         for EVERY `m >= 2`. -/
-theorem crossing_cut_weighted_geomean_superadditivity_universal :
+theorem crossing_cut_weighted_geomean_superadditivity :
     (∀ w1 w2 w3 : Nat, w2 < w1 → w2 < w3 →
       2 * (w2 + w3) < 2 * (w1 + w3) ∧ 2 * (w1 + w2) < 2 * (w1 + w3)) ∧
     (∀ X a b : Nat, 2 ≤ X → 1 ≤ a → a < b →
@@ -505,7 +505,7 @@ theorem crossing_cut_weighted_geomean_superadditivity_universal :
         obeys `L <= s2 + b3 + 2 * b4 + 3 * b5`.
     (2) Exact `Q_4` `k = 2` shift-4 residue obstruction (`1 * 8 != 3 * 2`) blocking `drop = 2` at `L = 5`.
     (3) Exact quarter-drop envelope `4 * (L / 4) <= L` for every `L : Nat` and exact `Q_3` ratio `4 * 3 = 3 * 4`. -/
-theorem pinning_shift_cone_and_q3_extremal_universal :
+theorem pinning_shift_cone_and_q3_extremal :
     (∀ b1 b2 b3 b4 b5 : Nat,
       b1 + 2 * b2 + 3 * b3 + 4 * b4 + 5 * b5 ≤ 5 * (b1 + b2 + b3 + b4 + b5)) ∧
     (∀ b1 b2 b3 b4 b5 : Nat,
@@ -566,11 +566,11 @@ theorem unfolding_invariance_unified_audit :
       (t0 + t1) + (t2 + t3) = (t0 + t2) + (t1 + t3) ∧
       (t0 + t2) + (t1 + t3) = (t0 + t3) + (t1 + t2)) ∧
     (∀ X a b : Nat, 2 ≤ X → 1 ≤ a → a < b → X ^ a + X ^ (b - a) < 1 + X ^ b) :=
-  ⟨syzygy_unfolding_invariant_universal.2,
-   witt_homogenize_carry_identity_universal.2,
-   fun N d e v0 v1 hN => (power_amplification_slope_invariance_universal N d e v0 v1 0 0 hN).1,
-   stable_level_carrycut_inadmissibility_universal.2.1,
-   star_tree_metric_four_point_obstruction_universal.2.1,
-   fun X a b hX ha hab => (crossing_cut_weighted_geomean_superadditivity_universal.2.1 X a b hX ha hab).2⟩
+  ⟨syzygy_unfolding_invariant.2,
+   witt_homogenize_carry_identity.2,
+   fun N d e v0 v1 hN => (power_amplification_slope_invariance N d e v0 v1 0 0 hN).1,
+   stable_level_carrycut_inadmissibility.2.1,
+   star_tree_metric_four_point_obstruction.2.1,
+   fun X a b hX ha hab => (crossing_cut_weighted_geomean_superadditivity.2.1 X a b hX ha hab).2⟩
 
 end BareDefinition.S6Parent.UnfoldingInvariance

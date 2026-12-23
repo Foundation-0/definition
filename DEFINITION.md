@@ -1,35 +1,50 @@
-# The Canonical Definition
+# How the model measures loss
 
-This document specifies `AdelicModel` and its ultralimit wrapper `FiltrationCone` as formalized in `lsernau/abc-lean` at commit `6b1a33c1a32933e35fb9584b09ac00f74f4eea16`. It separates the defining axioms, the non-constructive existence witness, the derived upstream invariants, and the smaller bare core kernel-verified locally in [`lean/Definition/`](lean/Definition/).
+Multiplying integers by two misses every odd number. A matrix can miss part of a space in a different way at each prime. The model gives one bound on those losses together. This guide explains the rules behind that bound in `AdelicModel` and which ones we can already test in Lean.
 
-Every upstream file and line citation below was checked directly against `lsernau/abc-lean@6b1a33c`. Sections 1 to 4 describe upstream definitions and theorems in `lsernau/abc-lean` (not re-proved here); Section 5 lists what is locally kernel-verified in this repository.
+[Research and agent context](AGENT_CONTEXT.md) maps the local proofs and experiments to the missing steps. Sections 1 to 4 here refer to `lsernau/abc-lean` at `6b1a33c1a32933e35fb9584b09ac00f74f4eea16`. Paths start at `src/`, with `New/` or the surrounding directory sometimes implicit. Section 5 covers the local library.
 
-## 1. Architecture of the root object
+## 1. Where the two proofs meet
 
-Every flagship theorem in `lsernau/abc-lean` passes through one existence theorem, `AdelicModel.nonempty` (`src/New/Model/Adelic/Main.lean:83`), which has two call sites in the entire 2,515-file repository: `New.Zeta.CastelnuovoSeveri` (`:122`) and `New.WittVanishing.DigitHeight.Scales` (`:82`).
+`AdelicModel.nonempty` (`New/Model/Adelic/Main.lean:83`) supplies a model over any number field. Two proofs explicitly call it. One bounds a sum over primes (`New/Zeta/CastelnuovoSeveri.lean:122`). The other chooses scales for a height argument (`New/WittVanishing/DigitHeight/Scales.lean:82`).
 
-`FiltrationCone` (`src/New/Lift/FiltrationCone/Defs.lean:135`) is a synonym of `AdelicModel` adding zero new fields, coerced to `Ultrapower M.Filtration`. Separately, `ModP.SpectralMeasure` (`src/New/ModP/SpectralMeasure/Main.lean:105`) operates on the characteristic-`p` special fibres `AdelicModel.fibre v` (`GaussianModel 𝔽̄_p`) and feeds `New.Lift.FullNorm` alongside `FiltrationCone`.
+Solid arrows run from a module to a direct or indirect importer. Dotted arrows mark direct calls, five traced proofs and targets checked by imports alone. [Root isolation](ROOT_ISOLATION.md) gives the counts and method.
 
 ```mermaid
 flowchart TD
-    S["Step 1: New.Seed (planar tensor networks + circuit diagonalization)"] --> G["Step 2: Model.Geodesic (curved norm + tensor Liouville)"]
-    G --> GM["Step 3: Model.Gaussian (LocalLogVolumeFamily -> GaussianModel)"]
-    GM --> AM["Step 4: AdelicModel.nonempty (RankModule + GaussianModel + GlobalLattices + height eta)"]
-    AM --> MP["Step 5: ModP.SpectralMeasure (on special fibres AdelicModel.fibre over F_p bar)"]
-    AM --> FC["Step 6a: Lift.FiltrationCone (ultralimit wrapper, zero new fields)"]
-    MP --> LN["Step 6b: Lift.FullNorm and Height.Lipschitz (digit points + Lipschitz height H)"]
-    FC --> LN
-    LN --> Z1["Call site 1: New.Zeta.CastelnuovoSeveri (calls AdelicModel.nonempty)"]
-    LN --> W1["Call site 2: New.WittVanishing.DigitHeight.Scales (calls AdelicModel.nonempty)"]
-    Z1 --> Z2["RH, GRH (Dirichlet), ERH (Dedekind), Artin + Dedekind + Brauer"]
-    W1 --> W2["WittVanishing -> abc (Q and number fields), Szpiro, Roth, Vojta, Mordell, Faltings"]
-    Z2 --> ZP["Effective Zilber-Pink (fuses ERH split primes + Vojta heights)"]
-    W2 --> ZP
+    S["Seed.Main"] --> G["Model.Geodesic.Main"]
+    G --> GM["Model.Gaussian.Main"]
+    GM --> AM["Model.Adelic.Main · nonempty"]
+    AD["Model.Adelic.Defs"] --> AM
+    AD --> R["Model.Adelic.Reduction · fibre"]
+    AM --> FC["Lift.FiltrationCone.Defs"]
+    MP["ModP.SpectralMeasure.Main"] --> D["Lift.DigitPoint.DigitFiltration"]
+    R --> D
+    FC --> D
+    R --> H["Lift.Height.Lipschitz"]
+    FC --> H
+    D --> F["Lift.FullNorm.Criterion"]
+    H --> F
+    F --> N["Lift.FullNorm.Main"]
+    N --> Z["Zeta.CastelnuovoSeveri · call 1"]
+    F --> W["WittVanishing.DigitHeight.Scales · call 2"]
+    AM -. direct call .-> Z
+    AM -. direct call .-> W
+    Z -. proof trace .-> T["RH · Dirichlet GRH · ERH"]
+    W -. proof trace .-> B["abc · abc_explicit"]
+    Z -. imports only .-> A["Theorems.Artin"]
+    W -. imports only .-> V["Theorems.AbcNumberField · Theorems.Vojta"]
+    Z -. imports only .-> P["Theorems.ZilberPink"]
+    W -. imports only .-> P
 ```
+
+`FiltrationCone` extends the model without new fields. Its points are elements of `Ultrapower M.Filtration` (`Lift/FiltrationCone/Defs.lean:135-139`). The spectral theorem takes a Gaussian model in characteristic `p` (`ModP/SpectralMeasure/Main.lean:88,105`). It enters the lift at `Lift/DigitPoint/DigitFiltration.lean:128-129`, applied to `AdelicModel.fibre` (`Model/Adelic/Reduction.lean:63-74`).
+
+The height module imports neither the spectral theorem nor `FullNorm`. The two inputs meet in the import closure of `FullNorm.Criterion`. The Witt call site imports that criterion transitively. Only the zeta call site also imports `FullNorm.Main`.
 
 ## 2. Notation and symbol glossary
 
-All symbols used in Sections 3 and 4 are defined here to avoid overloading across layers:
+The same letter can play different roles. In particular, `π` in a lattice means a uniformizer.
 
 | Symbol group | Exact definitions |
 |---|---|
@@ -39,14 +54,14 @@ All symbols used in Sections 3 and 4 are defined here to avoid overloading acros
 | Filtrations and cone | `M.Filtration` is the space of decreasing left-continuous families `y = (y_b)_{b ∈ ℝ}` in `Sub_1` with finite second moment (`‖y‖² = d(y, 0)²`). `y.shift c` raises every jump by `c`; `truncate_r(y)` clamps jumps to `[-r, r]`. `x ∔ y` is the midpoint-doubling cone sum; `x ⊔ y` and `x ⊓ y` are sorting-lattice join and meet. |
 | Profiles and symmetries | `PartitionProfile` indexes finite-site sample partitions built from finitely supported real coefficients `ξ` (`ofCoeffs ξ`), with `e_{2,0}` the unit coefficient on one two-symbol site and `a x ⊕ b x'` placing `a x` and `b x'` on disjoint site copies. `LocalPerm` permutes finitely many sites; `Symmetry` is generated by `LocalPerm` and rotations `x ↦ a x ⊕ b x'` (`a, b ≥ 0`, `a² + b² = 1`). `End(M)` is the monoid of valued-module endomorphisms. |
 | Place lattices (`π`) | Throughout Layer 3, `π` is a formal uniformizer operator (`twist s : S ↦ π^s S`), never the circle constant `3.14159...`. `o ∈ P.Sub_1` is the base lattice, `o^ι` its power, `B_n = π^n o^ι` the depth-`n` ball, and `lat_𝔭(S, n)` the depth-`n` member of the ray of `S` at `𝔭`. `IsRay` marks families fixed by all depth shifts `(k, l)`. |
-| Heights and pairings | `Definable` is the set of subobjects generated from `{F(x)_b}` by `mapSup` and `infComap` (with direct sum `A ⊕ B` and action `g • A` for `g ∈ LocalPerm`). `GlobalLattices.index(s, n, p, A)` is the finite-sum truncated index mod `π^n` over `𝔭 ∈ s`; `P.index` for a presentation `P = (A, p, q)` is the infinite prime sum of `sup_n truncatedIndex`. `boxDeg(l, S)` is the supremum presentation degree for log radii `l : ι → ℝ`; `height(y) = -∫ boxDeg(0, y_a) da`; `b_𝔭(y, x)` is the Rees pairing, `pair(s, y, x) = ∑_{𝔭 ∈ s} w_𝔭 b_𝔭(y, x_𝔭^ι)`, and `adelicDeg(s, l, x, S) = boxDeg(l, S) + pair(s, 1_S, x)` (abbreviated `deg_(l,x)(S)`). |
+| Heights and pairings | `Definable` is the set of subobjects generated from `{F(x)_b}` by `mapSup` and `infComap` (with direct sum `A ⊕ B` and action `g • A` for `g ∈ LocalPerm`). `GlobalLattices.index(s, n, p, A)` is the finite-sum truncated index mod `π^n` over `𝔭 ∈ s`; `P.index` for a presentation `P = (A, p, q)` is the infinite prime sum of `sup_n truncatedIndex`. `boxDeg(l, S)` is the supremum presentation degree for log radii `l : ι → ℝ`; `height(y) = -∫ (boxDeg(0, y_a) - boxDeg(0, (0)_a)) da`; `b_𝔭(y, x)` is the Rees pairing, `pair(s, y, x) = ∑_{𝔭 ∈ s} w_𝔭 b_𝔭(y, x_𝔭^ι)`, and `adelicDeg(s, l, x, S) = boxDeg(l, S) + pair(s, 1_S, x)` (abbreviated `deg_(l,x)(S)`). |
 | Lifted height | `H_Λ` is the `Λ`-Lipschitz Pasch-Hausdorff height envelope (`Λ ≥ 0`). `T` is a local height fall (`IsLocalSum G_lip T`, `G_lip`-Lipschitz with norm budget `G_lip`, distinct from the Gaussian model `G_mod`), with `submodularGap(T, x, y) = T(x) + T(y) - T(x ⊔ y) - T(x ⊓ y)`. `𝓘(Z)` (`info A Z`) is the information point of a finite-site random variable `Z`. |
 
 ## 3. Exact axioms (four nested layers)
 
 ### Layer 1: Continuous-rank modular lattice (`Premodule` -> `ValuedModule` -> `RankModule`)
 
-Source: `lsernau/abc-lean@6b1a33c`, `src/New/Foundations/RankModule/Premodule.lean:88,128` and `Defs.lean:94,107`.
+Source: `lsernau/abc-lean@6b1a33c`, `src/New/Foundations/RankModule/Premodule.lean:88,128` and `Defs.lean:94,107-116`.
 
 A **valued module** `M` over a commutative ring `R` assigns to every finite index type `ι` a type `Sub_ι` of objects (standing for subspaces of `W^ι`), an `R`-submodule `hom(A, B) ⊆ Mat_{κ × ι}(R)`, two binary matrix operations `mapSup(A, t, B)` (`t A + B`) and `infComap(A, t, B)` (`A ∩ t⁻¹ B`), and a valuation `val : Sub_ι → ℝ` (`dim` on rank modules) obeying:
 
@@ -70,7 +85,7 @@ In particular `dim(W) = val(⊤_1) = 1`, so `Sub_1` serves as an event lattice w
 
 ### Layer 2: CAT(0)-cone Gaussian filtration (`CatZeroCone` + `GaussianModel`)
 
-Source: `lsernau/abc-lean@6b1a33c`, `src/Lib/CatZero/Basic.lean:80` and `src/New/Model/Gaussian/Model/Basic.lean:66`.
+Source: `lsernau/abc-lean@6b1a33c`, `src/Lib/CatZero/Basic.lean:80` and `src/New/Model/Gaussian/Model/Basic.lean:66-87`.
 
 Filtrations `y ∈ M.Filtration` form a **CAT(0) cone** (`CatZeroCone`): a complete metric space with apex `0`, nonnegative scaling `t • x`, inner product `⟪x, y⟫ = (‖x‖² + ‖y‖² - d(x, y)²) / 2`, and midpoint-doubling sum `x ∔ y` obeying `⟪a • x, y⟫ = a ⟪x, y⟫` (`a ≥ 0`), superadditivity `⟪z, x⟫ + ⟪z, y⟫ ≤ ⟪z, x ∔ y⟫`, and the norm bound `⟪x ∔ y, x ∔ y⟫ ≤ ⟪x, x⟫ + ⟪y, y⟫ + 2⟪x, y⟫` (which forces equality).
 
@@ -92,17 +107,17 @@ A **`GaussianModel`** `G_mod` over a field `K` consists of:
 
 The distribution law of `F(x)` is never axiomatized; rotations `a² + b² = 1` force filtrations of independent variables to be orthogonal.
 
-Simultaneous coefficient additivity and local-permutation equivariance fail for independent non-degenerate classical random variables (such as independent Gaussians on bits `a, b` with `c = a xor b`, where `(a, b) ↦ (a, c)` forces `X_a + X_b = X_a + X_c` and hence `X_a = X_b = X_c` by cancellation; `Gaussian/Model/Basic.lean:48-61`).
+Simultaneous coefficient additivity and local-permutation equivariance fail for independent non-degenerate classical random variables (such as independent Gaussians on bits `a, b` with `c = a xor b`, where `(a, b) ↦ (a, c)` forces `X_a + X_b = X_a + X_c` and hence `X_a = X_b = X_c` by cancellation; `Gaussian/Model/Basic.lean:53-65`).
 
 They coexist here because `∔` on filtrations is non-cancellative and non-associative.
 
 ### Layer 3: Place-by-place integral lattices (`PlaceModule` + `IntegralStructure` + `GlobalLattices`)
 
-Source: `lsernau/abc-lean@6b1a33c`, `src/New/Foundations/Place/Basic.lean:98`, `Ray.lean:59`, `IntegralStructure.lean:41`, and `src/New/Model/Adelic/Lattices/Defs.lean:38`.
+Source: `lsernau/abc-lean@6b1a33c`, `src/New/Foundations/Place/Basic.lean:98`, `Ray.lean:43,62`, `IntegralStructure.lean:41,52,55,59,82,94`, and `src/New/Model/Adelic/Lattices/Defs.lean:38,41,44,48,64,74`.
 
 A **`PlaceModule`** `P` over a commutative ring `R` extends `ValuedModule R` (with no `⊥` or `⊤` lattice; adding `⊥` of value `0` contradicts `val(π^s o) = -s` for `s > 0`) with completeness, a base lattice `o ∈ P.Sub_1`, and an additive character `twist : ℤ → Aut(P)` (`S ↦ π^s S`, commuting with all matrix morphisms) obeying `π o ≤ o` and `val((π^s o)^ι) = -s |ι|`.
 
-Given commutative rings `(O, K, R)` with algebra maps `O → K` and `O → R`, a `PlaceModule R` `P`, and a `RankModule K` `M`, an **`IntegralStructure`** assigns to each `S ∈ M.Sub_ι` a lattice ray `lat(S, n)` (`n ∈ ℕ`, modelling `(S ∩ o^ι) + π^n o^ι`) fixed by all depth shifts (`IsRay`, `Place/Ray.lean:59`).
+Given commutative rings `(O, K, R)` with algebra maps `O → K` and `O → R`, a `PlaceModule R` `P`, and a `RankModule K` `M`, an **`IntegralStructure`** assigns to each `S ∈ M.Sub_ι` a lattice ray `lat(S, n)` (`n ∈ ℕ`, modelling `(S ∩ o^ι) + π^n o^ι`) fixed by all depth shifts (`IsRay`, `Place/Ray.lean:43,62`).
 
 The ray obeys `π^n o^ι ≤ lat(S, n) ≤ o^ι`, `val(lat(S, n)) = n (dim S - |ι|)`, and `IsLax` (`t S ≤ T` over `O` implies `t(lat(S, n)) ≤ lat(T, n)`).
 
@@ -110,7 +125,7 @@ For a `GaussianModel` `G_mod` over a number field `K`, **`GlobalLattices`** supp
 
 ### Layer 4: Adelic height and thin tails (`AdelicModel`)
 
-Source: `lsernau/abc-lean@6b1a33c`, `src/New/Model/Adelic/Defs.lean:52` and `Reduction.lean:59-72`.
+Source: `lsernau/abc-lean@6b1a33c`, `src/New/Model/Adelic/Defs.lean:52-93` and `Reduction.lean:63-74`.
 
 An **`AdelicModel`** over a number field `K` extends `GaussianModel K` with:
 
@@ -126,7 +141,7 @@ An **`AdelicModel`** over a number field `K` extends `GaussianModel K` with:
 
    `V(ξ, a) ∩ V(η, b) ≤ V(ξ + η, a + b) ≤ V(ξ, a) + V(η, b)`.
 
-   In `AdelicModel.fibre` (`Adelic/Reduction.lean:59-72`), this sandwich supplies coefficient additivity (`F(ξ + η) = F(ξ) ∔ F(η)`) on `o / π o`. The other `GaussianModel 𝔽̄_p` axioms (the `𝔽̄_p`-action, symmetry equivariance, homogeneity, and `‖F(e_{2,0})‖² = log 2`) follow from `pow_le_annihilator 1`, `isEquivariant`, and the dimension-preserving reduction map.
+   In `AdelicModel.fibre` (`Adelic/Reduction.lean:63-74`), this sandwich supplies coefficient additivity (`F(ξ + η) = F(ξ) ∔ F(η)`) on `o / π o`. The other `GaussianModel 𝔽̄_p` axioms (the `𝔽̄_p`-action, symmetry equivariance, homogeneity, and `‖F(e_{2,0})‖² = log 2`) follow from `pow_le_annihilator 1`, `isEquivariant`, and the dimension-preserving reduction map.
 
 5. **Height on definable subspaces:** `η : Definable → ℝ` obeying direct-sum additivity `η(A ⊕ B) = η(A) + η(B)`, local-permutation invariance `η(g • A) = η(A)` (`g ∈ LocalPerm`), and the kernel-index Hadamard law for every definable `A ⊆ W^ι`, integral matrix `p ∈ Mat_{κ × ι}(O_K)`, finite set of primes `s`, and depth `n ∈ ℕ`:
 
@@ -138,13 +153,13 @@ No archimedean inner product on `W` appears in the axioms; matrix houses in `had
 
 ### Non-constructive existence in `lsernau/abc-lean@6b1a33c`
 
-No explicit finite-dimensional or constructive model satisfying all four layers over a number field `K` is constructed in `lsernau/abc-lean`. Instead, `AdelicModel.nonempty` (`New/Model/Adelic/Main.lean:83`) is proved non-constructively in four steps that are not re-entered downstream:
+The existence proof uses four steps. Its conclusion supplies a model without an explicit finite construction.
 
 | Step | Upstream theorem and source (`6b1a33c`) | Mechanism |
 |---|---|---|
 | 1 | `PlaneNet.hasNonTreeFunctional` (`New/Seed/Main.lean:116`) | Cantor diagonalization against vertex compression on planar tensor networks (Pratt Shellsort + Strassen asymptotic-spectrum duality), giving a 4-point tensor functional over `O_K` with `d(0,2) + d(1,3) > max(d(0,1)+d(2,3), d(0,3)+d(1,2))` |
 | 2 | `Tensor.exists_obeysLiouville` (`New/Model/Geodesic/Main.lean:133`) | Magnifies a thin geodesic strip to a curved norm `ν(t, 1) = 1 + t² + o(t²)` obeying tensor Liouville inequalities across non-archimedean absolute values |
-| 3 | `Gaussian.LocalLogVolumeFamily.nonempty` (`New/Model/Gaussian/Main.lean:134`) | Generalized limit of dilation slopes `(N(t) - #rows)/t` as `t → 0`, yielding global log volume `J` and local log volumes `Δ_𝔭 ≤ J` with `0 ≤ ∑ w_𝔭 (J - Δ_𝔭) ≤ ∑_j log ∑_i house(v_{ji})` |
+| 3 | `Gaussian.LocalLogVolumeFamily.nonempty` (`New/Model/Gaussian/Main.lean:134`) | Generalized limit of dilation slopes `(N(t) - #rows)/t` as `t → 0`, yielding global log volume `J` and local log volumes `Δ_𝔭 ≤ J` with `0 ≤ ∑_{𝔭 ∈ s} w_𝔭 (J - Δ_𝔭) ≤ ∑_j log ∑_i house(v_{ji})` for each finite prime set `s` and labelled matrix `v` surjective over `O_K` |
 | 4 | `AdelicModel.nonempty` (`New/Model/Adelic/Main.lean:83`) | Realizes `J` as `GaussianModel`, each `Δ_𝔭` as `LocalLattices`, and extracts `η` via Hahn-Banach separation plus finite-group averaging over `LocalPerm` |
 
 ### Derived upstream invariants and master inequalities (`lsernau/abc-lean@6b1a33c`)
@@ -153,13 +168,19 @@ No explicit finite-dimensional or constructive model satisfying all four layers 
 
    `d(t A + B, t A' + B') + d(A ∩ t⁻¹ B, A' ∩ t⁻¹ B') ≤ d(A, A') + d(B, B')`.
 
-2. **Presentation degree and box Arakelov degree** (`Adelic/Degree/SlopeInequality.lean:77,115,264`): for a presentation `P = (A, p, q)` of `S = p A` (`p` integral, `q ∈ ℕ+`), `deg(P) = η(A ∩ ker p) + P.index - η(A) - (log q) dim(S) ≤ hadamardSize(p) - (log q) dim(S)`, and `deg(P) = 0` whenever `S = ⊥` (`deg_eq_zero`).
+2. **Presentation degree and box Arakelov degree** (`Adelic/Degree/SlopeInequality.lean:61,77,81,89,125,132`): for a presentation `P = (A, p, q)` of `S = p A` (`p` integral, `q ∈ ℕ+`), `deg(P) = η(A ∩ ker p) + P.index - η(A) - (log q) dim(S) ≤ hadamardSize(p) - (log q) dim(S)`, and `deg(P) = 0` whenever `S = ⊥` (`deg_eq_zero`).
 
-   Taking `boxDeg(l, S) = sup { deg(P) : ∀ j, mass(p_j) ≤ q exp(l_j) }` yields a degree uniformly bounded above (`bddAbove_boxDeg`).
+   The box condition and supremum (`SlopeInequality.lean:229,317,374`) give `boxDeg(l, S) = sup { deg(P) : ∀ j, mass(p_j) ≤ q exp(l_j) }`, uniformly bounded above (`bddAbove_boxDeg`).
 
-3. **Local filtration pairing** (`Foundations/Filtration/FiltrationPairing.lean:39`, `Adelic/Lattices/Defs.lean:100`): replacing `o` at `𝔭` by the Rees lattice `∑ π^{-a} lat_𝔭(x_a)` defines `b_𝔭(y, x) ≥ ⟪y, x⟫`, summed globally as `pair(s, y, x) = ∑_{𝔭 ∈ s} w_𝔭 b_𝔭(y, x_𝔭^ι)`.
+   **Height relative to zero.** The integral subtracts the degree of the zero filtration at each threshold. Its step is `⊤` for `a ≤ 0` and `⊥` otherwise. For `y = 0` the integrand vanishes pointwise (`Adelic/Degree/SlopeInequality.lean:405` and `Lib/ValuedLattice/RealFiltration/Basic.lean:262,271-272`).
 
-4. **Master slope inequality and row form** (`Adelic/Degree/SlopeInequality.lean:155,428` and `Adelic/LocalPairing.lean:81`): let `S ⊆ W^ι`, `U ⊆ W^κ` be definable, `l : ι → ℝ`, `u, v : κ → ℝ`, and `t ∈ Mat_{κ × ι}(O_K)` satisfy `∀ j, ∑_i house(t_{ji}) exp(l_i) + exp(u_j) ≤ exp(v_j)` and `∀ 𝔭 ∈ s, t ∈ reesHom S (x_𝔭) (z_𝔭)`. Then:
+   `height(y) = -∫_{a ∈ ℝ} (boxDeg(0, y_a) - boxDeg(0, (0)_a)) da`.
+
+3. **Local filtration pairing.** The tower of reductions defines `b_𝔭`. It satisfies `⟪y, x⟫ ≤ b_𝔭(y, x) ≤ ⟪ȳ, x̄⟫`, where bars denote reduction modulo `π` (`Foundations/Filtration/FiltrationPairing.lean:39,187` and `Foundations/Place/Pairing.lean:123,131`).
+
+   `pair(s, y, x) = ∑_{𝔭 ∈ s} w_𝔭 b_𝔭(y, x_𝔭^ι)`. Adding this to the box degree with `y = 1_S` gives `adelicDeg` (`Adelic/Lattices/Defs.lean:111` and `Adelic/Degree/SlopeInequality.lean:412`).
+
+4. **Master slope inequality and row form** (`Adelic/Degree/SlopeInequality.lean:174,428` and `Adelic/LocalPairing.lean:81`): let `S ⊆ W^ι`, `U ⊆ W^κ` be definable, `l : ι → ℝ`, `u, v : κ → ℝ`, and `t ∈ Mat_{κ × ι}(O_K)` satisfy `∀ j, ∑_i house(t_{ji}) exp(l_i) + exp(u_j) ≤ exp(v_j)` and `∀ 𝔭 ∈ s, t ∈ reesHom S (x_𝔭) (z_𝔭)`. Then:
 
    `adelicDeg(s, l, x, S) + adelicDeg(s, u, z, U) ≤ adelicDeg(s, l, x, S ∩ t⁻¹ U) + adelicDeg(s, v, z, t S + U)`.
 
@@ -167,38 +188,46 @@ No explicit finite-dimensional or constructive model satisfying all four layers 
 
    `deg_(l,x)(S) + deg_(0,z)(U) ≤ deg_(l,x)(Z) + deg_(0,z)(V) + b (dim V - dim U) + 1`.
 
-5. **Harder-Narasimhan pencil capacity bound on `ℙ¹`** (`Foundations/Sections/HarderNarasimhan.lean:58`, `Adelic/Pencil/Capacity.lean:443`): let `ν` be marked points on `ℙ¹(K)` with definable filtrations `z_v` having integer jumps in `[-R_v, R_v]`, `ρ = ∑_v R_v`, `a_v ≥ R_v`, `E = ∑_v a_v + ρ`, and let `y` be the Harder-Narasimhan fibre at an unmarked point `x ∉ range ν`.
+5. **Harder-Narasimhan pencil capacity bound on `ℙ¹`.** The bound compares the height at a new point with heights at the marked points. The hypotheses below include the standing variables of `Adelic/Pencil/Capacity.lean:59-63,223-227,347-356,415,443-452`. The filtration comes from `Foundations/Sections/HarderNarasimhan.lean:58`.
 
-   Let `b` be an integral polynomial basis of degree `< E` with log weights `w_k`, `r_v` disc radii around `ν_v` where `b_k` has log size `w_k + (a_v - 1/2) log r_v`, and at `x` let `r_0` be an archimedean disc radius with local radii `d_i` (`i ∈ s`) giving `γ = log r_0 + ∑_{i ∈ s} w_i d_i`.
+   - For finite `ι, κ` take an embedding `ν : ι ↪ OnePoint K` and `x ∈ K` with `↑x ∉ range ν`. Each `z_v` has definable steps and satisfies `HasIntegerJumps R_v`. Take natural numbers `R_v ≤ a_v`, `ρ = ∑_v R_v` and `E = ∑_v a_v + ρ`. Write `Γ = parabolicSections ν z a` and `y = fibre (harderNarasimhanFiltration ν z) x`.
+   - Each integral binary form `b_k` satisfies `IsSection E (b_k)`, i.e. it is homogeneous of degree `j` for some `j + 1 = E` (`Lib/Polynomial/ProjectiveLine/Expansion.lean:81`). Require `card κ = E` and a matrix `A : Matrix κ (Fin E) K` with `(coeffMatrix E b).mapAlgebraMap K * A = 1`. Thus `A` converts coefficient vectors to basis coordinates. Take real weights `w_k`.
+   - At **every** marked point require a radius `r_v` and integral power series `g_v` satisfying `IsSmallOnDisc b (ν v) r_v (fun k => w_k + (a_v - 1/2) log r_v) g_v`.
+   - For a finite set of primes `s`, take filtrations `θ_i, ζ_i` and real numbers `d_i`. Set `γ = log r₀ + ∑_{i ∈ s} w_i d_i` using the normalized prime weights `w_i = log(Ni) / [K : ℚ]`, distinct from the basis weights. At `x` require `IsSmallOnDisc b x r₀ (fun k => w_k + (ρ - 1/2) γ) g`.
+   - For **every** `e,n ∈ ℕ` with `e + 1 + n = E` and every `i ∈ s`, put `S = (Γ (e + 1)).map (mulMatrix (localParameter (.some x) ^ n) (e + 1) E)`. The row `row[g,n] = ([X^n] g_k)_k` must belong to `(𝒜.lattices i).reesHom (S.map A) (θ i) ((ζ i).shift (-(n * d i)))`. The source consists of sections vanishing to order at least `n`, expressed in the chosen basis.
 
-   Under `IsSmallOnDisc b x r_0 (w · + (ρ - 1/2) γ) g` and the jet-row Rees condition `maps` from `θ_i` to `(ζ_i).shift(-n d_i)`, writing `β(q, c, ξ) = pair(s, q.shift c, ξ)`:
+   In both disc tests (`Capacity.lean:97-108`), `IsSmallOnDisc b p r u g` requires `r > 0`, two coordinate series `X₀,X₁` and a common series `V` over `K`. At these coordinates the local parameter has order one, `V · localUnit p` has nonzero constant term, and `b_k = V g_k` after scalar extension. Each `g_k` satisfies `SizeLE r (g k) (exp (u k))`.
+
+   With `β(q,c,ξ) = pair(s, q.shift c, ξ)`, `capacity_bound` gives
 
    `height(y) - β(y, ρ, ζ) ≤ ∑_v (height(z_v) - β(z_v, R_v, θ) - (log r_v / 2)(‖z_v‖² - a_v²)) - (γ / 2)(‖y‖² - ρ²) + ∑_k w_k + E(3 + log E)`.
 
-6. **Spectral measure modulo `p`, product formula, and submodularity** (`ModP/SpectralMeasure/Main.lean:105`, `Lift/FiltrationCone/Defs.lean:135`, `Lift/Height/Lipschitz.lean:472,566,613`):
+6. **Spectral measure modulo `p`, product formula, and submodularity** (`ModP/SpectralMeasure/Main.lean:105`, `Lift/FiltrationCone/Defs.lean:135`, `Lift/Height/Lipschitz.lean:101,479,555,620`):
 
-   Modulo `p`, Frobenius rounding splits characters of `ℤ / p^n` over `(1/𝔥, p/𝔥]` with measure `n dμ / μ`. Passing to `k! → ∞` ultralimits in `FiltrationCone` yields the `Λ`-Lipschitz height `H_Λ`. For any `G_lip`-Lipschitz local height fall `T` (`IsLocalSum G_lip T`):
+   The spectral measure assigns dimension `n ∫_{U ∩ (1/𝔥, p/𝔥]} dμ / μ` to the part indexed by `U` (`ModP/SpectralMeasure/Main.lean:93-105`). Separately, `H_Λ` is the infimum of `c + Λ d(ξ,x)` over height witnesses `(ξ,c)`. A local term `T` replaces `c` by `c - T(ξ)`. For `IsLocalSum G_lip T` the following bounds hold.
 
-   - **Cone-sum product formula** (`Lipschitz.lean:472`, `IsLocalSum.lipschitzHeight_coneAdd_sub_le`):
+   - **Cone-sum product formula** (`Lipschitz.lean:479`, `IsLocalSum.lipschitzHeight_coneAdd_sub_le`):
 
      `H_Λ(x ∔ y) + (T(x) + T(y) - T(x ∔ y)) ≤ H_{Λ + 2 G_lip}(x) + H_{Λ + 2 G_lip}(y)`.
 
-   - **Meet/join submodularity** (`Lipschitz.lean:566`, `lipschitzHeight_inf_add_sup_le`, with two Lipschitz constants `Λ, Λ'` and constant `Λ + Λ' + 3 G_lip`):
+   - **Meet/join submodularity** (`Lipschitz.lean:555`, `lipschitzHeight_inf_add_sup_le`, with two Lipschitz constants `Λ, Λ'` and constant `Λ + Λ' + 3 G_lip`):
 
      `H_Λ(x ⊓ y) + H_{Λ'}(x ⊔ y) + (T(x) + T(y) - T(x ⊔ y) - T(x ⊓ y)) ≤ H_{Λ + Λ' + 3 G_lip}(x) + H_{Λ + Λ' + 3 G_lip}(y)`.
 
-   - **Information points vanish** (`Lipschitz.lean:613`, `lipschitzHeight_info`): `H_Λ(𝓘(Z)) = 0` for every finite-site random variable `Z`.
+   - **Information points vanish** (`Lipschitz.lean:620`, `lipschitzHeight_info`): `H_Λ(𝓘(Z)) = 0` for every finite-site random variable `Z`.
 
-## 5. Standalone kernel-verified bare core (`lean/Definition/`)
+## 5. What the local Lean proofs establish
 
-The [`lean/Definition/`](lean/Definition/) package formalizes bare Layers 1 to 4 over `Rat` and `Int` in pure Lean 4 `Init` (zero Mathlib, zero `sorry`, audited by `lean/Check.lean` and `leanchecker --fresh`). The table below separates genuine derivations from conditional algebraic interface theorems and upstream-only results:
+The [core](lean/Definition/) uses Lean 4.36.0 and `Init`. The rational examples test separate assumptions. The construction of `AdelicModel`, the real filtration theory, capacity and the downstream arithmetic theorems remain upstream.
 
-| Category | Module | Key kernel-verified declarations | Status and exact scope |
-|---|---|---|---|
-| **Layer 1 derivations** | [`Premodule.lean`](lean/Definition/Premodule.lean) | `dist_triangle`, `dist_mapSup_add_dist_infComap_le`, `le_antisymm`, `eq_of_dist_eq_zero`, `mapSup_mapSup`, `rank_nullity`, `map_bot`, `map_comp` | Derived directly from `BarePremodule` / `BareValuedModule` / `BareRankModule` axioms |
-| **Layer 2 derivations** | [`CatZero.lean`](lean/Definition/CatZero.lean) | `normSq_coneAdd_eq`, `distSq_coneAdd_le`, `normSq_smul`, `inner_sq_le_normSq_mul_normSq` | Derived directly from `BareCatZeroCone` axioms (incl. algebraic Cauchy-Schwarz) |
-| **Layer 3 derivations** | [`PlaceLattices.lean`](lean/Definition/PlaceLattices.lean) | `BarePlaceModule` (with `twist_hom`), `BareIntegralStructure`, `isLax_ball`, `lat_bot_eq_ball`, `truncatedIndex_nonneg`, `truncatedIndex_bot`, `truncatedIndex_eq_val_infComap_sub`, `truncatedIndex_map_le`, `positive_index_witness`, `witness_truncatedIndex_formula` | Derived directly from Layers 1 + 3 (`modular` + `rank_nullity` + `val_lat` + `val_ball`), plus concrete 2-adic witness with `truncatedIndex = min(e, n)` (`1 > 0` at `t = 2, n = 1`) |
-| **Layer 4 derivations & conditional shells** | [`AdelicSlope.lean`](lean/Definition/AdelicSlope.lean) | Derived: `deg_le_hadamard`, `deg_eq_zero_of_bot`, `singlePlace_bot_deg_eq_zero`, `truncatedIndex_le_of_height_bound`. Conditional interface shells: `presentation_deg_add_deg_le`, `slope_inequality_row_shape`, `lipschitz_product_formula`, `lipschitz_submodularity_formula` | Conditional shells verify algebraic cancellation and envelope chains from explicit local-index and envelope hypotheses; they do not derive those hypotheses from Layers 1 to 3 alone |
-| **Concrete witnesses** | [`Witnesses.lean`](lean/Definition/Witnesses.lean) | `M3.rankModule` + `non_distributive`, `Tripod.cone` + `non_cancellative` + `non_associative`, `toyAdelicHeight` + `toy_slope_witness` + `toy_slope_witness_zero_bot`, `ContinuousRank.dense_spectrum` | Non-vacuity and obstruction witnesses over `Rat` (not instantiations of full upstream `AdelicModel`; bare axioms alone yield no arithmetic theorem) |
-| **Gauge & pruned core** | [`PiBase.lean`](lean/Definition/PiBase.lean), [`ResidualEqualizer.lean`](lean/Definition/ResidualEqualizer.lean) | `rescale_slope_iff`, `wallis_closed_form`, `coprime_pow_ne_pow`, `slack_vanishes_at_scale`, `PrunedRankCore.toBareRankModule`, `residual_supermodularity` | Log-base gauge invariance and minimal 9-field Layer-1 core upgrade |
-| **Upstream only** | `lsernau/abc-lean@6b1a33c` | `AdelicModel.nonempty`, `boxDeg`, `slope_inequality`, `capacity_bound`, `ModP.SpectralMeasure`, `FiltrationCone`, RH/GRH/ERH/Artin/`abc`/Vojta/Zilber-Pink | Cited from upstream source; not re-proved in this repository |
+| File | What follows | What the proof uses |
+|---|---|---|
+| [Premodule](lean/Definition/Premodule.lean) | `dist_triangle`, `dist_mapSup_add_dist_infComap_le`, `dist_inf_and_sup_le`, `rank_nullity` and `map_comp` | Abstract matrix operations, modular valuation and the appropriate order or rank laws |
+| [CatZero](lean/Definition/CatZero.lean) | Norm identity, expansion bound and Cauchy-Schwarz | Rational squared distances and cone laws. No filtration construction |
+| [PlaceLattices](lean/Definition/PlaceLattices.lean) | `IsRay` gives the lattice bounds, `lat_sup_ball` and the `k > 0` shift law `basePow_inf_twist_lat`. For integral maps it derives `truncatedIndex_add_sub`, `truncatedIndex_mono`, `truncatedIndex_sub_le`, exact maximal-growth and saturation criteria (`truncatedIndex_sub_eq_max_iff`, `truncatedIndex_eq_iff_saturation`), and `truncatedIndex_comp_le`. The dyadic example gives `min(e,n)` | One rank module and one place module linked by an integral structure |
+| [AdelicSlope](lean/Definition/AdelicSlope.lean) | `singlePlace_bot_deg_eq_zero`, finite-place weighted sums (`WeightedPlace`, `totalTruncatedIndex`, composition and increment sums, `finitePlaces_bot_deg_eq_zero`, uniform height budgets, `finitePlaces_presentation_gap`, `finitePlaces_slope_fails_of_neg_local_gap`), `presentation_gap`, and constructive finite-list envelopes (`listEnvelope_isEnvelope`, `listEnvelope_lip`) transferring witness estimates via `IsEnvelope` | Presentations must match actual maps and indices. The sign of the local difference, scaled row inequality and general real infimum existence remain separate inputs |
+| [Witnesses](lean/Definition/Witnesses.lean) | `M3.non_distributive`, `Tripod.non_cancellative`, `Tripod.non_associative`, `RationalRank.dense_spectrum`, `toy_slope_witness`, a two-place (`p = 2, 3`) independent-saturation and slope-refutation witness (`twoPlaces_mat18_saturation_profile`, `twoPlaces_presentation_positive_and_negative_test`), and a finite `IsEnvelope` witness on `M3` proving `envelope_submodularity` and `envelope_product` | Concrete finite witnesses test individual couplings (two places, non-modular `T` on `M3`, positive and negative local gaps) without constructing an `AdelicModel` |
+| [PiBase](lean/Definition/PiBase.lean) | Positive rational rescaling, rounding and `slack_vanishes_at_scale` | Finite Wallis products and coprime powers moved to [ScaleArithmetic](explorations/lean/Explorations/ScaleArithmetic.lean) |
+| [ResidualEqualizer](lean/Definition/ResidualEqualizer.lean) | `PrunedRankCore.toBareRankModule` recovers monotonicity and composition. `slope_inequality_residual` bounds the quadratic defect using the image and kernel | The standalone integer and finite examples moved to [ResidualExamples](explorations/lean/Explorations/ResidualExamples.lean) |
+
+[Check.lean](lean/Check.lean) runs `#print axioms` for every public declaration in [Definition](lean/Definition.lean), including constructors, projections, recursors and public generated equations. The audit excludes private and internal names. The allowed dependencies are `propext`, `Classical.choice` and `Quot.sound`.
