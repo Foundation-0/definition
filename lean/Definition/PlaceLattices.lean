@@ -571,4 +571,102 @@ theorem witness_val_twist_base (n : Int) :
   push_cast
   grind
 
+/-! ## 4. Cross-Layer Index Identities (Derived Directly from Layers 1 and 3) -/
+
+namespace BareIntegralStructure
+
+variable {M : MatrixAction} {P : BarePlaceModule M} {R : BareRankModule M}
+  (L : BareIntegralStructure M P R)
+
+/-- The lattice of the zero subspace at depth `n` is the ball `B_n`
+(`IntegralStructure.lattice_bot`, `Place/IntegralStructure.lean:70`). -/
+theorem lat_bot_eq_ball (ι : M.Arity) (n : Nat) :
+    L.lat (R.bot ι) n = P.ball ι (n : Int) := by
+  refine (P.eq_of_val_le (L.ball_le_lat (R.bot ι) n) ?_).symm
+  rw [L.val_lat (R.bot ι) n, R.val_bot ι, P.val_ball ι (n : Int)]
+  push_cast
+  grind
+
+/-- At depth zero the local index of any integral matrix vanishes. -/
+theorem truncatedIndex_zero_depth {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (hInt : L.integral t) : L.truncatedIndex t S 0 = 0 := by
+  have hle : P.le (P.mapSup (L.lat S 0) t (P.ball κ 0)) (L.lat (R.map t S) 0) :=
+    L.mapSup_lat_le_lat_map t S hInt 0
+  have hge : P.le (P.ball κ 0) (P.mapSup (L.lat S 0) t (P.ball κ 0)) :=
+    (P.mem_mapSup_self (L.lat S 0) t (P.ball κ 0)).2
+  rw [L.lat_zero_eq_basePow (R.map t S), ← P.ball_zero κ] at hle
+  have heq : P.mapSup (L.lat S 0) t (P.ball κ 0) = P.ball κ 0 := P.le_antisymm hle hge
+  unfold truncatedIndex
+  rw [L.lat_zero_eq_basePow (R.map t S), ← P.ball_zero κ]
+  change P.val (P.ball κ 0) - P.val (P.mapSup (L.lat S 0) t (P.ball κ 0)) = 0
+  rw [heq]
+  grind
+
+/-- On the zero subspace `⊥`, the local index of any integral matrix vanishes at every depth `n`. -/
+theorem truncatedIndex_bot {ι κ : M.Arity} (t : M.Mat κ ι) (hInt : L.integral t) (n : Nat) :
+    L.truncatedIndex t (R.bot ι) n = 0 := by
+  have hle : P.le (P.mapSup (L.lat (R.bot ι) n) t (P.ball κ (n : Int))) (L.lat (R.map t (R.bot ι)) n) :=
+    L.mapSup_lat_le_lat_map t (R.bot ι) hInt n
+  have hge : P.le (P.ball κ (n : Int)) (P.mapSup (L.lat (R.bot ι) n) t (P.ball κ (n : Int))) :=
+    (P.mem_mapSup_self (L.lat (R.bot ι) n) t (P.ball κ (n : Int))).2
+  rw [R.map_bot t, L.lat_bot_eq_ball κ n] at hle
+  have heq : P.mapSup (L.lat (R.bot ι) n) t (P.ball κ (n : Int)) = P.ball κ (n : Int) :=
+    P.le_antisymm hle hge
+  unfold truncatedIndex
+  rw [R.map_bot t, L.lat_bot_eq_ball κ n, heq]
+  grind
+
+/-- **Kernel formula for the local index** (`IntegralStructure.truncatedIndex_eq_val_infComap_sub`,
+`Place/IntegralStructure.lean:146`), derived directly from Layer 1 (`BarePremodule.modular`,
+`BareRankModule.rank_nullity`) and Layer 3 (`BarePlaceModule.val_ball`, `BareIntegralStructure.val_lat`):
+`truncatedIndex t S n = val (lat S n ∩ t⁻¹ B_n) - val (lat (S ∩ ker t) n)`. -/
+theorem truncatedIndex_eq_val_infComap_sub {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι) (n : Nat) :
+    L.truncatedIndex t S n =
+      P.val (P.infComap (L.lat S n) t (P.ball κ (n : Int))) - P.val (L.lat (R.infKer S t) n) := by
+  have hmod := P.modular (L.lat S n) t (P.ball κ (n : Int))
+  have hrn := R.rank_nullity t S
+  have hvS := L.val_lat S n
+  have hvIm := L.val_lat (R.map t S) n
+  have hvKer := L.val_lat (R.infKer S t) n
+  have hvB := P.val_ball κ (n : Int)
+  unfold truncatedIndex
+  push_cast at hvB
+  grind
+
+/-- **Composition monotonicity of the local index** (`IntegralStructure.truncatedIndex_map_le`,
+`Place/IntegralStructure.lean:183`), derived directly from `mapSup_lat_le_lat_map`, `isLax_ball`,
+and `BareValuedModule.mapSup_mapSup`: for integral `u` and `t`,
+`truncatedIndex u (t S) n ≤ truncatedIndex (u t) S n`. -/
+theorem truncatedIndex_map_le {ι κ ρ : M.Arity}
+    (u : M.Mat ρ κ) (t : M.Mat κ ι) (S : R.Obj ι)
+    (hu : L.integral u) (ht : L.integral t) (n : Nat) :
+    L.truncatedIndex u (R.map t S) n ≤ L.truncatedIndex (M.compMat u t) S n := by
+  have hmono :
+      P.le (P.mapSup (P.mapSup (L.lat S n) t (P.ball κ (n : Int))) u (P.ball ρ (n : Int)))
+        (P.mapSup (L.lat (R.map t S) n) u (P.ball ρ (n : Int))) :=
+    P.mapSup_mono (L.mapSup_lat_le_lat_map t S ht n) (P.le_refl _)
+  have hcollapse :
+      P.mapSup (P.mapSup (L.lat S n) t (P.ball κ (n : Int))) u (P.ball ρ (n : Int)) =
+        P.mapSup (L.lat S n) (M.compMat u t) (P.ball ρ (n : Int)) :=
+    P.toBareValuedModule.mapSup_mapSup (L.isLax_ball hu (R.map t S) n)
+  rw [hcollapse] at hmono
+  have hv := P.val_mono hmono
+  unfold truncatedIndex
+  rw [R.map_comp u t S]
+  grind
+
+end BareIntegralStructure
+
+/-- General closed form for the 2-adic witness: for every `t = 2^e · odd`
+and every depth `n`, `truncatedIndex t W n = min(e, n)`. -/
+theorem witness_truncatedIndex_formula (t : DMat) (n : Nat) :
+    unitIntegralStructure.truncatedIndex (ι := ()) (κ := ()) t true n =
+      ((min t.exp (n : Int) : Int) : Rat) := by
+  simp only [BareIntegralStructure.truncatedIndex, unitIntegralStructure, unitPlaceModule,
+    unitRankModule, dMatAction, DMat.one, witnessLat, BareRankModule.map, BarePlaceModule.ball]
+  have h0 : (0 : Int) + t.exp = t.exp := by omega
+  have h1 : (0 : Int) + (n : Int) = (n : Int) := by omega
+  simp [h0, h1]
+  grind
+
 end BareDefinition

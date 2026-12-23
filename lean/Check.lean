@@ -21,6 +21,7 @@ import Definition
 #print axioms BareDefinition.BarePremodule.val_sub_le_dist
 #print axioms BareDefinition.BareValuedModule.le_antisymm
 #print axioms BareDefinition.BareValuedModule.eq_of_dist_eq_zero
+#print axioms BareDefinition.BareValuedModule.mapSup_mapSup
 #print axioms BareDefinition.BareRankModule.map
 #print axioms BareDefinition.BareRankModule.infKer
 #print axioms BareDefinition.BareRankModule.comap
@@ -29,6 +30,8 @@ import Definition
 #print axioms BareDefinition.BareRankModule.val_le_card
 #print axioms BareDefinition.BareRankModule.val_map_le
 #print axioms BareDefinition.BareRankModule.val_infKer_le
+#print axioms BareDefinition.BareRankModule.map_bot
+#print axioms BareDefinition.BareRankModule.map_comp
 
 -- BareDefinition.BareCatZeroCone (CatZero.lean)
 #print axioms BareDefinition.BareCatZeroCone.normSq
@@ -50,10 +53,14 @@ import Definition
 #print axioms BareDefinition.BareAdelicHeight.deg
 #print axioms BareDefinition.BareAdelicHeight.adelicPresentationDeg
 #print axioms BareDefinition.BareAdelicHeight.deg_le_hadamard
+#print axioms BareDefinition.BareAdelicHeight.deg_eq_zero_of_bot
+#print axioms BareDefinition.BareAdelicHeight.singlePlace_bot_deg_eq_zero
+#print axioms BareDefinition.BareAdelicHeight.truncatedIndex_le_of_height_bound
 #print axioms BareDefinition.BareAdelicHeight.presentation_deg_add_deg_le
 #print axioms BareDefinition.BareAdelicHeight.presentation_deg_add_deg_le_eq_denom
 #print axioms BareDefinition.BareAdelicHeight.slope_inequality_row_shape
 #print axioms BareDefinition.lipschitz_product_formula
+#print axioms BareDefinition.lipschitz_submodularity_formula
 
 -- Witnesses (Witnesses.lean)
 #print axioms BareDefinition.M3.val
@@ -77,6 +84,7 @@ import Definition
 #print axioms BareDefinition.Tripod.non_associative
 #print axioms BareDefinition.toyAdelicHeight
 #print axioms BareDefinition.toy_slope_witness
+#print axioms BareDefinition.toy_slope_witness_zero_bot
 #print axioms BareDefinition.ContinuousRank.hom
 #print axioms BareDefinition.ContinuousRank.sup
 #print axioms BareDefinition.ContinuousRank.inf
@@ -114,6 +122,12 @@ import Definition
 #print axioms BareDefinition.positive_index_witness
 #print axioms BareDefinition.witness_truncatedIndex_zero_subspace
 #print axioms BareDefinition.witness_val_twist_base
+#print axioms BareDefinition.BareIntegralStructure.lat_bot_eq_ball
+#print axioms BareDefinition.BareIntegralStructure.truncatedIndex_zero_depth
+#print axioms BareDefinition.BareIntegralStructure.truncatedIndex_bot
+#print axioms BareDefinition.BareIntegralStructure.truncatedIndex_eq_val_infComap_sub
+#print axioms BareDefinition.BareIntegralStructure.truncatedIndex_map_le
+#print axioms BareDefinition.witness_truncatedIndex_formula
 
 -- PiBase (PiBase.lean)
 #print axioms BareDefinition.PiBase.rescalePremodule
