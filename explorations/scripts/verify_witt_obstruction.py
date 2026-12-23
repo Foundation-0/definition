@@ -1,27 +1,14 @@
 #!/usr/bin/env python3
-"""Independent computational witness-generator for finite-field Witt arithmetic.
+"""Compute finite examples in truncated Witt coordinates over prime fields.
 
-NOT a verifier of the Lean theorem statements in WittJetObstruction.lean or
-CollectiveWittObstruction.lean: this script never parses or checks those Lean
-theorems, and the mathematical scopes differ in both directions (for example,
-this script constructs concrete g_p kernels in W_2(F_p), brute-forces k in
-[-60, 60], and computes W_3(F_p) / L_k(Q_3) instances with no Lean counterpart,
-while the Lean files prove Nat-identities, all-k Int syzygies, critNum, and
-shell-volume inequalities with no counterpart here).
+This program runs independently of Lean. It neither reads the Lean files
+nor proves a general obstruction. The two Lean files on this topic treat
+integer identities and inequalities under separate hypotheses.
 
-Standard library only. Zero floating-point arithmetic, zero bare assert statements.
-Computes concrete finite instances:
-1. Exact F_p Witt-ring kernel bases and (d, e, v_0, v_1) invariants on (5, 1, 4, 5)
-   (all 3 basis vectors and all 124 nonzero F_5 linear combinations across 31 projective lines),
-   (5, 1, 5, 6), (5, 1, 2, 3), (3, 1, 2, 3), (3, 1, 3, 4), (7, 1, 2, 3), (7, 1, 3, 4),
-   (11, 1, 2, 3), (5, 1, 6, 8), (5, 1, 7, 9), (2, 1, 2, 3), and m = 2: (5, 2, 2, 3).
-2. Universal odd-prime g_p(x_0, x_1) family (p = 3, 5, 7, 11, 13): exact (d, e, v_0, v_1),
-   exact Bezout gap t^2 + 5 t - 2, exact span match to kernel generators (g_5^4, g_5^5, g_7^3, g_11^2),
-   survival across 1 <= k <= p, and failure at k = p + 1 (plus (5,1,4,5) survival 124 -> 4 -> 0 at k = 5, 6, 7).
-3. Binomial-partition syzygy phase transition (m <= 6, L <= 12), Q_3 in W_4(F_5) across all
-   k in {-4..-1, 1..4}, exact finite-p W_3(F_p) all-k collective dimensions (p = 3, 5) matching
-   max(0, floor(l/(2p)) + 1 - (p-1)*ceil((l - d*p)/p)), m = 3 curve/lift surjectivity (p = 5, 7),
-   and exact pair-grouping Beta integrals z(t) for t = 1..10.
+The kernel computations use 0 < |k| < p. The g_p examples use primes
+3, 5, 7, 11 and 13. The integer identities use -60 <= k <= 60.
+The length-three systems use 1 <= k < p^2 for p = 3 and 5. The length-four
+Q_3 test uses 0 < |k| < 5 at p = 5. The integral checks use 1 <= t <= 10.
 """
 import itertools
 import math
@@ -589,7 +576,7 @@ def main():
             check(v0 >= fl and v1 >= fl, f"IsAux floor failed at {(p, m, D, M)}")
 
     # =========================================================================
-    # Part 2: Universal odd-prime g_p family (p = 3, 5, 7, 11, 13) + k = p + 1 kill
+    # Part 2: Sampled odd-prime g_p family (p = 3, 5, 7, 11, 13) + k = p + 1 kill
     # =========================================================================
     gp_map = {}
     for p in [3, 5, 7, 11, 13]:
@@ -635,7 +622,7 @@ def main():
     check(in_span(ppow_p(gp_map[11], 2, 11, 2), saved_sols[(11, 1, 2, 3)], 11), "g_11^2 not in kerJ(11,1,2,3)")
 
     # =========================================================================
-    # Part 3: CollectiveWittObstruction checks (Q[k] syzygies, W_3, W_4 Q_3, z(t))
+    # Part 3: Integer identities, length-three systems, Q_3 and z(t)
     # =========================================================================
     for k in range(-60, 61):
         check(2 * (k * (k - 1)) ** 2 == k * (k * (k - 1) * (k - 2)) + k * k * (k * (k - 1)), "Q_3 Int id")
@@ -644,7 +631,7 @@ def main():
             c2 = (k * (k - 1)) // 2
             check((c2 * c2 + 2 * c2 * k * k) % 3 == 0, "mod-3 m=2 id")
 
-    # Full all-k W_3(F_p) collective dims for p = 3 (d = 2, 3, 4) and p = 5 (d = 2, 3)
+    # Finite shift range for W_3(F_p) collective dims for p = 3 (d = 2, 3, 4) and p = 5 (d = 2, 3)
     for p, ds in [(3, [2, 3, 4]), (5, [2, 3])]:
         uk_table = {k: power_u_mod_p_via_ghosts(p, 2, k) for k in range(1, p * p)}
         for d in ds:

@@ -1,33 +1,11 @@
 import Explorations.S5HermitianUnitCerts
 
 /-!
-# Phylogenetic Core Operators, Obstructions, and Multi-Species Recombination
+# Integer inequalities and finite examples
 
-Pure-`Init` (zero-Mathlib) formalization of:
-1. Core invariant operators across analytic and Diophantine targets:
-   - `Op0`: non-tree metric / subadditive Lipschitz height cone vs tree and non-subadditive failures;
-   - `Op2`: universal amplified squeeze-cancel, main-term shift invariance, `SlopeOne` elimination,
-     and fixed-scale amplification necessity;
-   - `Op2'`: universal Bombieri one-sided equivalence (with sharp `C >= 0` boundary),
-     universal rational-circle Pringsheim/Landau inequality for nonnegative quadratics, and exact
-     signed-coefficient counterexamples;
-   - `Op1`: positive semidefinite class-function sink on `SL_2(F_3)` via an exact rank-4 Hurwitz
-     sum-of-squares proof for `chi_{2a}` (despite pointwise `chi_{2a}(-I) = -2`), universal
-     Lagrange SOS for the Dedekind quotient `reg - 1`, signed virtual refutation `chi_{2a} - 1`,
-     and Brauer-Dedekind 4-field nonnegative character multiplicities without class field theory;
-   - `Op3`: universal integer divisibility vanishing, coprime auxiliary height cancellation,
-     characteristic-3 Mason-Stothers derivative-zero counterexample `t^3 + 1 = (t + 1)^3`, and
-     universal moving-prime (`p > d`) elimination of zero derivatives;
-   - Local marked cubic quotient-jet identity `Q(a, b) = (a - b)(2(a + b)^2 + a b)` and sharp
-     imbalance envelope `2 H^2 |a - b| <= |Q(a, b)| <= (9/4) H^2 |a - b|`.
-2. Surviving adversarial gates: universal `M = 24k` coprime equal-product height-gap twins,
-   quadratic height retention `mu H (H - mu) = D`, and the moving-prime witness `(121, 4, -125)`.
-3. Multi-species phylogenetic chromosome incidence matrix across eight mathematical targets
-   (`RH/GRH`, `ERH`, `Dedekind`, `Artin`, `abc/Q`, `abc/NF`, `Vojta`, `Effective Zilber-Pink`)
-   and seven chromosomes, proving exact trunk inclusion-exclusion (`C3 + C5 - C7 = 1`),
-   simultaneous forward specialization from a unified finite parent model `A*`, exact 7-model
-   orthogonality and minimality, bidirectional positivity-versus-integrality separation, and
-   hybrid recombination on `Effective Zilber-Pink`.
+The proofs cover cancellation estimates, sums of squares, divisibility and
+computations with a list of matrices over the field with three elements.
+The names of the motivating conjectures refer to analogies only.
 -/
 
 namespace BareDefinition.S6PhylogeneticCore
@@ -334,7 +312,7 @@ theorem op0_c4_breaks_tree_four_point :
 
 /-- Theorem 2 (`Op2`): Universal amplified squeeze-cancel eliminating the main term `Amain`
     with exact coefficient zero. -/
-theorem op2_squeeze_cancel_universal
+theorem op2_squeeze_cancel
     (n Amain Gain Eu El Upper Lower : Int)
     (hUp : Upper ≤ n * Amain + Eu)
     (hLo : n * Amain + n * Gain - El ≤ Lower)
@@ -344,7 +322,7 @@ theorem op2_squeeze_cancel_universal
 
 /-- Theorem 3 (`Op2`): Shifting `Amain` by any `delta` leaves the squeeze gap identically
     invariant. -/
-theorem op2_amain_shift_invariance_universal (n Amain delta Gain Eu El : Int) :
+theorem op2_amain_shift_invariance (n Amain delta Gain Eu El : Int) :
     (n * (Amain + delta) + Eu) - (n * (Amain + delta) + n * Gain - El) =
       (Eu + El) - n * Gain := by
   rw [Int.mul_add]
@@ -353,7 +331,7 @@ theorem op2_amain_shift_invariance_universal (n Amain delta Gain Eu El : Int) :
 /-- Theorem 4 (`Op2` + `Gate-A`): Universal `SlopeOne` algebraic elimination driving the radical
     slope `r / (r - C)` toward `1`, plus the fixed-scale `Gate-A` obstruction (`n = 1` admits
     `Gain = 5` while `n = 100` forces `100 * Gain <= 5`). -/
-theorem op2_slope_one_threshold_universal :
+theorem op2_slope_one_threshold :
     (∀ r C h rad : Int, r * (h - rad) ≤ C * h → (r - C) * h ≤ r * rad) ∧
     (∃ Gain : Int, Gain = 5 ∧ 1 * Gain ≤ 3 + 2 ∧ ¬ (100 * Gain ≤ 3 + 2)) := by
   constructor
@@ -367,7 +345,7 @@ theorem op2_slope_one_threshold_universal :
 
 /-- Theorem 5 (`Op2'`): Universal Bombieri one-sided equivalence `e <= C <-> |e| <= 2 C - e`
     for `0 <= C`, together with the sharp boundary counterexample at `C = -1, e = -2`. -/
-theorem op2p_bombieri_one_sided_equiv_universal :
+theorem op2p_bombieri_one_sided_equiv :
     (∀ e C : Int, 0 ≤ C → (e ≤ C ↔ (e ≤ 2 * C - e ∧ -e ≤ 2 * C - e))) ∧
     ((-2 : Int) ≤ (-1 : Int) ∧ ¬ ((-(-2 : Int)) ≤ 2 * (-1 : Int) - (-2 : Int))) := by
   constructor
@@ -382,7 +360,7 @@ theorem op2p_bombieri_one_sided_equiv_universal :
 /-- Theorem 6 (`Op2'`): Universal cleared-denominator Pringsheim/Landau inequality on rational
     unit-circle points `x^2 + y^2 = D^2` (`0 <= D`) for every nonnegative quadratic polynomial
     `c0 + c1 z + c2 z^2`. -/
-theorem op2p_pringsheim_nonneg_circle_universal
+theorem op2p_pringsheim_nonneg_circle
     (c0 c1 c2 x y D : Int)
     (hc0 : 0 ≤ c0) (hc1 : 0 ≤ c1) (hc2 : 0 ≤ c2) (hD : 0 ≤ D)
     (hcirc : x * x + y * y = D * D) :
@@ -634,7 +612,7 @@ theorem op1_sl2f3_chi2a_psd_despite_neg_central :
 /-- Theorem 9 (`Op1` Dedekind quotient): Universal positive semidefiniteness of the Dedekind
     quotient `reg - 1` for every finite list length `n` (via Lagrange's sum-of-squares identity),
     instantiated explicitly at `SL_2(F_3)` (`n = 24`). -/
-theorem op1_dedekind_reg_minus_one_psd_universal :
+theorem op1_dedekind_reg_minus_one_psd :
     (∀ {α : Type} (xs : List α) (v : α → Int),
       0 ≤ (xs.length : Int) * listSum xs (fun x => v x * v x) - listSum xs v * listSum xs v) ∧
     (sl2List.length = 24) := by
@@ -700,7 +678,7 @@ theorem op1_brauer_dedekind_q8_c3_psd_witness :
 
 /-- Theorem 12 (`Op3` Liouville / Witt integer vanishing): An integer divisible by `t^k` and
     strictly smaller in absolute value than `t^k` is identically zero. -/
-theorem op3_int_divisibility_vanishing_universal (t k : Nat) (n : Int)
+theorem op3_int_divisibility_vanishing (t k : Nat) (n : Int)
     (hdvd : ((t ^ k : Nat) : Int) ∣ n)
     (hlo : -((t ^ k : Nat) : Int) < n)
     (hhi : n < ((t ^ k : Nat) : Int)) :
@@ -723,7 +701,7 @@ theorem op3_int_divisibility_vanishing_universal (t k : Nat) (n : Int)
 
 /-- Theorem 13 (`Op3` coprime auxiliary height cancellation): Eliminating two auxiliary coprime
     local height terms via `H <= e0 + ev`, `H <= e0 + evp`, and `e0 + ev + evp <= H`. -/
-theorem op3_step6b_coprime_auxiliary_cancel_universal (H e0 ev evp : Int)
+theorem op3_step6b_coprime_auxiliary_cancel (H e0 ev evp : Int)
     (h1 : H ≤ e0 + ev) (h2 : H ≤ e0 + evp) (h3 : e0 + ev + evp ≤ H) :
     H ≤ e0 := by
   omega
@@ -752,7 +730,7 @@ theorem op3_mason_f3_derivative_zero_counterexample :
 /-- Theorem 15 (`Op3` moving-prime elimination): For any positive degree `d` strictly below
     prime `p`, `p` does not divide `d`, eliminating derivative-zero `p`-th power obstructions once
     the moving prime `p` exceeds the degree bound. -/
-theorem op3_moving_prime_eliminates_zero_deriv_universal (p d : Nat)
+theorem op3_moving_prime_eliminates_zero_deriv (p d : Nat)
     (hd0 : 0 < d) (hdp : d < p) :
     ¬ (p ∣ d) := by
   intro hdvd
@@ -764,7 +742,7 @@ theorem op3_moving_prime_eliminates_zero_deriv_universal (p d : Nat)
     `Q(a, b) = (a - b)(2(a + b)^2 + ab)`, the exact Taylor expansion at `(1 + T, 1)`,
     the sharp imbalance bounds `2 H^2 |a - b| <= |Q(a, b)| <= (9/4) H^2 |a - b|` for `a, b >= 0`,
     and the fixed-divisor evaluation at `(169, 343)` (`405 | Q(169, 343)`). -/
-theorem marked_cubic_quotient_jet_bounds_universal :
+theorem marked_cubic_quotient_jet_bounds :
     (∀ a b : Int, (a - b) * (2 * a + b) * (a + 2 * b) =
       (a - b) * (2 * ((a + b) * (a + b)) + a * b)) ∧
     (∀ T : Int, ((1 + T) - 1) * (2 * (1 + T) + 1) * ((1 + T) + 2 * 1) =
@@ -824,7 +802,7 @@ theorem marked_cubic_quotient_jet_bounds_universal :
     with `m = 24 * k`, the two primitive triples `(m + 1, m(2m + 1), 2m^2 + 2m + 1)` and
     `(m, 2m^2 + 2m + 1, 2m^2 + 3m + 1)` are coprime and have IDENTICAL triple products yet strict
     height gap `H_2 - H_1 = 24 * k`. -/
-theorem gate_r_m24k_equal_product_twins_universal (k : Nat) :
+theorem gate_r_m24k_equal_product_twins (k : Nat) :
     let m := 24 * k
     let a1 := m + 1
     let b1 := m * (2 * m + 1)
@@ -922,7 +900,7 @@ link to the Op0-Op3 theorems above or to the conjectures used as labels. -/
     if and only if `a^2 <= 4 p`, proved via the `(a, 2)` witness and the exact SOS identity
     `4 q(m, n) = (2 m - a n)^2 + (4 p - a^2) n^2`, paired with the fake-Frobenius obstruction
     `a = p = 5` (`q(1, 1) = 1 > 0` yet `q(2, 1) = -1 < 0`). -/
-theorem weil_form_hasse_disc_iff_universal :
+theorem weil_form_hasse_disc_iff :
     (∀ a p : Int,
       (∀ m n : Int, 0 ≤ m * m - a * m * n + p * (n * n)) ↔ a * a ≤ 4 * p) ∧
     ((1 : Int) * 1 - 5 * 1 * 1 + 5 * (1 * 1) = 1 ∧
@@ -1004,7 +982,7 @@ theorem listSum_le_elem_add_rest {α : Type} (xs : List α) (e : α → Int) (C 
     `y in xs`, then every entry obeys the two-sided lower bound `-((|xs| - 1) * C) <= e(x)`,
     contrasted against the unpinned counterexample `e = (-K, -K)` which satisfies `e <= 1`
     for arbitrarily large `K`. -/
-theorem pinned_mean_two_sided_bound_universal :
+theorem pinned_mean_two_sided_bound :
     (∀ {α : Type} (xs : List α) (e : α → Int) (C : Int),
       listSum xs e = 0 → (∀ y, y ∈ xs → e y ≤ C) →
       ∀ x, x ∈ xs → -(((xs.length : Int) - 1) * C) ≤ e x) ∧

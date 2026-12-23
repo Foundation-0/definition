@@ -4,7 +4,7 @@ This report analyzes two geometric relaxations of the iterated incentre construc
 
 Experiment A drops the `90°` square and hypercube rigidity to an arbitrary quadrilateral `Q` or sheared `d`-parallelotope `A [0, 1]^d`. Experiment B constrains each interior meeting point `P` to slide strictly along the vertex spokes of its simplex, separating single-spoke `K_{1, d+1}` sliding (`B1`), iterative barycentric ray-walks (`B2`), and recursive ray-shifted subdivision (`B3`).
 
-Experiment C combines both relaxations and isolates what transfers to the root object (`AdelicModel`, `FiltrationCone`, `PiBase`, `SpiralConvergence`, `IncentreFractal`). Fourteen new algebraic proofs are machine-checked with zero external Lean dependencies in [lean/Definition/QuadRaySlide.lean](lean/Definition/QuadRaySlide.lean).
+Experiment C combines both relaxations and isolates what transfers to the root object (`AdelicModel`, `FiltrationCone`, `PiBase`, `SpiralConvergence`, `IncentreFractal`). Fourteen new algebraic proofs are machine-checked with zero external Lean dependencies in [QuadRaySlide.lean](../lean/Explorations/QuadRaySlide.lean).
 
 ## 1. Experiment A: arbitrary quadrilateral `Q` and `GL_d(ℝ)`-sheared `d`-parallelotopes
 
@@ -118,7 +118,7 @@ Meanwhile, Mode B3 (`t -> -t_max` along the max-angle / longest-edge spoke) show
 
 ## 4. Machine-checked Lean 4 verification (`QuadRaySlide.lean`)
 
-[lean/Definition/QuadRaySlide.lean](lean/Definition/QuadRaySlide.lean) adds 14 audited pure-`Init` Lean 4 (`v4.36.0`) declarations (bringing [lean/Check.lean](lean/Check.lean) to **81 total kernel-checked declarations** with zero `sorry`, zero Mathlib, and only standard Lean axioms `[propext, Classical.choice, Quot.sound]`).
+The current [exploration audit](../lean/ExplorationsCheck.lean) checks the public theorems in `QuadRaySlide` with Lean 4.36.0.
 
 | Group | Verified Declarations in `BareDefinition.QuadRaySlide` | Mathematical Role |
 | :--- | :--- | :--- |

@@ -1,3 +1,5 @@
+import Explorations.ScaleArithmetic
+import Explorations.ResidualExamples
 import Explorations.SpiralConvergence
 import Explorations.IncentreFractal
 import Explorations.QuadRaySlide

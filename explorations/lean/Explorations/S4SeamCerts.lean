@@ -1,7 +1,7 @@
 /-
-  Definition/S4SeamCerts.lean
+  Explorations/S4SeamCerts.lean
 
-  Pure-Init Lean 4 (v4.36.0, zero Mathlib, zero sorry, zero custom axioms)
+  Pure-Init Lean 4 (v4.36.0, zero Mathlib, no proof holes or custom axioms)
   certificates for secondary two-filtration Bott-Chern comparisons, first-jet
   denominator lower bounds, good-prime matrix reductions, universal prismatic
   Frobenius-lift obstructions at depth d >= 3, and constructive block-Schur

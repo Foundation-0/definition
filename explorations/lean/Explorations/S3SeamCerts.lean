@@ -1,7 +1,7 @@
 /-
-  Definition/S3SeamCerts.lean
+  Explorations/S3SeamCerts.lean
 
-  Pure-Init Lean 4 (v4.36.0, zero Mathlib, zero sorry, zero custom axioms)
+  Pure-Init Lean 4 (v4.36.0, zero Mathlib, no proof holes or custom axioms)
   certificates for the prismatic delta-ring cyclic-current seam, nested-cycle
   rational period quantization, canonical flat-vacua marginal incompatibility,
   and non-abelian exterior-power sign amplification:

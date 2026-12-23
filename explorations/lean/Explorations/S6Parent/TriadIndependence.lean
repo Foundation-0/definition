@@ -43,7 +43,7 @@ open BareDefinition.S6Parent.AdamsSurvival
 /-- Theorem 1 (Odd-prime sign killing vs `p = 2` scalar survival, zero `omega`):
     For `c in {1, -1}` and `3 <= p`, `(p : Int) | c - 1` forces `c = 1`, whereas at `p = 2` the
     sign `-1` satisfies `(2 : Int) | (-1) - 1`. -/
-theorem odd_prime_sign_killed_and_two_adic_survives_universal :
+theorem odd_prime_sign_killed_and_two_adic_survives :
     (∀ (c : Int) (p : Nat), (c = 1 ∨ c = -1) → 3 ≤ p → (p : Int) ∣ c - 1 → c = 1) ∧
     ((2 : Nat) : Int) ∣ (-1 : Int) - 1 := by
   refine ⟨?_, ⟨-1, rfl⟩⟩
@@ -79,7 +79,7 @@ def monoidDiffCoeff (n a b k : Nat) : Int :=
     For EVERY `n >= 1` and EVERY twist exponent `c : Nat`, the Frobenius lift congruence
     `psi^2(g) - g^2 in 2 Z[C_n]` (every basis coefficient of `g^(2*c) - g^2` is even) holds
     IF AND ONLY IF `(2 * c) % n = 2 % n` (i.e., the twist ALREADY equals untwisted Adams on `g`). -/
-theorem unital_monoid_algebra_p2_twist_iff_adams_universal (n c : Nat) :
+theorem unital_monoid_algebra_p2_twist_iff_adams (n c : Nat) :
     (∀ k : Nat, (2 : Int) ∣ monoidDiffCoeff n (2 * c) 2 k) ↔ (2 * c) % n = 2 % n := by
   constructor
   · intro hall
@@ -199,7 +199,7 @@ private theorem nat_dold_mod4 (n : Nat) : (n ^ 4 - n ^ 2) % 4 = 0 := by
       rw [hr] at hlt
       exact absurd hlt (Nat.not_lt_of_ge (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le r''))))
 
-private theorem int_dold_mod4_universal (x : Int) : (x ^ 4 - x ^ 2) % 4 = 0 := by
+private theorem int_dold_mod4 (x : Int) : (x ^ 4 - x ^ 2) % 4 = 0 := by
   have hofNat : ∀ n : Nat, (((n : Int) ^ 4 - (n : Int) ^ 2) % 4) = 0 := by
     intro n
     have hle : n ^ 2 ≤ n ^ 4 := by
@@ -243,7 +243,7 @@ theorem mod4_naive_false_bedrock_vs_dold_congruence :
     (((1 : Int) ^ 4 + 1 ^ 4 - (1 ^ 2 + 1 ^ 2) ^ 2) % 4 ≠ 0) ∧
     (((1 : Int) ^ 4 + 1 ^ 4 - (1 ^ 2 + 1 ^ 2)) % 4 = 0) ∧
     (∀ x : Int, (x ^ 4 - x ^ 2) % 4 = 0) :=
-  ⟨by decide, by decide, int_dold_mod4_universal⟩
+  ⟨by decide, by decide, int_dold_mod4⟩
 
 /-! ### 2. Exact 3-Pillar Pairwise Independence `(I: Borger Lambda, II: Moving Prime, III: T_avg)` -/
 
@@ -284,7 +284,7 @@ def twoTw : Nat → Bool := fun p => p == 2
 
 private theorem weil_all_levels_of_disc_nonpos (t q : Int) (hD : t * t - 4 * q ≤ 0) (m : Nat) :
     lucasV t q m * lucasV t q m ≤ 4 * q ^ m := by
-  have hid := lucas_fundamental_identity_universal t q m
+  have hid := lucas_fundamental_identity t q m
   have hu2 : 0 ≤ lucasU t q m * lucasU t q m := by
     cases lucasU t q m with
     | ofNat n => exact Int.natCast_nonneg (n * n)
@@ -309,7 +309,7 @@ theorem model_A_lambda_and_moving_prime_without_cone :
     (¬ ∃ K : Int, ∀ m : Nat, lucasV 3 1 m * lucasV 3 1 m ≤ K * (1 : Int) ^ m) := by
   refine ⟨by decide, by decide, by decide, ?_⟩
   intro h
-  exact absurd ((amplification_uniform_bound_iff_disc_nonpos_universal 3 1 (by decide)).mp h)
+  exact absurd ((amplification_uniform_bound_iff_disc_nonpos 3 1 (by decide)).mp h)
     (by decide)
 
 /-- Theorem 8 (Model B: `I + III`, NOT `II`: supersingular Adams at `(0, 2)`):
@@ -344,7 +344,7 @@ theorem model_C_moving_prime_and_cone_without_lambda :
 /-- Theorem 10 (Exact 3-Pillar Pairwise Independence Theorem + Full Parent Model):
     Each of Pillars I, II, III fails in an explicit model of the other two, while untwisted Adams
     on `(1, 2)` satisfies all three simultaneously. -/
-theorem triad_pairwise_independence_universal :
+theorem triad_pairwise_independence :
     (pillarI adamsTw = true ∧ pillarII 1 2 12 = true ∧ pillarIII 1 2 12 = true) ∧
     (pillarI adamsTw = true ∧ pillarII 3 1 12 = true ∧ pillarIII 3 1 12 = false) ∧
     (pillarI adamsTw = true ∧ pillarII 0 2 12 = false ∧ pillarIII 0 2 12 = true) ∧
@@ -412,7 +412,7 @@ private theorem findDiv_spec (n : Nat) (hn : 2 ≤ n) :
 /-- Theorem 11 (Constructive Euclid prime separation, pure-`Init`, zero `Classical.choice`):
     For EVERY `N >= 1`, `p := minDivisor (N + 1)` satisfies `2 <= p`, `p` is prime (no divisor `k`
     with `2 <= k < p`), AND `!(p | N)`. -/
-theorem euclid_min_prime_divisor_separates_universal (N : Nat) (hN : 1 ≤ N) :
+theorem euclid_min_prime_divisor_separates (N : Nat) (hN : 1 ≤ N) :
     let p := minDivisor (N + 1)
     2 ≤ p ∧ (∀ k : Nat, 2 ≤ k → k < p → ¬ (k ∣ p)) ∧ ¬ (p ∣ N) := by
   have hn2 : 2 ≤ N + 1 := Nat.add_le_add_right hN 1
@@ -467,7 +467,7 @@ theorem nondegenerate_pillar_I_implies_pillar_II_collapse (t q : Int)
     cases hna : val.natAbs with
     | zero => exact absurd (Int.natAbs_eq_zero.mp hna) hval_ne
     | succ k => exact Nat.succ_le_succ (Nat.zero_le k)
-  have heuc := euclid_min_prime_divisor_separates_universal val.natAbs hN_pos
+  have heuc := euclid_min_prime_divisor_separates val.natAbs hN_pos
   refine ⟨minDivisor (val.natAbs + 1), heuc.1, heuc.2.1, fun hdvd => ?_⟩
   apply heuc.2.2
   cases hdvd with

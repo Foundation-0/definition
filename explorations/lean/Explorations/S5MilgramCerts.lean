@@ -1,7 +1,7 @@
 /-
-  Definition/S5MilgramCerts.lean
+  Explorations/S5MilgramCerts.lean
 
-  Pure-Init Lean 4 (v4.36.0, zero Mathlib, zero sorry, zero custom axioms)
+  Pure-Init Lean 4 (v4.36.0, zero Mathlib, no proof holes or custom axioms)
   certificates for signed-plane integral isometry versus positive-definite
   squared-minimum separation, fixed-even-base Swan parity, scale-6 Q_8
   equivariant boundary collisions, second logarithmic q-derivatives mod 4,

@@ -2,14 +2,15 @@ import Init.Data.Order.Lemmas
 import Definition.Premodule
 
 /-!
-# Layer 3: Bare Place Modules, Integral Structures, and the Local Index
+# Measuring the part of an image a matrix misses
 
-Pure-`Init` (zero-Mathlib) treatment of Layer 3 of `AdelicModel`: the place-by-place integral
-lattice layer (`PlaceModule`, `IntegralStructure`, the lattice ray `lat S n`, `IsLax`, and the
-local index), matching the treatment Layers 1, 2 and 4 already receive in `Premodule.lean`,
-`CatZero.lean`, `AdelicSlope.lean` and `Witnesses.lean`.
+Multiplication by two misses the odd integers. Looking at more binary digits
+does not change that loss. Multiplication by four loses a second digit as
+soon as we keep two. The final example computes this loss at every depth.
 
-Upstream sources read at `lsernau/abc-lean@6b1a33c`:
+`IsRay` relates the lattices at different depths. The proofs of
+`truncatedIndex_mono` and `truncatedIndex_comp_le` bound the loss when the
+depth changes or a second matrix acts. Sources in `lsernau/abc-lean@6b1a33c`
 
 - `src/New/Foundations/Place/Basic.lean:98` (`PlaceModule`; `twist_base_le` at `:107`,
   `val_base_pow` at `:109`),
@@ -121,7 +122,7 @@ theorem ball_zero (ι : M.Arity) : P.ball ι 0 = P.basePow ι := P.twist_zero ι
 theorem val_ball_zero (ι : M.Arity) : P.val (P.ball ι 0) = 0 := by
   rw [ball_zero, P.val_basePow]
 
-/-- `π ^ s` multiplies the depth of a ball (`PlaceModule.twist_ball`). -/
+/-- `π ^ s` adds to the depth of a ball (`PlaceModule.twist_ball`). -/
 theorem twist_ball (ι : M.Arity) (s n : Int) :
     P.twist ι s (P.ball ι n) = P.ball ι (s + n) := by
   show P.twist ι s (P.twist ι n (P.basePow ι)) =
@@ -188,30 +189,26 @@ end BarePlaceModule
 
 /-! ## 2. Bare integral structures and the local index -/
 
-/-- A **bare integral structure**: for a place module `P` and a rank module `R` over the same
-matrix action, a compatible ray of lattices `lat S n` in `P` for each subspace `S` of `R`.
-The axioms mirror `PlaceModule.IntegralStructure`:
-`π ^ n o ^ ι ≤ lat S n ≤ o ^ ι`, `val (lat S n) = n (dim S - |ι|)`, monotonicity in `n`, and
-laxness (`IsLax`) for integral matrices: `t S ≤ T` implies `t (lat S n) ≤ lat T n`.
+/-- The shift by `(k, l)` reads the middle `n` digits at depth `k + n + l`.
+See `src/New/Foundations/Place/Basic.lean:209` and `Ray.lean:43,62` in
+`lsernau/abc-lean@6b1a33c`. -/
+def BarePlaceModule.IsRay {M : MatrixAction} (P : BarePlaceModule M) {ι : M.Arity}
+    (X : Nat → P.Obj ι) : Prop :=
+  ∀ k n l : Nat, P.sup (P.inf (P.basePow ι) (P.twist ι (-(k : Int)) (X (k + n + l))))
+    (P.ball ι n) = X n
 
-The predicate `integral` marks the matrices of the ring of integers, as upstream
-`IntegralStructure (P : PlaceModule R) (M : RankModule K)` acts by matrices over `O`. -/
+/-- Each subspace has a lattice ray with prescribed volume. We use one abstract
+matrix action and a predicate for integrality in place of the two base changes. -/
 structure BareIntegralStructure (M : MatrixAction) (P : BarePlaceModule M)
     (R : BareRankModule M) where
   /-- The integral matrices of the base ring `O`. -/
   integral : {ι κ : M.Arity} → M.Mat κ ι → Prop
   /-- The lattice `lat S n`, the member at depth `n` of the ray of `S`. -/
   lat : {ι : M.Arity} → R.Obj ι → Nat → P.Obj ι
-  /-- `π ^ n o ^ ι ≤ lat S n`. -/
-  ball_le_lat : ∀ {ι} (S : R.Obj ι) (n : Nat),
-    P.le (P.ball ι (n : Int)) (lat S n)
-  /-- `lat S n ≤ o ^ ι`. -/
-  lat_le_basePow : ∀ {ι} (S : R.Obj ι) (n : Nat), P.le (lat S n) (P.basePow ι)
+  isRay : ∀ {ι} (S : R.Obj ι), P.IsRay (lat S)
   /-- `val (lat S n) = n (dim S - |ι|)`. -/
   val_lat : ∀ {ι} (S : R.Obj ι) (n : Nat),
     P.val (lat S n) = (n : Rat) * (R.val S - (M.card ι : Rat))
-  /-- The ray is compatible in `n`: deeper lattices lie in shallower ones. -/
-  lat_antitone : ∀ {ι} (S : R.Obj ι) {n m : Nat}, n ≤ m → P.le (lat S m) (lat S n)
   /-- `IsLax`: an integral matrix `t` with `t S ≤ T` maps `lat S n` into `lat T n`. -/
   isLax : ∀ {ι κ : M.Arity} {S : R.Obj ι} {T : R.Obj κ} {t : M.Mat κ ι},
     integral t → R.hom S T t → ∀ n, P.hom (lat S n) (lat T n) t
@@ -221,18 +218,36 @@ namespace BareIntegralStructure
 variable {M : MatrixAction} {P : BarePlaceModule M} {R : BareRankModule M}
   (L : BareIntegralStructure M P R)
 
-/-- `lat S n ≤ o ^ ι`, in the form of the ball of depth zero. -/
-theorem lat_le_ball_zero {ι : M.Arity} (S : R.Obj ι) (n : Nat) :
-    P.le (L.lat S n) (P.ball ι 0) := by
-  rw [P.ball_zero]
-  exact L.lat_le_basePow S n
+theorem ball_le_lat {ι} (S : R.Obj ι) (n : Nat) :
+    P.le (P.ball ι n) (L.lat S n) := by
+  conv => rhs; rw [← L.isRay S 0 n 0]
+  exact (P.mem_mapSup_self ..).2
 
-/-- The lattice at depth zero is `o ^ ι`. -/
-theorem lat_zero_eq_basePow {ι : M.Arity} (S : R.Obj ι) :
-    L.lat S 0 = P.basePow ι := by
-  refine P.eq_of_val_le (L.lat_le_basePow S 0) ?_
-  rw [P.val_basePow, L.val_lat S 0]
-  grind
+theorem lat_le_basePow {ι} (S : R.Obj ι) (n : Nat) :
+    P.le (L.lat S n) (P.basePow ι) := by
+  rw [← L.isRay S 0 n 0, BarePremodule.le, BarePremodule.sup, P.mem_mapSup, M.id_comp]
+  exact ⟨(P.mem_infComap_self ..).1, P.twist_basePow_le_of_nonneg (by omega)⟩
+
+/-- Reducing a deeper lattice modulo the shallower ball recovers that depth. -/
+theorem lat_sup_ball {ι} (S : R.Obj ι) {n m : Nat} (h : n ≤ m) :
+    P.sup (L.lat S m) (P.ball ι n) = L.lat S n := by
+  have ray := L.isRay S 0 n (m - n)
+  rw [Nat.zero_add, Nat.add_sub_of_le h, Int.ofNat_zero, Int.neg_zero, P.twist_zero] at ray
+  have eq : P.inf (P.basePow ι) (L.lat S m) = L.lat S m := by
+    apply P.le_antisymm
+    · exact (P.mem_infComap_self ..).2
+    · rw [BarePremodule.le, BarePremodule.inf, P.mem_infComap, M.comp_id]
+      exact ⟨L.lat_le_basePow S m, P.one_mem _⟩
+  rwa [eq] at ray
+
+theorem lat_antitone {ι} (S : R.Obj ι) {n m : Nat} (h : n ≤ m) :
+    P.le (L.lat S m) (L.lat S n) := by
+  rw [← L.lat_sup_ball S h]
+  exact (P.mem_mapSup_self ..).1
+
+theorem lat_zero_eq_basePow {ι} (S : R.Obj ι) : L.lat S 0 = P.basePow ι := by
+  apply P.le_antisymm (L.lat_le_basePow S 0)
+  simpa only [Int.ofNat_zero, P.ball_zero] using L.ball_le_lat S 0
 
 /-- The local index modulo `π ^ n` of the matrix `t` on the subspace `S`:
 `val (lat (t S) n) - val (t (lat S n) + B_n)`, the length of `lat (t S) / t (lat S)` modulo
@@ -255,12 +270,10 @@ theorem mapSup_lat_le_lat_map {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
 /-- An integral matrix maps the ball `B_n` into the ball `B_n`: laxness at depth zero
 (`lat_zero_eq_basePow`) followed by matrix equivariance of the twist (`twist_hom`). -/
 theorem isLax_ball {ι κ : M.Arity} {t : M.Mat κ ι} (hInt : L.integral t)
-    (S : R.Obj ι) (n : Nat) :
-    P.hom (P.ball ι (n : Int)) (P.ball κ (n : Int)) t := by
-  have h0 : P.hom (L.lat S 0) (L.lat (R.map t S) 0) t :=
-    L.isLax hInt (R.mem_mapSup_self S t (R.bot κ)).1 0
-  rw [L.lat_zero_eq_basePow S, L.lat_zero_eq_basePow (R.map t S)] at h0
-  exact P.twist_hom (n : Int) h0
+    (n : Int) : P.hom (P.ball ι n) (P.ball κ n) t := by
+  apply P.hom_ball_of_hom_basePow
+  have h := L.isLax hInt (R.mem_mapSup_self (R.bot ι) t (R.bot κ)).1 0
+  simpa only [L.lat_zero_eq_basePow] using h
 
 /-- The local index is nonnegative (`PlaceModule.truncatedIndex_nonneg`). -/
 theorem truncatedIndex_nonneg {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
@@ -281,7 +294,7 @@ end BareIntegralStructure
 
 /-! ## 3. Concrete witness: the 2-adic place module in arity one -/
 
-/-- The multiplicative monoid of nonzero integers in coordinates `2 ^ exp · unit`, where
+/-- The multiplicative monoid of positive dyadic rationals in coordinates `2 ^ exp · unit`, where
 `unit` is a positive odd natural. It supplies the `1 × 1` matrices of the witness. -/
 structure DMat where
   exp : Int
@@ -478,14 +491,10 @@ def unitIntegralStructure :
     BareIntegralStructure dMatAction unitPlaceModule unitRankModule where
   integral := fun {_ _} (t : DMat) => 0 ≤ t.exp
   lat := fun {_} (S : Bool) (n : Nat) => witnessLat S n
-  ball_le_lat := by
-    intro ι S n
-    simp only [BarePremodule.le, BarePlaceModule.ball, unitPlaceModule, dMatAction, DMat.one,
-      witnessLat]
-    cases S <;> simp <;> omega
-  lat_le_basePow := by
-    intro ι S n
-    simp only [BarePremodule.le, unitPlaceModule, dMatAction, DMat.one, witnessLat]
+  isRay := by
+    intro ι S k n l
+    simp only [BarePremodule.sup, BarePremodule.inf, BarePlaceModule.ball,
+      unitPlaceModule, dMatAction, DMat.one, witnessLat]
     cases S <;> simp <;> omega
   val_lat := by
     intro ι S n
@@ -496,10 +505,6 @@ def unitIntegralStructure :
     · simp only [witnessLat, unitPlaceModule, unitRankModule, dMatAction]
       push_cast
       grind
-  lat_antitone := by
-    intro ι S n m h
-    simp only [BarePremodule.le, unitPlaceModule, dMatAction, DMat.one, witnessLat]
-    cases S <;> simp <;> omega
   isLax := by
     intro ι κ S T t hInt hT n
     simp only [unitRankModule] at hT
@@ -534,7 +539,7 @@ theorem witness_truncatedIndex_eq_one :
   grind
 
 /-- The local index of `t = 2` on `W` at depth `1` is strictly positive: the Layer 3 bare
-axioms admit a witness with positive index, refuting the kill condition that every bare
+axioms have a witness with positive index, refuting the kill condition that every bare
 witness is forced to `index = 0`. -/
 theorem witness_index_positive :
     0 < unitIntegralStructure.truncatedIndex (ι := ()) (κ := ()) twoMatrix true 1 := by
@@ -587,37 +592,58 @@ theorem lat_bot_eq_ball (ι : M.Arity) (n : Nat) :
   push_cast
   grind
 
-/-- At depth zero the local index of any integral matrix vanishes. -/
-theorem truncatedIndex_zero_depth {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
-    (hInt : L.integral t) : L.truncatedIndex t S 0 = 0 := by
-  have hle : P.le (P.mapSup (L.lat S 0) t (P.ball κ 0)) (L.lat (R.map t S) 0) :=
-    L.mapSup_lat_le_lat_map t S hInt 0
-  have hge : P.le (P.ball κ 0) (P.mapSup (L.lat S 0) t (P.ball κ 0)) :=
-    (P.mem_mapSup_self (L.lat S 0) t (P.ball κ 0)).2
-  rw [L.lat_zero_eq_basePow (R.map t S), ← P.ball_zero κ] at hle
-  have heq : P.mapSup (L.lat S 0) t (P.ball κ 0) = P.ball κ 0 := P.le_antisymm hle hge
-  unfold truncatedIndex
-  rw [L.lat_zero_eq_basePow (R.map t S), ← P.ball_zero κ]
-  change P.val (P.ball κ 0) - P.val (P.mapSup (L.lat S 0) t (P.ball κ 0)) = 0
-  rw [heq]
+/-- The image modulo the ball has nonnegative length. This upper bound
+requires no integrality and is attained by multiplication by 2 at depth 1. -/
+theorem truncatedIndex_le_rank {ι κ} (t : M.Mat κ ι) (S : R.Obj ι) (n : Nat) :
+    L.truncatedIndex t S n ≤ (n : Rat) * R.val (R.map t S) := by
+  have h := P.val_mono (P.mem_mapSup_self (L.lat S n) t (P.ball κ n)).2
+  rw [P.val_ball] at h
+  push_cast at h
+  rw [L.truncatedIndex_eq_formula]
   grind
 
-/-- On the zero subspace `⊥`, the local index of any integral matrix vanishes at every depth `n`. -/
-theorem truncatedIndex_bot {ι κ : M.Arity} (t : M.Mat κ ι) (hInt : L.integral t) (n : Nat) :
-    L.truncatedIndex t (R.bot ι) n = 0 := by
-  have hle : P.le (P.mapSup (L.lat (R.bot ι) n) t (P.ball κ (n : Int))) (L.lat (R.map t (R.bot ι)) n) :=
-    L.mapSup_lat_le_lat_map t (R.bot ι) hInt n
-  have hge : P.le (P.ball κ (n : Int)) (P.mapSup (L.lat (R.bot ι) n) t (P.ball κ (n : Int))) :=
-    (P.mem_mapSup_self (L.lat (R.bot ι) n) t (P.ball κ (n : Int))).2
-  rw [R.map_bot t, L.lat_bot_eq_ball κ n] at hle
-  have heq : P.mapSup (L.lat (R.bot ι) n) t (P.ball κ (n : Int)) = P.ball κ (n : Int) :=
-    P.le_antisymm hle hge
-  unfold truncatedIndex
-  rw [R.map_bot t, L.lat_bot_eq_ball κ n, heq]
+theorem truncatedIndex_zero_depth {ι κ} (t : M.Mat κ ι) (S : R.Obj ι)
+    (hInt : L.integral t) : L.truncatedIndex t S 0 = 0 := by
+  have := L.truncatedIndex_nonneg t S hInt 0
+  have := L.truncatedIndex_le_rank t S 0
+  grind
+
+/-- The image can vanish even when the source is nonzero. -/
+theorem truncatedIndex_of_map_bot {ι κ} (t : M.Mat κ ι) (S : R.Obj ι)
+    (hInt : L.integral t) (h : R.map t S = R.bot κ) (n : Nat) :
+    L.truncatedIndex t S n = 0 := by
+  have := L.truncatedIndex_nonneg t S hInt n
+  have bound := L.truncatedIndex_le_rank t S n
+  rw [h, R.val_bot] at bound
+  grind
+
+theorem truncatedIndex_bot {ι κ} (t : M.Mat κ ι) (hInt : L.integral t) (n : Nat) :
+    L.truncatedIndex t (R.bot ι) n = 0 :=
+  L.truncatedIndex_of_map_bot t _ hInt (R.map_bot t) n
+
+/-- Truncating to a shallower depth can only decrease the index.
+The loss in volume of the image is bounded by that of its ambient lattice. -/
+theorem truncatedIndex_mono {ι κ} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : L.integral t) {n m : Nat} (h : n ≤ m) :
+    L.truncatedIndex t S n ≤ L.truncatedIndex t S m := by
+  let B := P.ball κ n
+  let I := P.mapSup (L.lat S m) t (P.ball κ m)
+  let A := L.lat (R.map t S) m
+  have vi : P.val (P.sup I B) ≤ P.val (P.mapSup (L.lat S n) t B) :=
+    P.val_sup_le (P.mapSup_mono (L.lat_antitone S h) (P.ball_antitone (by omega)))
+      (P.mem_mapSup_self ..).2
+  have hI : P.le I A := L.mapSup_lat_le_lat_map t S ht m
+  have meet := P.val_mono (P.infComap_mono (t := M.idMat κ) hI (P.le_refl B))
+  have modI := P.modular I (M.idMat κ) B
+  have modA := P.modular A (M.idMat κ) B
+  change P.val (L.lat (R.map t S) n) - P.val (P.mapSup (L.lat S n) t B) ≤ P.val A - P.val I
+  rw [← L.lat_sup_ball (R.map t S) h]
+  change P.val (P.sup A B) - _ ≤ _
+  unfold BarePremodule.sup at vi ⊢
   grind
 
 /-- **Kernel formula for the local index** (`IntegralStructure.truncatedIndex_eq_val_infComap_sub`,
-`Place/IntegralStructure.lean:146`), derived directly from Layer 1 (`BarePremodule.modular`,
+`Place/IntegralStructure.lean:141`), derived directly from Layer 1 (`BarePremodule.modular`,
 `BareRankModule.rank_nullity`) and Layer 3 (`BarePlaceModule.val_ball`, `BareIntegralStructure.val_lat`):
 `truncatedIndex t S n = val (lat S n ∩ t⁻¹ B_n) - val (lat (S ∩ ker t) n)`. -/
 theorem truncatedIndex_eq_val_infComap_sub {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι) (n : Nat) :
@@ -633,26 +659,40 @@ theorem truncatedIndex_eq_val_infComap_sub {ι κ : M.Arity} (t : M.Mat κ ι) (
   push_cast at hvB
   grind
 
-/-- **Composition monotonicity of the local index** (`IntegralStructure.truncatedIndex_map_le`,
-`Place/IntegralStructure.lean:183`), derived directly from `mapSup_lat_le_lat_map`, `isLax_ball`,
-and `BareValuedModule.mapSup_mapSup`: for integral `u` and `t`,
-`truncatedIndex u (t S) n ≤ truncatedIndex (u t) S n`. -/
+/-- Only the first map must be integral. The composite maps the original
+lattice into the outer image by laxness and composition of morphisms. -/
 theorem truncatedIndex_map_le {ι κ ρ : M.Arity}
     (u : M.Mat ρ κ) (t : M.Mat κ ι) (S : R.Obj ι)
-    (hu : L.integral u) (ht : L.integral t) (n : Nat) :
+    (ht : L.integral t) (n : Nat) :
     L.truncatedIndex u (R.map t S) n ≤ L.truncatedIndex (M.compMat u t) S n := by
-  have hmono :
-      P.le (P.mapSup (P.mapSup (L.lat S n) t (P.ball κ (n : Int))) u (P.ball ρ (n : Int)))
-        (P.mapSup (L.lat (R.map t S) n) u (P.ball ρ (n : Int))) :=
-    P.mapSup_mono (L.mapSup_lat_le_lat_map t S ht n) (P.le_refl _)
-  have hcollapse :
-      P.mapSup (P.mapSup (L.lat S n) t (P.ball κ (n : Int))) u (P.ball ρ (n : Int)) =
-        P.mapSup (L.lat S n) (M.compMat u t) (P.ball ρ (n : Int)) :=
-    P.toBareValuedModule.mapSup_mapSup (L.isLax_ball hu (R.map t S) n)
-  rw [hcollapse] at hmono
-  have hv := P.val_mono hmono
+  obtain ⟨hu, hb⟩ := P.mem_mapSup_self (L.lat (R.map t S) n) u (P.ball ρ n)
+  have le : P.le (P.mapSup (L.lat S n) (M.compMat u t) (P.ball ρ n))
+      (P.mapSup (L.lat (R.map t S) n) u (P.ball ρ n)) := by
+    rw [BarePremodule.le, P.mem_mapSup, M.id_comp]
+    exact ⟨P.mul_mem hu (L.isLax ht (R.mem_mapSup_self S t (R.bot κ)).1 n), hb⟩
+  have := P.val_mono le
   unfold truncatedIndex
-  rw [R.map_comp u t S]
+  rw [R.map_comp]
+  grind
+
+/-- For two integral maps the increase under composition is at most
+the index of the first map. Use modularity to bound the volume lost when
+replacing the intermediate lattice by the image modulo the ball. -/
+theorem truncatedIndex_comp_le {ι κ ρ} (u : M.Mat ρ κ) (t : M.Mat κ ι) (S : R.Obj ι)
+    (hu : L.integral u) (ht : L.integral t) (n : Nat) :
+    L.truncatedIndex (M.compMat u t) S n ≤
+      L.truncatedIndex u (R.map t S) n + L.truncatedIndex t S n := by
+  let I := P.mapSup (L.lat S n) t (P.ball κ n)
+  let A := L.lat (R.map t S) n
+  have le : P.le I A := L.mapSup_lat_le_lat_map t S ht n
+  have meet := P.val_mono (P.infComap_mono (t := u) le (P.le_refl (P.ball ρ n)))
+  have mi := P.modular I u (P.ball ρ n)
+  have ma := P.modular A u (P.ball ρ n)
+  have collapse : P.mapSup I u (P.ball ρ n) = P.mapSup (L.lat S n) (M.compMat u t) (P.ball ρ n) :=
+    P.mapSup_mapSup (L.isLax_ball hu n)
+  rw [collapse] at mi
+  unfold truncatedIndex
+  rw [R.map_comp]
   grind
 
 end BareIntegralStructure

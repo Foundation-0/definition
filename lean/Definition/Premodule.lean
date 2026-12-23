@@ -1,12 +1,13 @@
 /-!
-# Bare Premodules and Rank Modules
+# Measuring subspaces
 
-Coordinate-free minimal-axiom core of the continuous-dimension modular lattice layer
-(`Premodule`, `ValuedModule`, `RankModule`) extracted from `lsernau/abc-lean`
-(`src/New/Foundations/RankModule/Premodule.lean`, `Defs.lean`).
+A matrix sends one space into another. The part it sends to zero and the
+part that reaches the target account for the whole dimension of the source.
 
-Values are taken in `Rat` so the formalization is self-contained over Lean 4 `Init`
-with zero external library dependencies.
+The modular law for a relative image and inverse image gives rank-nullity
+and contraction. Compare `lsernau/abc-lean@6b1a33c`,
+`src/New/Foundations/RankModule/Premodule.lean:88,128,247` and `Defs.lean:107`.
+Here the values are rational and the matrix operations are abstract.
 -/
 
 namespace BareDefinition
@@ -206,7 +207,7 @@ theorem eq_of_dist_eq_zero {ι} {A B : V.Obj ι} (hz : V.dist A B = 0) : A = B :
   exact (V.eq_of_val_le hA leA).trans (V.eq_of_val_le hB leB).symm
 
 /-- Composition collapse for `mapSup` (`ValuedModule.Sub.mapSup_mapSup`,
-`Place/Basic.lean:77`): if `u B ≤ D`, then `u (t A + B) + D = (u t) A + D`. -/
+`Place/Basic.lean:74`): if `u B ≤ D`, then `u (t A + B) + D = (u t) A + D`. -/
 theorem mapSup_mapSup {ι κ ρ} {A : V.Obj ι} {B : V.Obj κ} {D : V.Obj ρ}
     {t : M.Mat κ ι} {u : M.Mat ρ κ} (hBD : V.hom B D u) :
     V.mapSup (V.mapSup A t B) u D = V.mapSup A (M.compMat u t) D := by

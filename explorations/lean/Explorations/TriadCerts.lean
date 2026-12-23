@@ -10,7 +10,7 @@ import Explorations.QuadRaySlide
 /-!
 # Triad Round 2 Algebraic Certificates (`A1`, `A2`, `A3`, `C2`, `C3`, and Coxeter Classification)
 
-Pure-`Init` Lean 4 (`v4.36.0`, zero Mathlib, zero `sorry`, zero custom axioms) certificates:
+Pure-`Init` Lean 4 (`v4.36.0`, zero Mathlib, no proof holes or custom axioms) certificates:
 1. **`A1` Bent-Block, 3-Fold Tensor `64`, Walsh Orthogonality, Antipodal Redundancy, & Tie Chord:**
    - `bentBlock`: `block u v = 1 + u + v - u * v` satisfies `block^2 = 4` for `u^2 = v^2 = 1`.
    - `bentTensor3_sq`: 3-fold tensor squared cross-dot equals `64` (`|dot| = 8/64 = 1/8` in `ℝ^64`).

@@ -1,9 +1,9 @@
-import Definition.ResidualEqualizer
+import Explorations.ResidualExamples
 
 /-!
 # Round S2 Global Barrier Certificates (`G1`, `G2`, `G3`), `M15` Seam, and Two-Regime Crossover
 
-Pure-`Init` Lean 4 (`v4.36.0`, zero Mathlib, zero `sorry`, zero custom axioms) certificates
+Pure-`Init` Lean 4 (`v4.36.0`, zero Mathlib, no proof holes or custom axioms) certificates
 for the global obstructions separating finite-presentation relative differentials (`M*` / `U*`)
 from number-field global targets:
 

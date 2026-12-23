@@ -1,7 +1,7 @@
 /-
-  Definition/Lpi259PiCerts.lean
+  Explorations/Lpi259PiCerts.lean
 
-  Pure-Init Lean 4 (v4.36.0, zero Mathlib, zero sorry, zero custom axioms)
+  Pure-Init Lean 4 (v4.36.0, zero Mathlib, no proof holes or custom axioms)
   certificates for marked logarithmic q-derivative Witt-carry extraction,
   W_3(F_2) versus W_2(F_2) Swan-sign separation, conductor-24 Gamma_0(8)
   versus Gamma(3) descent obstruction and orthogonal direct-sum pencils,

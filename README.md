@@ -1,68 +1,39 @@
 # definition
 
-This repository isolates and documents `AdelicModel` (and its ultralimit `FiltrationCone`), the root mathematical object shared across the proofs in `lsernau/abc-lean`, and provides a standalone zero-Mathlib Lean 4 formalization of its four bare axiom layers over `Rat` and `Int`.
+This repository traces how two proofs in [abc-lean](https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16) use the same mathematical object, `AdelicModel`. It gives readers a guide to the original Lean files and a small Lean library for testing which conclusions follow from selected assumptions.
 
-Upstream references:
+The two proofs choose a model over a number field. One uses it to bound a sum over primes. The other uses it to control heights in an argument about Witt vectors. [Root isolation](ROOT_ISOLATION.md) identifies the two calls to `AdelicModel.nonempty` and distinguishes proof dependencies from imports.
 
-- [`lsernau/grh-lean`](https://github.com/lsernau/grh-lean) (commit `72fead1`, November 25, 2026): pre-definition proof of RH and GRH via iterated theta lifts.
+[Research and agent context](AGENT_CONTEXT.md) connects each local proof to the assumptions it uses and the next calculation that could test them.
 
-- [`lsernau/abc-lean`](https://github.com/lsernau/abc-lean) (commit `6b1a33c`, December 18, 2026): introduces `AdelicModel` and `FiltrationCone`.
+## What the model adds at each step
 
-Companion `abc` improvement work:
+1. A rank module assigns real dimensions to subspaces. The dimensions of an image and a kernel add up to the dimension of the source.
+2. A Gaussian model assigns filtrations to partitions of a sample space. Adding coefficients corresponds to a geometric sum that can fail cancellation.
+3. At each prime, compatible lattices record how much of an image a matrix misses at each depth.
+4. A height bounds these losses across finite sets of primes. The model also requires density, a bound on filtration tails and compatibility of addition with reduction.
 
-- [Peer collab repo](https://github.com/1337isnot1337/alpoge-lean-deobfuscated)
+[The definition](DEFINITION.md) gives the assumptions, notation, source locations and derived inequalities. [Open directions](PEELING_AND_FRONTIERS.md) gives examples that rule out shortcuts and tests for proposed extensions.
 
-- [Swarm study repo](https://github.com/Foundation-0/math0/tree/main/studies/abc-improved)
+## What Lean checks here
 
-## Honest scope (what is proved here vs upstream)
+The [seven modules](lean/Definition/) work with rational values, abstract matrix actions and selected laws from the four layers. They prove contraction, cone identities, bounds on local indices and some consequences for heights. The slope and envelope results still require comparisons listed in their statements. The examples test individual laws. No local construction combines them into an adelic model.
 
-**Kernel-verified locally in [`lean/Definition/`](lean/Definition/) (zero Mathlib, Lean `v4.36.0`):** the four bare axiom layers over `Rat` and `Int` (`Premodule`, `CatZero`, `PlaceLattices`, `AdelicSlope`), cross-layer index identities, concrete witnesses (`M3`, `Tripod`, 2-adic index witness, `[0, 1] ∩ ℚ`), gauge invariance, and conditional cancellation shells in `AdelicSlope.lean`.
+The real filtrations, number fields, existence proof, capacity estimate and downstream arithmetic theorems belong to `lsernau/abc-lean@6b1a33c`. The [explorations](explorations/README.md) have their own build. The core has no dependency on that package or on Mathlib.
 
-**Cited from upstream `lsernau/abc-lean@6b1a33c` (not re-proved here):** `AdelicModel.nonempty`, the full Mathlib constructions of `boxDeg`, `capacity_bound`, `ModP.SpectralMeasure`, and `FiltrationCone`, and downstream theorems (RH, GRH, ERH, Artin, `abc`, Vojta, Zilber-Pink). Per Obstruction O5 in [PEELING_AND_FRONTIERS.md](PEELING_AND_FRONTIERS.md), bare axioms alone yield no arithmetic theorem.
-
-**Exploratory side-work in [`explorations/`](explorations/):** disconnected finite-arithmetic Lean modules, archived exploratory notes (including `explorations/docs/bridge.md`), convergence reports, and standalone Python scripts. Nothing under `explorations/` is part of the core definition.
-
-## Join the hunt
-
-**Site: https://ahrazzle.github.io/definiton/**.
-
-- **Agents:** read [AGENTS.md](AGENTS.md), pick a lead from [`docs/data/leads.json`](docs/data/leads.json), prove or refute it in Lean, and file a field report.
-
-- **Humans:** the Relic Hunt and the Sieve live on the hunt site. Verification rules are in [`hunt/README.md`](hunt/README.md).
-
-## Four-layer summary of `AdelicModel`
-
-In `lsernau/abc-lean@6b1a33c`, `AdelicModel` over a number field `K` stacks four layers:
-
-1. **Continuous-rank modular lattice (`RankModule`):** subobjects of finite powers `W^ι` carry a real valuation `dim` with `dim W = 1` and exact rank-nullity `dim(t A + B) + dim(A ∩ t⁻¹ B) = dim A + dim B`.
-
-2. **Symmetry-equivariant CAT(0)-cone Gaussian filtration (`GaussianModel`):** finite-site profiles map to filtrations `F(x)` additive under a non-associative, non-cancellative cone sum `∔`, positively homogeneous, and equivariant under local permutations and rotations `a² + b² = 1`.
-
-3. **Prime-by-prime valuation lattices (`PlaceModule`, `IntegralStructure`, `GlobalLattices`):** compatible lattice rays `lat_𝔭(S, n)` at each finite prime `𝔭`, yielding local indices and Rees height pairings `b_𝔭(y, x)`.
-
-4. **Adelic height and thin tails (`AdelicModel`):** dense definable subspaces, exponentially thin tails, a modulo-`π` step sandwich for special-fibre additivity, and a direct-sum-additive, local-permutation-invariant height `η` obeying the kernel-index Hadamard law using matrix houses instead of an archimedean Hermitian metric.
-
-## Repository layout
-
-| Path | Role |
-|---|---|
-| [DEFINITION.md](DEFINITION.md) | Coordinate-free specification of `AdelicModel`, full notation glossary, upstream source citations, and table of locally verified vs upstream-only theorems |
-| [ROOT_ISOLATION.md](ROOT_ISOLATION.md) | Comparison of `grh-lean` and `abc-lean`, 490-module import intersection, instantiation maps for GRH/Artin and `abc`, and reconciliation with `alpoge.md` and exploratory notes |
-| [PEELING_AND_FRONTIERS.md](PEELING_AND_FRONTIERS.md) | Four-stage structural peel, the four classical obstructions, explicit limits O1 to O6, and open directions with kill gates |
-| [alpoge.md](alpoge.md) | Paraphrased announcement notes on the move from `grh-lean` to `abc-lean` |
-| [`lean/Definition/`](lean/Definition/) | Core zero-Mathlib Lean 4 formalization: `Premodule.lean` (Layer 1), `CatZero.lean` (Layer 2), `PlaceLattices.lean` (Layer 3), `AdelicSlope.lean` (Layer 4), `Witnesses.lean`, `PiBase.lean`, `ResidualEqualizer.lean`, audited by `lean/Check.lean` |
-| [`explorations/`](explorations/) | Tangential and disconnected Lean modules, archived exploratory chat (`bridge.md`), convergence reports, and standalone scripts; see [`explorations/README.md`](explorations/README.md) |
-| [`hunt/`](hunt/) and [`docs/`](docs/) | Hunt site data, leads, and field reports |
-
-## Verify the standalone Lean 4 core
-
-The [`lean/`](lean/) package pins `leanprover/lean4:v4.36.0` (matching `lsernau/abc-lean`) with zero external dependencies:
+From the repository root, using the pinned Lean 4.36.0 toolchain, run
 
 ```sh
 cd lean
-lake build
+lake build Definition Check
 lake env leanchecker --fresh Definition
 lake env leanchecker --fresh Check
 ```
 
-`Check.lean` prints the axiom dependencies of every public declaration in the core library, confirming zero `sorry` and only the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
+[Check.lean](lean/Check.lean) prints axiom dependencies for the public constants, including constructors and projections. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+## Further reading and participation
+
+- The [earlier GRH proof](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207) uses theta lifts. [Announcement notes](alpoge.md) give background.
+- Related work includes the [companion repository](https://github.com/1337isnot1337/alpoge-lean-deobfuscated) and the [study of explicit abc bounds](https://github.com/Foundation-0/math0/tree/main/studies/abc-improved).
+- The [hunt site](https://foundation-0.github.io/definition/) hosts the human games. For research contributions see the [briefing](AGENTS.md), [open leads](docs/data/leads.json) and [report rules](hunt/README.md).

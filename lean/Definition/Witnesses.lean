@@ -3,18 +3,18 @@ import Definition.CatZero
 import Definition.AdelicSlope
 
 /-!
-# Concrete Satisfaction Witnesses and Obstruction Proofs
+# What can go wrong with addition?
 
-Non-vacuity witnesses for every layer of the bare root definition:
-1. `m3RankModule`: the 5-element modular diamond lattice `M₃` (subspaces of `𝔽₂²` with
-   normalized dimension `0, 1/2, 1`), proving the `BareRankModule` axioms are satisfied
-   by a non-distributive modular lattice.
-2. `tripodCone`: the 3-ray Euclidean tripod (the filtration cone of `𝔽₂²`), proving the
-   `BareCatZeroCone` axioms are satisfied AND formally proving both **non-associativity**
-   and **non-cancellation** of the cone sum `∔` (Obstruction O1 and the loophole that
-   dissolves the classical probability paradox for local-permutation equivariance).
-3. `toyAdelicHeight`: a concrete `BareAdelicHeight` model over rational heights, proving
-   non-vacuity of the master Bost slope inequality.
+Two different points can give the same sum when added to a third.
+The three branches of a tripod give a small example.
+
+Obstruction O1 in `PEELING_AND_FRONTIERS.md` concerns cancellation and
+associativity. Compare `lsernau/abc-lean@6b1a33c`,
+`src/New/Model/Gaussian/Model/Basic.lean:56-65`. The centred tripod
+exhibits the same failure of cancellation as the three lines in a plane.
+
+`M3.rankModule` and `RationalRank.rankModule` use one arity. The height
+example checks a presentation inequality. These are separate examples.
 -/
 
 namespace BareDefinition
@@ -127,7 +127,7 @@ theorem non_distributive :
 
 end M3
 
-/-! ## 2. CAT(0) Cone Witness: The 3-Ray Tripod (Filtration Cone of `𝔽₂²`) -/
+/-! ## 2. CAT(0) Cone Witness: The 3-Ray Tripod (Centred Filtrations of `𝔽₂²`) -/
 
 /-- Exact canonical representation of the 3-ray Euclidean tripod over `Rat`:
 either the apex `0`, or a positive distance `r > 0` along branch `b ∈ {0, 1, 2}`.
@@ -371,17 +371,18 @@ def cone : BareCatZeroCone Tripod where
 def unitRay (b : Fin 3) : Tripod :=
   .ray b 1 (by decide)
 
-/-- **Strict CAT(0) curvature**: on the tripod, `⟪e₂, e₀⟫ + ⟪e₂, e₁⟫ = -2 < 0 = ⟪e₂, e₀ ∔ e₁⟫`. -/
+/-- Strict superadditivity: on the tripod, `⟪e₂, e₀⟫ + ⟪e₂, e₁⟫ = -2 < 0 = ⟪e₂, e₀ ∔ e₁⟫`. -/
 theorem strict_superadditivity :
     cone.inner (unitRay 2) (unitRay 0) + cone.inner (unitRay 2) (unitRay 1) <
       cone.inner (unitRay 2) (cone.coneAdd (unitRay 0) (unitRay 1)) := by
   simp [cone, unitRay, inner, coneAdd]
   grind
 
-/-- **Formal proof of Non-Cancellation (the Gaussian-model loophole)**:
-`e₀ ∔ e₁ = 0 = e₀ ∔ e₂`, yet `e₁ ≠ e₂`.
-This is the exact 3-line phenomenon in `Gaussian/Model/Basic.lean:56` that allows
-local-permutation equivariance to coexist with Gaussian additivity without collapsing. -/
+/-- Distinct unit rays give the same sum with a third ray.
+
+In the bit example at `Gaussian/Model/Basic.lean:56` cited above, cancelling
+the common summand would identify two different bits. Here both sums
+are the apex. This is the non-cancellation loophole in O1. -/
 theorem non_cancellative :
     cone.coneAdd (unitRay 0) (unitRay 1) = cone.coneAdd (unitRay 0) (unitRay 2) ∧
       unitRay 1 ≠ unitRay 2 := by
@@ -390,9 +391,10 @@ theorem non_cancellative :
   · intro h
     cases h
 
-/-- **Formal proof of Non-Associativity (Obstruction O1)**:
-`(e₀ ∔ e₁) ∔ e₂ = e₂ ≠ e₀ = e₀ ∔ (e₁ ∔ e₂)`.
-No group action or path-independent reversible subtraction exists on `∔`. -/
+/-- Changing the order of the brackets changes the answer.
+
+In O1 this prevents regrouping a sum to cancel an opposite. The two
+bracketings here return branch 2 and branch 0 respectively. -/
 theorem non_associative :
     cone.coneAdd (cone.coneAdd (unitRay 0) (unitRay 1)) (unitRay 2) ≠
       cone.coneAdd (unitRay 0) (cone.coneAdd (unitRay 1) (unitRay 2)) := by
@@ -402,14 +404,7 @@ end Tripod
 
 /-! ## 3. Concrete Satisfaction Witness for `BareAdelicHeight` -/
 
-/-- Minimal rational presentation witness verifying non-vacuity of `BareAdelicHeight`
-and the conditional Bost slope inequality.
-
-Note on scope: `toyAdelicHeight` instantiates the bare structure `BareAdelicHeight`, not
-upstream `AdelicModel`. In upstream `AdelicModel`, `Presentation.deg_eq_zero`
-(`SlopeInequality.lean:115`) forces `deg P = 0` whenever `S = ⊥`; `toy_slope_witness`
-does not impose that extra law (`deg Z = 2`), while `toy_slope_witness_zero_bot` below
-also satisfies `deg Z = 0` on the `dimS = 0` presentation `Z`. -/
+/-- Rational data for one presentation, including its height bound. -/
 structure ToyPres where
   srcHeight : Rat
   kerHeight : Rat
@@ -433,33 +428,12 @@ def toyAdelicHeight : BareAdelicHeight where
   hadamardSize p := p.hadamard
   η_kernel_add_index_le p := p.bound
 
-/-- Concrete non-trivial instantiation of `BareAdelicHeight.presentation_deg_add_deg_le`. -/
+/-- The two inputs have positive indices. The zero-dimensional output
+has equal source and kernel, zero index and zero degree. -/
 theorem toy_slope_witness :
     let P : ToyPres := ⟨1, 1, 2, 1/2, 1, 2, by grind⟩
     let Q : ToyPres := ⟨2, 1, 3, 1/2, 1, 2, by grind⟩
-    let V : ToyPres := ⟨3, 2, 3, 1,   1, 3, by grind⟩
-    let Z : ToyPres := ⟨2, 2, 2, 0,   2, 3, by grind⟩
-    toyAdelicHeight.adelicPresentationDeg P 0 + toyAdelicHeight.adelicPresentationDeg Q 0 ≤
-      toyAdelicHeight.adelicPresentationDeg Z 0 + toyAdelicHeight.adelicPresentationDeg V 0 +
-        (Q.logDenom - P.logDenom) * (V.dimS - Q.dimS) := by
-  intro P Q V Z
-  exact toyAdelicHeight.presentation_deg_add_deg_le
-    (P := P) (Q := Q) (Z := Z) (V := V) (pP := 0) (pQ := 0) (pZ := 0) (pV := 0)
-    (by simp [toyAdelicHeight, P, Q, V]; grind)
-    (by simp [toyAdelicHeight, P, Q, Z]; grind)
-    (by simp [toyAdelicHeight, V, Z])
-    (by simp [toyAdelicHeight, P, Z])
-    (by simp [toyAdelicHeight, Q, V])
-    (by simp [toyAdelicHeight, P, Q, V, Z]; grind)
-    (by simp [toyAdelicHeight, P, Q, V, Z]; grind)
-
-/-- Companion rational witness of `presentation_deg_add_deg_le` that also satisfies
-upstream `Presentation.deg_eq_zero` (`deg Z = 0`, `kernel Z = source Z`, `index Z = 0`)
-on the `dimS = 0` presentation `Z`. -/
-theorem toy_slope_witness_zero_bot :
-    let P : ToyPres := ⟨1, 1, 2, 1/2, 0, 2, by grind⟩
-    let Q : ToyPres := ⟨2, 1, 3, 1/2, 0, 2, by grind⟩
-    let V : ToyPres := ⟨3, 2, 3, 1,   0, 3, by grind⟩
+    let V : ToyPres := ⟨3, 2, 3, 1,   3, 3, by grind⟩
     let Z : ToyPres := ⟨2, 2, 2, 0,   0, 3, by grind⟩
     toyAdelicHeight.deg Z = 0 ∧
       toyAdelicHeight.adelicPresentationDeg P 0 + toyAdelicHeight.adelicPresentationDeg Q 0 ≤
@@ -476,12 +450,12 @@ theorem toy_slope_witness_zero_bot :
       (by simp [toyAdelicHeight, P, Z])
       (by simp [toyAdelicHeight, Q, V])
       (by simp [toyAdelicHeight, P, Q, V, Z]; grind)
-      (by simp [toyAdelicHeight, P, Q, V, Z])
+      (by simp [toyAdelicHeight, P, Q, V, Z]; grind)
 
-/-! ## 4. Dense Continuous-Dimension Witness (`[0, 1] ∩ ℚ`) -/
+/-! ## 4. Rational Chain (`[0, 1] ∩ ℚ`) -/
 
 /-- Abstract non-vacuity witness for `BareRankModule` whose dimension spectrum fills all of
-`[0, 1] ∩ ℚ` (ordered as a chain `(min, max)` over the trivial `1 × 1` action `f2UnitAction`).
+`[0, 1] ∩ ℚ` (ordered as a chain `(min, max)` over the `1 × 1` action `f2UnitAction`).
 As noted in `PEELING_AND_FRONTIERS.md` (Obstruction O5), this is a pure consistency witness
 and carries no arithmetic content. -/
 structure UnitDim where
@@ -489,7 +463,7 @@ structure UnitDim where
   h0 : 0 ≤ d
   h1 : d ≤ 1
 
-namespace ContinuousRank
+namespace RationalRank
 
 def hom : UnitDim → UnitDim → Bool → Prop
   | _, _, false => True
@@ -550,6 +524,6 @@ theorem dense_spectrum (q : Rat) (h0 : 0 ≤ q) (h1 : q ≤ 1) :
     ∃ A : rankModule.Obj (), rankModule.val A = q :=
   ⟨⟨q, h0, h1⟩, rfl⟩
 
-end ContinuousRank
+end RationalRank
 
 end BareDefinition

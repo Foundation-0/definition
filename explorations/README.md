@@ -1,34 +1,79 @@
 # Explorations
 
-This folder holds tangential experiments, archived drafts, and disconnected Lean modules moved out of the Core Definition tree. Nothing in `explorations/` is part of the Core Definition under `lean/Definition/`.
+Two matrices can look equally large and still lose different amounts of information. These Lean proofs and small calculations test which measurements can tell the difference. They also give examples where a proposed rule fails.
 
-## Layout
+[Research and agent context](../AGENT_CONTEXT.md) explains the missing links to the [core](../lean/Definition/). The experiments build separately. A link to a layer below identifies the question being tested. It does not imply that the file constructs the upstream object.
 
-- `docs/` holds exploratory write-ups and notes:
-  - `bridge.md`: an archived exploratory conversation with an AI peer that seeded several early hypotheses. Later checks against upstream source in `../ROOT_ISOLATION.md` section 5 refuted several of those hypotheses (for example, "shtuka" does not appear in the upstream code cited there).
-  - `PI_BASE_JOIN_REPORT.md`, `CONVERGENCE_SPIRAL_AND_CROSS_POLLINATION.md`, `ITERATED_INCENTRE_CONVERGENCE.md`, and `QUAD_RAY_SLIDE_CONVERGENCE.md`: follow-on geometric and `ℤ[φ]` write-ups derived from that branch of work.
-- `lean/` is a separate Lake package (`Explorations` and `ExplorationsCheck`) with a local path dependency on `../../lean`:
-  - 5 modules that import Core definitions but cover peripheral topics (`SpiralConvergence`, `IncentreFractal`, `QuadRaySlide`, `TriadCerts`, `S2BarrierCerts`; 2,167 lines).
-  - 25 modules with no import path to the Core roots `Premodule`, `CatZero`, or `AdelicSlope` (`S3SeamCerts`, `S3UnifiedCerts`, `S4SeamCerts`, `Lpi259PiCerts`, `S5HermitianUnitCerts`, `S5MilgramCerts`, `S6PhylogeneticCore`, `S6Parent`, and the 17 files under `S6Parent/`; 21,045 lines before the removals listed below).
-- `scripts/verify_witt_obstruction.py`: an independent standard-library Python witness-generator for finite-field Witt arithmetic on concrete instances. It does not parse or verify the Lean theorem statements in `WittJetObstruction.lean` or `CollectiveWittObstruction.lean`, and its mathematical scope differs in both directions from those Lean files.
+## From a small example to a proof
 
-## Disclaimers
+1. **Rank and addition.** Layer 1 measures how much reaches the target. Layer 2 gives a rule for adding filtrations. Check a proposed distance or sum against the diamond and tripod in [Witnesses](../lean/Definition/Witnesses.lean). The examples leave open the construction of a Gaussian profile map.
+2. **Depth.** At layer 3 the same subspace must give compatible lattices at all depths. Start with the mod-five pair below. Construct the lattices, prove `IsRay`, and use `truncatedIndex_mono` to compare losses. A table at one depth cannot supply this proof.
+3. **Height.** At layer 4, use `presentation_gap` to calculate the sign required of local indices and pairings. For `IsEnvelope` specify a nonempty witness set and its costs. Test the meet and join inequality on witnesses before passing to the infimum. Neither a finite matrix nor an integer inequality establishes the global height bound.
 
-- **Witt-named files do not formalize Witt rings or Witt vectors.** `Explorations/S6Parent/WittJetObstruction.lean` and `Explorations/S6Parent/CollectiveWittObstruction.lean` contain no `WittVector`, `WittRing`, or Teichmuller definition. They prove finite `Nat` and `Int` arithmetic identities and inequalities under explicit, self-disclosed hypothesis boundaries (such as the Bezout intersection bound and triangular-lifting inequalities in `WittJetObstruction.lean` lines 12 to 16). Carry helpers such as `wittAddMod` and `wittMulMod` in `S3SeamCerts.lean` are integer pair helpers, not full Witt polynomials.
-- **`S6Parent/` finite-check theorems carry broad names.** Many public theorems under `Explorations/S6Parent/` end in `_universal` even when they check finite cases, literal tables, or arithmetic inequalities on explicit parameters (105 of 198 public `S6Parent/` theorems on the pre-reorg commit used that suffix). Hardcoded finite group tables (such as the 24 elements of `SL_2(F_3)`) are valid for finite computation, and the suffix should not be read as a proof of a general number-theory theorem.
-- **No module here proves any flagship conjecture.** No Lean file in `explorations/lean/` proves `abc`, RH, GRH, ERH, Vojta, or effective Zilber-Pink, and none links its finite arithmetic checks to the Core Definition axioms unless explicitly listed under the 5 peripheral Core-importing modules above.
+## Files outside S6Parent
 
-## Removed Theater Sections
+| Module | Result and connection |
+|---|---|
+| [ScaleArithmetic](lean/Explorations/ScaleArithmetic.lean) | `wallis_closed_form` and `coprime_pow_ne_pow` concern finite products and powers. The positive rational change of units remains in Core `PiBase`. |
+| [ResidualExamples](lean/Explorations/ResidualExamples.lean) | Integer versions of the layer 1 defect. `p5_gram_index_null` gives equal Gram matrices and determinant but kernel sizes 25 and 5 modulo five. `mod4_frob_jet_overlap_witnesses` separates joint from marginal image sizes. |
+| [SpiralConvergence](lean/Explorations/SpiralConvergence.lean) | `two_base_slope_iff` applies `PiBase.rescale_slope_iff`. A negative Gram sum on the tripod tests a proposed inner product. The four-cycle breaks the tree equality. |
+| [IncentreFractal](lean/Explorations/IncentreFractal.lean) | Angle recurrences and a three-cycle test repeated subdivision. `square_non_tree_ratio_gt_six_fifths` gives a strict ratio at every iteration. |
+| [QuadRaySlide](lean/Explorations/QuadRaySlide.lean) | A positive four-point excess for aspect parameter above one and holes in the subdivision test possible geometry. A geometric ray here has no lattice shift law. |
+| [TriadCerts](lean/Explorations/TriadCerts.lean) | Walsh sign identities, trace bounds and finite product tails test cancellation and error estimates. A bound on a finite product does not establish filtration tails. |
+| [S2BarrierCerts](lean/Explorations/S2BarrierCerts.lean) | Small matrices, parity and determinant examples test which data are lost by taking a scalar summary of a map. Imports `ResidualExamples`. |
+| [S3SeamCerts](lean/Explorations/S3SeamCerts.lean) | `witt_w2_path_laws_p2` and its 3 and 5 counterparts compute carries on pairs. Period and graph tests give other compatibility checks for layer 3. |
+| [S3UnifiedCerts](lean/Explorations/S3UnifiedCerts.lean) | Finite examples separate equal ranks from character data and compare Pfaffian signs with determinants. A proposed symmetry action needs more than rank preservation. |
+| [S4SeamCerts](lean/Explorations/S4SeamCerts.lean) | `s4a_h_gt_r_forces_n2_ge_two` needs a product bound. The file also tests power substitutions, ideals and Schur complements before a possible layer 4 comparison. |
+| [Lpi259PiCerts](lean/Explorations/Lpi259PiCerts.lean) | `w3_detects_swan_bit_w2_blind` distinguishes a third digit invisible at length two. Equal-product examples and kernel checks test how much depth a proposed invariant needs. |
+| [S5HermitianUnitCerts](lean/Explorations/S5HermitianUnitCerts.lean) | `sl2List_eq_filter` checks the list of 24 determinant-one matrices against all 81 matrices over the field of three elements. Subsequent tests concern multiplication, Hermitian units and congruences. |
+| [S5MilgramCerts](lean/Explorations/S5MilgramCerts.lean) | Signed forms and gluing test integral constraints. `s5_jet_threshold_loss_universal` gives a length loss of `n−1` under its threshold assumptions. |
+| [S6PhylogeneticCore](lean/Explorations/S6PhylogeneticCore.lean) | Integer cancellation, a four-cycle, finite character sums of squares and a derivative that vanishes in characteristic three test the limits of sign and divisibility arguments. |
 
-Two sections flagged in audit review were removed during the move into `explorations/`:
+## S6Parent
 
-1. `Explorations/S6Parent/P3Join.lean` (`AdelicCarrierInterface` and `trivialAdelicCarrier`): removed because two fields (`eta_add` and `eta_infKer_add_le`) were tautologies (`A -> A` and `le_refl`), and the sole instance was all-zero on `Unit`. The unused `wave3Carrier` field in `Explorations/S6Parent/AdelicAlignment.lean` and the `carrier` field in `AdamsSurvivalSlot` were removed with it.
-2. `Explorations/S6PhylogeneticCore.lean` (`Species`, `Chromosome`, `speciesNeeds`, `ToyWorld`, `holdsChrom`, `holdsSpecies`, `parentAStar`, `counterWorld`, and the five `phylo_*` theorems): removed because they checked a hand-written 8-by-7 Boolean matrix with no link to the file's Op0 to Op3 computations or to the conjectures used as names. The Op0 to Op3 finite computations and Theorems 24 and 25 (`weil_form_hasse_disc_iff_universal`, `pinned_mean_two_sided_bound_universal`) were kept.
+[The import file](lean/Explorations/S6Parent.lean) collects the following modules. The integer models have their own predicates. Separating these predicates proves no independence result for the eight fields of `AdelicModel`.
 
-## Building Optionally
+| Module | Result and connection |
+|---|---|
+| [Covariant](lean/Explorations/S6Parent/Covariant.lean) | Cubic identities and an integral shear that changes the sum of absolute values. A basis change can alter the cost used in a height estimate. |
+| [Op2Duality](lean/Explorations/S6Parent/Op2Duality.lean) | Compares removing a recurrence term with polynomial division. A wrong root leaves remainder six. This tests exact cancellation before allowing slack in layer 4. |
+| [Barrier](lean/Explorations/S6Parent/Barrier.lean) | A root flip preserves autocorrelation. Marked coefficients can distinguish it. Other examples separate positivity from integrality, a constraint on passing from layer 2 to 3. |
+| [Amplification](lean/Explorations/S6Parent/Amplification.lean) | The discriminant controls uniform Lucas bounds. `lucas_bound_four` makes the constant explicit. `psi_semigroup_uniform_squeeze` needs lower and upper cost bounds at each scale. |
+| [P3Join](lean/Explorations/S6Parent/P3Join.lean) | Tests functions constant on fibres and failure of a fixed finite pool of places. `rank_three_and_divisibility` records the numerical value and why `p > m ≥ 1` suffices to avoid divisibility. |
+| [AdelicAlignment](lean/Explorations/S6Parent/AdelicAlignment.lean) | Negative cost cycles obstruct heights. `independence_local_index_supermod_needed_for_bost_slope` tests the missing sign in `presentation_gap`. `pairPresentation_values` has index one by stipulation and degree −1. |
+| [TowerObstruction](lean/Explorations/S6Parent/TowerObstruction.lean) | `t0_global_floor_e_ge_75` bounds the stated numerical certificate family. This floor concerns one method of paying for the error. |
+| [AdamsSurvival](lean/Explorations/S6Parent/AdamsSurvival.lean) | Tests composition of power maps, divisibility at moving primes and unbounded Lucas examples. These give controls for a claim of uniformity in depth. |
+| [TriadIndependence](lean/Explorations/S6Parent/TriadIndependence.lean) | Three examples separate the file’s power-map, prime and cone predicates. A stronger nondegeneracy assumption changes the implication. |
+| [OrdaRefinements](lean/Explorations/S6Parent/OrdaRefinements.lean) | Separates eight integer predicates, distinguishes clamping from distance contraction and varies a rate with other data fixed. A rate must be proved separately. |
+| [GuidedFlow](lean/Explorations/S6Parent/GuidedFlow.lean) | `coefficientMatrix` computes sparse rows at two centres. At five, two explicit nonzero vectors pass all 30 equations in 18 unknowns. |
+| [GrowthWitness](lean/Explorations/S6Parent/GrowthWitness.lean) | Checks the rows at three and seven. `witt_stable_exact_iff_lvl1_threshold` relates the growth floor of a stable weight to its value at one. |
+| [PlainCountFloor](lean/Explorations/S6Parent/PlainCountFloor.lean) | `plain_count_m1_global_floor_e_ge_59` bounds a different count with two coordinates. The tuple `(24,11,1682,17,59)` tests sharpness for that count. |
+| [WittJetObstruction](lean/Explorations/S6Parent/WittJetObstruction.lean) | `incompatible_degree_and_order_bounds` and related estimates test which degree and vanishing-order assumptions can hold together. Geometric intersection and lifting bounds remain assumptions. |
+| [CollectiveWittObstruction](lean/Explorations/S6Parent/CollectiveWittObstruction.lean) | Integer partitions and polynomial relations test dependence among conditions. Interpreting the count as the rank of a map needs a proof. |
+| [UnfoldingInvariance](lean/Explorations/S6Parent/UnfoldingInvariance.lean) | Tests slope invariance under taking powers, restrictions on carries and the four-point obstruction for star trees. |
+| [PluckerTransposeRigidity](lean/Explorations/S6Parent/PluckerTransposeRigidity.lean) | Crossing identities and a transpose bound test whether a proposed four-point construction survives extra symmetry. The examples do not construct the tensor functional. |
 
-The default Core build in `lean/` does not build or depend on `explorations/lean/`. To build and check the exploratory library on its own, run from `explorations/lean/`:
+## What the matrix checks mean
+
+For `D = 1, M = 2`, columns enumerate `x^a y^b` with `a + p b ≤ 2p`. The second centre substitutes `1+x` and `y + (1+x^p−(1+x)^p)/p`. The code selects low coefficients by `k i < (k−1)p` and weights the last column by `k²`. It then checks supplied row expansions, inverse blocks and kernel vectors.
+
+| Prime | Rows | Columns | Supplied reduced rows | Kernel vectors in the list |
+|---|---:|---:|---:|---:|
+| 3 | 8 | 12 | 5 | 7 |
+| 5 | 30 | 18 | 9 | 9 |
+| 7 | 66 | 24 | 13 | 11 |
+
+These list checks leave two further tasks. Prove that the tests imply the corresponding statements about linear maps. Identify those maps with the auxiliary conditions in the original proof. The [Python calculations](scripts/verify_witt_obstruction.py) check finite ranges separately. They do not read Lean declarations.
+
+[Archived notes](docs/) include a [speculative discussion](docs/bridge.md). [Root isolation](../ROOT_ISOLATION.md) compares it with the pinned sources.
+
+## Reproduce the checks
+
+From the repository root run
 
 ```sh
-lake build
+(cd explorations/lean && lake build Explorations ExplorationsCheck &&
+  lake env leanchecker --fresh Explorations &&
+  lake env leanchecker --fresh ExplorationsCheck)
+python3 -I -B explorations/scripts/verify_witt_obstruction.py
 ```

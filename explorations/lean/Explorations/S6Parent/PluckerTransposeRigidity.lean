@@ -98,7 +98,7 @@ def eps2 (a b : Nat) : Int :=
     For EVERY `i0, i1, i2, i3 < 2`,
     `kDelta i0 i2 * kDelta i1 i3 - kDelta i0 i3 * kDelta i1 i2 = eps2 i0 i1 * eps2 i2 i3`,
     certifying the rank-1 `01|23` + rank-1 `03|12` decomposition `A_2 <= B_2` over every ring. -/
-theorem plucker_m2_crossing_identity_universal :
+theorem plucker_m2_crossing_identity :
     ∀ i0 i1 i2 i3 : Nat, i0 < 2 → i1 < 2 → i2 < 2 → i3 < 2 →
       kDelta i0 i2 * kDelta i1 i3 - kDelta i0 i3 * kDelta i1 i2 = eps2 i0 i1 * eps2 i2 i3 := by
   intro i0 i1 i2 i3 h0 h1 h2 h3
@@ -165,7 +165,7 @@ private theorem pairProd2Sum_le_sq :
     `m1 * (m1 + 1) + mm1 * (mm1 - 1) + pairProd2Sum ps <= d * (d + 1)`.
     This is the exact combinatorial bound proving `dim {X : X^T = X B} <= d * (d + 1) / 2`,
     hence `rank(SWAP_M - P otimes Q^T) >= M * (M - 1) / 2` for all `P, Q in Mat_{M x M}(K)` (`char != 2`). -/
-theorem transpose_rigidity_eigenvalue_partition_bound_universal :
+theorem transpose_rigidity_eigenvalue_partition_bound :
     ∀ (m1 mm1 : Nat) (ps : List (Nat × Nat)),
       let d := m1 + mm1 + pairDimSum ps
       m1 * (m1 + 1) + mm1 * (mm1 - 1) + pairProd2Sum ps ≤ d * (d + 1) := by
@@ -211,7 +211,7 @@ theorem transpose_rigidity_eigenvalue_partition_bound_universal :
         At `m = 3` (`M = 9`), `2 * (2 * 9 + 1) = 38 < 72 = 9 * 8` (`19 < 36`).
         For EVERY `m >= 3`, `2 * (2 * (m * m) + 1) < (m * m) * (m * m - 1)`,
         proving `A_m^{otimes 2}` cannot restrict from `B_m^{otimes 2}` for any `m >= 3` (`char != 2`). -/
-theorem crossing_tensor_phase_transition_n1_and_n2_universal :
+theorem crossing_tensor_phase_transition_n1_and_n2 :
     (2 * (2 - 1) ≤ 2 ∧ ∀ m : Nat, 3 ≤ m → 2 < m * (m - 1)) ∧
     (4 * (4 - 1) ≤ 2 * (2 * 4 + 1) ∧
      2 * (2 * 9 + 1) < 9 * (9 - 1) ∧
@@ -259,7 +259,7 @@ theorem crossing_tensor_phase_transition_n1_and_n2_universal :
     For ordered cut eigenvalues `s3 <= s2 <= s1`, the three four-point pair sums
     `p1 = 2 * (s2 + s3)`, `p2 = 2 * (s1 + s3)`, `p3 = 2 * (s1 + s2)` satisfy:
     `p1 <= p2 <= p3`, `p3 - p2 = 2 * (s2 - s3)`, `p3 = p2 <-> s2 = s3`, and `p2 < p3 <-> s3 < s2`. -/
-theorem walsh_hadamard_four_point_curvature_universal :
+theorem walsh_hadamard_four_point_curvature :
     ∀ s1 s2 s3 : Nat, s3 ≤ s2 → s2 ≤ s1 →
       let p1 := 2 * (s2 + s3)
       let p2 := 2 * (s1 + s3)
@@ -303,7 +303,7 @@ theorem walsh_hadamard_four_point_curvature_universal :
         `det(3 S - I) = -1/256 < 0`, exact lower cubic boundary (`3 = 3 > 2`), `Delta_4 = 1/4`.
     (2) Heptagon-cone upper-arc point `s = (1/4, 1/4, 1/2)` (cleared by `4`):
         `E = 5/16`, `F = 1/32`, `r^2 = 1/16`, `det(3 S - I) = +1/32 > 0`, exact upper cubic boundary (`2 > 1 = 1`). -/
-theorem incentre_lower_cubic_boundary_and_qrect_interior_universal :
+theorem incentre_lower_cubic_boundary_and_qrect_interior :
     ((3 * 3 - 8 : Int) * (3 * 2 - 8) * (3 * 3 - 8) = -2 ∧ 2 * (3 - 2) * 4 = 8) ∧
     ((1 * 1 + 1 * 2 + 1 * 2 : Nat) = 5 ∧
      (1 * 1 * 2 : Nat) = 2 ∧
@@ -352,7 +352,7 @@ def hornPairGB : Int :=
     (2) Polarity `-` (degree-1 exposed -> degree-2 healed into `CP_5`):
         `G_B` is entrywise `>= 0`, satisfies `<J - 2 A(C_5), G_B> = -1`, AND its Hadamard square
         satisfies the exact nonnegative CP decomposition `2 * (gB i j)^2 = gBSqCP2 i j` for all `i, j < 5`. -/
-theorem two_sided_hadamard_polarity_witness_universal :
+theorem two_sided_hadamard_polarity_witness :
     ((2 * 28519976 - 3 * 18790054 : Int) = 669790 ∧
      (2 * 21108989361466 - 3 * 14072746703606 : Int) = -261387886 ∧
      (21108989361466 - 3 * 7036242657860 : Int) = 261387886) ∧
@@ -396,7 +396,7 @@ theorem two_sided_hadamard_polarity_witness_universal :
         floor `e' + 3 * (b * q) <= e` (matching `1 <= b < p`), `5 * (v0' + v1') <= 4 * d' + 2 * e'`,
         `v0 <= v0' + b * q`, `v1 <= v1' + b * q`, and `d' + b * q <= d` ALREADY imply
         `5 * (v0 + v1) <= 4 * d + 2 * e` unconditionally. -/
-theorem general_f_lifting_refutation_vs_below_saturation_universal :
+theorem general_f_lifting_refutation_vs_below_saturation :
     (∀ e' q : Nat, 1 ≤ q → e' + 3 * q < e' + 4 * q) ∧
     (∀ p q : Nat, 2 ≤ p → 1 ≤ q → 4 * (p * q) + 2 * ((3 * p - 1) * q) < 10 * (p * q)) ∧
     (∀ v0 v1 d e v0' v1' d' e' b q : Nat,
@@ -466,11 +466,11 @@ theorem plucker_transpose_rigidity_unified_audit :
       v0 ≤ v0' + b * q → v1 ≤ v1' + b * q →
       d' + b * q ≤ d → e' + 3 * (b * q) ≤ e →
       5 * (v0 + v1) ≤ 4 * d + 2 * e) :=
-  ⟨plucker_m2_crossing_identity_universal,
-   transpose_rigidity_eigenvalue_partition_bound_universal,
-   crossing_tensor_phase_transition_n1_and_n2_universal.2.2.2,
-   two_sided_hadamard_polarity_witness_universal.2.1,
-   general_f_lifting_refutation_vs_below_saturation_universal.2.1,
-   general_f_lifting_refutation_vs_below_saturation_universal.2.2⟩
+  ⟨plucker_m2_crossing_identity,
+   transpose_rigidity_eigenvalue_partition_bound,
+   crossing_tensor_phase_transition_n1_and_n2.2.2.2,
+   two_sided_hadamard_polarity_witness.2.1,
+   general_f_lifting_refutation_vs_below_saturation.2.1,
+   general_f_lifting_refutation_vs_below_saturation.2.2⟩
 
 end BareDefinition.S6Parent.PluckerTransposeRigidity

@@ -4,7 +4,7 @@ This note analyzes recursive incentre subdivision starting from a doubly bisecte
 
 Every claim is tested directly against the root object (`AdelicModel`, `FiltrationCone`), shared-base-`π` geometry ([PI_BASE_JOIN_REPORT.md](PI_BASE_JOIN_REPORT.md)), and golden-spiral convergence ([CONVERGENCE_SPIRAL_AND_CROSS_POLLINATION.md](CONVERGENCE_SPIRAL_AND_CROSS_POLLINATION.md)).
 
-All eighteen algebraic identities, uniqueness proofs, renormalization closed forms, and obstructions below are machine-checked with zero external Lean dependencies in [lean/Definition/IncentreFractal.lean](lean/Definition/IncentreFractal.lean).
+All eighteen algebraic identities, uniqueness proofs, renormalization closed forms, and obstructions below are machine-checked with zero external Lean dependencies in [IncentreFractal.lean](../lean/Explorations/IncentreFractal.lean).
 
 ## 1. Exact centre disambiguation grounded in `incentre-lattices`
 
@@ -114,7 +114,7 @@ Two sharp multidimensional theorems govern the `d`-simplex insphere-centre lift:
 
 ## 6. Machine-checked Lean 4 verification (`IncentreFractal.lean`)
 
-[lean/Definition/IncentreFractal.lean](lean/Definition/IncentreFractal.lean) adds 18 audited pure-`Init` Lean 4 (`v4.36.0`) declarations (bringing [lean/Check.lean](lean/Check.lean) to **67 total kernel-checked declarations** with zero `sorry`, zero Mathlib, and only standard axioms `[propext, Classical.choice, Quot.sound]`).
+The current [exploration audit](../lean/ExplorationsCheck.lean) checks the public theorems in `IncentreFractal` with Lean 4.36.0.
 
 | Group | Verified Declarations in `BareDefinition.IncentreFractal` | Mathematical Role |
 | :--- | :--- | :--- |

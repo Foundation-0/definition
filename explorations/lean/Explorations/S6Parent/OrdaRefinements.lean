@@ -1,38 +1,12 @@
 import Explorations.S6Parent.TriadIndependence
 
 /-!
-# Technical Refinements: True 7-of-8 AdelicModel Independence, Thresholded Ledgers,
-# Dynamical `Z[P, Q]` Ring Sign, `delta`-Integrality, StableLevel Harmonic Cap, and 4th-Pillar Rate
+# Eight integer predicates and examples separating them
 
-Pure-`Init` (zero-Mathlib, zero-`Classical.choice`, zero-`Quot.sound`) formalization tightening
-four structural seams across the parent carrier:
-
-1. **True 7-of-8 Model-Theoretic Independence for `AdelicModel`:**
-   Constructs a unified 8-law carrier `AdelicCarrierBase` with a genuine non-identity clamping
-   truncation (`clampInt`) and exact cleared-denominator exponential self-truncation
-   `distSq x (truncate r x) * 2^r <= 2^(normSq x + 1)`. Proves a baseline model `mFull` satisfies
-   all 8 laws simultaneously, and for EVERY single law (`Law1` through `Law8`) exhibits an explicit
-   counterexample model obeying ALL OTHER SEVEN laws while violating ONLY the targeted law.
-2. **Thresholded `affineSlopeOneLedger` Domain Guard & Self-Truncation Distinction:**
-   Proves that applying the affine slope-1 inequality unconditionally across all `l : Nat` at
-   fixed `(h, rad)` forces `h <= rad`. Introduces `ThresholdedAmplificationLedger` gated by
-   `threshold m <= height m` (mirroring `FormBounds.threshold`), proving the squeeze on active
-   levels and exhibiting a concrete positive-residual (`h > rad`) realization. Explicitly separates
-   non-expansive maps from exponential self-truncation via a translation counterexample.
-3. **Dynamical Ring-Element Sign `R = Z[P, Q]` (`GL_2` Adams) & `delta`-Integrality Third Filter:**
-   Proves the full universal composition identity `lucasV (lucasV P Q n) (Q ^ n) m = lucasV P Q (m * n)`
-   and commutativity `psiGL2 m (psiGL2 n (P, Q)) = psiGL2 n (psiGL2 m (P, Q))` for ALL `P, Q : Int`
-   and ALL `m, n : Nat`, preservation of `Q^2 = 1`, unitality on `(2, 1)`, dynamical fibre shift
-   `Q = -1 -> +1` under `psi^2` versus frozen `Q = -1` failure (`18 != 36`), exact universal ring-level
-   Borger `delta_p(P, Q)` identities for `p = 2, 3, 5, 7`, and the `delta`-integrality third filter
-   eliminating `Z[C_4]` `FLIP_TWISTED_ADAMS`.
-4. **Zero-Mathlib `StableLevel` Superadditivity, Dyadic Harmonic Cap, `r`-Price Coupling, & 4th Pillar:**
-   Proves Witt-multiplication superadditivity `p^j * lvl i + p^i * lvl j <= lvl (i + j)` forces
-   index superadditivity `kappa i + kappa j <= kappa (i + j)` and linear floor `j * kappa 1 <= kappa j`,
-   with minimal level `j * p^j` and explicit `lvl 1 = 0` step-function escape witness; proves the
-   cleared-denominator dyadic harmonic cap `sum_{j=1}^{2^L - 1} c_j <= L * M`; proves `48*(t + 2) < r`
-   from the certificate slope inequality (forcing linear-in-`t` prime growth for `p > r`); and proves
-   model-theoretically that `I_nondeg + III` does NOT determine the 4th rate datum `IV_rate`.
+These predicates are independent tests on integer data. They differ from
+the fields of an upstream adelic model. For example, Law3 asks for a
+nonnegative number and Law5 asks for a nonconstant function. Neither
+constructs a place module, a rank module or a Gaussian filtration.
 -/
 
 namespace BareDefinition.S6Parent.OrdaRefinements
@@ -43,7 +17,7 @@ open BareDefinition.S6Parent.TowerObstruction
 open BareDefinition.S6Parent.AdamsSurvival
 open BareDefinition.S6Parent.TriadIndependence
 
-/-! ### 1. True 7-of-8 Model-Theoretic Independence for `AdelicModel` -/
+/-! ### 1. Separating the integer predicates -/
 
 /-- Genuine non-identity integer clamping to `[-r, r]`. -/
 def clampInt (r : Nat) : Int → Int
@@ -146,9 +120,7 @@ private theorem clampInt_tail_bound (r : Nat) (x : Int) :
       rw [hexp] at hm
       exact hm
 
-/-- Raw 8-field adelic carrier skeleton (no laws assumed yet), enabling true 7-of-8
-    model-theoretic independence proofs across all 8 fields of upstream `AdelicModel`. -/
-structure AdelicCarrierBase where
+structure IntegerTestData where
   Obj : Type
   directSum : Obj → Obj → Obj
   perm : Obj → Obj
@@ -165,38 +137,37 @@ structure AdelicCarrierBase where
   index : Pres → Int
   hadamardSize : Pres → Int
 
-/-- The 8 explicit propositional laws matching the 8 fields of upstream `AdelicModel`. -/
-def Law1_Dense (M : AdelicCarrierBase) : Prop :=
+def Law1_Dense (M : IntegerTestData) : Prop :=
   ∀ x : M.Obj, ∃ y : M.Obj, M.isDef y ∧ M.distSq x y = 0
 
-def Law2_ThinTails (M : AdelicCarrierBase) : Prop :=
+def Law2_ThinTails (M : IntegerTestData) : Prop :=
   ∀ (x : M.Obj) (r : Nat),
     M.distSq x (M.truncate r x) * (2 : Int) ^ r ≤ (2 : Int) ^ (M.normSq x + 1)
 
-def Law3_Lattices (M : AdelicCarrierBase) : Prop :=
+def Law3_Lattices (M : IntegerTestData) : Prop :=
   ∀ (p : Nat) (x : M.Obj), 0 ≤ M.lattices p x
 
-def Law4_StepUIcc (M : AdelicCarrierBase) : Prop :=
+def Law4_StepUIcc (M : IntegerTestData) : Prop :=
   ∀ xi zeta a b : Int,
     (M.stepLat xi a ≤ M.stepLat (xi + zeta) (a + b) ∨
       M.stepLat zeta b ≤ M.stepLat (xi + zeta) (a + b)) ∧
     (M.stepLat (xi + zeta) (a + b) ≤ M.stepLat xi a ∨
       M.stepLat (xi + zeta) (a + b) ≤ M.stepLat zeta b)
 
-def Law5_EtaNonconst (M : AdelicCarrierBase) : Prop :=
+def Law5_EtaNonconst (M : IntegerTestData) : Prop :=
   ∃ x y : M.Obj, M.eta x ≠ M.eta y
 
-def Law6_EtaAdd (M : AdelicCarrierBase) : Prop :=
+def Law6_EtaAdd (M : IntegerTestData) : Prop :=
   ∀ x y : M.Obj, M.eta (M.directSum x y) = M.eta x + M.eta y
 
-def Law7_EtaInfKer (M : AdelicCarrierBase) : Prop :=
+def Law7_EtaInfKer (M : IntegerTestData) : Prop :=
   ∀ P : M.Pres, M.eta (M.kernel P) + M.index P ≤ M.eta (M.source P) + M.hadamardSize P
 
-def Law8_EtaSmul (M : AdelicCarrierBase) : Prop :=
+def Law8_EtaSmul (M : IntegerTestData) : Prop :=
   ∀ x : M.Obj, M.eta (M.perm x) = M.eta x
 
 /-- Full baseline model on `Int × Int` with genuine non-identity clamping truncation `clampInt`. -/
-def mFull : AdelicCarrierBase where
+def mFull : IntegerTestData where
   Obj := Int × Int
   directSum := fun x y => (x.1 + y.1, x.2 + y.2)
   perm := fun x => (x.2, x.1)
@@ -255,31 +226,29 @@ private theorem mFull_law6 : Law6_EtaAdd mFull := fun _ _ => by dsimp [mFull]; a
 private theorem mFull_law7 : Law7_EtaInfKer mFull := fun _ => by dsimp [mFull]; decide
 private theorem mFull_law8 : Law8_EtaSmul mFull := fun x => Int.add_comm x.2 x.1
 
-/-- Theorem 1 (Baseline 8-of-8 model with genuine non-identity clamping truncation):
-    `mFull` satisfies ALL 8 upstream `AdelicModel` laws simultaneously while `truncate 0 (3, 0) != (3, 0)`. -/
-theorem mFull_satisfies_all_eight_adelic_laws :
+theorem mFull_satisfies_eight_integer_predicates :
     Law1_Dense mFull ∧ Law2_ThinTails mFull ∧ Law3_Lattices mFull ∧ Law4_StepUIcc mFull ∧
     Law5_EtaNonconst mFull ∧ Law6_EtaAdd mFull ∧ Law7_EtaInfKer mFull ∧ Law8_EtaSmul mFull ∧
     mFull.truncate 0 (3, 0) ≠ (3, 0) :=
   ⟨mFull_law1, mFull_law2, mFull_law3, mFull_law4,
    mFull_law5, mFull_law6, mFull_law7, mFull_law8, fun h => by cases h⟩
 
-/-- Single-field mutated models for true 7-of-8 independence of EVERY field. -/
-def mNoDense : AdelicCarrierBase := { mFull with isDef := fun x => x = (0, 0) }
-def mNoThinTails : AdelicCarrierBase :=
+/-- Single-field mutated models for independence of these predicates. -/
+def mNoDense : IntegerTestData := { mFull with isDef := fun x => x = (0, 0) }
+def mNoThinTails : IntegerTestData :=
   { mFull with normSq := fun _ => 0, truncate := fun _ _ => (0, 0) }
-def mNoLattices : AdelicCarrierBase := { mFull with lattices := fun _ _ => -1 }
-def mNoStepUIcc : AdelicCarrierBase :=
+def mNoLattices : IntegerTestData := { mFull with lattices := fun _ _ => -1 }
+def mNoStepUIcc : IntegerTestData :=
   { mFull with stepLat := fun xi _ => if intEqb xi 1 then 1 else 0 }
-def mNoEtaNonconst : AdelicCarrierBase :=
+def mNoEtaNonconst : IntegerTestData :=
   { mFull with eta := fun _ => 0, index := fun _ => 0 }
-def mNoEtaAdd : AdelicCarrierBase := { mFull with eta := fun x => x.1 + x.2 + 1 }
-def mNoEtaInfKer : AdelicCarrierBase := { mFull with index := fun _ => 4 }
-def mNoEtaSmul : AdelicCarrierBase := { mFull with eta := fun x => x.2 }
+def mNoEtaAdd : IntegerTestData := { mFull with eta := fun x => x.1 + x.2 + 1 }
+def mNoEtaInfKer : IntegerTestData := { mFull with index := fun _ => 4 }
+def mNoEtaSmul : IntegerTestData := { mFull with eta := fun x => x.2 }
 
-/-- Theorem 2 (True 7-of-8 independence for `Law1_Dense` and `Law2_ThinTails`):
+/-- Theorem 2 (Examples for `Law1_Dense` and `Law2_ThinTails`):
     `mNoDense` obeys fields 2..8 while violating `Law1_Dense`; `mNoThinTails` obeys fields 1, 3..8 while violating `Law2_ThinTails`. -/
-theorem true_7of8_independence_dense_and_thin_tails :
+theorem separate_integer_predicates_dense_and_thin_tails :
     (¬ Law1_Dense mNoDense ∧ Law2_ThinTails mNoDense ∧ Law3_Lattices mNoDense ∧
       Law4_StepUIcc mNoDense ∧ Law5_EtaNonconst mNoDense ∧ Law6_EtaAdd mNoDense ∧
       Law7_EtaInfKer mNoDense ∧ Law8_EtaSmul mNoDense) ∧
@@ -298,9 +267,9 @@ theorem true_7of8_independence_dense_and_thin_tails :
     have hbad := ht (3, 0) 1
     exact absurd hbad (by decide)
 
-/-- Theorem 3 (True 7-of-8 independence for `Law3_Lattices` and `Law4_StepUIcc`):
+/-- Theorem 3 (Examples for `Law3_Lattices` and `Law4_StepUIcc`):
     `mNoLattices` obeys fields 1, 2, 4..8 while violating `Law3_Lattices`; `mNoStepUIcc` obeys fields 1..3, 5..8 while violating `Law4_StepUIcc`. -/
-theorem true_7of8_independence_lattices_and_uIcc :
+theorem separate_integer_predicates_lattices_and_uIcc :
     (Law1_Dense mNoLattices ∧ Law2_ThinTails mNoLattices ∧ ¬ Law3_Lattices mNoLattices ∧
       Law4_StepUIcc mNoLattices ∧ Law5_EtaNonconst mNoLattices ∧ Law6_EtaAdd mNoLattices ∧
       Law7_EtaInfKer mNoLattices ∧ Law8_EtaSmul mNoLattices) ∧
@@ -317,9 +286,9 @@ theorem true_7of8_independence_lattices_and_uIcc :
     | inl h => exact absurd h (by decide)
     | inr h => exact absurd h (by decide)
 
-/-- Theorem 4 (True 7-of-8 independence for `Law5_EtaNonconst` and `Law6_EtaAdd`):
+/-- Theorem 4 (Examples for `Law5_EtaNonconst` and `Law6_EtaAdd`):
     `mNoEtaNonconst` obeys fields 1..4, 6..8 while violating `Law5_EtaNonconst`; `mNoEtaAdd` obeys fields 1..5, 7, 8 while violating `Law6_EtaAdd`. -/
-theorem true_7of8_independence_eta_nonconst_and_eta_add :
+theorem separate_integer_predicates_eta_nonconst_and_eta_add :
     (Law1_Dense mNoEtaNonconst ∧ Law2_ThinTails mNoEtaNonconst ∧ Law3_Lattices mNoEtaNonconst ∧
       Law4_StepUIcc mNoEtaNonconst ∧ ¬ Law5_EtaNonconst mNoEtaNonconst ∧ Law6_EtaAdd mNoEtaNonconst ∧
       Law7_EtaInfKer mNoEtaNonconst ∧ Law8_EtaSmul mNoEtaNonconst) ∧
@@ -337,9 +306,9 @@ theorem true_7of8_independence_eta_nonconst_and_eta_add :
     have hbad := hadd (0, 0) (0, 0)
     exact absurd hbad (by decide)
 
-/-- Theorem 5 (True 7-of-8 independence for `Law7_EtaInfKer` and `Law8_EtaSmul`):
+/-- Theorem 5 (Examples for `Law7_EtaInfKer` and `Law8_EtaSmul`):
     `mNoEtaInfKer` obeys fields 1..6, 8 while violating `Law7_EtaInfKer`; `mNoEtaSmul` obeys fields 1..7 while violating `Law8_EtaSmul`. -/
-theorem true_7of8_independence_eta_infKer_and_eta_smul :
+theorem separate_integer_predicates_eta_infKer_and_eta_smul :
     (Law1_Dense mNoEtaInfKer ∧ Law2_ThinTails mNoEtaInfKer ∧ Law3_Lattices mNoEtaInfKer ∧
       Law4_StepUIcc mNoEtaInfKer ∧ Law5_EtaNonconst mNoEtaInfKer ∧ Law6_EtaAdd mNoEtaInfKer ∧
       ¬ Law7_EtaInfKer mNoEtaInfKer ∧ Law8_EtaSmul mNoEtaInfKer) ∧
@@ -524,7 +493,7 @@ private theorem lucasV_two_mul_and_succ (P Q : Int) (n : Nat) :
     lucasV P Q (2 * n) = lucasV P Q n * lucasV P Q n - 2 * Q ^ n ∧
     lucasV P Q (2 * n + 1) = lucasV P Q n * lucasV P Q (n + 1) - Q ^ n * P := by
   have hdoub : ∀ m : Nat, lucasV P Q (2 * m) = lucasV P Q m * lucasV P Q m - 2 * Q ^ m :=
-    (lucas_doubling_and_residual_growth_universal P Q).1
+    (lucas_doubling_and_residual_growth P Q).1
   refine ⟨hdoub n, ?_⟩
   induction n with
   | zero =>
@@ -626,7 +595,7 @@ private theorem int_pow_mul_aux (q : Int) (m n : Nat) : (q ^ n) ^ m = q ^ (m * n
     For EVERY `P, Q : Int` and EVERY `m, n : Nat`:
     `lucasV (lucasV P Q n) (Q ^ n) m = lucasV P Q (m * n)` and
     `psiGL2 m (psiGL2 n (P, Q)) = psiGL2 (m * n) (P, Q) = psiGL2 n (psiGL2 m (P, Q))`. -/
-theorem gl2_adams_composition_and_commutativity_universal (P Q : Int) (m n : Nat) :
+theorem gl2_adams_composition_and_commutativity (P Q : Int) (m n : Nat) :
     lucasV (lucasV P Q n) (Q ^ n) m = lucasV P Q (m * n) ∧
     psiGL2 m (psiGL2 n (P, Q)) = psiGL2 (m * n) (P, Q) ∧
     psiGL2 m (psiGL2 n (P, Q)) = psiGL2 n (psiGL2 m (P, Q)) := by
@@ -686,14 +655,14 @@ theorem dynamical_ring_sign_q_sq_eq_one_and_frozen_failure :
         rw [Int.sub_eq_add_neg, Int.neg_mul, Int.neg_neg, Int.one_mul]
       rw [hv2]
       rfl
-    · have hA := (gl2_adams_composition_and_commutativity_universal P (-1) 2 3).1
-      have hB := (gl2_adams_composition_and_commutativity_universal P (-1) 3 2).1
+    · have hA := (gl2_adams_composition_and_commutativity P (-1) 2 3).1
+      have hB := (gl2_adams_composition_and_commutativity P (-1) 3 2).1
       have hq3 : (-1 : Int) ^ 3 = -1 := rfl
       have hq2 : (-1 : Int) ^ 2 = 1 := rfl
       rw [hq3] at hA
       rw [hq2] at hB
       rw [hA, hB]
-    · have hB := (gl2_adams_composition_and_commutativity_universal P (-1) 3 2).1
+    · have hB := (gl2_adams_composition_and_commutativity P (-1) 3 2).1
       have hq2 : (-1 : Int) ^ 2 = 1 := rfl
       rw [hq2] at hB
       exact hB
@@ -807,7 +776,7 @@ private theorem lucasV_7_closed (P Q : Int) :
 /-- Theorem 11 (Universal ring-level Borger `delta_p` integrality on `R = Z[P, Q]` for `p = 2, 3, 5, 7`):
     Proves exact closed-form integer quotients `V_p(P, Q) - P^p = p * gl2Delta_p(P, Q)` for ALL
     `P, Q : Int` (including `delta_2(P, -1) = 1` on the dynamical `Q = -1` fibre!). -/
-theorem borger_delta_integrality_gl2_p2_p3_p5_p7_universal (P Q : Int) :
+theorem borger_delta_integrality_gl2_p2_p3_p5_p7 (P Q : Int) :
     lucasV P Q 2 - P ^ 2 = 2 * gl2Delta2 P Q ∧
     lucasV P Q 3 - P ^ 3 = 3 * gl2Delta3 P Q ∧
     lucasV P Q 5 - P ^ 5 = 5 * gl2Delta5 P Q ∧
@@ -865,7 +834,7 @@ theorem delta_integrality_third_filter_kills_flip_twist :
         (x * x * x + -(x * x * x)) + (y * y * y + -(y * y * y)) +
           (x * x * y + x * x * y + x * x * y + (x * y * y + x * y * y + x * y * y)) := by ac_rfl
     rw [hre, Int.add_right_neg, Int.add_right_neg, Int.zero_add, Int.zero_add]
-  · have h := borger_delta_integrality_gl2_p2_p3_p5_p7_universal P Q
+  · have h := borger_delta_integrality_gl2_p2_p3_p5_p7 P Q
     exact ⟨⟨gl2Delta2 P Q, h.1⟩, ⟨gl2Delta3 P Q, h.2.1⟩⟩
 
 /-! ### 4. Zero-Mathlib `StableLevel`, Dyadic Harmonic Cap, `r`-Price Coupling, & 4th Pillar -/
@@ -1031,7 +1000,7 @@ private theorem sumRange_append (f : Nat → Nat) (start a b : Nat) :
     `j >= 1` (mirroring `1 / (beta * j)` under `StableLevel`), EVERY dyadic block `[2^k, 2^(k+1))`
     sums to at most `M`, and summing across `L` dyadic blocks `[1, 2^L)` gives
     `sumRange c 1 (2^L - 1) <= L * M` (cleared-denominator `H_{2^L - 1} <= L`). -/
-theorem dyadic_harmonic_cap_exact_mirror_universal (c : Nat → Nat) (M : Nat)
+theorem dyadic_harmonic_cap_exact_mirror (c : Nat → Nat) (M : Nat)
     (hcap : ∀ j : Nat, 1 ≤ j → j * c j ≤ M) :
     (∀ k : Nat, sumRange c (2 ^ k) (2 ^ k) ≤ M) ∧
     (∀ L : Nat, sumRange c 1 (2 ^ L - 1) ≤ L * M) := by
@@ -1067,7 +1036,7 @@ theorem dyadic_harmonic_cap_exact_mirror_universal (c : Nat → Nat) (M : Nat)
     (2) Consequently, every usable prime `p > r` obeys `48 * (t + 2) < p` (growing linearly in `t`)
         and avoids every nonzero chart exponent `1 <= k <= r` (`!(p | k)`).
     (3) Exact `r`-tradeoff: doubling `r -> 2*r` doubles the threshold exponent factor `160 * r * e`. -/
-theorem r_price_coupling_and_linear_prime_growth_universal (t D j r : Nat)
+theorem r_price_coupling_and_linear_prime_growth (t D j r : Nat)
     (_hD : 1 ≤ D)
     (hslope : (r * j + 48 * (D + j) + 2) * (t + 2) ≤ r * D) :
     48 * (t + 2) < r ∧

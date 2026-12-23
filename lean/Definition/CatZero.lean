@@ -1,12 +1,13 @@
 /-!
-# Bare CAT(0) Cones
+# Adding two points
 
-Minimal algebraic axiomatization of Euclidean CAT(0) cones (`CatZeroCone`),
-matching `lsernau/abc-lean/src/Lib/CatZero/Basic.lean`.
+Take their midpoint and double its distance from the origin. How much
+can the sum move when one of the points moves?
 
-The squared distance `distSq : X → X → Rat` avoids irrational square roots while preserving
-the exact polarization identity, superadditivity of the inner product, norm of the cone sum,
-CAT(0) expansion inequality, and algebraic Cauchy-Schwarz.
+`BareCatZeroCone` keeps algebraic laws from `lsernau/abc-lean@6b1a33c`,
+`src/Lib/CatZero/Basic.lean:80`. Squared distances let us use rational
+numbers. The laws imply the norm identity, a distance bound and
+Cauchy-Schwarz. The cone here has no completeness assumption.
 -/
 
 namespace BareDefinition

@@ -1,88 +1,16 @@
 import Explorations.S6Parent.P3Join
 
 /-!
-# Field-by-Field AdelicModel Alignment, Algebraic vs Analytic Separation, and Independence Models
+# Integer price systems
 
-Pure-`Init` (zero-Mathlib, zero-`Classical.choice`) formalization aligning the `S6Parent` carrier
-field by field against the eight structural fields of upstream `AdelicModel`
-(`lsernau/abc-lean/src/New/Model/Adelic/Defs.lean`, `Lattices/BuiltFrom.lean`,
-`Degree/Existence.lean`, `Degree/SlopeInequality.lean`, and `LocalPairing.lean`):
-
-1. `dense` (definable subspaces dense in the lattice pseudometric),
-2. `dist_truncate_sq_le` (exponentially thin tails / Chernoff truncation decay),
-3. `lattices` (equivariant local integral structures `GlobalLattices`, index, Rees pairing),
-4. `lattice_step_mem_uIcc` (step-lattice interval law characterizing additive reduction mod `pi`),
-5. `eta` (height on bundled definable subspaces),
-6. `eta_add` (direct-sum additivity),
-7. `eta_infKer_add_le` (Hadamard kernel-index price inequality, excluding constant heights),
-8. `eta_smul` (invariance under local permutations).
-
-This module separates:
-- Part A (Algebraic consequences proved unconditionally from `S6Parent` + interface axioms):
-  `Builds` chain telescoping and necessity of Hadamard consistency, exclusion of constant heights
-  when `index > hadamardSize`, integer Bost presentation supermodularity with exact cancellation
-  of all six `eta` terms, involution/orbit averaging and quotient descent for `eta_smul`,
-  moving-prime place avoidance, and positive integer log-base rescaling invariance.
-- Part B (Model-theoretic independence proved via explicit counterexample models):
-  universal impossibility of a strictly monotone modular valuation on the pentagon lattice `N_5`,
-  failure of Bost slope supermodularity when local index supermodularity is dropped,
-  impossibility of any height on an inconsistent `Builds` price system, and explicit counterexample
-  models witnessing independence of `dense`, `dist_truncate_sq_le`, `lattice_step_mem_uIcc`, and
-  `eta_smul` from the remaining algebraic laws.
-- Part C (Zero-smuggling minimal interface functor and non-vacuous finite realization):
-  `alignToAdelicSlot` cleanly separates `S6AlgebraicCore` from explicit `UpstreamAnalyticInputs`
-  (no hidden axioms, no lookup tables presented as proofs), and
-  admits a concrete non-vacuous finite consistency model distinct from the infinite-dimensional
-  Gaussian `AdelicModel` over a number field.
+The proofs concern the price of a chain of operations, conditional
+presentation inequalities and counterexamples for the integer structures
+defined here. They do not test independence of upstream adelic axioms.
 -/
 
 namespace BareDefinition.S6Parent.AdelicAlignment
 
 open BareDefinition.S6Parent.P3Join
-
-/-! ### Part A: Eight-Field Provenance Classification and Algebraic Consequences -/
-
-/-- The eight structural fields of upstream `AdelicModel` together with the three downstream
-    coupling interfaces (height/radical, moving-prime place avoidance, log-base rescaling). -/
-inductive AdelicFieldTag where
-  | dense
-  | distTruncateSq
-  | lattices
-  | latticeStepUIcc
-  | eta
-  | etaAdd
-  | etaInfKerAddLe
-  | etaSmul
-  | heightRadicalCoupling
-  | movingPrimeAvoidance
-  | ampLogRescaling
-  deriving DecidableEq, Repr
-
-/-- Honest separation between laws proved purely algebraically inside `S6Parent` versus
-    analytic/arithmetic inputs that require external construction. -/
-inductive FieldProvenance where
-  | algebraicFromS6Parent
-  | analyticUpstreamInput
-  deriving DecidableEq, Repr
-
-/-- Explicit provenance map for all 8 upstream `AdelicModel` fields and 3 couplings. -/
-def fieldProvenance : AdelicFieldTag → FieldProvenance
-  | .dense => .analyticUpstreamInput
-  | .distTruncateSq => .analyticUpstreamInput
-  | .lattices => .analyticUpstreamInput
-  | .latticeStepUIcc => .analyticUpstreamInput
-  | .eta => .analyticUpstreamInput
-  | .etaAdd => .algebraicFromS6Parent
-  | .etaInfKerAddLe => .analyticUpstreamInput
-  | .etaSmul => .algebraicFromS6Parent
-  | .heightRadicalCoupling => .analyticUpstreamInput
-  | .movingPrimeAvoidance => .algebraicFromS6Parent
-  | .ampLogRescaling => .algebraicFromS6Parent
-
-/-- All eight fields of upstream `AdelicModel`. -/
-def upstreamEightFields : List AdelicFieldTag :=
-  [.dense, .distTruncateSq, .lattices, .latticeStepUIcc,
-   .eta, .etaAdd, .etaInfKerAddLe, .etaSmul]
 
 /-- Pure-`Init` integer analogue of `GlobalLattices.Builds` (`Lattices/BuiltFrom.lean`):
     objects represent bundled definable subspaces, moves are adding a step box, cutting by
@@ -231,7 +159,7 @@ private theorem int_bost_bilin_identity (dP dQ sP sQ sZ sV : Int)
     Under direct-sum source/kernel, kernel-source handoff, modular dimension, and local index +
     pairing supermodularity, all six `eta` terms cancel identically and the exact Bost slope
     inequality holds (together with its equal-denominator specialization). -/
-theorem int_bost_presentation_supermodularity_universal (H : IntAdelicHeight)
+theorem int_bost_presentation_supermodularity (H : IntAdelicHeight)
     {P Q Z V : H.Pres} {pP pQ pZ pV : Int}
     (hV_src : H.source V = H.directSum (H.source P) (H.source Q))
     (hZ_ker : H.kernel Z = H.directSum (H.kernel P) (H.kernel Q))
@@ -334,7 +262,7 @@ theorem eta_smul_orbit_descent_and_log_rescaling_invariance {X : Type}
         have hsub : kappa * (a + b) - kappa * (c + d) ≤ 0 := Int.sub_nonpos_of_le hmul
         exact absurd hsub (Int.not_le.mpr hprod)
 
-/-! ### Part B: Model-Theoretic Independence Proofs via Concrete Counterexample Models -/
+/-! ### Part B: Integer counterexamples -/
 
 /-- The 5-element non-modular pentagon lattice `N_5`: `bot < a < c < top`, `bot < b < top`,
     with `a ⊔ b = top = c ⊔ b` and `a ⊓ b = bot = c ⊓ b`. -/
@@ -467,11 +395,9 @@ theorem independence_hadamard_inconsistent_price_blocks_height :
     inconsistentPriceSystem eta hbox hker hmap).2 (-1) hb
   exact absurd hcons (by decide)
 
-/-- Theorem 8 (Independence of `dense` from algebraic lattice, interval, height, and symmetry laws):
-    On the discrete 2-point metric space `Bool` with definable subset `{false}`, every algebraic
-    height/symmetry/interval law holds (`eta = 0`, `index = 0 <= hadamardSize`), yet `true` has
-    distance `1` from every definable element, strictly refuting density. -/
-theorem independence_dense_not_implied_by_algebraic_laws :
+/-! Four small counterexamples for individual integer and Boolean tests. -/
+
+theorem constant_height_misses_second_point :
     let dist : Bool → Bool → Nat := fun x y => if x == y then 0 else 1
     let isDef : Bool → Prop := fun x => x = false
     let eta : Bool → Int := fun _ => 0
@@ -482,10 +408,7 @@ theorem independence_dense_not_implied_by_algebraic_laws :
   rw [hx]
   decide
 
-/-- Theorem 9 (Independence of `dist_truncate_sq_le` thin tails from algebraic height/lattice laws):
-    A heavy-tailed filtration with constant truncation error `tailDistSq r = 1` violates EVERY
-    eventually sub-unit decay envelope `bound : Nat -> Nat` (`exists r, bound r = 0`). -/
-theorem independence_thin_tails_not_implied_by_algebraic_laws :
+theorem constant_tail_exceeds_eventually_zero_bound :
     let tailDistSq : Nat → Nat := fun _ => 1
     ∀ bound : Nat → Nat, (∃ r, bound r = 0) → ¬ (∀ r, tailDistSq r ≤ bound r) := by
   dsimp only
@@ -496,22 +419,14 @@ theorem independence_thin_tails_not_implied_by_algebraic_laws :
     rw [hr] at h
     exact Nat.not_succ_le_zero 0 h
 
-/-- Theorem 10 (Independence of `lattice_step_mem_uIcc` from lattice monotonicity and height laws):
-    An explicit prime-step assignment `V : Int -> Int -> Int` (`V 1 0 = 1`, `V 2 0 = 0`) violates
-    the lower `uIcc` bound `min (V 1 0) (V 1 0) <= V (1 + 1) (0 + 0)` even though `V` is monotone
-    in the second coordinate (`a <= b -> V xi b <= V xi a`) and `eta ≡ 0` obeys `eta_add` and `eta_smul`. -/
-theorem independence_uIcc_not_implied_by_lattice_and_height_laws :
+theorem monotone_steps_fail_lower_bound :
     let V : Int → Int → Int := fun xi _ => if intEqb xi 1 then 1 else 0
     (∀ xi a b : Int, a ≤ b → V xi b ≤ V xi a) ∧
     ¬ (V 1 0 ≤ V (1 + 1) (0 + 0)) := by
   refine ⟨fun xi _ _ _ => Int.le_refl _, ?_⟩
   decide
 
-/-- Theorem 11 (Independence of `eta_smul` from `eta_add` and `eta_infKer_add_le`):
-    On `Int × Int` with direct sum `(a, b) + (c, d) = (a + c, b + d)` and 2-site swap
-    `swap (a, b) = (b, a)`, the height `eta (a, b) = b` satisfies `eta_add` and `eta_infKer_add_le`
-    (with `index = 0 <= 0 = hadamardSize`, `infKer = id`), yet strictly violates `eta_smul`. -/
-theorem independence_eta_smul_not_implied_by_add_and_infKer :
+theorem additive_projection_changes_under_swap :
     let eta : Int × Int → Int := fun p => p.2
     let swap : Int × Int → Int × Int := fun p => (p.2, p.1)
     (∀ x y : Int × Int, eta (x.1 + y.1, x.2 + y.2) = eta x + eta y) ∧
@@ -520,11 +435,12 @@ theorem independence_eta_smul_not_implied_by_add_and_infKer :
   refine ⟨fun _ _ => rfl, fun x => Int.le_refl _, ?_⟩
   decide
 
-/-! ### Part C: Zero-Smuggling Minimal Interface Functor and Non-Vacuous Realization -/
 
-/-- Purely algebraic core supplied by `S6Parent` (`eta_add`, involution/orbit symmetry `g`,
-    log-base rescaling parameter `kappa > 0`, and moving-prime jet-etality). -/
-structure S6AlgebraicCore (Obj : Type) where
+/-! The following records describe integer functions. The price bound is
+an input. The four implications below do not identify these tests with
+density, decay or reduction in an adelic model. -/
+
+structure IntegerHeightData (Obj : Type) where
   directSum : Obj → Obj → Obj
   perm : Obj → Obj
   perm_invol : ∀ x, perm (perm x) = x
@@ -535,10 +451,7 @@ structure S6AlgebraicCore (Obj : Type) where
   logScale_pos : 0 < logScale
   movingPrimeEtale : ∀ m p : Nat, 1 ≤ m → m < p → ¬ (p ∣ m)
 
-/-- Explicit analytic and arithmetic inputs NOT derivable from pure algebra alone
-    (matching the independence theorems above: `dense`, `dist_truncate_sq_le`, `lattices`,
-    `lattice_step_mem_uIcc`, `eta_infKer_add_le`, local index supermodularity, and height/radical). -/
-structure UpstreamAnalyticInputs (Obj : Type) where
+structure IntegerTestInputs (Obj : Type) where
   isDef : Obj → Prop
   distSq : Obj → Obj → Int
   truncate : Nat → Obj → Obj
@@ -559,27 +472,21 @@ structure UpstreamAnalyticInputs (Obj : Type) where
   index : Pres → Int
   hadamardSize : Pres → Int
 
-/-- Explicit bridge obligations tying `S6AlgebraicCore` to `UpstreamAnalyticInputs` without
-    smuggling any analytic bound into the algebraic layer. -/
-structure CoreAnalyticBridge {Obj : Type}
-    (alg : S6AlgebraicCore Obj) (ana : UpstreamAnalyticInputs Obj) where
+structure KernelPriceBound {Obj : Type}
+    (alg : IntegerHeightData Obj) (ana : IntegerTestInputs Obj) where
   eta_infKer_add_le : ∀ P : ana.Pres,
     alg.eta (ana.kernel P) + ana.index P ≤ alg.eta (ana.source P) + ana.hadamardSize P
 
-/-- Full aligned adelic model slot combining `S6AlgebraicCore`, `UpstreamAnalyticInputs`,
-    `CoreAnalyticBridge`, and `IntAdelicHeight`. -/
-structure AlignedAdelicModel (Obj : Type) where
-  alg : S6AlgebraicCore Obj
-  ana : UpstreamAnalyticInputs Obj
-  bridge : CoreAnalyticBridge alg ana
+structure IntegerPresentationData (Obj : Type) where
+  alg : IntegerHeightData Obj
+  ana : IntegerTestInputs Obj
+  bridge : KernelPriceBound alg ana
   heightModel : IntAdelicHeight
 
-/-- Minimal zero-smuggling functor from `(S6AlgebraicCore, UpstreamAnalyticInputs, CoreAnalyticBridge)`
-    into `AlignedAdelicModel`. Every analytic input remains explicitly visible in `ana` and `bridge`. -/
-def alignToAdelicSlot {Obj : Type}
-    (alg : S6AlgebraicCore Obj)
-    (ana : UpstreamAnalyticInputs Obj)
-    (bridge : CoreAnalyticBridge alg ana) : AlignedAdelicModel Obj where
+def integerPresentation {Obj : Type}
+    (alg : IntegerHeightData Obj)
+    (ana : IntegerTestInputs Obj)
+    (bridge : KernelPriceBound alg ana) : IntegerPresentationData Obj where
   alg := alg
   ana := ana
   bridge := bridge
@@ -597,17 +504,10 @@ def alignToAdelicSlot {Obj : Type}
       hadamardSize := ana.hadamardSize
       eta_infKer_add_le := bridge.eta_infKer_add_le }
 
-/-- Theorem 12 (Zero-smuggling functor soundness):
-    For EVERY `(alg, ana, bridge)`, `alignToAdelicSlot alg ana bridge` yields:
-    (1) `deg P <= hadamardSize P - logDenom P * dimS P` for every presentation `P`,
-    (2) exact Bost slope supermodularity on every presentation quadruple obeying direct-sum,
-        handoff, modular dimension, and local index supermodularity,
-    (3) `eta_smul` invariance on `alg.perm` orbits, and
-    (4) moving-prime place avoidance `p > m -> !(p | m)`. -/
-theorem alignToAdelicSlot_proves_algebraic_laws_without_smuggling {Obj : Type}
-    (alg : S6AlgebraicCore Obj) (ana : UpstreamAnalyticInputs Obj)
-    (bridge : CoreAnalyticBridge alg ana) :
-    let M := alignToAdelicSlot alg ana bridge
+theorem integerPresentation_bounds {Obj : Type}
+    (alg : IntegerHeightData Obj) (ana : IntegerTestInputs Obj)
+    (bridge : KernelPriceBound alg ana) :
+    let M := integerPresentation alg ana bridge
     (∀ P : M.heightModel.Pres,
       M.heightModel.deg P ≤
         M.heightModel.hadamardSize P - M.heightModel.logDenom P * M.heightModel.dimS P) ∧
@@ -629,14 +529,12 @@ theorem alignToAdelicSlot_proves_algebraic_laws_without_smuggling {Obj : Type}
   dsimp only
   refine ⟨fun P => int_deg_le_hadamard _ P, alg.eta_smul, alg.movingPrimeEtale, ?_⟩
   intro P Q Z V pP pQ pZ pV hVs hZk hZs hZd hVd hMod hLoc
-  exact (int_bost_presentation_supermodularity_universal
-    (alignToAdelicSlot alg ana bridge).heightModel
+  exact (int_bost_presentation_supermodularity
+    (integerPresentation alg ana bridge).heightModel
     hVs hZk hZs hZd hVd hMod hLoc).2
 
-/-- Concrete non-vacuous finite consistency realization (with nontrivial positive `index = 1`
-    and non-zero height `eta (a, b) = a + b`, distinct from the infinite-dimensional Gaussian
-    `AdelicModel` over a number field). -/
-def finiteAlgCore : S6AlgebraicCore (Int × Int) where
+/-- Sum of two integer coordinates, invariant under swapping them. -/
+def pairHeight : IntegerHeightData (Int × Int) where
   directSum := fun x y => (x.1 + y.1, x.2 + y.2)
   perm := fun x => (x.2, x.1)
   perm_invol := fun _ => rfl
@@ -647,17 +545,23 @@ def finiteAlgCore : S6AlgebraicCore (Int × Int) where
   logScale_pos := by decide
   movingPrimeEtale := fun _ _ hm hmp hdvd => Nat.not_lt_of_ge (Nat.le_of_dvd hm hdvd) hmp
 
-def finiteAnalyticInputs : UpstreamAnalyticInputs (Int × Int) where
+/-- Use discrete distance and a step at zero. The single presentation has
+index one by definition. The lattice values do not compute that index. -/
+def pairInputs : IntegerTestInputs (Int × Int) where
   isDef := fun _ => True
-  distSq := fun _ _ => 0
+  distSq := fun x y => if x = y then 0 else 1
   truncate := fun _ x => x
-  denseWitness := fun x => ⟨x, trivial, Int.le_refl 0⟩
-  dist_truncate_sq_le := fun _ _ _ => Int.le_refl 0
-  lattices := fun _ _ => 0
-  lattice_nonneg := fun _ _ => Int.le_refl 0
-  stepLat := fun _ _ => 0
-  lattice_step_uIcc_lower := fun _ _ _ _ => Or.inl (Int.le_refl 0)
-  lattice_step_uIcc_upper := fun _ _ _ _ => Or.inl (Int.le_refl 0)
+  denseWitness := fun x => ⟨x, trivial, by simp⟩
+  dist_truncate_sq_le := fun _ _ _ => Int.le_refl _
+  lattices := fun p _ => p
+  lattice_nonneg := fun _ _ => by omega
+  stepLat := fun xi _ => if 0 ≤ xi then 1 else 0
+  lattice_step_uIcc_lower := by
+    intro xi zeta a b
+    by_cases h : 0 ≤ xi <;> by_cases h' : 0 ≤ zeta <;> simp [h, h'] <;> split <;> omega
+  lattice_step_uIcc_upper := by
+    intro xi zeta a b
+    by_cases h : 0 ≤ xi <;> by_cases h' : 0 ≤ zeta <;> simp [h, h'] <;> split <;> omega
   Pres := Unit
   source := fun _ => (1, 1)
   kernel := fun _ => (0, 0)
@@ -666,42 +570,23 @@ def finiteAnalyticInputs : UpstreamAnalyticInputs (Int × Int) where
   index := fun _ => 1
   hadamardSize := fun _ => 1
 
-theorem finiteBridge : CoreAnalyticBridge finiteAlgCore finiteAnalyticInputs where
+theorem pairKernelBound : KernelPriceBound pairHeight pairInputs where
   eta_infKer_add_le := fun _ => by
-    dsimp [finiteAlgCore, finiteAnalyticInputs]
+    dsimp [pairHeight, pairInputs]
     decide
 
-def finiteAlignedModel : AlignedAdelicModel (Int × Int) :=
-  alignToAdelicSlot finiteAlgCore finiteAnalyticInputs finiteBridge
+def pairPresentation : IntegerPresentationData (Int × Int) :=
+  integerPresentation pairHeight pairInputs pairKernelBound
 
-/-- Theorem 13 (Non-vacuity of `AlignedAdelicModel` with nontrivial height and positive index):
-    Verifies that `finiteAlignedModel` satisfies every algebraic and analytic interface slot
-    simultaneously, with non-zero height `eta (1, 1) = 2`, positive index `1`, and `deg () = -1`. -/
-theorem finite_aligned_adelic_model_nonvacuous :
-    finiteAlignedModel.heightModel.eta (1, 1) = 2 ∧
-    finiteAlignedModel.heightModel.eta (finiteAlgCore.perm (3, 5)) = 8 ∧
-    finiteAlignedModel.heightModel.index () = 1 ∧
-    finiteAlignedModel.heightModel.deg () = -1 ∧
-    finiteAlignedModel.heightModel.deg () ≤
-      finiteAlignedModel.heightModel.hadamardSize () -
-        finiteAlignedModel.heightModel.logDenom () * finiteAlignedModel.heightModel.dimS () := by
+theorem pairPresentation_values :
+    pairPresentation.heightModel.eta (1, 1) = 2 ∧
+    pairPresentation.heightModel.eta (pairHeight.perm (3, 5)) = 8 ∧
+    pairPresentation.heightModel.index () = 1 ∧
+    pairPresentation.heightModel.deg () = -1 ∧
+    pairPresentation.heightModel.deg () ≤
+      pairPresentation.heightModel.hadamardSize () -
+        pairPresentation.heightModel.logDenom () * pairPresentation.heightModel.dimS () := by
   refine ⟨rfl, rfl, rfl, rfl, ?_⟩
-  decide
-
-/-- Theorem 14 (Exact 8-field upstream provenance audit):
-    Of the 8 structural fields of upstream `AdelicModel`, exactly 2 (`eta_add`, `eta_smul`) are
-    purely algebraic invariants in `S6Parent`, while 6 (`dense`, `dist_truncate_sq_le`, `lattices`,
-    `lattice_step_mem_uIcc`, `eta`, `eta_infKer_add_le`) are explicitly tracked analytic/arithmetic
-    inputs whose independence is witnessed by Theorems 5 through 11. -/
-theorem adelic_eight_field_provenance_audit :
-    upstreamEightFields.length = 8 ∧
-    (upstreamEightFields.filter
-      (fun f => fieldProvenance f == .algebraicFromS6Parent)).length = 2 ∧
-    (upstreamEightFields.filter
-      (fun f => fieldProvenance f == .analyticUpstreamInput)).length = 6 ∧
-    fieldProvenance .movingPrimeAvoidance = .algebraicFromS6Parent ∧
-    fieldProvenance .ampLogRescaling = .algebraicFromS6Parent ∧
-    fieldProvenance .heightRadicalCoupling = .analyticUpstreamInput := by
   decide
 
 end BareDefinition.S6Parent.AdelicAlignment

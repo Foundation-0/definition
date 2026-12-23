@@ -1,53 +1,10 @@
 import Explorations.S6Parent.GuidedFlow
 
 /-!
-# GrowthTransfer Priced Witnesses in `R = Z[P, Q]`, Universal Non-Gibbs `F_p` Rank Collapse,
-# and Complete `lvl(1) = 0` Escape Classification
+# Growth inequalities and finite matrix tests
 
-Pure-`Init` (zero-Mathlib, zero-`Classical.choice`, zero-`Quot.sound`) formalization addressing
-the two core open bridges of the parent carrier:
-
-1. **Abstract Priced Realization of `GrowthInputRealized` & Exponential Domination (`4` theorems):**
-   - Exhibits an explicit polynomial-degree, polynomial-bill family (`D = 190 * m`, `j = 93`,
-     `b = 1`, `bill = C * m^k`) satisfying `GrowthInputRealized`, `Hit`, and `rMinBound` for all
-     `T >= 4`, proving `GrowthInputRealized` is non-vacuous once an `IV_rate` mechanism supplies
-     polynomial `D(m)` and polynomial `bill(m)`.
-   - Proves universally in elementary `Nat` arithmetic (`[]` axioms) that `2^m` strictly dominates
-     EVERY polynomial `C * m^k` for all `m >= (k + 1) * (C * (k + 1)^k + 1)`, immediately ruling
-     out any family whose bill carries raw exponential archimedean height `2^m <= bill`.
-   - Proves exact finite-parameter separation between logarithmic auxiliary degree
-     `D_log(h) = 16 * d * (h + 3)` and linear degree `D_poly(m) = 190 * m`.
-2. **Complete Obstruction Trichotomy in `R = Z[P, Q]` (`4` theorems):**
-   - **Cyclotomic (`(1, 1)`, `(0, 1)`):** bounded height `V_m^2 <= 4`, exact periods `6` and `4`,
-     but periodic torsion signal annihilation `U_{3*k} = 0` and `U_{2*k} = 0` at every prime.
-   - **Hyperbolic (`(3, 1)` with `Q = 1`, `(1, -1)` with `Q = -1`, `(5, 4)` with `Q = 2^2`):**
-     intrinsic cone fails and `V_m` blows up exponentially (`2^m <= V_m`, `2^k <= V_{2*k}`,
-     `V_m = 4^m + 1`), defeating every polynomial bill `C * m^k`.
-   - **Non-Torsion Elliptic (`Delta < 0, Q >= 2`, e.g. `(1, 2)`, `(2, 5)`):** satisfies the
-     universal Weil cone `V_m^2 <= 4 * Q^m`, yet Pell energy conservation
-     `V_m^2 + (4*Q - P^2) * U_m^2 = 4 * Q^m >= 4 * 2^m` forces exponential raw-norm blowup
-     (`max(V_m^2, |Delta|*U_m^2) >= 2 * 2^m`), proving an explicit `IV_rate` invariant is required.
-3. **Universal Parametric Non-Gibbs `F_p` `IsAuxiliary` Rank Collapse at `m = 1` (`4` theorems):**
-   - Proves exact monomial count `m1NVar p M = (M + 1) + p * (M * (M + 1) / 2)`, disjointness of
-     positive-`e` (`a1 < D`) and negative-`e` (`a1 > D`) pole bands, and zero constraints on the
-     middle band `a1 = D`.
-   - Proves UNIVERSALLY FOR EVERY `p >= 2` AND EVERY `D >= 1` AT `M = 2 * D` (with ZERO Gibbs
-     factor `exp(-beta * level)`):
-     `4 * (m1PosCount p D (2*D) + m1NegCount p D (2*D)) + (p * D * D + 2) <= 2 * m1NVar p (2*D)`,
-     forcing a deterministic non-Gibbs kernel of dimension `kerJ >= (p * D^2) / 2 + 1 >= 1`!
-   - Proves the exact `M = D + 1` parametric scaling law (`D = 1, p >= 3`: `kerJ >= p + 4`;
-     `D = 2, p >= 4`: exact `6*p` cancellation leaving `kerJ >= 9`; `D = 3, p >= 9`: sign flip
-     `10*p + 5 < 12*p - 11` explaining the `p = 11` `kerJ = 0` collapse!), and certifies exact
-     multi-prime RREF/inverse/kernel-basis certificates at `p = 3` (`8 x 12`, `rkJ = 5, kerJ = 7`)
-     and `p = 7` (`66 x 24`, `rkJ = 13, kerJ = 11`, `53`-row deficit) in `[]` zero axioms!
-4. **Complete Classification of the `lvl(1) = 0` Escape Mechanism (`4` theorems):**
-   - Proves exact necessary and sufficient characterizations under `WittStable p lvl`:
-     `(forall j >= 1, c * j * p^(j - 1) <= lvl j) <-> c <= lvl 1` and
-     `(forall j >= 1, j * p^j <= lvl j) <-> p <= lvl 1`.
-   - Exhibits global `WittStable` escapes on ALL of `Nat` when `lvl(1) = 0` (`(j - 1) * p^j` and
-     `(j / k) * p^j`) plus the exact `1 <= lvl(1) < p` gap witness `j * p^(j - 1)`.
-   - Proves the exact periodic rescue floor `n * c * p^((n - 1) * k) <= lvl (n * k)` whenever
-     `c <= lvl k`, and integrates all Wave 8 bridges cleanly with `0/6` conjecture proofs claimed.
+The two-centre rows for primes 3 and 7 use the coefficient rules in
+`GuidedFlow`. The supplied vectors and inverse blocks are test data.
 -/
 
 namespace BareDefinition.S6Parent.GrowthWitness
@@ -265,7 +222,7 @@ def polyRowAt (m : Nat) (x : PricedRow) : Prop :=
     For EVERY `C >= 1` and `k >= 1`, the concrete family `polyRealizedRow` (`D = 190 * m, j = 93, b = 1,
     bill = C * m^k`) satisfies `GrowthInputRealized polyRowAt C k 1 4`, achieves polynomial
     `Hit (polyRowAt T) (C * T^k) T` for EVERY `T >= 4`, and obeys `rMinBound (T - 2) (190 * T) 93 <= 190 * T`! -/
-theorem poly_witness_realizes_growth_transfer_universal (C k : Nat) (hC : 1 ≤ C) (hk : 1 ≤ k) :
+theorem poly_witness_realizes_growth_transfer (C k : Nat) (hC : 1 ≤ C) (hk : 1 ≤ k) :
     GrowthInputRealized polyRowAt C k 1 4 ∧
     (∀ T : Nat, 4 ≤ T →
       Hit (polyRowAt T) (C * T ^ k) T ∧
@@ -279,7 +236,7 @@ theorem poly_witness_realizes_growth_transfer_universal (C k : Nat) (hC : 1 ≤ 
   refine ⟨hinp, fun T hT => ?_⟩
   have hT2 : 2 ≤ T := Nat.le_trans (Nat.le_of_lt (Nat.lt_succ_of_lt (Nat.lt_succ_self 2))) hT
   have hhit1 : Hit (fun x => polyRowAt (T ^ 1) x) (C * T ^ (1 * k)) T :=
-    growth_transfer_bridge_universal.2 polyRowAt C k 1 4 hC hk (Nat.le_refl 1) hinp T hT2
+    growth_transfer_bridge.2 polyRowAt C k 1 4 hC hk (Nat.le_refl 1) hinp T hT2
       (by rw [Nat.pow_one]; exact hT)
   rw [Nat.pow_one, Nat.one_mul] at hhit1
   refine ⟨hhit1, ?_⟩
@@ -292,7 +249,7 @@ theorem poly_witness_realizes_growth_transfer_universal (C k : Nat) (hC : 1 ≤ 
     have h93 : 93 * T < 190 * T :=
       Nat.mul_lt_mul_of_pos_right (by decide : 93 < 190) (Nat.lt_of_lt_of_le (Nat.succ_pos 3) hT)
     exact h93
-  have hiff := (r_min_exact_ceiling_coupling_iff_universal (T - 2) (190 * T) 93).2 hltD (190 * T)
+  have hiff := (r_min_exact_ceiling_coupling_iff (T - 2) (190 * T) 93).2 hltD (190 * T)
   have h512 : 512 ≤ 190 * T :=
     Nat.le_trans (by decide : 512 ≤ 190 * 4) (Nat.mul_le_mul_left 190 hT)
   have hslope : (190 * T * 93 + 48 * (190 * T + 93) + 2) * ((T - 2) + 2) ≤ 190 * T * (190 * T) := by
@@ -306,7 +263,7 @@ def expDomCutoff (C k : Nat) : Nat := (k + 1) * (C * (k + 1) ^ k + 1)
 /-- Theorem 2 (Universal Exponential Domination over Every Polynomial, `[]` Zero Axioms):
     For EVERY `C, k : Nat` and EVERY `m >= (k + 1) * (C * (k + 1)^k + 1)`:
     `C * m^k < 2^m` (and `C * m^k < 4^m`). -/
-theorem exp_dominates_every_polynomial_universal (C k m : Nat) (hm : expDomCutoff C k ≤ m) :
+theorem exp_dominates_every_polynomial (C k m : Nat) (hm : expDomCutoff C k ≤ m) :
     C * m ^ k < 2 ^ m ∧ C * m ^ k < 4 ^ m := by
   let B := k + 1
   have hBpos : 0 < B := Nat.succ_pos k
@@ -355,7 +312,7 @@ theorem exp_dominates_every_polynomial_universal (C k m : Nat) (hm : expDomCutof
 /-- Theorem 3 (Raw Exponential Bill Obstruction for `GrowthInputRealized`, `[]` Zero Axioms):
     Any family whose bill is lower-bounded by raw exponential archimedean height `2^m <= x.bill`
     CANNOT satisfy `GrowthInputRealized realizedAt C k q m0` for ANY `C, k, q, m0 : Nat`! -/
-theorem raw_exp_bill_cannot_satisfy_growth_input_universal
+theorem raw_exp_bill_cannot_satisfy_growth_input
     (realizedAt : Nat → PricedRow → Prop) (C k q m0 : Nat)
     (hexp : ∀ (m : Nat) (x : PricedRow), realizedAt m x → 2 ^ m ≤ x.bill) :
     ¬ GrowthInputRealized realizedAt C k q m0 := by
@@ -364,7 +321,7 @@ theorem raw_exp_bill_cannot_satisfy_growth_input_universal
   have hm0 : m0 ≤ m := Nat.le_add_right m0 (expDomCutoff C k)
   have hmc : expDomCutoff C k ≤ m := Nat.le_add_left (expDomCutoff C k) m0
   rcases hinp m hm0 with ⟨x, hrx, hbill, _⟩
-  have hdom : C * m ^ k < 2 ^ m := (exp_dominates_every_polynomial_universal C k m hmc).1
+  have hdom : C * m ^ k < 2 ^ m := (exp_dominates_every_polynomial C k m hmc).1
   have hbad : C * m ^ k < C * m ^ k := Nat.lt_of_lt_of_le hdom (Nat.le_trans (hexp m x hrx) hbill)
   exact Nat.lt_irrefl _ hbad
 
@@ -373,12 +330,12 @@ theorem raw_exp_bill_cannot_satisfy_growth_input_universal
     - Linear degree `D_poly(10) = 1900` clears `T = 10` (`r = 1900 >= 512`, `Clears = true`, `rMin = 1791 <= 1900`),
     - Logarithmic degree `D_log(1, h=3) = 96` (`2^3 <= 10 < 2^4`) has `D_log < 10 * 93 = 930` and
       admits NO feasible `r : Nat` at `T = 10`! -/
-theorem logarithmic_degree_vs_linear_degree_separation_universal :
+theorem logarithmic_degree_vs_linear_degree_separation :
     (10 * (1900 * 93 + 48 * (1900 + 93) + 2) ≤ 1900 * 1900) ∧
     (rMinBound 8 1900 93 = 987) ∧
     (certD 1 3 = 96) ∧
     (∀ r : Nat, ¬ ((r * 93 + 48 * (certD 1 3 + 93) + 2) * (8 + 2) ≤ r * certD 1 3)) :=
-  ⟨by decide, rfl, rfl, (r_min_exact_ceiling_coupling_iff_universal 8 (certD 1 3) 93).1 (by decide)⟩
+  ⟨by decide, rfl, rfl, (r_min_exact_ceiling_coupling_iff 8 (certD 1 3) 93).1 (by decide)⟩
 
 /-! ### 2. Complete Obstruction Trichotomy in `R = Z[P, Q]` -/
 
@@ -405,7 +362,7 @@ private theorem lucasPair_period_step (P Q : Int) (per : Nat)
     - Uniformly bounded height `V_m^2 <= 4` for ALL `m : Nat`,
     - Periodic total signal annihilation: `U_{3*k} = 0` for `(1, 1)` and `U_{2*k} = 0` for `(0, 1)`
       for ALL `k : Nat`, killing separation at every prime! -/
-theorem cyclotomic_torsion_bounded_height_signal_kill_universal :
+theorem cyclotomic_torsion_bounded_height_signal_kill :
     (∀ m : Nat,
       lucasV 1 1 (m + 6) = lucasV 1 1 m ∧
       lucasU 1 1 (m + 6) = lucasU 1 1 m ∧
@@ -686,7 +643,7 @@ private theorem lucas54_closed_aux (m : Nat) :
         while `V_m^2 - 5 * U_m^2 = 4 * (-1)^m`!
     (3) `(5, 4)` (`Q = 2^2, Delta = 9`): exact closed form `V_m = 4^m + 1` and `3 * U_m = 4^m - 1`
         for EVERY `m : Nat`! -/
-theorem hyperbolic_families_exponential_blowup_universal :
+theorem hyperbolic_families_exponential_blowup :
     (∀ m : Nat,
       (2 : Int) ^ m ≤ lucasV 3 1 m ∧
       1 ≤ lucasU 3 1 (m + 1) ∧
@@ -699,11 +656,11 @@ theorem hyperbolic_families_exponential_blowup_universal :
       lucasV 5 4 m = (4 : Int) ^ m + 1 ∧
       3 * lucasU 5 4 m = (4 : Int) ^ m - 1) := by
   refine ⟨fun m => ?_, lucas1neg1_growth_all,
-          fun m => lucas_fundamental_identity_universal 1 (-1) m,
+          fun m => lucas_fundamental_identity 1 (-1) m,
           fun m => ⟨by dsimp [lucasV]; rw [(lucas54_closed_aux m).1], (lucas54_closed_aux m).2.1⟩⟩
   have h1 := lucas31_growth_aux m
   have hu_ge1 : 1 ≤ lucasU 3 1 (m + 1) := h1.2.2.2.2.1
-  have hpell := lucas_fundamental_identity_universal 3 1 (m + 1)
+  have hpell := lucas_fundamental_identity 3 1 (m + 1)
   have hu2_pos : 0 < 5 * (lucasU 3 1 (m + 1) * lucasU 3 1 (m + 1)) := by
     have hu_sq : 1 ≤ lucasU 3 1 (m + 1) * lucasU 3 1 (m + 1) := by
       have hm := Int.mul_le_mul hu_ge1 hu_ge1 (by decide : (0 : Int) ≤ 1)
@@ -743,7 +700,7 @@ private theorem int_pow_le_pow_left {a b : Int} (ha : 0 ≤ a) (hab : a ≤ b) (
     (2) Exact Pell energy conservation `V_m^2 + (4 * Q - P^2) * U_m^2 = 4 * Q^m`,
     (3) Exponential combined-norm floor `4 * 2^m <= V_m^2 + (4 * Q - P^2) * U_m^2`,
     (4) Pigeonhole split: at EVERY `m : Nat`, `2 * 2^m <= V_m^2 \/ 2 * 2^m <= (4 * Q - P^2) * U_m^2`! -/
-theorem elliptic_nontorsion_weil_energy_blowup_universal (P Q : Int)
+theorem elliptic_nontorsion_weil_energy_blowup (P Q : Int)
     (hD : P * P < 4 * Q) (hQ2 : 2 ≤ Q) (m : Nat) :
     lucasV P Q m * lucasV P Q m ≤ 4 * Q ^ m ∧
     lucasV P Q m * lucasV P Q m + (4 * Q - P * P) * (lucasU P Q m * lucasU P Q m) = 4 * Q ^ m ∧
@@ -751,7 +708,7 @@ theorem elliptic_nontorsion_weil_energy_blowup_universal (P Q : Int)
       lucasV P Q m * lucasV P Q m + (4 * Q - P * P) * (lucasU P Q m * lucasU P Q m) ∧
     (2 * (2 : Int) ^ m ≤ lucasV P Q m * lucasV P Q m ∨
       2 * (2 : Int) ^ m ≤ (4 * Q - P * P) * (lucasU P Q m * lucasU P Q m)) := by
-  have hpell := lucas_fundamental_identity_universal P Q m
+  have hpell := lucas_fundamental_identity P Q m
   have hnegD : 0 ≤ 4 * Q - P * P := by
     have h := Int.add_le_add_right (Int.le_of_lt hD) (-(P * P))
     rw [Int.add_right_neg, ← Int.sub_eq_add_neg] at h
@@ -819,7 +776,7 @@ theorem zpq_growth_transfer_obstruction_trichotomy_and_iv_rate_necessity :
     GrowthInputRealized polyRowAt 1 1 1 4 :=
   ⟨⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl, by decide⟩, ⟨rfl, rfl, by decide⟩,
    ⟨rfl, rfl⟩, ⟨rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl⟩,
-   (poly_witness_realizes_growth_transfer_universal 1 1 (Nat.le_refl 1) (Nat.le_refl 1)).1⟩
+   (poly_witness_realizes_growth_transfer 1 1 (Nat.le_refl 1) (Nat.le_refl 1)).1⟩
 
 /-! ### 3. Universal Parametric Non-Gibbs `F_p` `IsAuxiliary` Rank Collapse (`m = 1`) -/
 
@@ -898,7 +855,7 @@ def m1NegCount (p D M : Nat) : Nat :=
     (2) Positive-`e` (`a1 < D`) and negative-`e` (`a1 > D`) pole bands are strictly disjoint.
     (3) The middle strip `a1 = D` carries ZERO centre-0 pole equations (`forall a0`, neither band hits).
     (4) Every positive-band hit obeys `a0 < (D - a1) * p`. -/
-theorem m1_monomial_count_and_pole_bands_universal (p D M : Nat) (hp : 2 ≤ p) :
+theorem m1_monomial_count_and_pole_bands (p D M : Nat) (hp : 2 ≤ p) :
     (m1NVarSum p M = m1NVar p M ∧ 2 * m1NVar p M = 2 * (M + 1) + p * (M * (M + 1))) ∧
     (∀ a0 a1 : Nat, ¬ (m1PosHit p D a0 a1 ∧ m1NegHit p D M a0 a1)) ∧
     (∀ a0 : Nat, ¬ m1PosHit p D a0 D ∧ ¬ m1NegHit p D M a0 D) ∧
@@ -1307,7 +1264,7 @@ private theorem m1_neg_D_plus_1_eq_one (p D : Nat) (hp : 1 ≤ p) :
         `m1NegCount p 3 4 = 1`, `rkJ_ub = 12 * p - 11`, which EXCEEDS `m1NVar p 4` for ALL `p >= 9`
         (explaining the `p = 11` `kerJ = 0` failure of `M = D + 1`, whereas Theorem 10's `M = 2 * D`
         succeeds unconditionally)! -/
-theorem m1_sharp_D1_D2_and_D3_phase_transition_universal :
+theorem m1_sharp_D1_D2_and_D3_phase_transition :
     (∀ p : Nat, 3 ≤ p →
       m1NVar p 2 = 3 * p + 3 ∧
       m1PosCount p 1 2 = p - 1 ∧
@@ -1457,13 +1414,8 @@ def checkSubblockMatchesMod (p : Nat) (rows : List (List (Nat × Nat)))
     (cIdxs.zip pr.2).all (fun cv => Nat.beq (sparseAtMod p row cv.1) cv.2))
 
 /-- Exact `F_3` (`m = 1, D = 1, M = 2`): `8` equations in `12` unknowns, `rkJ = 5, kerJ = 7`. -/
-def f3M0 : List (List (Nat × Nat)) :=
-  [[(0, 1)], [(1, 1)], [(11, 1)], [(11, 1)]]
-
-def f3M1 : List (List (Nat × Nat)) :=
-  let rA := [(0, 1), (1, 1), (2, 1), (3, 1), (5, 1), (7, 1), (9, 1)]
-  let rB := [(1, 1), (2, 2), (4, 2), (5, 1), (6, 2), (7, 2), (8, 2), (10, 2)]
-  [rA, rB, [(11, 1)], [(11, 1)]]
+def f3M0 := coefficientMatrix 3 false
+def f3M1 := coefficientMatrix 3 true
 
 def f3MJ : List (List (Nat × Nat)) := f3M0 ++ f3M1
 def f3PivCols : List Nat := [0, 1, 2, 3, 11]
@@ -1487,24 +1439,8 @@ def f3Block2 : List (List Nat) := [[1, 1], [2, 0]]
 def f3Block2Inv : List (List Nat) := [[0, 2], [1, 1]]
 
 /-- Exact `F_7` (`m = 1, D = 1, M = 2`): `66` equations in `24` unknowns, `rkJ = 13, kerJ = 11` (`53`-row deficit). -/
-def f7M0 : List (List (Nat × Nat)) :=
-  List.replicate 5 [(0, 1)] ++ List.replicate 5 [(1, 1)] ++ List.replicate 5 [(2, 1)] ++
-  List.replicate 5 [(3, 1)] ++ List.replicate 4 [(4, 1)] ++ List.replicate 3 [(5, 1)] ++
-  List.replicate 2 [(23, 1)] ++ List.replicate 2 [(23, 4)] ++ List.replicate 2 [(23, 2)]
-
-def f7M1Core : List (List (Nat × Nat)) :=
-  [[(0, 1), (1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1), (9, 1), (11, 1), (13, 1), (15, 1), (17, 1), (19, 1), (21, 1)],
-   [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (8, 6), (9, 1), (10, 6), (11, 2), (12, 6), (13, 3), (14, 6), (15, 4), (16, 6), (17, 5), (18, 6), (19, 6), (20, 6), (22, 6)],
-   [(2, 1), (3, 3), (4, 6), (5, 3), (6, 1), (8, 4), (10, 3), (11, 1), (12, 2), (13, 3), (14, 1), (15, 6), (17, 3), (18, 6), (19, 1), (20, 5), (22, 4), (23, 1)],
-   [(3, 1), (4, 4), (5, 3), (6, 6), (8, 2), (10, 6), (12, 2), (13, 1), (14, 4), (15, 4), (16, 5), (17, 3), (18, 5), (19, 6), (20, 4), (22, 2), (23, 6)],
-   [(4, 1), (5, 5), (6, 1), (8, 2), (10, 4), (12, 3), (14, 5), (15, 1), (16, 2), (17, 5), (19, 1), (20, 5), (22, 2), (23, 5)],
-   [(5, 1), (6, 6), (8, 4), (10, 6), (12, 3), (14, 6), (16, 4), (17, 1), (18, 6), (19, 6), (20, 6), (22, 4), (23, 5)]]
-
-def f7M1 : List (List (Nat × Nat)) :=
-  List.replicate 5 (listAt f7M1Core [] 0) ++ List.replicate 5 (listAt f7M1Core [] 1) ++
-  List.replicate 5 (listAt f7M1Core [] 2) ++ List.replicate 5 (listAt f7M1Core [] 3) ++
-  List.replicate 4 (listAt f7M1Core [] 4) ++ List.replicate 3 (listAt f7M1Core [] 5) ++
-  List.replicate 2 [(23, 1)] ++ List.replicate 2 [(23, 4)] ++ List.replicate 2 [(23, 2)]
+def f7M0 := coefficientMatrix 7 false
+def f7M1 := coefficientMatrix 7 true
 
 def f7MJ : List (List (Nat × Nat)) := f7M0 ++ f7M1
 def f7PivCols : List Nat := [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 23]
@@ -1543,13 +1479,9 @@ def f7Block6Inv : List (List Nat) :=
   [[0, 0, 0, 4, 2, 4], [1, 6, 1, 4, 2, 1], [0, 0, 0, 3, 0, 4],
    [0, 1, 5, 4, 6, 6], [0, 0, 0, 1, 5, 4], [0, 0, 1, 2, 4, 3]]
 
-/-- Theorem 12 (Multi-Prime Exact Rank-Collapse Certificates for `F_3` & `F_7`, `[]` Zero Axioms):
-    Certifies by pure kernel reduction (`rfl`, LITERALLY ZERO AXIOMS!) exact tightness of
-    `rkJ = 2 * p - 1`, `kerJ = p + 4` across BOTH `F_3` (`8 x 12`, `rkJ = 5, kerJ = 7`) and
-    `F_7` (`66 x 24`, `rkJ = 13, kerJ = 11`, **`53`-row rank deficit!**), including RREF span,
-    invertible subblocks (`2 x 2` mod 3, `6 x 6` mod 7), full kernel bases, and explicit Witt
-    `(x^2 - x)_1` kernel witnesses! -/
-theorem f3_and_f7_exact_rank_collapse_multi_prime_certificates :
+/-- Check the generated rows against supplied reductions, inverse blocks
+and kernel vectors at three and seven. -/
+theorem f3_f7_row_span_and_inverse_blocks :
     (f3MJ.length = 8 ∧ f3RREF5.length = 5 ∧ f3KerBasis.length = 7 ∧
      isIdentityOnColsMod 3 f3RREF5 f3PivCols = true ∧
      allRowsInRREFSpanMod 3 f3MJ f3PivCols f3RREF5 (List.range 12) = true ∧
@@ -1562,7 +1494,7 @@ theorem f3_and_f7_exact_rank_collapse_multi_prime_certificates :
      f7MJ.length - f7RREF13.length = 53 ∧
      isIdentityOnColsMod 7 f7RREF13 f7PivCols = true ∧
      allRowsInRREFSpanMod 7 f7MJ f7PivCols f7RREF13 (List.range 24) = true ∧
-     checkSubblockMatchesMod 7 f7M1Core [0, 1, 2, 3, 4, 5] [6, 7, 8, 9, 10, 11] f7Block6 = true ∧
+     checkSubblockMatchesMod 7 f7M1 [0, 5, 10, 15, 20, 24] [6, 7, 8, 9, 10, 11] f7Block6 = true ∧
      checkMatInvMod 7 f7Block6Inv f7Block6 = true ∧
      isIdentityOnColsMod 7 f7KerBasis f7FreeCols = true ∧
      f7KerBasis.all (fun v => inKernelMod 7 f7MJ v) = true ∧
@@ -1582,7 +1514,7 @@ def WittStable (p : Nat) (lvl : Nat → Nat) : Prop :=
     (2) `(forall j >= 1, j * p^j <= lvl j) <-> p <= lvl 1` (exact condition closing `lvl(1) = 0` AND
         weak `1 <= lvl(1) < p` escapes!),
     (3) `(forall j >= 1, j * p^(j - 1) <= lvl j) <-> 1 <= lvl 1`. -/
-theorem witt_stable_exact_iff_lvl1_threshold_universal (p : Nat) (lvl : Nat → Nat)
+theorem witt_stable_exact_iff_lvl1_threshold (p : Nat) (lvl : Nat → Nat)
     (hst : WittStable p lvl) :
     (∀ c : Nat, (∀ j : Nat, 1 ≤ j → c * j * p ^ (j - 1) ≤ lvl j) ↔ c ≤ lvl 1) ∧
     ((∀ j : Nat, 1 ≤ j → j * p ^ j ≤ lvl j) ↔ p ≤ lvl 1) ∧
@@ -1657,7 +1589,7 @@ def lvlWeak (p j : Nat) : Nat := j * p ^ (j - 1)
         `lvlDiv p k 1 = 0`), with fractional slope `lvlDiv p k (n * k) = n * p^(n * k)`.
     (3) `lvlWeak p` (`p >= 2`): global `WittStable p` AND `lvlWeak p 1 = 1 >= 1`, yet strictly
         below `j * p^j` for EVERY `j >= 1` (proving `1 <= lvl(1)` does NOT close the `j * p^j` gap!). -/
-theorem lvl1_zero_global_escape_families_universal :
+theorem lvl1_zero_global_escape_families :
     (∀ p : Nat, 1 ≤ p →
       WittStable p (lvlShift p) ∧
       lvlShift p 1 = 0 ∧
@@ -1774,7 +1706,7 @@ theorem lvl1_zero_global_escape_families_universal :
     (1) For EVERY `n >= 1`: `n * c * p^((n - 1) * k) <= lvl (n * k)`,
     (2) In particular, if `p^k <= lvl k`, then for EVERY `n >= 1`: `n * p^(n * k) <= lvl (n * k)`,
         matching `lvlDiv p k` with equality along the `k`-multiple sublattice! -/
-theorem first_positive_level_k_periodic_floor_universal (p k c : Nat) (lvl : Nat → Nat)
+theorem first_positive_level_k_periodic_floor (p k c : Nat) (lvl : Nat → Nat)
     (hst : WittStable p lvl) (hkc : c ≤ lvl k) :
     (∀ n : Nat, 1 ≤ n → n * c * p ^ ((n - 1) * k) ≤ lvl (n * k)) ∧
     (p ^ k ≤ lvl k → ∀ n : Nat, 1 ≤ n → n * p ^ (n * k) ≤ lvl (n * k)) := by
@@ -1834,7 +1766,7 @@ where
     Packages all four Wave 8 pillars alongside Wave 7's `f5RankCollapseCertInstance` and Wave 6's
     `ParentFourPillarModel`:
     (1) `polyRealizedRow` realizes `GrowthInputRealized` at `(C=1, k=1, q=1, m0=4)`,
-    (2) `exp_dominates_every_polynomial_universal` separates raw exponential height from polynomial bills,
+    (2) `exp_dominates_every_polynomial` separates raw exponential height from polynomial bills,
     (3) `m = 1` non-Gibbs kernel dimensions match `p + 4` across certified `F_3` (`7`), `F_5` (`9`),
         and `F_7` (`11`),
     (4) `p <= lvl(1)` is exact iff for `j * p^j <= lvl(j)` under `WittStable`, closing both `lvl(1) = 0`
@@ -1850,11 +1782,11 @@ theorem wave8_combined_growth_and_non_gibbs_audit :
         2 * m1NVar p (2 * D)) ∧
     (∀ p : Nat, 1 ≤ p → lvlShift p 1 = 0 ∧ WittStable p (lvlShift p)) ∧
     modelLogRate.kappa 1 ≠ modelFlatRate.kappa 1 :=
-  ⟨(poly_witness_realizes_growth_transfer_universal 1 1 (Nat.le_refl 1) (Nat.le_refl 1)).1,
+  ⟨(poly_witness_realizes_growth_transfer 1 1 (Nat.le_refl 1) (Nat.le_refl 1)).1,
    ⟨rfl, rfl, rfl⟩,
    fun p D hp => (m1_non_gibbs_universal_kernel_at_M_eq_2D p D hp).1,
-   fun p hp => ⟨(lvl1_zero_global_escape_families_universal.1 p hp).2.1,
-                (lvl1_zero_global_escape_families_universal.1 p hp).1⟩,
+   fun p hp => ⟨(lvl1_zero_global_escape_families.1 p hp).2.1,
+                (lvl1_zero_global_escape_families.1 p hp).1⟩,
    fourth_pillar_rate_independence_from_I_nondeg_and_III.2.2.2.2.2.1⟩
 
 end BareDefinition.S6Parent.GrowthWitness

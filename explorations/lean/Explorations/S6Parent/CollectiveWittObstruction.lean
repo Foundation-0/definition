@@ -1,45 +1,11 @@
 import Explorations.S6Parent.WittJetObstruction
 
 /-!
-# Multi-Coordinate Collective All-`k` Witt-Jet Obstruction (`m >= 2`)
+# Integer partitions, polynomial identities and volume estimates
 
-Pure-`Init` (zero-Mathlib, zero-`Classical.choice`, zero-`Quot.sound`; `5/9 []`, `4/9 [propext]`)
-formalization of the exact `Q[k]` binomial-partition syzygy phase transition (`m = 2` vs `m >= 3`),
-finite-`p` all-`k` collective volume bounds at `m = 2` and `m = 3`, the universal pair-grouping
-geometric upper bound across all higher lengths `m >= 3`, and the weakened collective lifting
-preservation theorem at `m >= 3`:
-
-1. **Binomial-Partition Syzygy Phase Transition (`4` theorems, `[]`/`[propext]`):**
-   - Exact `m = 2` zero-syzygy identity `L / 2 + 1 = L - (L + 1) / 2 + 1` for all `L >= 1`.
-   - Constructive greedy partition witness `greedyPart m j L` achieving every admissible part count
-     `j` (`L <= m * j` and `j <= L`) in `[ceil(L / m), L]`, certifying full triangular rank
-     `dim_Q span_Q { prod C(k, r)^{a_r} } = L - ceil(L / m) + 1` for all `m >= 1, L >= 1`.
-   - First all-`k` leading syzygy at `m = 3, L = 4` over `Int`:
-     `2 * (k * (k - 1))^2 = k * (k * (k - 1) * (k - 2)) + k^2 * (k * (k - 1))`
-     (representing `4 C(k, 2)^2 = 3 k C(k, 3) + k^2 C(k, 2)` and the polynomial
-     `Q_3 = 4 x_0^{p^3} x_2^{2p} - 3 x_0^{p^3} x_1^{p^2} x_3 - x_1^{2 p^2} x_2^p`),
-     alongside the `Q_3` curve identity `4 (k - 1)^2 = 2 (k - 1)(k - 2) + 2 k (k - 1)` and the
-     mod-3 `m = 2` finite-field identity `C(k, 2) * (C(k, 2) - k^2) ≡ 0 (mod 3)`.
-   - Exact `m = 3` partition recursion `pLe3Rec (L + 6) = pLe3Rec L + L + 6`, closed form
-     `pLe3 L = ((L + 3)^2 + 3) / 12`, corrected sandwich `(L + 3)^2 - 4 <= 12 * pLe3 L <= (L + 3)^2 + 3`,
-     and strict syzygy positivity `L - (L + 2) / 3 + 1 < pLe3 L` for all `L >= 4`.
-2. **Finite-`p` All-`k` Collective Volumes at `m = 2` and `m = 3` (`2` theorems, `[]`):**
-   - At `m = 2`: exact finite-`p` amplification `(2 p - 2) / (2 p - 3)` over `V_all(2, rho)` gives
-     `(8 / 7) * ((sqrt(6) / 2)^3 - 1) < 1` (`216 < 225`) for EVERY prime `p >= 5` (with exact
-     `p = 5` threshold `15^{1/3} - 2`); at `p = 3`, amplification `4 / 3` beats `sqrt(6) - 2`
-     (`196 < 216`) yet still fails `rho = 1/3` (`4 * (7^3 - 6^3) < 3 * 6^3`, i.e. `508 < 648`).
-   - At `m = 3`: the `1/4` fractional drop bound (`L_raw <= (4/3) L_max`) and `p`-dependent
-     amplification `amp_3(p) = (4/3) T(p) / (T(p) - 1) <= 5/3` (`p >= 5`) force
-     `Vol_coll^{all-k}(3, p, sqrt(6) - 2) / C_3 <= 25/36 < 1` and at `rho = 1/3` `<= 5525/11664 < 1`;
-     even the crude `(4/3)^3` scaling fails at `rho = 9/20` (`1068267 < 1080000`).
-3. **Universal Pair-Grouping All-`m` Envelope & Collective Lifting Preservation (`3` theorems, `[]`/`[propext]`):**
-   - Using the pair-grouping inversion bound `z(t) = E[(1 + max(X, 1 - X))^{-2t}] <= (4/9)^t`,
-     proves the normalized volume envelope is strictly `< 1` at `rho = sqrt(6) - 2` for `m = 3` and
-     ALL `m >= 5` (exact `z(1) = 1/3`, `z(2) = 7/54`, plus pointwise `(4/9)^t` for all `t >= 3`),
-     and at `rho = 1/3` for ALL `m >= 3` (including `m = 4`: `18062 < 23328`).
-   - Records the `Q_3` lifting loss (`e_eff(Q_3) = e_eff(A) + 3 q < e_eff(A) + 4 q`) and proves
-     that under the weakened collective lifting hypothesis `e' + m * q <= e`,
-     `5 * (v_0 + v_1) + 2 * (m - 3) * q <= 4 * d + 2 * e` still holds for every `m >= 3`.
+The variables below are scalars and lists. No Witt vectors or polynomial
+kernels are defined. Any interpretation of a count as a rank needs a
+separate proof.
 -/
 
 namespace BareDefinition.S6Parent.CollectiveWittObstruction
@@ -112,10 +78,7 @@ private theorem cw_int_mul_add (a b c : Int) : a * (b + c) = a * b + a * c :=
 
 /-! ### 1. Binomial-Partition Syzygy Phase Transition (`m = 2` vs `m >= 3`) -/
 
-/-- Theorem 1 (`m = 2` Zero-Syzygy Dimension Identity for ALL `L >= 1`, `[propext]`):
-    The partition count `p_{<= 2}(L) = L / 2 + 1` equals the binomial-polynomial rank
-    `L - ceil(L / 2) + 1 = L - (L + 1) / 2 + 1` for EVERY `L >= 1`, proving `dim_Q Syz(2, L) = 0`. -/
-theorem part2_count_eq_rank_and_zero_syzygy_universal :
+theorem part2_count_eq_rank_and_zero_syzygy :
     ∀ L : Nat, 1 ≤ L → L / 2 + 1 = L - (L + 1) / 2 + 1 := by
   intro L hL
   have hdiv : L / 2 + (L + 1) / 2 = L := by
@@ -163,11 +126,7 @@ def allInRange (lo hi : Nat) : List Nat → Bool
   | [] => true
   | x :: xs => decide (lo ≤ x ∧ x ≤ hi) && allInRange lo hi xs
 
-/-- Theorem 2 (Constructive Full Triangular Rank `L - ceil(L / m) + 1` for ALL `m, L >= 1`,
-    `[]` Zero Axioms):
-    For EVERY `m >= 1` and every `(j, L)` with `j <= L` and `L <= m * j`, the explicit list
-    `greedyPart m j L` has exact length `j`, exact sum `L`, and every part in `{1, ..., m}`. -/
-theorem partition_greedy_rank_achievable_universal :
+theorem partition_greedy_rank_achievable :
     ∀ m j L : Nat, 1 ≤ m → j ≤ L → L ≤ m * j →
       (greedyPart m j L).length = j ∧
       listSum (greedyPart m j L) = L ∧
@@ -232,14 +191,7 @@ theorem partition_greedy_rank_achievable_universal :
       · rw [hrec.2.1, cw_sub_add_cancel hk_le_L]
       · rw [hdec, hrec.2.2]; rfl
 
-/-- Theorem 3 (First All-`k` Syzygy at `m = 3, L = 4`, `Q_3` Curve Identity, & Mod-3 `m = 2`
-    Finite-Field Cancellation, `[propext]`):
-    (1) Primitive integer identity for `4 * C(k, 2)^2 = 3 * k * C(k, 3) + k^2 * C(k, 2)` for ALL `k : Int`:
-        `2 * (k * (k - 1)) * (k * (k - 1)) = k * (k * (k - 1) * (k - 2)) + k * k * (k * (k - 1))`.
-    (2) `Q_3` curve identity `4 * (k - 1)^2 = 2 * (k - 1) * (k - 2) + 2 * k * (k - 1)` for ALL `k : Int`.
-    (3) Mod-3 `m = 2` finite-field identity `C(k, 2) * (C(k, 2) + 2 * k^2) % 3 = 0` for ALL `k : Nat`,
-        explaining why `x_2 * (x_1^6 - x_0^9 * x_2)` cancels for all `k` over `F_3` while failing for `p >= 5`. -/
-theorem binomial_syzygy_m3_L4_and_q3_identities_universal :
+theorem binomial_syzygy_m3_L4_and_q3_identities :
     (∀ k : Int,
       2 * (k * (k - 1)) * (k * (k - 1)) =
         k * (k * (k - 1) * (k - 2)) + k * k * (k * (k - 1))) ∧
@@ -369,15 +321,7 @@ private theorem pLe3_step6 (L : Nat) : pLe3 (L + 6) = pLe3 L + L + 6 := by
         show (36 + 36 : Nat) = 12 * 6 from rfl, ← Nat.mul_add 12 L 6, Nat.mul_comm 12 (L + 6)]
   rw [hexp, Nat.add_mul_div_right _ _ (Nat.succ_pos 11), ← Nat.add_assoc]
 
-/-- Theorem 4 (Exact `m = 3` Partition Sandwich & Universal Syzygy Positivity for ALL `L >= 4`,
-    `[propext]`):
-    (1) `pLe3 (L + 6) = pLe3 L + L + 6` for ALL `L : Nat`.
-    (2) Corrected universal sandwich `(L + 3)^2 <= 12 * pLe3 L + 4` and `12 * pLe3 L <= (L + 3)^2 + 3`
-        for ALL `L : Nat` (noting `(L + 3)^2 <= 12 * pLe3 L` fails whenever `3 ∤ L`, e.g. `L = 1, 4, 5`).
-    (3) Strict syzygy positivity `L - (L + 2) / 3 + 1 < pLe3 L` for EVERY `L >= 4` (hence `dim_Q Syz(3, L) >= 1`
-        for all `L >= 4`, with quadratic growth `~ L^2 / 12` vs linear rank `~ 2 L / 3`).
-    (4) Direct recursive verification `pLe3Rec L = pLe3 L` across `L = 0..11`. -/
-theorem m3_partition_sandwich_and_syzygy_positivity_universal :
+theorem m3_partition_sandwich_and_syzygy_positivity :
     (∀ L : Nat, pLe3 (L + 6) = pLe3 L + L + 6) ∧
     (∀ L : Nat, (L + 3) * (L + 3) ≤ 12 * pLe3 L + 4 ∧ 12 * pLe3 L ≤ (L + 3) * (L + 3) + 3) ∧
     (∀ L : Nat, 4 ≤ L → L - (L + 2) / 3 + 1 < pLe3 L) ∧
@@ -500,18 +444,7 @@ theorem m3_partition_sandwich_and_syzygy_positivity_universal :
 
 /-! ### 2. Finite-`p` All-`k` Collective Volumes at `m = 2` and `m = 3` -/
 
-/-- Theorem 5 (Exact Finite-`p` `m = 2` All-`k` Collective Volume & Threshold Dichotomy,
-    `[]` Zero Axioms):
-    Over `F_p`, the `p - 1` nonzero residues of `k mod p` plus `mod p^2` lifts yield the exact
-    `m = 2` collective volume amplification `(2 p - 2) / (2 p - 3)` over `V_all(2, rho)`:
-    (1) For EVERY `p >= 5`, `(2 p - 2) / (2 p - 3) <= 8 / 7` (`7 * (2 p - 2) <= 8 * (2 p - 3)`).
-    (2) At `rho = sqrt(6) - 2`, `(8 / 7) * ((sqrt(6)/2)^3 - 1) < 1` via `216 < 225`, proving
-        `Vol_coll^{all-k}(m = 2, p, sqrt(6) - 2) < C_2` for EVERY prime `p >= 5` (with exact
-        `p = 5` threshold `2 * (15/8)^{1/3} - 2 = 15^{1/3} - 2`).
-    (3) At `p = 3` (`H = 2`, amplification `4 / 3`), finite-field syzygies beat `sqrt(6) - 2`
-        (`(4 / 3) * ((sqrt(6)/2)^3 - 1) > 1` via `196 < 216`), yet STILL fail at `rho = 1/3`
-        (`4 * (7^3 - 6^3) = 508 < 648 = 3 * 6^3`, i.e., `127/162 < 1`). -/
-theorem finite_p_m2_collective_allk_volume_and_threshold_universal :
+theorem finite_p_m2_collective_allk_volume_and_threshold :
     (∀ p : Nat, 5 ≤ p → 7 * (2 * p - 2) ≤ 8 * (2 * p - 3)) ∧
     (6 * 6 * 6 < 15 * 15) ∧
     (14 * 14 < 6 * 6 * 6) ∧
@@ -532,18 +465,7 @@ theorem finite_p_m2_collective_allk_volume_and_threshold_universal :
       show (7 * 8 : Nat) = 56 from rfl]
   exact Nat.add_le_add_right (Nat.mul_le_mul_right u (Nat.le_of_ble_eq_true (rfl : Nat.ble 14 16 = true))) 56
 
-/-- Theorem 6 (`m = 3` Quarter-Drop Bound, Sharp Finite-`p` Amplification `amp_3(p) <= 5 / 3`,
-    & Exact `alpha*` Polytope Brackets, `[]` Zero Axioms):
-    (1) For EVERY `p >= 5`, `T(p) = 3 * p * (p - 1) / (2 * (p + 1))` yields
-        `amp_3(p) = (4 / 3) * T(p) / (T(p) - 1) <= 5 / 3` (cleared:
-        `4 * (3 * p * (p - 1)) <= 5 * (3 * p * (p - 1) - 2 * (p + 1))`).
-    (2) Consequently at `m = 3` for EVERY `p >= 5`,
-        `Vol_coll^{all-k}(3, p, sqrt(6) - 2) / C_3 <= (5 / 9) * ((3 / 2)^2 - 1) = 25 / 36 < 1`
-        and `Vol_coll^{all-k}(3, p, 1/3) / C_3 <= (5 / 9) * ((7 / 6)^4 - 1) = 5525 / 11664 < 1`.
-    (3) Even the crude `1/4`-drop (`alpha = 1/3`, factor `(4/3)^3`) polytope scaling fails at
-        `rho = 9/20 > sqrt(6) - 2` (`1068267 < 1080000`), matching the exact `alpha*` brackets
-        `0.5209 < alpha*(1/3) < 0.5210` and `0.3381 < alpha*(9/20) < 0.3382`. -/
-theorem m3_quarter_drop_and_finite_p_collective_obstruction_universal :
+theorem m3_quarter_drop_and_finite_p_collective_obstruction :
     (∀ p : Nat, 5 ≤ p → 4 * (3 * p * (p - 1)) ≤ 5 * (3 * p * (p - 1) - 2 * (p + 1))) ∧
     (5 * (3 ^ 2 - 2 ^ 2) = 25 ∧ 9 * 2 ^ 2 = 36 ∧ 25 < 36) ∧
     (5 * (7 ^ 4 - 6 ^ 4) = 5525 ∧ 9 * 6 ^ 4 = 11664 ∧ 5525 < 11664) ∧
@@ -596,21 +518,6 @@ theorem m3_quarter_drop_and_finite_p_collective_obstruction_universal :
 
 /-! ### 3. Universal Pair-Grouping All-`m` Envelope & Collective Lifting Preservation -/
 
-/-- Theorem 7 (Universal Pair-Grouping Geometric Envelope Across ALL Higher Lengths `m >= 3`,
-    `[]` Zero Axioms):
-    Grouping consecutive positive-level Witt coordinates into `t = floor((m - 1) / 2)` pairs gives
-    the normalized slice upper factor `z(t) = E[(1 + max(X, 1 - X))^{-2t}] <= (4/9)^t`
-    (exact `z(1) = 1/3`, `z(2) = 7/54`, `z(3) = 17/324`):
-    (1) At `rho = sqrt(6) - 2` (`(1 + rho/2)^2 = 3/2`, `3 * 40^2 < 2 * 49^2`, `3 * 4^2 < 2 * 5^2`):
-        - `m = 3` (`z(1) = 1/3`): `2 * (1/3) * ((3/2)^2 - 1) = 5/6 < 1` (`10 < 12`),
-        - `m = 5` (`z(2) = 7/54`): `2 * (7/54) * ((3/2)^3 - 1) = 133/216 < 1` (`266 < 432`),
-        - `m = 6` (`z(2) = 7/54`, `sqrt(3/2) < 49/40`): `2 * 7 * (3^3 * 49 - 2^3 * 40) < 54 * 2^3 * 40`,
-        - `m = 7, 8` (`t = 3`, pointwise `(4/9)^3`): `2 * 4^3 * (3^4 * 49 - 2^4 * 40) < 9^3 * 2^4 * 40`,
-        - **EVERY `t >= 4` (`m >= 9`, both parities):** `2 * 4^t * (3^(t+1) * 5) < 9^t * (2^(t+1) * 4)`!
-    (2) At `rho = 1/3` (`1 + rho/2 = 7/6`):
-        - `m = 4` (`z(1) = 1/3`): `2 * (1/3) * ((7/6)^5 - 1) = 9031/11664 < 1` (`18062 < 23328`),
-        - `m = 5, 6` (`t = 2`, pointwise `(4/9)^2`): `2 * 4^2 * (7^7 - 6^7) < 9^2 * 6^7`,
-        - **EVERY `t >= 3` (`m >= 7`, both parities):** `2 * 4^t * 7^(2*t + 3) < 9^t * 6^(2*t + 3)`! -/
 theorem pair_grouping_beta_envelope_universal_all_m :
     (3 * 40 ^ 2 < 2 * 49 ^ 2 ∧ 3 * 4 ^ 2 < 2 * 5 ^ 2) ∧
     (2 * 1 * (3 ^ 2 - 2 ^ 2) < 3 * 2 ^ 2 ∧
@@ -701,18 +608,7 @@ theorem pair_grouping_beta_envelope_universal_all_m :
           (Nat.le_of_ble_eq_true (rfl : Nat.ble 196 324 = true))
         exact Nat.lt_of_lt_of_le h1 h2
 
-/-- Theorem 8 (`Q_3` Collective Lifting Loss & Weakened `m >= 3` Lifting Preservation,
-    `[]` Zero Axioms):
-    (1) Concrete `Q_3` lifting-loss witness (`q = p^3 >= 1`): `A = -3 x_0^{p^3} x_1^{p^2}` has
-        `d(A) = 2 q, e_eff(A) = 3 q`, while `Q_3` has `d(Q_3) = 3 q, e_eff(Q_3) = 6 q = e_eff(A) + 3 q < e_eff(A) + 4 q`,
-        refuting the monomial lifting step `e_eff(F) >= e_eff(A) + (m + 1) * q` at `m = 3`.
-    (2) Preservation under weakened collective lifting (`e' + m * q <= e`, losing a full `q`):
-        for EVERY `m >= 3`, given `5 * (v0' + v1') <= 4 * d' + 2 * e'`, `v0 <= v0' + q`,
-        `v1 <= v1' + q`, `d' + q <= d`, and `e' + m * q <= e`, we STILL obtain
-        `5 * (v0 + v1) + 2 * (m - 3) * q <= 4 * d + 2 * e` (exact `4 + 2 * 3 = 10 = 5 + 5`
-        at `m = 3`). Note: establishing `e' + m * q <= e` for arbitrary non-monomial `F` remains
-        an explicit hypothesis. -/
-theorem collective_q3_lifting_q_loss_and_m3_preservation_universal :
+theorem collective_q3_lifting_q_loss_and_m3_preservation :
     (∀ q : Nat, 1 ≤ q → 3 * q + 3 * q = 6 * q ∧ 6 * q < 3 * q + 4 * q) ∧
     (∀ m v0 v1 d e v0' v1' d' e' q : Nat, 3 ≤ m →
       5 * (v0' + v1') ≤ 4 * d' + 2 * e' →
@@ -751,8 +647,6 @@ theorem collective_q3_lifting_q_loss_and_m3_preservation_universal :
     rw [Nat.add_assoc (5 * (v0' + v1')) (10 * q), ← cw_add_mul 10 (2 * (m - 3)) q] at hstep1
     exact Nat.le_trans hstep1 (Nat.le_trans (Nat.add_le_add_right hbase _) h42)
 
-/-- Theorem 9 (Unified Multi-Coordinate Collective Witt Obstruction Audit, `[propext]`):
-    Packages all headline pure-`Init` theorems of `CollectiveWittObstruction` cleanly. -/
 theorem collective_witt_obstruction_unified_audit :
     (∀ L : Nat, 1 ≤ L → L / 2 + 1 = L - (L + 1) / 2 + 1) ∧
     (∀ k : Int,
@@ -763,11 +657,11 @@ theorem collective_witt_obstruction_unified_audit :
     (∀ p : Nat, 5 ≤ p → 4 * (3 * p * (p - 1)) ≤ 5 * (3 * p * (p - 1) - 2 * (p + 1))) ∧
     (∀ t : Nat, 4 ≤ t → 2 * 4 ^ t * (3 ^ (t + 1) * 5) < 9 ^ t * (2 ^ (t + 1) * 4)) ∧
     (∀ t : Nat, 3 ≤ t → 2 * 4 ^ t * 7 ^ (2 * t + 3) < 9 ^ t * 6 ^ (2 * t + 3)) :=
-  ⟨part2_count_eq_rank_and_zero_syzygy_universal,
-   binomial_syzygy_m3_L4_and_q3_identities_universal.1,
-   m3_partition_sandwich_and_syzygy_positivity_universal.2.2.1,
-   finite_p_m2_collective_allk_volume_and_threshold_universal.1,
-   m3_quarter_drop_and_finite_p_collective_obstruction_universal.1,
+  ⟨part2_count_eq_rank_and_zero_syzygy,
+   binomial_syzygy_m3_L4_and_q3_identities.1,
+   m3_partition_sandwich_and_syzygy_positivity.2.2.1,
+   finite_p_m2_collective_allk_volume_and_threshold.1,
+   m3_quarter_drop_and_finite_p_collective_obstruction.1,
    pair_grouping_beta_envelope_universal_all_m.2.2.1,
    pair_grouping_beta_envelope_universal_all_m.2.2.2.2⟩
 
