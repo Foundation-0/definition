@@ -1,4 +1,4 @@
-import Definition.S6Parent.OrdaRefinements
+import Explorations.S6Parent.OrdaRefinements
 
 /-!
 # Guided-Flow Invariance, Single-Point Room Collapse, Star Budget, Growth Transfer,

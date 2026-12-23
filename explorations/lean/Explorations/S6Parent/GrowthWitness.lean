@@ -1,4 +1,4 @@
-import Definition.S6Parent.GuidedFlow
+import Explorations.S6Parent.GuidedFlow
 
 /-!
 # GrowthTransfer Priced Witnesses in `R = Z[P, Q]`, Universal Non-Gibbs `F_p` Rank Collapse,

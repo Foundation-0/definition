@@ -1,4 +1,4 @@
-import Definition.S6Parent.Amplification
+import Explorations.S6Parent.Amplification
 
 /-!
 # Directed Three-Stage Fibered Relay, Estimate-vs-Divisor Wall, Covariant Transport, and Rate Gates
@@ -25,8 +25,8 @@ terminal arms:
    simultaneous lattice+generator survival, finite-pool `{3, 7}` composition failure (`15, 35` pass
    while `525` fails), universal moving-prime jet-etality `p > m -> !(p | m)`, standalone
    logarithmic-vs-polynomial auxiliary power-of-2 rate kill gate (`r(l) = 512*(l + 3)` at
-   `m = 2^l`, `l <= 2` fails vs `l >= 3` passes, `l + 3 < 2^l` for all `l >= 4`), and clean
-   interface slots (`AdelicCarrierInterface`, `AdamsSurvivalSlot`) for downstream alignment.
+   `m = 2^l`, `l <= 2` fails vs `l >= 3` passes, `l + 3 < 2^l` for all `l >= 4`), and the
+   `AdamsSurvivalSlot` interface slot for downstream alignment.
 -/
 
 namespace BareDefinition.S6Parent.P3Join
@@ -602,50 +602,25 @@ theorem aux_two_pow_log_vs_poly_rate_kill_gate :
       have hlt := nat_add_three_lt_pow2 k
       exact Nat.le_trans (Nat.le_of_lt hlt) (Nat.le_add_right _ 2)
 
-/-- Wave-4 alignment slot matching the eight structural fields of an adelic filtration carrier
-    (`dense`, `dist_truncate_sq_le`, `lattices`, `lattice_step_mem_uIcc`, `eta`, `eta_add`,
-    `eta_infKer_add_le`, `eta_smul`). Pure interface fields, zero custom axioms. -/
-structure AdelicCarrierInterface (Obj : Type) where
-  dense : Obj → Prop
-  distSq : Obj → Obj → Int
-  truncate : Nat → Obj → Obj
-  dist_truncate_sq_le : ∀ n x y, distSq (truncate n x) (truncate n y) ≤ distSq x y
-  lattices : Nat → Obj → Int
-  lattice_step_mem_uIcc : ∀ p x, 0 ≤ lattices p x
-  eta : Obj → Int
-  eta_add : ∀ x y, eta x + eta y ≥ 0 → 0 ≤ eta x + eta y
-  eta_infKer_add_le : ∀ x y, eta x ≤ eta x + (eta y - eta y)
-  eta_smul : ∀ (k : Nat) (x : Obj), eta x ≥ 0 → 0 ≤ (k : Int) * eta x
-
-/-- Extensible Wave-4 slot combining `DualArmCompat`, `P3JoinCore`, `AuxiliaryTwoPowBridge`,
-    and `AdelicCarrierInterface` for downstream `AdamsSurvival.lean`. -/
+/-- Extensible Wave-4 slot combining `DualArmCompat` and `AuxiliaryTwoPowBridge`
+    for downstream `AdamsSurvival.lean`.
+    Note: the former `AdelicCarrierInterface` / `trivialAdelicCarrier` placeholder
+    was removed during the core/explorations cleanup because two of its fields
+    (`eta_add`, `eta_infKer_add_le`) were tautologies and its sole instance was
+    all-zero on `Unit`. -/
 structure AdamsSurvivalSlot (Obj : Type) where
   dualArm : DualArmCompat
   auxBridge : AuxiliaryTwoPowBridge
-  carrier : AdelicCarrierInterface Obj
   movingPrimeEtale : ∀ m p : Nat, 1 ≤ m → m < p → ¬ (p ∣ m)
-
-def trivialAdelicCarrier : AdelicCarrierInterface Unit :=
-  { dense := fun _ => True
-    distSq := fun _ _ => 0
-    truncate := fun _ _ => ()
-    dist_truncate_sq_le := fun _ _ _ => Int.le_refl 0
-    lattices := fun _ _ => 0
-    lattice_step_mem_uIcc := fun _ _ => Int.le_refl 0
-    eta := fun _ => 0
-    eta_add := fun _ _ h => h
-    eta_infKer_add_le := fun _ _ => by rw [Int.sub_self, Int.add_zero]; exact Int.le_refl 0
-    eta_smul := fun _ _ _ => by rw [Int.mul_zero]; exact Int.le_refl 0 }
 
 def toyAdamsSurvivalSlot : AdamsSurvivalSlot Unit :=
   { dualArm := toyWeilDualArmCompat
     auxBridge := canonicalTwoPowBridge
-    carrier := trivialAdelicCarrier
     movingPrimeEtale := fun _ _ hm hmp hdvd => Nat.not_lt_of_ge (Nat.le_of_dvd hm hdvd) hmp }
 
 /-- Theorem 20 (`AdamsSurvivalSlot` Wave-4 handoff realized): Verifies the clean modular slot
     linking `DualArmCompat` (`classKernelRequired = false`), `canonicalTwoPowBridge`,
-    `AdelicCarrierInterface`, and universal moving-prime jet-etality with zero custom axioms. -/
+    and universal moving-prime jet-etality with zero custom axioms. -/
 theorem adams_survival_wave4_slot_ready :
     toyAdamsSurvivalSlot.dualArm.classKernelRequired = false ∧
     toyAdamsSurvivalSlot.auxBridge.rank 3 = 3072 ∧

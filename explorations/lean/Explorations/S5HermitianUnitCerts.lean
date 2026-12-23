@@ -10,7 +10,7 @@
   phase transition at p = 2.
 -/
 
-import Definition.Lpi259PiCerts
+import Explorations.Lpi259PiCerts
 
 namespace BareDefinition.S5HermitianUnitCerts
 

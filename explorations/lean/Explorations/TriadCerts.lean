@@ -3,9 +3,9 @@ import Definition.CatZero
 import Definition.AdelicSlope
 import Definition.Witnesses
 import Definition.PiBase
-import Definition.SpiralConvergence
-import Definition.IncentreFractal
-import Definition.QuadRaySlide
+import Explorations.SpiralConvergence
+import Explorations.IncentreFractal
+import Explorations.QuadRaySlide
 
 /-!
 # Triad Round 2 Algebraic Certificates (`A1`, `A2`, `A3`, `C2`, `C3`, and Coxeter Classification)

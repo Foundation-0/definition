@@ -11,7 +11,7 @@
   positive-definite Z[SL_2(F_3)] lattices.
 -/
 
-import Definition.S5HermitianUnitCerts
+import Explorations.S5HermitianUnitCerts
 
 namespace BareDefinition.S5MilgramCerts
 

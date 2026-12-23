@@ -1,4 +1,5 @@
 lean/.lake/
+explorations/lean/.lake/
 *.olean
 *.ilean
 *.c

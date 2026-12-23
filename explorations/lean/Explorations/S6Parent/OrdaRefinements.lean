@@ -1,4 +1,4 @@
-import Definition.S6Parent.TriadIndependence
+import Explorations.S6Parent.TriadIndependence
 
 /-!
 # Technical Refinements: True 7-of-8 AdelicModel Independence, Thresholded Ledgers,

@@ -1,4 +1,4 @@
-import Definition.S6Parent.P3Join
+import Explorations.S6Parent.P3Join
 
 /-!
 # Field-by-Field AdelicModel Alignment, Algebraic vs Analytic Separation, and Independence Models
@@ -31,7 +31,7 @@ This module separates:
   `eta_smul` from the remaining algebraic laws.
 - Part C (Zero-smuggling minimal interface functor and non-vacuous finite realization):
   `alignToAdelicSlot` cleanly separates `S6AlgebraicCore` from explicit `UpstreamAnalyticInputs`
-  (no hidden axioms, no lookup tables presented as proofs), refines `AdelicCarrierInterface`, and
+  (no hidden axioms, no lookup tables presented as proofs), and
   admits a concrete non-vacuous finite consistency model distinct from the infinite-dimensional
   Gaussian `AdelicModel` over a number field.
 -/
@@ -566,14 +566,13 @@ structure CoreAnalyticBridge {Obj : Type}
   eta_infKer_add_le : ∀ P : ana.Pres,
     alg.eta (ana.kernel P) + ana.index P ≤ alg.eta (ana.source P) + ana.hadamardSize P
 
-/-- Full aligned adelic model slot combining all 8 upstream `AdelicModel` fields with
-    `IntAdelicHeight` and clean projection back to Wave 3's `AdelicCarrierInterface`. -/
+/-- Full aligned adelic model slot combining `S6AlgebraicCore`, `UpstreamAnalyticInputs`,
+    `CoreAnalyticBridge`, and `IntAdelicHeight`. -/
 structure AlignedAdelicModel (Obj : Type) where
   alg : S6AlgebraicCore Obj
   ana : UpstreamAnalyticInputs Obj
   bridge : CoreAnalyticBridge alg ana
   heightModel : IntAdelicHeight
-  wave3Carrier : AdelicCarrierInterface Obj
 
 /-- Minimal zero-smuggling functor from `(S6AlgebraicCore, UpstreamAnalyticInputs, CoreAnalyticBridge)`
     into `AlignedAdelicModel`. Every analytic input remains explicitly visible in `ana` and `bridge`. -/
@@ -597,17 +596,6 @@ def alignToAdelicSlot {Obj : Type}
       index := ana.index
       hadamardSize := ana.hadamardSize
       eta_infKer_add_le := bridge.eta_infKer_add_le }
-  wave3Carrier :=
-    { dense := ana.isDef
-      distSq := ana.distSq
-      truncate := ana.truncate
-      dist_truncate_sq_le := ana.dist_truncate_sq_le
-      lattices := ana.lattices
-      lattice_step_mem_uIcc := ana.lattice_nonneg
-      eta := alg.eta
-      eta_add := fun _ _ h => h
-      eta_infKer_add_le := fun _ _ => by rw [Int.sub_self, Int.add_zero]; exact Int.le_refl _
-      eta_smul := fun k x hx => Int.mul_nonneg (Int.natCast_nonneg k) hx }
 
 /-- Theorem 12 (Zero-smuggling functor soundness):
     For EVERY `(alg, ana, bridge)`, `alignToAdelicSlot alg ana bridge` yields:

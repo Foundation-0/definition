@@ -205,6 +205,26 @@ theorem eq_of_dist_eq_zero {ι} {A B : V.Obj ι} (hz : V.dist A B = 0) : A = B :
   have leB : V.val (V.sup A B) ≤ V.val B := by unfold BarePremodule.dist at hz; grind
   exact (V.eq_of_val_le hA leA).trans (V.eq_of_val_le hB leB).symm
 
+/-- Composition collapse for `mapSup` (`ValuedModule.Sub.mapSup_mapSup`,
+`Place/Basic.lean:77`): if `u B ≤ D`, then `u (t A + B) + D = (u t) A + D`. -/
+theorem mapSup_mapSup {ι κ ρ} {A : V.Obj ι} {B : V.Obj κ} {D : V.Obj ρ}
+    {t : M.Mat κ ι} {u : M.Mat ρ κ} (hBD : V.hom B D u) :
+    V.mapSup (V.mapSup A t B) u D = V.mapSup A (M.compMat u t) D := by
+  apply V.le_antisymm
+  · rw [BarePremodule.le, V.mem_mapSup, M.id_comp]
+    obtain ⟨hA, hD⟩ := V.mem_mapSup_self A (M.compMat u t) D
+    refine ⟨?_, hD⟩
+    rw [V.mem_mapSup]
+    refine ⟨hA, ?_⟩
+    have h := V.mul_mem hD hBD
+    rw [M.id_comp] at h
+    exact h
+  · rw [BarePremodule.le, V.mem_mapSup, M.id_comp]
+    obtain ⟨hAB, hD⟩ := V.mem_mapSup_self (V.mapSup A t B) u D
+    refine ⟨?_, hD⟩
+    have hAt := (V.mem_mapSup_self A t B).1
+    exact V.mul_mem hAB hAt
+
 end BareValuedModule
 
 /-- A valued module with bounded arity lattices normalized by `val(0) = 0` and `val(W ^ ι) = |ι|`. -/
@@ -259,6 +279,22 @@ theorem val_infKer_le {ι κ} (A : R.Obj ι) (t : M.Mat κ ι) : R.val (R.infKer
   have rn := R.rank_nullity t A
   have hm := R.val_nonneg (R.map t A)
   grind
+
+/-- The image of `⊥` under any matrix is `⊥` (`ValuedModule.Sub.map_bot`). -/
+theorem map_bot {ι κ} (t : M.Mat κ ι) : R.map t (R.bot ι) = R.bot κ := by
+  have hle := R.val_map_le t (R.bot ι)
+  rw [R.val_bot ι] at hle
+  exact (R.eq_of_val_le (R.bot_le (R.map t (R.bot ι))) (by rw [R.val_bot κ]; exact hle)).symm
+
+/-- Functoriality of matrix images (`ValuedModule.Sub.map_map`): `(u t) S = u (t S)`. -/
+theorem map_comp {ι κ ρ} (u : M.Mat ρ κ) (t : M.Mat κ ι) (S : R.Obj ι) :
+    R.map (M.compMat u t) S = R.map u (R.map t S) := by
+  have hbot : R.hom (R.bot κ) (R.bot ρ) u := by
+    have h := (R.mem_mapSup_self (R.bot κ) u (R.bot ρ)).1
+    change R.hom (R.bot κ) (R.map u (R.bot κ)) u at h
+    rw [R.map_bot u] at h
+    exact h
+  exact (R.toBareValuedModule.mapSup_mapSup hbot).symm
 
 end BareRankModule
 

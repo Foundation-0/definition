@@ -22,7 +22,7 @@
      mod-6 unimodular obstruction, and positive-rescaling invariance.
 -/
 
-import Definition.S3SeamCerts
+import Explorations.S3SeamCerts
 
 namespace BareDefinition.S3UnifiedCerts
 

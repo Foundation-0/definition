@@ -1,4 +1,4 @@
-import Definition.S6Parent.TowerObstruction
+import Explorations.S6Parent.TowerObstruction
 
 /-!
 # Adams Survival Filter, Finite-Pool Channel Split, Dyadic Stabilization, and Twist Classification

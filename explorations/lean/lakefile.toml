@@ -1,0 +1,13 @@
+name = "Explorations"
+version = "0.1.0"
+defaultTargets = ["Explorations", "ExplorationsCheck"]
+
+[[require]]
+name = "Definition"
+path = "../../lean"
+
+[[lean_lib]]
+name = "Explorations"
+
+[[lean_lib]]
+name = "ExplorationsCheck"

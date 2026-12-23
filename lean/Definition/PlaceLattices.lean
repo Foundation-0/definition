@@ -1,0 +1,672 @@
+import Init.Data.Order.Lemmas
+import Definition.Premodule
+
+/-!
+# Layer 3: Bare Place Modules, Integral Structures, and the Local Index
+
+Pure-`Init` (zero-Mathlib) treatment of Layer 3 of `AdelicModel`: the place-by-place integral
+lattice layer (`PlaceModule`, `IntegralStructure`, the lattice ray `lat S n`, `IsLax`, and the
+local index), matching the treatment Layers 1, 2 and 4 already receive in `Premodule.lean`,
+`CatZero.lean`, `AdelicSlope.lean` and `Witnesses.lean`.
+
+Upstream sources read at `lsernau/abc-lean@6b1a33c`:
+
+- `src/New/Foundations/Place/Basic.lean:98` (`PlaceModule`; `twist_base_le` at `:107`,
+  `val_base_pow` at `:109`),
+- `src/New/Foundations/RankModule/Hom.lean:39` (`IsLax`),
+- `src/New/Foundations/Place/IntegralStructure.lean:41,55,59,82` (`IntegralStructure`,
+  `val_lattice`, `isLax_lattice`, `truncatedIndex`),
+- `src/New/Model/Adelic/Lattices/Defs.lean:38,74` (`LocalLattices`, the weighted `index`).
+
+## Design
+
+Upstream `PlaceModule` is a `ValuedModule` (no bottom, no top), while `RankModule` is the
+valued module of the generic fibre, with bottom `0` and top `W ^ ι`. A place module is not a
+rank module: `π o ≤ o` and `val (π^s o) = -s` coexist only because there is no bottom lattice.
+Extending `BareRankModule` instead is inconsistent, since `bot ≤ twist s base` together with
+`val (twist s base) = -s` and `val bot = 0` force `s ≤ 0` for every `s`. The bare place module
+therefore extends `BareValuedModule`, and `BareIntegralStructure` couples it to a separate
+`BareRankModule` for the generic fibre, as upstream
+`IntegralStructure (P : PlaceModule R) (M : RankModule K)` does.
+
+`basePow ι` stands for the power `o ^ ι` and the ball is `ball ι n = twist ι n (basePow ι) =
+π^n o^ι`. Upstream the twist is a map of valued modules on all arities; here it is a family of
+matrix-equivariant homotheties on each arity with `twist_add`, `twist_zero`, `twist_hom`
+(commuting with every `t : hom A B`), and the log-volume shift `val_twist`.
+
+The second half of the file gives the concrete witness: the 2-adic place module in arity one
+(lattices `2^a ℤ_2`), the one-dimensional rank module (`0` and `W`) over the same matrix
+action, an integral structure with `lat 0 n = π^n o^ι` and `lat W n = o^ι`, and the local
+index of the matrix `t = 2` on `W` at depth `1`, which is `1 > 0`. This refutes the kill
+condition "every bare witness is forced to index 0".
+-/
+
+namespace BareDefinition
+
+/-! ## 1. Bare place modules -/
+
+/-- A **bare place module**: a valued module (no bottom, no top) with a power `o ^ ι` of the base
+lattice in each arity and homotheties `twist ι s` standing for `π ^ s`. The axioms mirror
+`PlaceModule`: `π o ≤ o` (`twist_basePow_le`), `val (π^s o^ι) = -s |ι|` (`val_twist`), and the
+twist is an action (`twist_zero`, `twist_add`) by maps of valued modules (`twist_hom`, the
+matrix equivariance of upstream `PlaceModule.twist`; its identity-matrix case is `twist_le`). -/
+structure BarePlaceModule (M : MatrixAction) extends BareValuedModule M where
+  /-- The arity standing for the unit index type. -/
+  Arity1 : M.Arity
+  /-- Its cardinality is one. -/
+  arity1_card : M.card Arity1 = 1
+  /-- The power `o ^ ι` of the base lattice. -/
+  basePow : (ι : M.Arity) → Obj ι
+  /-- The homothety `twist ι s S`, standing for `π ^ s S`. -/
+  twist : (ι : M.Arity) → Int → Obj ι → Obj ι
+  /-- `π ^ 0 = 1`. -/
+  twist_zero : ∀ ι S, twist ι 0 S = S
+  /-- `π ^ (s + t) = π ^ s π ^ t`. -/
+  twist_add : ∀ ι s t S, twist ι (s + t) S = twist ι s (twist ι t S)
+  /-- `π ^ s` is a map of valued modules: it commutes with every matrix morphism
+  (`PlaceModule.twist` is an automorphism of `P.toValuedModule`). -/
+  twist_hom : ∀ {ι κ : M.Arity} (s : Int) {A : Obj ι} {B : Obj κ} {t : M.Mat κ ι},
+    hom A B t → hom (twist ι s A) (twist κ s B) t
+  /-- The log volume of `o ^ ι` is zero. -/
+  val_basePow : ∀ ι, val (basePow ι) = 0
+  /-- Multiplication by `π ^ s` lowers the log volume by `s |ι|`. -/
+  val_twist : ∀ ι (s : Int) (S : Obj ι),
+    val (twist ι s S) = val S - (s : Rat) * (M.card ι : Rat)
+  /-- `π o ≤ o` (`PlaceModule.twist_base_le`). -/
+  twist_basePow_le : ∀ ι, hom (twist ι 1 (basePow ι)) (basePow ι) (M.idMat ι)
+
+namespace BarePlaceModule
+
+variable {M : MatrixAction} (P : BarePlaceModule M)
+
+/-- The base lattice `o` in arity one. -/
+abbrev base : P.Obj P.Arity1 := P.basePow P.Arity1
+
+/-- The ball `B_n = π ^ n o ^ ι` of depth `n` (`PlaceModule.ball`, `Place/Basic.lean:120`). -/
+def ball (ι : M.Arity) (n : Int) : P.Obj ι := P.twist ι n (P.basePow ι)
+
+/-- `π ^ s` is monotone on inclusions: the identity-matrix case of `twist_hom`. -/
+theorem twist_le {ι : M.Arity} (s : Int) {A B : P.Obj ι} (h : P.le A B) :
+    P.le (P.twist ι s A) (P.twist ι s B) :=
+  P.twist_hom (t := M.idMat ι) s h
+
+/-- `π ^ s` carries the matrix relation `t (o ^ ι) ≤ o ^ κ` to `t (B_s) ≤ B_s`. -/
+theorem hom_ball_of_hom_basePow {ι κ : M.Arity} (s : Int) {t : M.Mat κ ι}
+    (h : P.hom (P.basePow ι) (P.basePow κ) t) :
+    P.hom (P.ball ι s) (P.ball κ s) t :=
+  P.twist_hom s h
+
+/-- The cardinality of `P.Arity1` as a `Rat` is `1`. -/
+theorem arity1_card_rat : (M.card P.Arity1 : Rat) = 1 := by
+  exact_mod_cast P.arity1_card
+
+/-- The base lattice has log volume zero. -/
+theorem val_base : P.val P.base = 0 := P.val_basePow P.Arity1
+
+/-- The log volume of `π ^ s o` is `-s` (`PlaceModule.val_base_pow` at arity one). -/
+theorem val_twist_base (s : Int) : P.val (P.twist P.Arity1 s P.base) = -(s : Rat) := by
+  rw [P.val_twist, P.val_base, P.arity1_card_rat]
+  grind
+
+/-- The log volume of a ball: `val (B_n) = -n |ι|` (`PlaceModule.val_ball`). -/
+theorem val_ball (ι : M.Arity) (n : Int) :
+    P.val (P.ball ι n) = -(n : Rat) * (M.card ι : Rat) := by
+  rw [ball, P.val_twist, P.val_basePow]
+  grind
+
+/-- The ball of depth zero is `o ^ ι`. -/
+theorem ball_zero (ι : M.Arity) : P.ball ι 0 = P.basePow ι := P.twist_zero ι _
+
+/-- The log volume of the ball of depth zero is zero. -/
+theorem val_ball_zero (ι : M.Arity) : P.val (P.ball ι 0) = 0 := by
+  rw [ball_zero, P.val_basePow]
+
+/-- `π ^ s` multiplies the depth of a ball (`PlaceModule.twist_ball`). -/
+theorem twist_ball (ι : M.Arity) (s n : Int) :
+    P.twist ι s (P.ball ι n) = P.ball ι (s + n) := by
+  show P.twist ι s (P.twist ι n (P.basePow ι)) =
+    P.twist ι (s + n) (P.basePow ι)
+  rw [P.twist_add ι s n (P.basePow ι)]
+
+/-- `π ^ s` and `π ^ (-s)` are inverse homotheties. -/
+theorem twist_neg_twist (ι : M.Arity) (s : Int) (S : P.Obj ι) :
+    P.twist ι s (P.twist ι (-s) S) = S := by
+  rw [← P.twist_add]
+  have h : s + -s = 0 := by omega
+  rw [h, P.twist_zero]
+
+/-- The reverse composition of `π ^ s` and `π ^ (-s)`. -/
+theorem twist_twist_neg (ι : M.Arity) (s : Int) (S : P.Obj ι) :
+    P.twist ι (-s) (P.twist ι s S) = S := by
+  rw [← P.twist_add]
+  have h : -s + s = 0 := by omega
+  rw [h, P.twist_zero]
+
+/-- For nonnegative `s`, the ball of depth `s` lies in `o ^ ι`: `π o ≤ o` iterated. -/
+private theorem twist_basePow_le_nat : ∀ (n : Nat) (ι : M.Arity),
+    P.le (P.twist ι (n : Int) (P.basePow ι)) (P.basePow ι)
+  | 0, ι => by
+    change P.le (P.twist ι 0 (P.basePow ι)) (P.basePow ι)
+    rw [P.twist_zero]
+    exact P.le_refl _
+  | n + 1, ι => by
+    have ih := twist_basePow_le_nat n ι
+    have he : ((n + 1 : Nat) : Int) = (n : Int) + 1 := by omega
+    have h1 : P.le (P.twist ι ((n + 1 : Nat) : Int) (P.basePow ι))
+        (P.twist ι (n : Int) (P.basePow ι)) := by
+      rw [he, P.twist_add]
+      exact P.twist_le (n : Int) (P.twist_basePow_le ι)
+    exact P.le_trans h1 ih
+
+/-- For nonnegative `s`, `π ^ s o ^ ι ≤ o ^ ι`. -/
+theorem twist_basePow_le_of_nonneg {ι : M.Arity} {s : Int} (h : 0 ≤ s) :
+    P.le (P.twist ι s (P.basePow ι)) (P.basePow ι) := by
+  have hs : s = (s.toNat : Int) := (Int.toNat_of_nonneg h).symm
+  rw [hs]
+  exact twist_basePow_le_nat P s.toNat ι
+
+/-- Balls are antitone in the depth (`PlaceModule.ball_antitone`): deeper is smaller. -/
+theorem ball_antitone {ι : M.Arity} {a b : Int} (h : a ≤ b) :
+    P.le (P.ball ι b) (P.ball ι a) := by
+  have hd : 0 ≤ b - a := by omega
+  have hb : P.ball ι b = P.twist ι a (P.twist ι (b - a) (P.basePow ι)) := by
+    show P.twist ι b (P.basePow ι) = P.twist ι a (P.twist ι (b - a) (P.basePow ι))
+    rw [← P.twist_add ι a (b - a) (P.basePow ι)]
+    congr 1
+    omega
+  rw [hb]
+  show P.le (P.twist ι a (P.twist ι (b - a) (P.basePow ι)))
+    (P.twist ι a (P.basePow ι))
+  exact P.twist_le a (twist_basePow_le_of_nonneg P hd)
+
+/-- `π o ^ ι` lies in `o ^ ι`. -/
+theorem ball_one_le_basePow (ι : M.Arity) :
+    P.le (P.ball ι 1) (P.basePow ι) :=
+  twist_basePow_le_of_nonneg P (by decide)
+
+end BarePlaceModule
+
+/-! ## 2. Bare integral structures and the local index -/
+
+/-- A **bare integral structure**: for a place module `P` and a rank module `R` over the same
+matrix action, a compatible ray of lattices `lat S n` in `P` for each subspace `S` of `R`.
+The axioms mirror `PlaceModule.IntegralStructure`:
+`π ^ n o ^ ι ≤ lat S n ≤ o ^ ι`, `val (lat S n) = n (dim S - |ι|)`, monotonicity in `n`, and
+laxness (`IsLax`) for integral matrices: `t S ≤ T` implies `t (lat S n) ≤ lat T n`.
+
+The predicate `integral` marks the matrices of the ring of integers, as upstream
+`IntegralStructure (P : PlaceModule R) (M : RankModule K)` acts by matrices over `O`. -/
+structure BareIntegralStructure (M : MatrixAction) (P : BarePlaceModule M)
+    (R : BareRankModule M) where
+  /-- The integral matrices of the base ring `O`. -/
+  integral : {ι κ : M.Arity} → M.Mat κ ι → Prop
+  /-- The lattice `lat S n`, the member at depth `n` of the ray of `S`. -/
+  lat : {ι : M.Arity} → R.Obj ι → Nat → P.Obj ι
+  /-- `π ^ n o ^ ι ≤ lat S n`. -/
+  ball_le_lat : ∀ {ι} (S : R.Obj ι) (n : Nat),
+    P.le (P.ball ι (n : Int)) (lat S n)
+  /-- `lat S n ≤ o ^ ι`. -/
+  lat_le_basePow : ∀ {ι} (S : R.Obj ι) (n : Nat), P.le (lat S n) (P.basePow ι)
+  /-- `val (lat S n) = n (dim S - |ι|)`. -/
+  val_lat : ∀ {ι} (S : R.Obj ι) (n : Nat),
+    P.val (lat S n) = (n : Rat) * (R.val S - (M.card ι : Rat))
+  /-- The ray is compatible in `n`: deeper lattices lie in shallower ones. -/
+  lat_antitone : ∀ {ι} (S : R.Obj ι) {n m : Nat}, n ≤ m → P.le (lat S m) (lat S n)
+  /-- `IsLax`: an integral matrix `t` with `t S ≤ T` maps `lat S n` into `lat T n`. -/
+  isLax : ∀ {ι κ : M.Arity} {S : R.Obj ι} {T : R.Obj κ} {t : M.Mat κ ι},
+    integral t → R.hom S T t → ∀ n, P.hom (lat S n) (lat T n) t
+
+namespace BareIntegralStructure
+
+variable {M : MatrixAction} {P : BarePlaceModule M} {R : BareRankModule M}
+  (L : BareIntegralStructure M P R)
+
+/-- `lat S n ≤ o ^ ι`, in the form of the ball of depth zero. -/
+theorem lat_le_ball_zero {ι : M.Arity} (S : R.Obj ι) (n : Nat) :
+    P.le (L.lat S n) (P.ball ι 0) := by
+  rw [P.ball_zero]
+  exact L.lat_le_basePow S n
+
+/-- The lattice at depth zero is `o ^ ι`. -/
+theorem lat_zero_eq_basePow {ι : M.Arity} (S : R.Obj ι) :
+    L.lat S 0 = P.basePow ι := by
+  refine P.eq_of_val_le (L.lat_le_basePow S 0) ?_
+  rw [P.val_basePow, L.val_lat S 0]
+  grind
+
+/-- The local index modulo `π ^ n` of the matrix `t` on the subspace `S`:
+`val (lat (t S) n) - val (t (lat S n) + B_n)`, the length of `lat (t S) / t (lat S)` modulo
+`π ^ n` (`PlaceModule.truncatedIndex`). -/
+def truncatedIndex {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι) (n : Nat) : Rat :=
+  P.val (L.lat (R.map t S) n) - P.val (P.mapSup (L.lat S n) t (P.ball κ (n : Int)))
+
+/-- **Laxness at the image**: `t (lat S n) + B_n ≤ lat (t S) n` for integral `t`
+(`PlaceModule.mapSup_lattice_le`). -/
+theorem mapSup_lat_le_lat_map {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (hInt : L.integral t) (n : Nat) :
+    P.le (P.mapSup (L.lat S n) t (P.ball κ (n : Int))) (L.lat (R.map t S) n) := by
+  rw [BarePremodule.le]
+  refine (P.mem_mapSup (A := L.lat S n) (B := P.ball κ (n : Int))
+    (Y := L.lat (R.map t S) n) (s := M.idMat κ) (t := t)).mpr ⟨?_, ?_⟩
+  · rw [M.id_comp]
+    exact L.isLax hInt (R.mem_mapSup_self S t (R.bot κ)).1 n
+  · exact L.ball_le_lat (R.map t S) n
+
+/-- An integral matrix maps the ball `B_n` into the ball `B_n`: laxness at depth zero
+(`lat_zero_eq_basePow`) followed by matrix equivariance of the twist (`twist_hom`). -/
+theorem isLax_ball {ι κ : M.Arity} {t : M.Mat κ ι} (hInt : L.integral t)
+    (S : R.Obj ι) (n : Nat) :
+    P.hom (P.ball ι (n : Int)) (P.ball κ (n : Int)) t := by
+  have h0 : P.hom (L.lat S 0) (L.lat (R.map t S) 0) t :=
+    L.isLax hInt (R.mem_mapSup_self S t (R.bot κ)).1 0
+  rw [L.lat_zero_eq_basePow S, L.lat_zero_eq_basePow (R.map t S)] at h0
+  exact P.twist_hom (n : Int) h0
+
+/-- The local index is nonnegative (`PlaceModule.truncatedIndex_nonneg`). -/
+theorem truncatedIndex_nonneg {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (hInt : L.integral t) (n : Nat) : 0 ≤ L.truncatedIndex t S n := by
+  have h := P.val_mono (L.mapSup_lat_le_lat_map t S hInt n)
+  unfold truncatedIndex
+  grind
+
+/-- The index with the log volume of `lat (t S) n` expanded by `val_lat`. -/
+theorem truncatedIndex_eq_formula {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι) (n : Nat) :
+    L.truncatedIndex t S n =
+      (n : Rat) * (R.val (R.map t S) - (M.card κ : Rat)) -
+        P.val (P.mapSup (L.lat S n) t (P.ball κ (n : Int))) := by
+  unfold truncatedIndex
+  rw [L.val_lat (R.map t S) n]
+
+end BareIntegralStructure
+
+/-! ## 3. Concrete witness: the 2-adic place module in arity one -/
+
+/-- The multiplicative monoid of nonzero integers in coordinates `2 ^ exp · unit`, where
+`unit` is a positive odd natural. It supplies the `1 × 1` matrices of the witness. -/
+structure DMat where
+  exp : Int
+  unit : Nat
+  unit_pos : 1 ≤ unit
+  unit_odd : unit % 2 = 1
+
+namespace DMat
+
+/-- The identity matrix `1 = 2 ^ 0 · 1`. -/
+def one : DMat := ⟨0, 1, Nat.le_refl 1, rfl⟩
+
+/-- Matrix multiplication: exponents add and odd parts multiply. -/
+def mul (a b : DMat) : DMat where
+  exp := a.exp + b.exp
+  unit := a.unit * b.unit
+  unit_pos := Nat.mul_le_mul a.unit_pos b.unit_pos
+  unit_odd := by
+    rw [Nat.mul_mod, a.unit_odd, b.unit_odd]
+
+@[ext] theorem ext {a b : DMat} (he : a.exp = b.exp) (hu : a.unit = b.unit) : a = b := by
+  cases a
+  cases b
+  simp only at he hu
+  subst he
+  subst hu
+  rfl
+
+end DMat
+
+/-- The witness matrix action: one arity of cardinality one, matrices the monoid `DMat`. -/
+def dMatAction : MatrixAction where
+  Arity := Unit
+  card := fun _ => 1
+  Mat := fun _ _ => DMat
+  idMat := fun _ => DMat.one
+  compMat := fun r s => DMat.mul r s
+  id_comp := by
+    intro ι κ t
+    apply DMat.ext
+    · simp [DMat.mul, DMat.one]
+    · simp [DMat.mul, DMat.one]
+  comp_id := by
+    intro ι κ t
+    apply DMat.ext
+    · simp [DMat.mul, DMat.one]
+    · simp [DMat.mul, DMat.one]
+  comp_assoc := by
+    intro ι κ μ ν r s t
+    apply DMat.ext
+    · simp [DMat.mul, Int.add_assoc]
+    · simp [DMat.mul, Nat.mul_assoc]
+
+namespace DMat
+
+theorem action_id_exp (ι : dMatAction.Arity) : (dMatAction.idMat ι).exp = 0 := rfl
+
+theorem action_comp_exp (ι κ μ : dMatAction.Arity)
+    (s : dMatAction.Mat μ κ) (t : dMatAction.Mat κ ι) :
+    (dMatAction.compMat (ι := ι) (κ := κ) (μ := μ) s t).exp = s.exp + t.exp := rfl
+
+end DMat
+
+/-- The one-dimensional generic-fibre rank module over the witness matrix action: the two
+subspaces `0` (dimension `0`, `false`) and `W` (dimension `1`, `true`). Every nonzero matrix
+is an isomorphism, so `hom S T t` depends only on `dim S ≤ dim T`. -/
+def unitRankModule : BareRankModule dMatAction where
+  Obj := fun _ => Bool
+  hom := fun {_ _} (S T : Bool) (_ : DMat) => S = false ∨ T = true
+  mapSup := fun (S : Bool) (_ : DMat) (T : Bool) => S || T
+  infComap := fun (S : Bool) (_ : DMat) (T : Bool) => S && T
+  val := fun (S : Bool) => match S with | false => (0 : Rat) | true => 1
+  one_mem := by intro ι A; cases A <;> simp
+  mul_mem := by
+    intro ι κ μ A B C s t hBC hAB
+    cases A <;> cases B <;> cases C <;> simp_all
+  mem_mapSup := by
+    intro ι κ μ A B Y s t
+    cases A <;> cases B <;> cases Y <;> simp
+  mem_infComap := by
+    intro ι κ μ A B X s t
+    cases A <;> cases B <;> cases X <;> simp
+  val_mono := by
+    intro ι A B h
+    cases A <;> cases B <;> simp_all <;> grind
+  modular := by
+    intro ι κ A t B
+    cases A <;> cases B <;> simp <;> grind
+  eq_of_val_le := by
+    intro ι A B h1 h2
+    cases A <;> cases B <;> simp_all <;> grind
+  bot := fun _ => false
+  top := fun _ => true
+  bot_le := by intro ι A; cases A <;> simp
+  le_top := by intro ι A; cases A <;> simp
+  val_bot := by intro ι; show (0 : Rat) = 0; rfl
+  val_top := by intro ι; show (1 : Rat) = ((1 : Nat) : Rat); rfl
+
+/-- The witness place module: lattices `2 ^ a ℤ_2` (`a : Int`) in arity one, with
+`val a = -a`, `hom a b t ↔ b ≤ a + t.exp`, `mapSup = min`, `infComap = max`, base lattice
+`o = ℤ_2` (`a = 0`) and twist `s` adding `s`. -/
+def unitPlaceModule : BarePlaceModule dMatAction where
+  Obj := fun _ => Int
+  hom := fun {_ _} (A B : Int) (t : DMat) => B ≤ A + t.exp
+  mapSup := fun (A : Int) (t : DMat) (B : Int) => min (A + t.exp) B
+  infComap := fun (A : Int) (t : DMat) (B : Int) => max A (B - t.exp)
+  val := fun (A : Int) => -(A : Rat)
+  one_mem := by
+    intro ι A
+    show A ≤ A + (dMatAction.idMat ι).exp
+    change A ≤ A + 0
+    omega
+  mul_mem := by
+    intro ι κ μ A B C s t hBC hAB
+    show C ≤ A + (dMatAction.compMat s t).exp
+    rw [DMat.action_comp_exp]
+    omega
+  mem_mapSup := by
+    intro ι κ μ A B Y s t
+    show Y ≤ min (A + t.exp) B + s.exp ↔
+      Y ≤ A + (dMatAction.compMat s t).exp ∧ Y ≤ B + s.exp
+    rw [DMat.action_comp_exp]
+    rw [← Int.min_add_right (A + t.exp) B s.exp, Std.le_min_iff]
+    constructor
+    · rintro ⟨h1, h2⟩; exact ⟨by omega, h2⟩
+    · rintro ⟨h1, h2⟩; exact ⟨by omega, h2⟩
+  mem_infComap := by
+    intro ι κ μ A B X s t
+    show max A (B - t.exp) ≤ X + s.exp ↔
+      A ≤ X + s.exp ∧ B ≤ X + (dMatAction.compMat t s).exp
+    rw [DMat.action_comp_exp]
+    rw [Std.max_le_iff]
+    constructor
+    · rintro ⟨h1, h2⟩; exact ⟨h1, by omega⟩
+    · rintro ⟨h1, h2⟩; exact ⟨h1, by omega⟩
+  val_mono := by
+    intro ι A B h
+    rw [DMat.action_id_exp] at h
+    have hBA : B ≤ A := by omega
+    have hcast : (B : Rat) ≤ (A : Rat) := by exact_mod_cast hBA
+    show -((A : Int) : Rat) ≤ -((B : Int) : Rat)
+    grind
+  modular := by
+    intro ι κ A t B
+    have h : min (A + t.exp) B + max A (B - t.exp) = A + B := by omega
+    have hcast : ((min (A + t.exp) B : Int) : Rat) + ((max A (B - t.exp) : Int) : Rat) =
+        (A : Rat) + (B : Rat) := by exact_mod_cast h
+    show -((min (A + t.exp) B : Int) : Rat) + -((max A (B - t.exp) : Int) : Rat) =
+      -((A : Int) : Rat) + -((B : Int) : Rat)
+    grind
+  eq_of_val_le := by
+    intro ι A B h1 h2
+    rw [DMat.action_id_exp] at h1
+    have hAB : B ≤ A := by omega
+    have hBA_rat : (A : Rat) ≤ (B : Rat) := by grind
+    have hBA : A ≤ B := by exact_mod_cast hBA_rat
+    show A = B
+    omega
+  Arity1 := ()
+  arity1_card := rfl
+  basePow := fun _ => 0
+  twist := fun _ s A => A + s
+  twist_zero := by intro ι S; omega
+  twist_add := by intro ι s t S; omega
+  twist_hom := by
+    intro ι κ s A B t h
+    show B + s ≤ A + s + t.exp
+    omega
+  val_basePow := by
+    intro ι
+    show -((0 : Int) : Rat) = (0 : Rat)
+    grind
+  val_twist := by
+    intro ι s S
+    show -((S + s : Int) : Rat) = -((S : Int) : Rat) - (s : Rat) * ((1 : Nat) : Rat)
+    push_cast
+    grind
+  twist_basePow_le := by
+    intro ι
+    show (0 : Int) ≤ (0 : Int) + 1 + (dMatAction.idMat ι).exp
+    change (0 : Int) ≤ (0 : Int) + 1 + 0
+    omega
+
+/-- The lattice ray of the witness: `lat true n = o` (depth zero) and
+`lat false n = π ^ n o`, as for the zero subspace and the whole line. -/
+def witnessLat (S : Bool) (n : Nat) : Int :=
+  match S with
+  | false => (n : Int)
+  | true => 0
+
+/-- The witness integral structure: `t` is integral when `t.exp ≥ 0` (its value is an odd
+integer times a nonnegative power of `2`). -/
+def unitIntegralStructure :
+    BareIntegralStructure dMatAction unitPlaceModule unitRankModule where
+  integral := fun {_ _} (t : DMat) => 0 ≤ t.exp
+  lat := fun {_} (S : Bool) (n : Nat) => witnessLat S n
+  ball_le_lat := by
+    intro ι S n
+    simp only [BarePremodule.le, BarePlaceModule.ball, unitPlaceModule, dMatAction, DMat.one,
+      witnessLat]
+    cases S <;> simp <;> omega
+  lat_le_basePow := by
+    intro ι S n
+    simp only [BarePremodule.le, unitPlaceModule, dMatAction, DMat.one, witnessLat]
+    cases S <;> simp <;> omega
+  val_lat := by
+    intro ι S n
+    cases S
+    · simp only [witnessLat, unitPlaceModule, unitRankModule, dMatAction]
+      push_cast
+      grind
+    · simp only [witnessLat, unitPlaceModule, unitRankModule, dMatAction]
+      push_cast
+      grind
+  lat_antitone := by
+    intro ι S n m h
+    simp only [BarePremodule.le, unitPlaceModule, dMatAction, DMat.one, witnessLat]
+    cases S <;> simp <;> omega
+  isLax := by
+    intro ι κ S T t hInt hT n
+    simp only [unitRankModule] at hT
+    simp only [unitPlaceModule, witnessLat]
+    cases S <;> cases T
+    · show (n : Int) ≤ (n : Int) + t.exp
+      omega
+    · show (0 : Int) ≤ (n : Int) + t.exp
+      omega
+    · exfalso
+      exact absurd hT (by decide)
+    · show (0 : Int) ≤ (0 : Int) + t.exp
+      omega
+
+/-- The witness integral matrix `t = 2 = 2 ^ 1 · 1`. -/
+def twoMatrix : DMat := ⟨1, 1, Nat.le_refl 1, rfl⟩
+
+/-- `t = 2` is integral in the witness integral structure. -/
+theorem twoMatrix_integral :
+    unitIntegralStructure.integral (ι := ()) (κ := ()) twoMatrix := by
+  show (0 : Int) ≤ (1 : Int)
+  omega
+
+/-- The local index of `t = 2` on the line `W` modulo `π ^ 1 = 2` is `1 > 0`. -/
+theorem witness_truncatedIndex_eq_one :
+    unitIntegralStructure.truncatedIndex (ι := ()) (κ := ()) twoMatrix true 1 = 1 := by
+  simp only [BareIntegralStructure.truncatedIndex, unitIntegralStructure, unitPlaceModule,
+    unitRankModule, dMatAction, DMat.one, witnessLat, twoMatrix, BareRankModule.map,
+    BarePlaceModule.ball]
+  simp
+  push_cast
+  grind
+
+/-- The local index of `t = 2` on `W` at depth `1` is strictly positive: the Layer 3 bare
+axioms admit a witness with positive index, refuting the kill condition that every bare
+witness is forced to `index = 0`. -/
+theorem witness_index_positive :
+    0 < unitIntegralStructure.truncatedIndex (ι := ()) (κ := ()) twoMatrix true 1 := by
+  rw [witness_truncatedIndex_eq_one]
+  decide
+
+/-- **Kill-gate refutation.** There is a bare Layer 3 witness (integral structure over the
+witness place and rank modules, integral matrix, subspace and depth) with strictly positive
+local index. -/
+theorem positive_index_witness :
+    ∃ (L : BareIntegralStructure dMatAction unitPlaceModule unitRankModule)
+      (t : DMat) (S : Bool) (n : Nat),
+      L.integral (ι := ()) (κ := ()) t ∧
+      0 < L.truncatedIndex (ι := ()) (κ := ()) t S n :=
+  ⟨unitIntegralStructure, twoMatrix, true, 1, twoMatrix_integral, witness_index_positive⟩
+
+/-- The local index of `t = 2` on the zero subspace is zero (only the whole line contributes). -/
+theorem witness_truncatedIndex_zero_subspace :
+    unitIntegralStructure.truncatedIndex (ι := ()) (κ := ()) twoMatrix false 1 = 0 := by
+  simp only [BareIntegralStructure.truncatedIndex, unitIntegralStructure, unitPlaceModule,
+    unitRankModule, dMatAction, DMat.one, witnessLat, twoMatrix, BareRankModule.map,
+    BarePlaceModule.ball]
+  simp
+  have hmin : min (2 : Int) 1 = 1 := by decide
+  rw [hmin]
+  push_cast
+  grind
+
+/-- The witness place module's twist has the right log-volume shift on the line:
+`val (π ^ n o) = -n`. -/
+theorem witness_val_twist_base (n : Int) :
+    unitPlaceModule.val (unitPlaceModule.twist () n (unitPlaceModule.basePow ())) = -(n : Rat) := by
+  simp only [unitPlaceModule]
+  push_cast
+  grind
+
+/-! ## 4. Cross-Layer Index Identities (Derived Directly from Layers 1 and 3) -/
+
+namespace BareIntegralStructure
+
+variable {M : MatrixAction} {P : BarePlaceModule M} {R : BareRankModule M}
+  (L : BareIntegralStructure M P R)
+
+/-- The lattice of the zero subspace at depth `n` is the ball `B_n`
+(`IntegralStructure.lattice_bot`, `Place/IntegralStructure.lean:70`). -/
+theorem lat_bot_eq_ball (ι : M.Arity) (n : Nat) :
+    L.lat (R.bot ι) n = P.ball ι (n : Int) := by
+  refine (P.eq_of_val_le (L.ball_le_lat (R.bot ι) n) ?_).symm
+  rw [L.val_lat (R.bot ι) n, R.val_bot ι, P.val_ball ι (n : Int)]
+  push_cast
+  grind
+
+/-- At depth zero the local index of any integral matrix vanishes. -/
+theorem truncatedIndex_zero_depth {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (hInt : L.integral t) : L.truncatedIndex t S 0 = 0 := by
+  have hle : P.le (P.mapSup (L.lat S 0) t (P.ball κ 0)) (L.lat (R.map t S) 0) :=
+    L.mapSup_lat_le_lat_map t S hInt 0
+  have hge : P.le (P.ball κ 0) (P.mapSup (L.lat S 0) t (P.ball κ 0)) :=
+    (P.mem_mapSup_self (L.lat S 0) t (P.ball κ 0)).2
+  rw [L.lat_zero_eq_basePow (R.map t S), ← P.ball_zero κ] at hle
+  have heq : P.mapSup (L.lat S 0) t (P.ball κ 0) = P.ball κ 0 := P.le_antisymm hle hge
+  unfold truncatedIndex
+  rw [L.lat_zero_eq_basePow (R.map t S), ← P.ball_zero κ]
+  change P.val (P.ball κ 0) - P.val (P.mapSup (L.lat S 0) t (P.ball κ 0)) = 0
+  rw [heq]
+  grind
+
+/-- On the zero subspace `⊥`, the local index of any integral matrix vanishes at every depth `n`. -/
+theorem truncatedIndex_bot {ι κ : M.Arity} (t : M.Mat κ ι) (hInt : L.integral t) (n : Nat) :
+    L.truncatedIndex t (R.bot ι) n = 0 := by
+  have hle : P.le (P.mapSup (L.lat (R.bot ι) n) t (P.ball κ (n : Int))) (L.lat (R.map t (R.bot ι)) n) :=
+    L.mapSup_lat_le_lat_map t (R.bot ι) hInt n
+  have hge : P.le (P.ball κ (n : Int)) (P.mapSup (L.lat (R.bot ι) n) t (P.ball κ (n : Int))) :=
+    (P.mem_mapSup_self (L.lat (R.bot ι) n) t (P.ball κ (n : Int))).2
+  rw [R.map_bot t, L.lat_bot_eq_ball κ n] at hle
+  have heq : P.mapSup (L.lat (R.bot ι) n) t (P.ball κ (n : Int)) = P.ball κ (n : Int) :=
+    P.le_antisymm hle hge
+  unfold truncatedIndex
+  rw [R.map_bot t, L.lat_bot_eq_ball κ n, heq]
+  grind
+
+/-- **Kernel formula for the local index** (`IntegralStructure.truncatedIndex_eq_val_infComap_sub`,
+`Place/IntegralStructure.lean:146`), derived directly from Layer 1 (`BarePremodule.modular`,
+`BareRankModule.rank_nullity`) and Layer 3 (`BarePlaceModule.val_ball`, `BareIntegralStructure.val_lat`):
+`truncatedIndex t S n = val (lat S n ∩ t⁻¹ B_n) - val (lat (S ∩ ker t) n)`. -/
+theorem truncatedIndex_eq_val_infComap_sub {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι) (n : Nat) :
+    L.truncatedIndex t S n =
+      P.val (P.infComap (L.lat S n) t (P.ball κ (n : Int))) - P.val (L.lat (R.infKer S t) n) := by
+  have hmod := P.modular (L.lat S n) t (P.ball κ (n : Int))
+  have hrn := R.rank_nullity t S
+  have hvS := L.val_lat S n
+  have hvIm := L.val_lat (R.map t S) n
+  have hvKer := L.val_lat (R.infKer S t) n
+  have hvB := P.val_ball κ (n : Int)
+  unfold truncatedIndex
+  push_cast at hvB
+  grind
+
+/-- **Composition monotonicity of the local index** (`IntegralStructure.truncatedIndex_map_le`,
+`Place/IntegralStructure.lean:183`), derived directly from `mapSup_lat_le_lat_map`, `isLax_ball`,
+and `BareValuedModule.mapSup_mapSup`: for integral `u` and `t`,
+`truncatedIndex u (t S) n ≤ truncatedIndex (u t) S n`. -/
+theorem truncatedIndex_map_le {ι κ ρ : M.Arity}
+    (u : M.Mat ρ κ) (t : M.Mat κ ι) (S : R.Obj ι)
+    (hu : L.integral u) (ht : L.integral t) (n : Nat) :
+    L.truncatedIndex u (R.map t S) n ≤ L.truncatedIndex (M.compMat u t) S n := by
+  have hmono :
+      P.le (P.mapSup (P.mapSup (L.lat S n) t (P.ball κ (n : Int))) u (P.ball ρ (n : Int)))
+        (P.mapSup (L.lat (R.map t S) n) u (P.ball ρ (n : Int))) :=
+    P.mapSup_mono (L.mapSup_lat_le_lat_map t S ht n) (P.le_refl _)
+  have hcollapse :
+      P.mapSup (P.mapSup (L.lat S n) t (P.ball κ (n : Int))) u (P.ball ρ (n : Int)) =
+        P.mapSup (L.lat S n) (M.compMat u t) (P.ball ρ (n : Int)) :=
+    P.toBareValuedModule.mapSup_mapSup (L.isLax_ball hu (R.map t S) n)
+  rw [hcollapse] at hmono
+  have hv := P.val_mono hmono
+  unfold truncatedIndex
+  rw [R.map_comp u t S]
+  grind
+
+end BareIntegralStructure
+
+/-- General closed form for the 2-adic witness: for every `t = 2^e · odd`
+and every depth `n`, `truncatedIndex t W n = min(e, n)`. -/
+theorem witness_truncatedIndex_formula (t : DMat) (n : Nat) :
+    unitIntegralStructure.truncatedIndex (ι := ()) (κ := ()) t true n =
+      ((min t.exp (n : Int) : Int) : Rat) := by
+  simp only [BareIntegralStructure.truncatedIndex, unitIntegralStructure, unitPlaceModule,
+    unitRankModule, dMatAction, DMat.one, witnessLat, BareRankModule.map, BarePlaceModule.ball]
+  have h0 : (0 : Int) + t.exp = t.exp := by omega
+  have h1 : (0 : Int) + (n : Int) = (n : Int) := by omega
+  simp [h0, h1]
+  grind
+
+end BareDefinition

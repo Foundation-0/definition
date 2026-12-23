@@ -403,7 +403,13 @@ end Tripod
 /-! ## 3. Concrete Satisfaction Witness for `BareAdelicHeight` -/
 
 /-- Minimal rational presentation witness verifying non-vacuity of `BareAdelicHeight`
-and the master Bost slope inequality. -/
+and the conditional Bost slope inequality.
+
+Note on scope: `toyAdelicHeight` instantiates the bare structure `BareAdelicHeight`, not
+upstream `AdelicModel`. In upstream `AdelicModel`, `Presentation.deg_eq_zero`
+(`SlopeInequality.lean:115`) forces `deg P = 0` whenever `S = ⊥`; `toy_slope_witness`
+does not impose that extra law (`deg Z = 2`), while `toy_slope_witness_zero_bot` below
+also satisfies `deg Z = 0` on the `dimS = 0` presentation `Z`. -/
 structure ToyPres where
   srcHeight : Rat
   kerHeight : Rat
@@ -447,10 +453,37 @@ theorem toy_slope_witness :
     (by simp [toyAdelicHeight, P, Q, V, Z]; grind)
     (by simp [toyAdelicHeight, P, Q, V, Z]; grind)
 
+/-- Companion rational witness of `presentation_deg_add_deg_le` that also satisfies
+upstream `Presentation.deg_eq_zero` (`deg Z = 0`, `kernel Z = source Z`, `index Z = 0`)
+on the `dimS = 0` presentation `Z`. -/
+theorem toy_slope_witness_zero_bot :
+    let P : ToyPres := ⟨1, 1, 2, 1/2, 0, 2, by grind⟩
+    let Q : ToyPres := ⟨2, 1, 3, 1/2, 0, 2, by grind⟩
+    let V : ToyPres := ⟨3, 2, 3, 1,   0, 3, by grind⟩
+    let Z : ToyPres := ⟨2, 2, 2, 0,   0, 3, by grind⟩
+    toyAdelicHeight.deg Z = 0 ∧
+      toyAdelicHeight.adelicPresentationDeg P 0 + toyAdelicHeight.adelicPresentationDeg Q 0 ≤
+        toyAdelicHeight.adelicPresentationDeg Z 0 + toyAdelicHeight.adelicPresentationDeg V 0 +
+          (Q.logDenom - P.logDenom) * (V.dimS - Q.dimS) := by
+  intro P Q V Z
+  refine ⟨?_, ?_⟩
+  · exact toyAdelicHeight.deg_eq_zero_of_bot Z rfl rfl rfl
+  · exact toyAdelicHeight.presentation_deg_add_deg_le
+      (P := P) (Q := Q) (Z := Z) (V := V) (pP := 0) (pQ := 0) (pZ := 0) (pV := 0)
+      (by simp [toyAdelicHeight, P, Q, V]; grind)
+      (by simp [toyAdelicHeight, P, Q, Z]; grind)
+      (by simp [toyAdelicHeight, V, Z])
+      (by simp [toyAdelicHeight, P, Z])
+      (by simp [toyAdelicHeight, Q, V])
+      (by simp [toyAdelicHeight, P, Q, V, Z]; grind)
+      (by simp [toyAdelicHeight, P, Q, V, Z])
+
 /-! ## 4. Dense Continuous-Dimension Witness (`[0, 1] ∩ ℚ`) -/
 
-/-- Subspaces of every rational dimension `d ∈ [0, 1]`, witnessing dense dimension spectrum
-as in von Neumann continuous geometry. -/
+/-- Abstract non-vacuity witness for `BareRankModule` whose dimension spectrum fills all of
+`[0, 1] ∩ ℚ` (ordered as a chain `(min, max)` over the trivial `1 × 1` action `f2UnitAction`).
+As noted in `PEELING_AND_FRONTIERS.md` (Obstruction O5), this is a pure consistency witness
+and carries no arithmetic content. -/
 structure UnitDim where
   d : Rat
   h0 : 0 ≤ d

@@ -14,7 +14,7 @@ For the form `dx^24 x^11` a polynomial in two Witt coordinates, found by a plain
 ## Evidence
 
 - `Foundation-0/math0#301`, commit `7aa2c2c`: `studies/abc-improved/lean/AbcImproved/PlainCount.lean` (`exists_plain`, `exists_imitatesDifferential`, `sharp_rat_two`, `abc_quadratic`). Two lemmas are copied from `lsernau/abc-lean@6b1a33c:src/New/Vojta/Abc/SlopeTwo.lean` (section `Roots`).
-- `studies/abc-improved/scripts/verify_auxiliary_rank.py` (exact ranks for `m = 1, 2`; reproduces the table of #4; no pair `(D, j)` with `D < 400` gives an exponent below 59 with this count). That `59` is the floor of this count for every `D` is proved in pure `Init` by the team in `lean/Definition/S6Parent/PlainCountFloor.lean` (`plain_count_m1_global_floor_e_ge_59_universal`, `main@4bf458a`, not part of this PR); it covers the count criterion, not the true ranks.
+- `studies/abc-improved/scripts/verify_auxiliary_rank.py` (exact ranks for `m = 1, 2`; reproduces the table of #4; no pair `(D, j)` with `D < 400` gives an exponent below 59 with this count). That `59` is the floor of this count for every `D` is proved in pure `Init` by the team in `explorations/lean/Explorations/S6Parent/PlainCountFloor.lean` (`plain_count_m1_global_floor_e_ge_59_universal`, `main@4bf458a`, not part of this PR); it covers the count criterion, not the true ranks.
 - Snapshot of both files and the check log: `archive/abc-improved-2026-12-21/`.
 - Discussion: issues #4, #7, #10. Changes to this repository: `PEELING_AND_FRONTIERS.md`, Direction 2, only.
 
