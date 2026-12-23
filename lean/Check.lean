@@ -18,6 +18,8 @@ import Definition
 #print axioms BareDefinition.toy_slope_witness
 #print axioms BareDefinition.ContinuousRank.rankModule
 #print axioms BareDefinition.ContinuousRank.dense_spectrum
+#print axioms BareDefinition.BarePlaceModule.twist_le
+#print axioms BareDefinition.BarePlaceModule.hom_ball_of_hom_basePow
 #print axioms BareDefinition.BarePlaceModule.arity1_card_rat
 #print axioms BareDefinition.BarePlaceModule.val_base
 #print axioms BareDefinition.BarePlaceModule.val_twist_base
@@ -30,6 +32,7 @@ import Definition
 #print axioms BareDefinition.BarePlaceModule.twist_basePow_le_of_nonneg
 #print axioms BareDefinition.BarePlaceModule.ball_antitone
 #print axioms BareDefinition.BarePlaceModule.ball_one_le_basePow
+#print axioms BareDefinition.BareIntegralStructure.isLax_ball
 #print axioms BareDefinition.BareIntegralStructure.lat_le_ball_zero
 #print axioms BareDefinition.BareIntegralStructure.lat_zero_eq_basePow
 #print axioms BareDefinition.BareIntegralStructure.mapSup_lat_le_lat_map

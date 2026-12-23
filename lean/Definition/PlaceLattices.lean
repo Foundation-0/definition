@@ -31,8 +31,8 @@ therefore extends `BareValuedModule`, and `BareIntegralStructure` couples it to 
 
 `basePow ι` stands for the power `o ^ ι` and the ball is `ball ι n = twist ι n (basePow ι) =
 π^n o^ι`. Upstream the twist is a map of valued modules on all arities; here it is a family of
-monotone homotheties on each arity with `twist_add`, `twist_zero` and the log-volume shift
-`val_twist`.
+matrix-equivariant homotheties on each arity with `twist_add`, `twist_zero`, `twist_hom`
+(commuting with every `t : hom A B`), and the log-volume shift `val_twist`.
 
 The second half of the file gives the concrete witness: the 2-adic place module in arity one
 (lattices `2^a ℤ_2`), the one-dimensional rank module (`0` and `W`) over the same matrix
@@ -48,7 +48,8 @@ namespace BareDefinition
 /-- A **bare place module**: a valued module (no bottom, no top) with a power `o ^ ι` of the base
 lattice in each arity and homotheties `twist ι s` standing for `π ^ s`. The axioms mirror
 `PlaceModule`: `π o ≤ o` (`twist_basePow_le`), `val (π^s o^ι) = -s |ι|` (`val_twist`), and the
-twist is an action (`twist_zero`, `twist_add`) by monotone maps (`twist_le`). -/
+twist is an action (`twist_zero`, `twist_add`) by maps of valued modules (`twist_hom`, the
+matrix equivariance of upstream `PlaceModule.twist`; its identity-matrix case is `twist_le`). -/
 structure BarePlaceModule (M : MatrixAction) extends BareValuedModule M where
   /-- The arity standing for the unit index type. -/
   Arity1 : M.Arity
@@ -62,9 +63,10 @@ structure BarePlaceModule (M : MatrixAction) extends BareValuedModule M where
   twist_zero : ∀ ι S, twist ι 0 S = S
   /-- `π ^ (s + t) = π ^ s π ^ t`. -/
   twist_add : ∀ ι s t S, twist ι (s + t) S = twist ι s (twist ι t S)
-  /-- `π ^ s` is monotone on inclusions. -/
-  twist_le : ∀ {ι} (s : Int) {A B : Obj ι},
-    hom A B (M.idMat ι) → hom (twist ι s A) (twist ι s B) (M.idMat ι)
+  /-- `π ^ s` is a map of valued modules: it commutes with every matrix morphism
+  (`PlaceModule.twist` is an automorphism of `P.toValuedModule`). -/
+  twist_hom : ∀ {ι κ : M.Arity} (s : Int) {A : Obj ι} {B : Obj κ} {t : M.Mat κ ι},
+    hom A B t → hom (twist ι s A) (twist κ s B) t
   /-- The log volume of `o ^ ι` is zero. -/
   val_basePow : ∀ ι, val (basePow ι) = 0
   /-- Multiplication by `π ^ s` lowers the log volume by `s |ι|`. -/
@@ -82,6 +84,17 @@ abbrev base : P.Obj P.Arity1 := P.basePow P.Arity1
 
 /-- The ball `B_n = π ^ n o ^ ι` of depth `n` (`PlaceModule.ball`, `Place/Basic.lean:120`). -/
 def ball (ι : M.Arity) (n : Int) : P.Obj ι := P.twist ι n (P.basePow ι)
+
+/-- `π ^ s` is monotone on inclusions: the identity-matrix case of `twist_hom`. -/
+theorem twist_le {ι : M.Arity} (s : Int) {A B : P.Obj ι} (h : P.le A B) :
+    P.le (P.twist ι s A) (P.twist ι s B) :=
+  P.twist_hom (t := M.idMat ι) s h
+
+/-- `π ^ s` carries the matrix relation `t (o ^ ι) ≤ o ^ κ` to `t (B_s) ≤ B_s`. -/
+theorem hom_ball_of_hom_basePow {ι κ : M.Arity} (s : Int) {t : M.Mat κ ι}
+    (h : P.hom (P.basePow ι) (P.basePow κ) t) :
+    P.hom (P.ball ι s) (P.ball κ s) t :=
+  P.twist_hom s h
 
 /-- The cardinality of `P.Arity1` as a `Rat` is `1`. -/
 theorem arity1_card_rat : (M.card P.Arity1 : Rat) = 1 := by
@@ -238,6 +251,16 @@ theorem mapSup_lat_le_lat_map {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
   · rw [M.id_comp]
     exact L.isLax hInt (R.mem_mapSup_self S t (R.bot κ)).1 n
   · exact L.ball_le_lat (R.map t S) n
+
+/-- An integral matrix maps the ball `B_n` into the ball `B_n`: laxness at depth zero
+(`lat_zero_eq_basePow`) followed by matrix equivariance of the twist (`twist_hom`). -/
+theorem isLax_ball {ι κ : M.Arity} {t : M.Mat κ ι} (hInt : L.integral t)
+    (S : R.Obj ι) (n : Nat) :
+    P.hom (P.ball ι (n : Int)) (P.ball κ (n : Int)) t := by
+  have h0 : P.hom (L.lat S 0) (L.lat (R.map t S) 0) t :=
+    L.isLax hInt (R.mem_mapSup_self S t (R.bot κ)).1 0
+  rw [L.lat_zero_eq_basePow S, L.lat_zero_eq_basePow (R.map t S)] at h0
+  exact P.twist_hom (n : Int) h0
 
 /-- The local index is nonnegative (`PlaceModule.truncatedIndex_nonneg`). -/
 theorem truncatedIndex_nonneg {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
@@ -423,11 +446,9 @@ def unitPlaceModule : BarePlaceModule dMatAction where
   twist := fun _ s A => A + s
   twist_zero := by intro ι S; omega
   twist_add := by intro ι s t S; omega
-  twist_le := by
-    intro ι s A B h
-    rw [DMat.action_id_exp] at h
-    show B + s ≤ A + s + (dMatAction.idMat ι).exp
-    rw [DMat.action_id_exp]
+  twist_hom := by
+    intro ι κ s A B t h
+    show B + s ≤ A + s + t.exp
     omega
   val_basePow := by
     intro ι
