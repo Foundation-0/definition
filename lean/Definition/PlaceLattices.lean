@@ -185,6 +185,53 @@ theorem ball_one_le_basePow (ι : M.Arity) :
     P.le (P.ball ι 1) (P.basePow ι) :=
   twist_basePow_le_of_nonneg P (by decide)
 
+/-- `π ^ s` is an equivalence on matrix morphisms: `t (π^s A) ≤ π^s B ↔ t A ≤ B`. -/
+theorem twist_hom_iff {ι κ : M.Arity} (s : Int) {A : P.Obj ι} {B : P.Obj κ} {t : M.Mat κ ι} :
+    P.hom (P.twist ι s A) (P.twist κ s B) t ↔ P.hom A B t := by
+  constructor
+  · intro h
+    have h' := P.twist_hom (-s) h
+    rwa [P.twist_twist_neg, P.twist_twist_neg] at h'
+  · exact P.twist_hom s
+
+/-- Because `π ^ s` is an automorphism of valued modules, it commutes with `infComap`. -/
+theorem twist_infComap {ι κ : M.Arity} (s : Int) (A : P.Obj ι) (t : M.Mat κ ι) (B : P.Obj κ) :
+    P.twist ι s (P.infComap A t B) = P.infComap (P.twist ι s A) t (P.twist κ s B) := by
+  apply P.le_antisymm
+  · rw [BarePremodule.le, P.mem_infComap, M.comp_id]
+    obtain ⟨hA, hB⟩ := P.mem_infComap_self A t B
+    exact ⟨P.twist_le s hA, P.twist_hom s hB⟩
+  · have h : P.le (P.twist ι (-s) (P.infComap (P.twist ι s A) t (P.twist κ s B)))
+        (P.infComap A t B) := by
+      rw [BarePremodule.le, P.mem_infComap, M.comp_id]
+      obtain ⟨hA, hB⟩ := P.mem_infComap_self (P.twist ι s A) t (P.twist κ s B)
+      refine ⟨?_, ?_⟩
+      · have hA' := P.twist_le (-s) hA
+        rwa [P.twist_twist_neg] at hA'
+      · have hB' := P.twist_hom (-s) hB
+        rwa [P.twist_twist_neg] at hB'
+    have h' := P.twist_le s h
+    rwa [P.twist_neg_twist] at h'
+
+/-- `π ^ s` commutes with meets (`inf`). -/
+theorem twist_inf {ι : M.Arity} (s : Int) (A B : P.Obj ι) :
+    P.twist ι s (P.inf A B) = P.inf (P.twist ι s A) (P.twist ι s B) :=
+  P.twist_infComap s A (M.idMat ι) B
+
+/-- Twisting a deeper ball `B_{k + n}` up by `-k` recovers `B_n` inside `o ^ ι`. -/
+theorem basePow_inf_twist_ball (ι : M.Arity) (k n : Nat) :
+    P.inf (P.basePow ι) (P.twist ι (-(k : Int)) (P.ball ι ((k + n : Nat) : Int))) =
+      P.ball ι (n : Int) := by
+  have htw : P.twist ι (-(k : Int)) (P.ball ι ((k + n : Nat) : Int)) = P.ball ι (n : Int) := by
+    rw [P.twist_ball]
+    congr 1
+    omega
+  rw [htw]
+  apply P.le_antisymm
+  · exact (P.mem_infComap_self ..).2
+  · rw [BarePremodule.le, BarePremodule.inf, P.mem_infComap, M.comp_id]
+    exact ⟨P.twist_basePow_le_of_nonneg (by omega), P.le_refl _⟩
+
 end BarePlaceModule
 
 /-! ## 2. Bare integral structures and the local index -/
@@ -695,6 +742,250 @@ theorem truncatedIndex_comp_le {ι κ ρ} (u : M.Mat ρ κ) (t : M.Mat κ ι) (S
   rw [R.map_comp]
   grind
 
+/-! ### 4b. Depth Increments, Full `IsRay` Kernel Shift, and Saturation -/
+
+/-- Twisting `lat S (k + n)` up by `-k` and intersecting with `o ^ ι` recovers `lat S n`
+(the full `k > 0` shift law of `IsRay`, `Foundations/Place/Ray.lean:160`). -/
+theorem basePow_inf_twist_lat {ι : M.Arity} (S : R.Obj ι) (k n : Nat) :
+    P.inf (P.basePow ι) (P.twist ι (-(k : Int)) (L.lat S (k + n))) = L.lat S n := by
+  have ray := L.isRay S k n 0
+  rw [Nat.add_zero] at ray
+  have hball : P.le (P.ball ι (n : Int))
+      (P.inf (P.basePow ι) (P.twist ι (-(k : Int)) (L.lat S (k + n)))) := by
+    rw [BarePremodule.le, BarePremodule.inf, P.mem_infComap, M.comp_id]
+    refine ⟨P.twist_basePow_le_of_nonneg (by omega), ?_⟩
+    have hle := P.twist_le (-(k : Int)) (L.ball_le_lat S (k + n))
+    rw [P.twist_ball] at hle
+    have hk : -(k : Int) + ((k + n : Nat) : Int) = (n : Int) := by omega
+    rwa [hk] at hle
+  have habs : P.sup (P.inf (P.basePow ι) (P.twist ι (-(k : Int)) (L.lat S (k + n))))
+      (P.ball ι (n : Int)) =
+      P.inf (P.basePow ι) (P.twist ι (-(k : Int)) (L.lat S (k + n))) := by
+    apply P.le_antisymm
+    · rw [BarePremodule.le, BarePremodule.sup, P.mem_mapSup, M.id_comp]
+      exact ⟨P.le_refl _, hball⟩
+    · exact (P.mem_mapSup_self ..).1
+  rwa [habs] at ray
+
+/-- For integral `t`, intersecting with `o ^ ι` distributes across `infComap`
+because `t (o ^ ι) ≤ o ^ κ`. -/
+theorem basePow_inf_infComap {ι κ : M.Arity} {t : M.Mat κ ι} (ht : L.integral t)
+    (A : P.Obj ι) (B : P.Obj κ) :
+    P.inf (P.basePow ι) (P.infComap A t B) =
+      P.infComap (P.inf (P.basePow ι) A) t (P.inf (P.basePow κ) B) := by
+  have h0 : P.hom (P.basePow ι) (P.basePow κ) t := by
+    have h := L.isLax_ball ht 0
+    rwa [P.ball_zero, P.ball_zero] at h
+  apply P.le_antisymm
+  · rw [BarePremodule.le, P.mem_infComap, M.comp_id]
+    obtain ⟨hO, hAB⟩ := P.mem_infComap_self (P.basePow ι) (M.idMat ι) (P.infComap A t B)
+    rw [P.mem_infComap, M.comp_id] at hAB
+    refine ⟨?_, ?_⟩
+    · simp only [BarePremodule.inf, P.mem_infComap, M.comp_id]
+      exact ⟨hO, hAB.1⟩
+    · simp only [BarePremodule.inf, P.mem_infComap, M.id_comp]
+      have h1 := P.mul_mem h0 hO
+      rw [M.comp_id] at h1
+      exact ⟨h1, hAB.2⟩
+  · simp only [BarePremodule.le, BarePremodule.inf, P.mem_infComap, M.comp_id]
+    obtain ⟨hOA, hOB⟩ := P.mem_infComap_self (P.inf (P.basePow ι) A) t (P.inf (P.basePow κ) B)
+    simp only [BarePremodule.le, BarePremodule.inf, P.mem_infComap, M.comp_id, M.id_comp] at hOA hOB
+    exact ⟨hOA.1, hOA.2, hOB.2⟩
+
+/-- Volume of the kernel-solution lattice `Y[n + k] = lat S (n + k) ∩ t⁻¹ B_{n + k}` reduced
+modulo `B_n` (`IsRay.val_infComap_sup_ball`, `Foundations/Place/Ray.lean:233`). -/
+theorem val_infComap_sup_ball {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : L.integral t) (n k : Nat) :
+    P.val (P.sup (P.infComap (L.lat S (n + k)) t (P.ball κ ((n + k : Nat) : Int)))
+        (P.ball ι (n : Int))) =
+      P.val (P.infComap (L.lat S (n + k)) t (P.ball κ ((n + k : Nat) : Int))) -
+        P.val (P.infComap (L.lat S k) t (P.ball κ (k : Int))) := by
+  let Ynk := P.infComap (L.lat S (n + k)) t (P.ball κ ((n + k : Nat) : Int))
+  let Yk := P.infComap (L.lat S k) t (P.ball κ (k : Int))
+  have hdiv : P.inf (P.basePow ι) (P.twist ι (-(n : Int)) Ynk) = Yk := by
+    show P.inf (P.basePow ι)
+        (P.twist ι (-(n : Int)) (P.infComap (L.lat S (n + k)) t (P.ball κ ((n + k : Nat) : Int)))) =
+      P.infComap (L.lat S k) t (P.ball κ (k : Int))
+    rw [P.twist_infComap, L.basePow_inf_infComap ht, L.basePow_inf_twist_lat S n k,
+      P.basePow_inf_twist_ball κ n k]
+  have hmeet : P.inf (P.ball ι (n : Int)) Ynk = P.twist ι (n : Int) Yk := by
+    rw [← hdiv, P.twist_inf, P.twist_neg_twist]
+    rfl
+  have hcomm : P.val (P.inf Ynk (P.ball ι (n : Int))) = P.val (P.inf (P.ball ι (n : Int)) Ynk) := by
+    have h1 : P.le (P.inf Ynk (P.ball ι (n : Int))) (P.inf (P.ball ι (n : Int)) Ynk) := by
+      simp only [BarePremodule.le, BarePremodule.inf, P.mem_infComap, M.comp_id]
+      obtain ⟨ha, hb⟩ := P.mem_infComap_self Ynk (M.idMat ι) (P.ball ι (n : Int))
+      exact ⟨hb, ha⟩
+    have h2 : P.le (P.inf (P.ball ι (n : Int)) Ynk) (P.inf Ynk (P.ball ι (n : Int))) := by
+      simp only [BarePremodule.le, BarePremodule.inf, P.mem_infComap, M.comp_id]
+      obtain ⟨ha, hb⟩ := P.mem_infComap_self (P.ball ι (n : Int)) (M.idMat ι) Ynk
+      exact ⟨hb, ha⟩
+    exact congrArg P.val (P.le_antisymm h1 h2)
+  have hmod := P.modular Ynk (M.idMat ι) (P.ball ι (n : Int))
+  change P.val (P.sup Ynk (P.ball ι (n : Int))) + P.val (P.inf Ynk (P.ball ι (n : Int))) =
+    P.val Ynk + P.val (P.ball ι (n : Int)) at hmod
+  rw [hcomm, hmeet, P.val_twist, P.val_ball] at hmod
+  grind
+
+/-- **Exact upstream depth-increment identity** (`IntegralStructure.truncatedIndex_add_sub`,
+`Foundations/Place/IntegralStructure.lean:154`): the growth of the local index from depth `k`
+to `n + k` equals the excess of the modulo-`π^{n+k}` kernel solutions reduced modulo `π^n`
+over `lat (S ∩ ker t) n`. -/
+theorem truncatedIndex_add_sub {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : L.integral t) (n k : Nat) :
+    L.truncatedIndex t S (n + k) - L.truncatedIndex t S k =
+      P.val (P.sup (P.infComap (L.lat S (n + k)) t (P.ball κ ((n + k : Nat) : Int)))
+          (P.ball ι (n : Int))) -
+        P.val (L.lat (R.infKer S t) n) := by
+  rw [L.truncatedIndex_eq_val_infComap_sub t S (n + k),
+    L.truncatedIndex_eq_val_infComap_sub t S k,
+    L.val_infComap_sup_ball t S ht n k,
+    L.val_lat (R.infKer S t) (n + k), L.val_lat (R.infKer S t) k, L.val_lat (R.infKer S t) n]
+  push_cast
+  grind
+
+/-- Reducing the deeper image lattice `t (lat S m) + B_m` modulo the shallower ball `B_n`
+recovers `t (lat S n) + B_n` (`IsRay.mapSup_sup_ball`, `Foundations/Place/Ray.lean:219`). -/
+theorem mapSup_lat_sup_ball_eq {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : L.integral t) {n m : Nat} (h : n ≤ m) :
+    P.sup (P.mapSup (L.lat S m) t (P.ball κ (m : Int))) (P.ball κ (n : Int)) =
+      P.mapSup (L.lat S n) t (P.ball κ (n : Int)) := by
+  have h1 : P.sup (P.mapSup (L.lat S m) t (P.ball κ (m : Int))) (P.ball κ (n : Int)) =
+      P.mapSup (L.lat S m) t (P.ball κ (n : Int)) := by
+    have hball : P.hom (P.ball κ (m : Int)) (P.ball κ (n : Int)) (M.idMat κ) :=
+      P.ball_antitone (by omega)
+    have hm := P.mapSup_mapSup (A := L.lat S m) (B := P.ball κ (m : Int))
+      (D := P.ball κ (n : Int)) (t := t) (u := M.idMat κ) hball
+    rw [M.id_comp] at hm
+    exact hm
+  have h2 : P.mapSup (L.lat S n) t (P.ball κ (n : Int)) =
+      P.mapSup (L.lat S m) t (P.ball κ (n : Int)) := by
+    rw [← L.lat_sup_ball S h]
+    have hm := P.mapSup_mapSup (A := L.lat S m) (B := P.ball ι (n : Int))
+      (D := P.ball κ (n : Int)) (t := M.idMat ι) (u := t) (L.isLax_ball ht (n : Int))
+    rw [M.comp_id] at hm
+    exact hm
+  exact h1.trans h2.symm
+
+/-- **Target-side exact increment identity**: the growth `I_m - I_n` equals the volume gap
+between `lat (t S) m ∩ B_n` and `(t (lat S m) + B_m) ∩ B_n`. -/
+theorem truncatedIndex_sub_eq_inf_diff {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : L.integral t) {n m : Nat} (h : n ≤ m) :
+    L.truncatedIndex t S m - L.truncatedIndex t S n =
+      P.val (P.inf (L.lat (R.map t S) m) (P.ball κ (n : Int))) -
+        P.val (P.inf (P.mapSup (L.lat S m) t (P.ball κ (m : Int))) (P.ball κ (n : Int))) := by
+  let A := L.lat (R.map t S) m
+  let J := P.mapSup (L.lat S m) t (P.ball κ (m : Int))
+  let B := P.ball κ (n : Int)
+  have hA := P.modular A (M.idMat κ) B
+  have hJ := P.modular J (M.idMat κ) B
+  change P.val (P.sup A B) + P.val (P.inf A B) = P.val A + P.val B at hA
+  change P.val (P.sup J B) + P.val (P.inf J B) = P.val J + P.val B at hJ
+  have hAsup : P.sup A B = L.lat (R.map t S) n := L.lat_sup_ball (R.map t S) h
+  have hJsup : P.sup J B = P.mapSup (L.lat S n) t B := L.mapSup_lat_sup_ball_eq t S ht h
+  rw [hAsup] at hA
+  rw [hJsup] at hJ
+  unfold truncatedIndex
+  grind
+
+/-- **Exact depth-increment formula against the rank ceiling**:
+`I_m - I_n = (m - n) dim(t S) - (val((t (lat S m) + B_m) ∩ B_n) - val(B_m))`. -/
+theorem truncatedIndex_sub_eq_exact {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : L.integral t) {n m : Nat} (h : n ≤ m) :
+    L.truncatedIndex t S m - L.truncatedIndex t S n =
+      ((m - n : Nat) : Rat) * R.val (R.map t S) -
+        (P.val (P.inf (P.mapSup (L.lat S m) t (P.ball κ (m : Int))) (P.ball κ (n : Int))) -
+          P.val (P.ball κ (m : Int))) := by
+  let J := P.mapSup (L.lat S m) t (P.ball κ (m : Int))
+  let B := P.ball κ (n : Int)
+  have hJ := P.modular J (M.idMat κ) B
+  change P.val (P.sup J B) + P.val (P.inf J B) = P.val J + P.val B at hJ
+  rw [L.mapSup_lat_sup_ball_eq t S ht h] at hJ
+  have hv1 := L.val_lat (R.map t S) m
+  have hv2 := L.val_lat (R.map t S) n
+  have hBm := P.val_ball κ (m : Int)
+  have hBn := P.val_ball κ (n : Int)
+  have hmn : ((m - n : Nat) : Rat) = (m : Rat) - (n : Rat) := by
+    have hnat : m - n + n = m := Nat.sub_add_cancel h
+    have hrat : (((m - n + n : Nat) : Rat)) = (m : Rat) := congrArg (fun k : Nat => (k : Rat)) hnat
+    push_cast at hrat
+    grind
+  unfold truncatedIndex
+  rw [hv1, hv2, hmn]
+  push_cast at hBm hBn
+  grind
+
+/-- **Upper depth-increment bound**: increasing the depth from `n` to `m` raises the local
+index by at most `(m - n) dim(t S)`. -/
+theorem truncatedIndex_sub_le {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : L.integral t) {n m : Nat} (h : n ≤ m) :
+    L.truncatedIndex t S m - L.truncatedIndex t S n ≤
+      ((m - n : Nat) : Rat) * R.val (R.map t S) := by
+  have hBm_le : P.le (P.ball κ (m : Int))
+      (P.inf (P.mapSup (L.lat S m) t (P.ball κ (m : Int))) (P.ball κ (n : Int))) := by
+    rw [BarePremodule.le, BarePremodule.inf, P.mem_infComap, M.comp_id]
+    exact ⟨(P.mem_mapSup_self ..).2, P.ball_antitone (by omega)⟩
+  have hv := P.val_mono hBm_le
+  rw [L.truncatedIndex_sub_eq_exact t S ht h]
+  grind
+
+/-- **Single-step increment window**: each extra digit adds between `0` and `dim(t S)` to the
+local index. -/
+theorem truncatedIndex_succ_sub_le {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : L.integral t) (n : Nat) :
+    0 ≤ L.truncatedIndex t S (n + 1) - L.truncatedIndex t S n ∧
+      L.truncatedIndex t S (n + 1) - L.truncatedIndex t S n ≤ R.val (R.map t S) := by
+  refine ⟨?_, ?_⟩
+  · have h := L.truncatedIndex_mono t S ht (Nat.le_succ n)
+    grind
+  · have h := L.truncatedIndex_sub_le t S ht (Nat.le_succ n)
+    have h1 : n + 1 - n = 1 := by omega
+    rw [h1] at h
+    grind
+
+/-- **Exact maximal-growth characterization**: the depth increment attains `(m - n) dim(t S)`
+if and only if the image lattice `(t (lat S m) + B_m)` meets `B_n` trivially (just `B_m`). -/
+theorem truncatedIndex_sub_eq_max_iff {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : L.integral t) {n m : Nat} (h : n ≤ m) :
+    L.truncatedIndex t S m - L.truncatedIndex t S n =
+        ((m - n : Nat) : Rat) * R.val (R.map t S) ↔
+      P.inf (P.mapSup (L.lat S m) t (P.ball κ (m : Int))) (P.ball κ (n : Int)) =
+        P.ball κ (m : Int) := by
+  have hBm_le : P.le (P.ball κ (m : Int))
+      (P.inf (P.mapSup (L.lat S m) t (P.ball κ (m : Int))) (P.ball κ (n : Int))) := by
+    rw [BarePremodule.le, BarePremodule.inf, P.mem_infComap, M.comp_id]
+    exact ⟨(P.mem_mapSup_self ..).2, P.ball_antitone (by omega)⟩
+  rw [L.truncatedIndex_sub_eq_exact t S ht h]
+  constructor
+  · intro heq
+    have hval : P.val (P.inf (P.mapSup (L.lat S m) t (P.ball κ (m : Int))) (P.ball κ (n : Int))) ≤
+        P.val (P.ball κ (m : Int)) := by grind
+    exact (P.eq_of_val_le hBm_le hval).symm
+  · intro heq
+    rw [heq]
+    grind
+
+/-- **Exact saturation characterization**: the local index stops growing between depths `n` and
+`m` if and only if `(t (lat S m) + B_m) ∩ B_n` already fills `lat (t S) m ∩ B_n`. -/
+theorem truncatedIndex_eq_iff_saturation {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : L.integral t) {n m : Nat} (h : n ≤ m) :
+    L.truncatedIndex t S m = L.truncatedIndex t S n ↔
+      P.inf (P.mapSup (L.lat S m) t (P.ball κ (m : Int))) (P.ball κ (n : Int)) =
+        P.inf (L.lat (R.map t S) m) (P.ball κ (n : Int)) := by
+  have hle : P.le (P.inf (P.mapSup (L.lat S m) t (P.ball κ (m : Int))) (P.ball κ (n : Int)))
+      (P.inf (L.lat (R.map t S) m) (P.ball κ (n : Int))) :=
+    P.infComap_mono (t := M.idMat κ) (L.mapSup_lat_le_lat_map t S ht m) (P.le_refl _)
+  have hdiff := L.truncatedIndex_sub_eq_inf_diff t S ht h
+  constructor
+  · intro heq
+    have hval : P.val (P.inf (L.lat (R.map t S) m) (P.ball κ (n : Int))) ≤
+        P.val (P.inf (P.mapSup (L.lat S m) t (P.ball κ (m : Int))) (P.ball κ (n : Int))) := by
+      grind
+    exact P.eq_of_val_le hle hval
+  · intro heq
+    rw [heq] at hdiff
+    grind
+
 end BareIntegralStructure
 
 /-- General closed form for the 2-adic witness: for every `t = 2^e · odd`
@@ -707,6 +998,33 @@ theorem witness_truncatedIndex_formula (t : DMat) (n : Nat) :
   have h0 : (0 : Int) + t.exp = t.exp := by omega
   have h1 : (0 : Int) + (n : Int) = (n : Int) := by omega
   simp [h0, h1]
+  grind
+
+/-- Before saturation (`n ≤ m ≤ t.exp`), the dyadic witness attains exact maximal depth
+growth `I_m - I_n = m - n`. -/
+theorem witness_truncatedIndex_sub_before_saturation (t : DMat) {n m : Nat}
+    (hnm : n ≤ m) (hme : (m : Int) ≤ t.exp) :
+    unitIntegralStructure.truncatedIndex (ι := ()) (κ := ()) t true m -
+        unitIntegralStructure.truncatedIndex (ι := ()) (κ := ()) t true n =
+      ((m - n : Nat) : Rat) := by
+  rw [witness_truncatedIndex_formula, witness_truncatedIndex_formula]
+  have hm : min t.exp (m : Int) = (m : Int) := by omega
+  have hn : min t.exp (n : Int) = (n : Int) := by omega
+  rw [hm, hn]
+  have hnat : m - n + n = m := Nat.sub_add_cancel hnm
+  have hrat : (((m - n + n : Nat) : Rat)) = (m : Rat) := congrArg (fun k : Nat => (k : Rat)) hnat
+  push_cast at hrat ⊢
+  grind
+
+/-- After saturation (`t.exp ≤ n ≤ m`), the dyadic witness has zero depth gain (`I_m - I_n = 0`). -/
+theorem witness_truncatedIndex_sub_after_saturation (t : DMat) {n m : Nat}
+    (hen : t.exp ≤ (n : Int)) (hnm : n ≤ m) :
+    unitIntegralStructure.truncatedIndex (ι := ()) (κ := ()) t true m -
+        unitIntegralStructure.truncatedIndex (ι := ()) (κ := ()) t true n = 0 := by
+  rw [witness_truncatedIndex_formula, witness_truncatedIndex_formula]
+  have hm : min t.exp (m : Int) = t.exp := by omega
+  have hn : min t.exp (n : Int) = t.exp := by omega
+  rw [hm, hn]
   grind
 
 end BareDefinition

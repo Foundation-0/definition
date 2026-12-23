@@ -178,6 +178,17 @@ theorem dist_mapSup_add_dist_infComap_le {ι κ}
   unfold dist sup at *
   grind
 
+/-- Both meet and join are jointly 1-Lipschitz in the lattice pseudometric
+(the contraction input required by `lipschitz_submodularity_formula`). -/
+theorem dist_inf_and_sup_le {ι} (x y ξ η : C.Obj ι) :
+    C.dist (C.inf x y) (C.inf ξ η) ≤ C.dist x ξ + C.dist y η ∧
+      C.dist (C.sup x y) (C.sup ξ η) ≤ C.dist x ξ + C.dist y η := by
+  have h := C.dist_mapSup_add_dist_infComap_le x ξ (M.idMat ι) y η
+  have h1 := C.dist_nonneg (C.sup x y) (C.sup ξ η)
+  have h2 := C.dist_nonneg (C.inf x y) (C.inf ξ η)
+  unfold sup inf at *
+  constructor <;> grind
+
 /-- Valuation is 1-Lipschitz with respect to the lattice pseudometric. -/
 theorem val_sub_le_dist {ι} (A A' : C.Obj ι) :
     C.val A - C.val A' ≤ C.dist A A' := by

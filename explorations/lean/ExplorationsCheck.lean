@@ -491,3 +491,11 @@ import Explorations
 #print axioms BareDefinition.S6PhylogeneticCore.listSum_le_elem_add_rest
 #print axioms BareDefinition.TriadCerts.seqSum_nonneg
 #print axioms BareDefinition.TriadCerts.ratPow_nonneg
+
+-- Explorations.CoreBridge
+#print axioms BareDefinition.CoreBridge.mat5I_integral
+#print axioms BareDefinition.CoreBridge.matRot34_integral
+#print axioms BareDefinition.CoreBridge.p5Rank2_truncatedIndex_formula
+#print axioms BareDefinition.CoreBridge.p5_rank2_depth1_separation
+#print axioms BareDefinition.CoreBridge.p5_rank2_depth2_merge_and_saturation
+#print axioms BareDefinition.CoreBridge.adelicAlignment_negative_gap_in_core

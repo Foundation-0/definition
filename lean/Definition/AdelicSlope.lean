@@ -97,6 +97,228 @@ theorem truncatedIndex_le_of_height_bound {M : MatrixAction} {P : BarePlaceModul
   have := local_le n
   grind
 
+end BareAdelicHeight
+
+/-! ## 1b. Summing Genuine Local Losses Over a Finite Set of Places -/
+
+/-- One weighted place over a shared generic-fibre rank module `R`: a place module `P`,
+an integral structure `L` linking `P` to `R`, and a positive weight `w > 0`. -/
+structure WeightedPlace {M : MatrixAction} (R : BareRankModule M) where
+  P : BarePlaceModule M
+  L : BareIntegralStructure M P R
+  weight : Rat
+  weight_pos : 0 < weight
+
+/-- A matrix `t` is integral at every place in a finite list. -/
+def allIntegral {M : MatrixAction} {R : BareRankModule M}
+    (places : List (WeightedPlace R)) {ι κ : M.Arity} (t : M.Mat κ ι) : Prop :=
+  ∀ p, p ∈ places → p.L.integral t
+
+/-- Sum of positive place weights across a finite list of places. -/
+def totalWeight {M : MatrixAction} {R : BareRankModule M} :
+    List (WeightedPlace R) → Rat
+  | [] => 0
+  | p :: ps => p.weight + totalWeight ps
+
+theorem totalWeight_nonneg {M : MatrixAction} {R : BareRankModule M}
+    (places : List (WeightedPlace R)) : 0 ≤ totalWeight places := by
+  induction places with
+  | nil => simp [totalWeight]
+  | cons p ps ih =>
+    simp only [totalWeight]
+    have hp := p.weight_pos
+    grind
+
+/-- Weighted sum of genuine Layer 3 truncated local indices across a finite list of places
+over the same generic-fibre `BareRankModule R` (`GlobalLattices.index`,
+`Model/Adelic/Lattices/Defs.lean:74`). -/
+def totalTruncatedIndex {M : MatrixAction} {R : BareRankModule M} :
+    List (WeightedPlace R) → {ι κ : M.Arity} → M.Mat κ ι → R.Obj ι → Nat → Rat
+  | [], _, _, _, _, _ => 0
+  | p :: ps, _, _, t, S, n =>
+    p.weight * p.L.truncatedIndex t S n + totalTruncatedIndex ps t S n
+
+theorem totalTruncatedIndex_nonneg {M : MatrixAction} {R : BareRankModule M}
+    (places : List (WeightedPlace R)) {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : allIntegral places t) (n : Nat) :
+    0 ≤ totalTruncatedIndex places t S n := by
+  induction places with
+  | nil =>
+    simp only [totalTruncatedIndex]
+    grind
+  | cons p ps ih =>
+    simp only [totalTruncatedIndex]
+    have hp := p.L.truncatedIndex_nonneg t S (ht p (List.Mem.head ps)) n
+    have hw : 0 ≤ p.weight := by have := p.weight_pos; grind
+    have hmul : 0 ≤ p.weight * p.L.truncatedIndex t S n := Rat.mul_nonneg hw hp
+    have hrest := ih (fun q hq => ht q (List.Mem.tail p hq))
+    grind
+
+theorem totalTruncatedIndex_zero_depth {M : MatrixAction} {R : BareRankModule M}
+    (places : List (WeightedPlace R)) {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : allIntegral places t) :
+    totalTruncatedIndex places t S 0 = 0 := by
+  induction places with
+  | nil => rfl
+  | cons p ps ih =>
+    simp only [totalTruncatedIndex]
+    rw [p.L.truncatedIndex_zero_depth t S (ht p (List.Mem.head ps)),
+      ih (fun q hq => ht q (List.Mem.tail p hq))]
+    grind
+
+theorem totalTruncatedIndex_of_map_bot {M : MatrixAction} {R : BareRankModule M}
+    (places : List (WeightedPlace R)) {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : allIntegral places t) (hzero : R.map t S = R.bot κ) (n : Nat) :
+    totalTruncatedIndex places t S n = 0 := by
+  induction places with
+  | nil => rfl
+  | cons p ps ih =>
+    simp only [totalTruncatedIndex]
+    rw [p.L.truncatedIndex_of_map_bot t S (ht p (List.Mem.head ps)) hzero n,
+      ih (fun q hq => ht q (List.Mem.tail p hq))]
+    grind
+
+theorem totalTruncatedIndex_mono {M : MatrixAction} {R : BareRankModule M}
+    (places : List (WeightedPlace R)) {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : allIntegral places t) {n m : Nat} (h : n ≤ m) :
+    totalTruncatedIndex places t S n ≤ totalTruncatedIndex places t S m := by
+  induction places with
+  | nil =>
+    simp only [totalTruncatedIndex]
+    grind
+  | cons p ps ih =>
+    simp only [totalTruncatedIndex]
+    have hm := p.L.truncatedIndex_mono t S (ht p (List.Mem.head ps)) h
+    have hw : 0 ≤ p.weight := by have := p.weight_pos; grind
+    have hmul := Rat.mul_le_mul_of_nonneg_left hm hw
+    have hrest := ih (fun q hq => ht q (List.Mem.tail p hq))
+    grind
+
+/-- Summing the Layer 3 depth-increment upper bound across a finite set of places. -/
+theorem totalTruncatedIndex_sub_le {M : MatrixAction} {R : BareRankModule M}
+    (places : List (WeightedPlace R)) {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : allIntegral places t) {n m : Nat} (h : n ≤ m) :
+    totalTruncatedIndex places t S m - totalTruncatedIndex places t S n ≤
+      totalWeight places * (((m - n : Nat) : Rat) * R.val (R.map t S)) := by
+  induction places with
+  | nil =>
+    simp only [totalTruncatedIndex, totalWeight]
+    grind
+  | cons p ps ih =>
+    simp only [totalTruncatedIndex, totalWeight]
+    have hsub := p.L.truncatedIndex_sub_le t S (ht p (List.Mem.head ps)) h
+    have hw : 0 ≤ p.weight := by have := p.weight_pos; grind
+    have hmul := Rat.mul_le_mul_of_nonneg_left hsub hw
+    have hrest := ih (fun q hq => ht q (List.Mem.tail p hq))
+    grind
+
+theorem totalTruncatedIndex_map_le {M : MatrixAction} {R : BareRankModule M}
+    (places : List (WeightedPlace R)) {ι κ ρ : M.Arity}
+    (u : M.Mat ρ κ) (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : allIntegral places t) (n : Nat) :
+    totalTruncatedIndex places u (R.map t S) n ≤
+      totalTruncatedIndex places (M.compMat u t) S n := by
+  induction places with
+  | nil =>
+    simp only [totalTruncatedIndex]
+    grind
+  | cons p ps ih =>
+    simp only [totalTruncatedIndex]
+    have hm := p.L.truncatedIndex_map_le u t S (ht p (List.Mem.head ps)) n
+    have hw : 0 ≤ p.weight := by have := p.weight_pos; grind
+    have hmul := Rat.mul_le_mul_of_nonneg_left hm hw
+    have hrest := ih (fun q hq => ht q (List.Mem.tail p hq))
+    grind
+
+theorem totalTruncatedIndex_comp_le {M : MatrixAction} {R : BareRankModule M}
+    (places : List (WeightedPlace R)) {ι κ ρ : M.Arity}
+    (u : M.Mat ρ κ) (t : M.Mat κ ι) (S : R.Obj ι)
+    (hu : allIntegral places u) (ht : allIntegral places t) (n : Nat) :
+    totalTruncatedIndex places (M.compMat u t) S n ≤
+      totalTruncatedIndex places u (R.map t S) n + totalTruncatedIndex places t S n := by
+  induction places with
+  | nil =>
+    simp only [totalTruncatedIndex]
+    grind
+  | cons p ps ih =>
+    simp only [totalTruncatedIndex]
+    have hc := p.L.truncatedIndex_comp_le u t S
+      (hu p (List.Mem.head ps)) (ht p (List.Mem.head ps)) n
+    have hw : 0 ≤ p.weight := by have := p.weight_pos; grind
+    have hmul := Rat.mul_le_mul_of_nonneg_left hc hw
+    have hrest := ih (fun q hq => hu q (List.Mem.tail p hq))
+      (fun q hq => ht q (List.Mem.tail p hq))
+    grind
+
+/-- Every individual place's weighted index is bounded by the finite-place total sum. -/
+theorem mem_place_le_totalTruncatedIndex {M : MatrixAction} {R : BareRankModule M}
+    {places : List (WeightedPlace R)} {p : WeightedPlace R} (hp : p ∈ places)
+    {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : allIntegral places t) (n : Nat) :
+    p.weight * p.L.truncatedIndex t S n ≤ totalTruncatedIndex places t S n := by
+  induction places with
+  | nil => cases hp
+  | cons q qs ih =>
+    simp only [totalTruncatedIndex]
+    cases hp with
+    | head =>
+      have hrest := totalTruncatedIndex_nonneg qs t S
+        (fun r hr => ht r (List.Mem.tail p hr)) n
+      grind
+    | tail _ hmem =>
+      have hq := q.L.truncatedIndex_nonneg t S (ht q (List.Mem.head qs)) n
+      have hw : 0 ≤ q.weight := by have := q.weight_pos; grind
+      have hmul : 0 ≤ q.weight * q.L.truncatedIndex t S n := Rat.mul_nonneg hw hq
+      have hrest := ih hmem (fun r hr => ht r (List.Mem.tail q hr))
+      grind
+
+namespace BareAdelicHeight
+
+variable (H : BareAdelicHeight)
+
+/-- Zero-image degree vanishes when the presentation index is the weighted sum over any
+finite set of places. -/
+theorem finitePlaces_bot_deg_eq_zero {M : MatrixAction} {R : BareRankModule M}
+    (places : List (WeightedPlace R)) {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (ht : allIntegral places t) (n : Nat)
+    (obj : R.Obj ι → H.DefObj) (Q : H.Presentation)
+    (src : H.source Q = obj S) (ker : H.kernel Q = obj (R.infKer S t))
+    (dim : H.dimS Q = R.val (R.map t S))
+    (idx : H.index Q = totalTruncatedIndex places t S n)
+    (zero : R.map t S = R.bot κ) : H.deg Q = 0 := by
+  have rn := R.rank_nullity t S
+  rw [zero, R.val_bot] at rn dim
+  have eq : R.infKer S t = S :=
+    R.eq_of_val_le (R.mem_infComap_self S t (R.bot κ)).1 (by grind)
+  apply H.deg_eq_zero_of_bot Q _ dim
+  · rw [idx, totalTruncatedIndex_of_map_bot places t S ht zero n]
+  · rw [ker, src, eq]
+
+/-- A uniform-in-depth height budget bounds the finite-place weighted loss sum at every depth. -/
+theorem totalTruncatedIndex_le_of_height_bound {M : MatrixAction} {R : BareRankModule M}
+    (places : List (WeightedPlace R)) {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι)
+    (Q : H.Presentation)
+    (total_le : ∀ n, totalTruncatedIndex places t S n ≤ H.index Q) (n : Nat) :
+    totalTruncatedIndex places t S n ≤
+      H.η (H.source Q) + H.hadamardSize Q - H.η (H.kernel Q) := by
+  have hQ := H.η_kernel_add_index_le Q
+  have hn := total_le n
+  grind
+
+/-- Every individual place in the finite sum inherits the uniform-in-depth height budget. -/
+theorem place_truncatedIndex_le_of_height_bound {M : MatrixAction} {R : BareRankModule M}
+    {places : List (WeightedPlace R)} {p : WeightedPlace R} (hp : p ∈ places)
+    {ι κ : M.Arity} (t : M.Mat κ ι) (S : R.Obj ι) (ht : allIntegral places t)
+    (Q : H.Presentation)
+    (total_le : ∀ n, totalTruncatedIndex places t S n ≤ H.index Q) (n : Nat) :
+    p.L.truncatedIndex t S n ≤
+      (H.η (H.source Q) + H.hadamardSize Q - H.η (H.kernel Q)) / p.weight := by
+  refine H.truncatedIndex_le_of_height_bound p.L t S Q p.weight_pos ?_ n
+  intro m
+  have h1 := mem_place_le_totalTruncatedIndex hp t S ht m
+  have h2 := total_le m
+  grind
+
 /-! ## 2. Presentation algebra -/
 
 /-- The degree defect equals the local defect
@@ -161,6 +383,63 @@ theorem presentation_deg_add_deg_le_eq_denom
   rw [hDen] at h
   grind
 
+/-- Connecting four presentations whose indices are finite-place weighted sums at depth `n`
+directly into `presentation_gap`. -/
+theorem finitePlaces_presentation_gap {M : MatrixAction} {R : BareRankModule M}
+    (places : List (WeightedPlace R)) (n : Nat)
+    {ιP κP ιQ κQ ιZ κZ ιV κV : M.Arity}
+    (tP : M.Mat κP ιP) (SP : R.Obj ιP)
+    (tQ : M.Mat κQ ιQ) (SQ : R.Obj ιQ)
+    (tZ : M.Mat κZ ιZ) (SZ : R.Obj ιZ)
+    (tV : M.Mat κV ιV) (SV : R.Obj ιV)
+    {P Q Z V : H.Presentation} {pP pQ pZ pV : Rat}
+    (hV_src : H.source V = H.directSum (H.source P) (H.source Q))
+    (hZ_ker : H.kernel Z = H.directSum (H.kernel P) (H.kernel Q))
+    (hZ_src : H.source Z = H.kernel V)
+    (hZ_den : H.logDenom Z = H.logDenom P)
+    (hV_den : H.logDenom V = H.logDenom Q)
+    (hMod : H.dimS V + H.dimS Z = H.dimS P + H.dimS Q)
+    (hIdxP : H.index P = totalTruncatedIndex places tP SP n)
+    (hIdxQ : H.index Q = totalTruncatedIndex places tQ SQ n)
+    (hIdxZ : H.index Z = totalTruncatedIndex places tZ SZ n)
+    (hIdxV : H.index V = totalTruncatedIndex places tV SV n) :
+    H.adelicPresentationDeg Z pZ + H.adelicPresentationDeg V pV +
+        (H.logDenom Q - H.logDenom P) * (H.dimS V - H.dimS Q) -
+        (H.adelicPresentationDeg P pP + H.adelicPresentationDeg Q pQ) =
+      (pZ + totalTruncatedIndex places tZ SZ n) + (pV + totalTruncatedIndex places tV SV n) -
+        ((pP + totalTruncatedIndex places tP SP n) + (pQ + totalTruncatedIndex places tQ SQ n)) := by
+  rw [H.presentation_gap hV_src hZ_ker hZ_src hZ_den hV_den hMod, hIdxP, hIdxQ, hIdxZ, hIdxV]
+
+/-- A negative local difference on four compatible finite-place presentations strictly refutes
+the Bost slope inequality for that choice of pairings. -/
+theorem finitePlaces_slope_fails_of_neg_local_gap {M : MatrixAction} {R : BareRankModule M}
+    (places : List (WeightedPlace R)) (n : Nat)
+    {ιP κP ιQ κQ ιZ κZ ιV κV : M.Arity}
+    (tP : M.Mat κP ιP) (SP : R.Obj ιP)
+    (tQ : M.Mat κQ ιQ) (SQ : R.Obj ιQ)
+    (tZ : M.Mat κZ ιZ) (SZ : R.Obj ιZ)
+    (tV : M.Mat κV ιV) (SV : R.Obj ιV)
+    {P Q Z V : H.Presentation} {pP pQ pZ pV : Rat}
+    (hV_src : H.source V = H.directSum (H.source P) (H.source Q))
+    (hZ_ker : H.kernel Z = H.directSum (H.kernel P) (H.kernel Q))
+    (hZ_src : H.source Z = H.kernel V)
+    (hZ_den : H.logDenom Z = H.logDenom P)
+    (hV_den : H.logDenom V = H.logDenom Q)
+    (hMod : H.dimS V + H.dimS Z = H.dimS P + H.dimS Q)
+    (hIdxP : H.index P = totalTruncatedIndex places tP SP n)
+    (hIdxQ : H.index Q = totalTruncatedIndex places tQ SQ n)
+    (hIdxZ : H.index Z = totalTruncatedIndex places tZ SZ n)
+    (hIdxV : H.index V = totalTruncatedIndex places tV SV n)
+    (hNeg : (pZ + totalTruncatedIndex places tZ SZ n) + (pV + totalTruncatedIndex places tV SV n) <
+      (pP + totalTruncatedIndex places tP SP n) + (pQ + totalTruncatedIndex places tQ SQ n)) :
+    ¬ (H.adelicPresentationDeg P pP + H.adelicPresentationDeg Q pQ ≤
+      H.adelicPresentationDeg Z pZ + H.adelicPresentationDeg V pV +
+        (H.logDenom Q - H.logDenom P) * (H.dimS V - H.dimS Q)) := by
+  have hgap := H.finitePlaces_presentation_gap places n tP SP tQ SQ tZ SZ tV SV
+    (pP := pP) (pQ := pQ) (pZ := pZ) (pV := pV)
+    hV_src hZ_ker hZ_src hZ_den hV_den hMod hIdxP hIdxQ hIdxZ hIdxV
+  grind
+
 /-- The scaled box inequality is an input. Rank normalization bounds the
 cost of doubling the radius in a one-dimensional target by one.
 Compare `Model/Adelic/LocalPairing.lean:81`. -/
@@ -187,6 +466,86 @@ See `Lift/Height/Lipschitz.lean:101,479,509,555`.
 def IsEnvelope {X : Type} (W : X → Rat → Prop) (d : X → X → Rat)
     (H T : X → Rat) (Λ : Rat) : Prop :=
   ∀ x a, a ≤ H x ↔ ∀ ξ c, W ξ c → a ≤ c - T ξ + Λ * d x ξ
+
+/-- Running minimum of `c - T ξ + Λ * d x ξ` over a finite witness list. -/
+def listMinAux {X : Type} (d : X → X → Rat) (T : X → Rat) (Λ : Rat)
+    (x : X) (acc : Rat) : List (X × Rat) → Rat
+  | [] => acc
+  | (ξ, c) :: rest =>
+    let v := c - T ξ + Λ * d x ξ
+    listMinAux d T Λ x (if v ≤ acc then v else acc) rest
+
+/-- Constructive rational envelope for any nonempty finite witness list `w₀ :: ws`:
+`listEnvelope d T Λ w₀ ws x = min_{(ξ, c) ∈ w₀ :: ws} (c - T ξ + Λ * d x ξ)`. -/
+def listEnvelope {X : Type} (d : X → X → Rat) (T : X → Rat) (Λ : Rat)
+    (w₀ : X × Rat) (ws : List (X × Rat)) (x : X) : Rat :=
+  listMinAux d T Λ x (w₀.2 - T w₀.1 + Λ * d x w₀.1) ws
+
+private theorem le_listMinAux_iff {X : Type} (d : X → X → Rat) (T : X → Rat) (Λ : Rat)
+    (x : X) : ∀ (ws : List (X × Rat)) (acc a : Rat),
+    a ≤ listMinAux d T Λ x acc ws ↔
+      a ≤ acc ∧ ∀ ξ c, (ξ, c) ∈ ws → a ≤ c - T ξ + Λ * d x ξ
+  | [], acc, a => by
+    simp [listMinAux]
+  | (ξ₀, c₀) :: rest, acc, a => by
+    simp only [listMinAux]
+    rw [le_listMinAux_iff d T Λ x rest]
+    constructor
+    · rintro ⟨hmin, hrest⟩
+      have hle_acc : a ≤ acc := by split at hmin <;> grind
+      have hle_v : a ≤ c₀ - T ξ₀ + Λ * d x ξ₀ := by split at hmin <;> grind
+      refine ⟨hle_acc, ?_⟩
+      intro ξ c hmem
+      cases hmem with
+      | head => exact hle_v
+      | tail _ htail => exact hrest ξ c htail
+    · rintro ⟨hacc, hall⟩
+      have hv := hall ξ₀ c₀ (List.Mem.head rest)
+      refine ⟨by split <;> grind, ?_⟩
+      intro ξ c hmem
+      exact hall ξ c (List.Mem.tail _ hmem)
+
+/-- Any nonempty finite witness list realizes `IsEnvelope` constructively over `Rat`. -/
+theorem listEnvelope_isEnvelope {X : Type} (d : X → X → Rat) (T : X → Rat) (Λ : Rat)
+    (w₀ : X × Rat) (ws : List (X × Rat)) :
+    IsEnvelope (fun ξ c => (ξ, c) ∈ w₀ :: ws) d (listEnvelope d T Λ w₀ ws) T Λ := by
+  intro x a
+  unfold listEnvelope
+  rw [le_listMinAux_iff]
+  constructor
+  · rintro ⟨h0, hrest⟩ ξ c hmem
+    cases hmem with
+    | head => exact h0
+    | tail _ htail => exact hrest ξ c htail
+  · intro hall
+    refine ⟨hall w₀.1 w₀.2 (List.Mem.head ws), ?_⟩
+    intro ξ c hmem
+    exact hall ξ c (List.Mem.tail _ hmem)
+
+/-- Every finite-list envelope is `Λ`-Lipschitz whenever `Λ ≥ 0` and `d` obeys the triangle
+inequality. -/
+theorem listEnvelope_lip {X : Type} {d : X → X → Rat} (T : X → Rat) {Λ : Rat}
+    (hΛ : 0 ≤ Λ) (htri : ∀ x y z, d x z ≤ d x y + d y z)
+    (w₀ : X × Rat) (ws : List (X × Rat)) (x y : X) :
+    listEnvelope d T Λ w₀ ws x - listEnvelope d T Λ w₀ ws y ≤ Λ * d x y := by
+  have henv := listEnvelope_isEnvelope d T Λ w₀ ws
+  have hle : listEnvelope d T Λ w₀ ws x - Λ * d x y ≤ listEnvelope d T Λ w₀ ws y := by
+    apply (henv y _).mpr
+    intro ξ c hmem
+    have hx := (henv x _).mp Rat.le_refl ξ c hmem
+    have htri' := Rat.mul_le_mul_of_nonneg_left (htri x y ξ) hΛ
+    grind
+  grind
+
+/-- At any listed witness `(ξ, c)`, the finite-list envelope is at most `c - T ξ` whenever
+`d ξ ξ = 0`. -/
+theorem listEnvelope_le_cost {X : Type} {d : X → X → Rat} (T : X → Rat) (Λ : Rat)
+    (hself : ∀ x, d x x = 0) (w₀ : X × Rat) (ws : List (X × Rat))
+    {ξ : X} {c : Rat} (hmem : (ξ, c) ∈ w₀ :: ws) :
+    listEnvelope d T Λ w₀ ws ξ ≤ c - T ξ := by
+  have h := (listEnvelope_isEnvelope d T Λ w₀ ws ξ _).mp Rat.le_refl ξ c hmem
+  rw [hself ξ] at h
+  grind
 
 /-- Compare the shifted and unshifted envelopes using only the variation
 of `T`. Subadditivity of the shifted envelope remains an input. -/

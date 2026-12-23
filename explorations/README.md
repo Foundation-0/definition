@@ -7,13 +7,14 @@ Two matrices can look equally large and still lose different amounts of informat
 ## From a small example to a proof
 
 1. **Rank and addition.** Layer 1 measures how much reaches the target. Layer 2 gives a rule for adding filtrations. Check a proposed distance or sum against the diamond and tripod in [Witnesses](../lean/Definition/Witnesses.lean). The examples leave open the construction of a Gaussian profile map.
-2. **Depth.** At layer 3 the same subspace must give compatible lattices at all depths. Start with the mod-five pair below. Construct the lattices, prove `IsRay`, and use `truncatedIndex_mono` to compare losses. A table at one depth cannot supply this proof.
-3. **Height.** At layer 4, use `presentation_gap` to calculate the sign required of local indices and pairings. For `IsEnvelope` specify a nonempty witness set and its costs. Test the meet and join inequality on witnesses before passing to the infimum. Neither a finite matrix nor an integer inequality establishes the global height bound.
+2. **Depth.** At layer 3 the same subspace must give compatible lattices at all depths. [CoreBridge](lean/Explorations/CoreBridge.lean) models the mod-five pair below in a diagonal rank-2 `5`-adic `BarePlaceModule` and `BareIntegralStructure`, proving `IsRay`, separating them at depth one (`2` vs `1`), and certifying saturation at depth two (`2 = 2`). Extending that construction to non-diagonal `2 × 2` integer actions stays open.
+3. **Height.** At layer 4, use `presentation_gap` and `finitePlaces_presentation_gap` to calculate the sign required of local indices and pairings. In Core [Witnesses](../lean/Definition/Witnesses.lean), `twoPlaces` tests positive and negative local gaps on two weighted places, and `M3.envelope_submodularity` / `M3.envelope_product` construct finite rational envelopes via `listEnvelope`. Neither a finite witness nor an integer inequality establishes the global real height bound.
 
 ## Files outside S6Parent
 
 | Module | Result and connection |
 |---|---|
+| [CoreBridge](lean/Explorations/CoreBridge.lean) | Models `5I` (`(1,1)`) and `[[3,-4],[4,3]]` (`(0,2)`) from `ResidualExamples.p5_gram_index_null` as an actual rank-2 `5`-adic `BarePlaceModule` and `BareIntegralStructure`, separating them at depth 1 (`2` vs `1`) and certifying saturation at depth 2 via `truncatedIndex_eq_iff_saturation`; also embeds `AdelicAlignment`'s `-2` defect into Core `presentation_gap`. |
 | [ScaleArithmetic](lean/Explorations/ScaleArithmetic.lean) | `wallis_closed_form` and `coprime_pow_ne_pow` concern finite products and powers. The positive rational change of units remains in Core `PiBase`. |
 | [ResidualExamples](lean/Explorations/ResidualExamples.lean) | Integer versions of the layer 1 defect. `p5_gram_index_null` gives equal Gram matrices and determinant but kernel sizes 25 and 5 modulo five. `mod4_frob_jet_overlap_witnesses` separates joint from marginal image sizes. |
 | [SpiralConvergence](lean/Explorations/SpiralConvergence.lean) | `two_base_slope_iff` applies `PiBase.rescale_slope_iff`. A negative Gram sum on the tripod tests a proposed inner product. The four-cycle breaks the tree equality. |
