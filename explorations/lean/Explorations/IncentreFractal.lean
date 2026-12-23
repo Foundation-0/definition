@@ -3,7 +3,7 @@ import Definition.CatZero
 import Definition.AdelicSlope
 import Definition.Witnesses
 import Definition.PiBase
-import Definition.SpiralConvergence
+import Explorations.SpiralConvergence
 
 /-!
 # Iterated Incentre-Lattice Subdivision: Sierpiński Angle IFS, Schur RG, and 3D Obstructions

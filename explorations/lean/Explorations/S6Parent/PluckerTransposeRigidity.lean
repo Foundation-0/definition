@@ -1,4 +1,4 @@
-import Definition.S6Parent.UnfoldingInvariance
+import Explorations.S6Parent.UnfoldingInvariance
 
 /-!
 # Plucker vs Transpose-Rigidity Phase Transition, Two-Sided Hadamard Polarity,

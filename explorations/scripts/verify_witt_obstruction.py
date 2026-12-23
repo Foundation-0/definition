@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
-"""Self-contained exact verification for WittJetObstruction.lean and CollectiveWittObstruction.lean.
+"""Independent computational witness-generator for finite-field Witt arithmetic.
+
+NOT a verifier of the Lean theorem statements in WittJetObstruction.lean or
+CollectiveWittObstruction.lean: this script never parses or checks those Lean
+theorems, and the mathematical scopes differ in both directions (for example,
+this script constructs concrete g_p kernels in W_2(F_p), brute-forces k in
+[-60, 60], and computes W_3(F_p) / L_k(Q_3) instances with no Lean counterpart,
+while the Lean files prove Nat-identities, all-k Int syzygies, critNum, and
+shell-volume inequalities with no counterpart here).
 
 Standard library only. Zero floating-point arithmetic, zero bare assert statements.
-Reproduces:
+Computes concrete finite instances:
 1. Exact F_p Witt-ring kernel bases and (d, e, v_0, v_1) invariants on (5, 1, 4, 5)
    (all 3 basis vectors and all 124 nonzero F_5 linear combinations across 31 projective lines),
    (5, 1, 5, 6), (5, 1, 2, 3), (3, 1, 2, 3), (3, 1, 3, 4), (7, 1, 2, 3), (7, 1, 3, 4),

@@ -11,7 +11,7 @@
   between d = 2 and d >= 3).
 -/
 
-import Definition.S4SeamCerts
+import Explorations.S4SeamCerts
 
 namespace BareDefinition.Lpi259PiCerts
 

@@ -3,17 +3,4 @@ import Definition.CatZero
 import Definition.AdelicSlope
 import Definition.Witnesses
 import Definition.PiBase
-import Definition.SpiralConvergence
-import Definition.IncentreFractal
-import Definition.QuadRaySlide
-import Definition.TriadCerts
 import Definition.ResidualEqualizer
-import Definition.S2BarrierCerts
-import Definition.S3SeamCerts
-import Definition.S3UnifiedCerts
-import Definition.S4SeamCerts
-import Definition.Lpi259PiCerts
-import Definition.S5HermitianUnitCerts
-import Definition.S5MilgramCerts
-import Definition.S6PhylogeneticCore
-import Definition.S6Parent

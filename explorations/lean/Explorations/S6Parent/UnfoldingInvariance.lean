@@ -1,4 +1,4 @@
-import Definition.S6Parent.CollectiveWittObstruction
+import Explorations.S6Parent.CollectiveWittObstruction
 
 /-!
 # Unfolding-Invariance Obstructions, Stable-Level Carry Laws, and Star-Tree Wire Metrics

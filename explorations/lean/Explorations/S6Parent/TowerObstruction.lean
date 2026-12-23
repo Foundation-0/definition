@@ -1,4 +1,4 @@
-import Definition.S6Parent.P3Join
+import Explorations.S6Parent.P3Join
 
 /-!
 # Tower Obstruction: Exact `235/21` Necessary Slope, Unconditional `e(0) = 75` Floor, and Degree-Rate Dichotomy

@@ -1,4 +1,4 @@
-import Definition.S6Parent.WittJetObstruction
+import Explorations.S6Parent.WittJetObstruction
 
 /-!
 # Multi-Coordinate Collective All-`k` Witt-Jet Obstruction (`m >= 2`)

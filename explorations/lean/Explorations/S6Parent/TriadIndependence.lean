@@ -1,4 +1,4 @@
-import Definition.S6Parent.AdamsSurvival
+import Explorations.S6Parent.AdamsSurvival
 
 /-!
 # Parent Triad Independence, Borger `p = 2` Unital Resolution, and Nondegenerate Collapse

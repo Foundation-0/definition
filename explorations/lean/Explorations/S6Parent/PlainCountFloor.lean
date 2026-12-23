@@ -1,4 +1,4 @@
-import Definition.S6Parent.GrowthWitness
+import Explorations.S6Parent.GrowthWitness
 
 /-!
 # Plain-Count Two-Coordinate Global Floor (`e >= 59`), `L0` Pascal Rank Theorem,
