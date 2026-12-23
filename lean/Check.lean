@@ -473,3 +473,26 @@ import Definition
 #print axioms BareDefinition.S6Parent.PluckerTransposeRigidity.two_sided_hadamard_polarity_witness_universal
 #print axioms BareDefinition.S6Parent.PluckerTransposeRigidity.general_f_lifting_refutation_vs_below_saturation_universal
 #print axioms BareDefinition.S6Parent.PluckerTransposeRigidity.plucker_transpose_rigidity_unified_audit
+
+#print axioms BareDefinition.NoSeed.violates4_iff
+#print axioms BareDefinition.NoSeed.cutMetric_tri
+#print axioms BareDefinition.NoSeed.cutMetric_metric
+#print axioms BareDefinition.NoSeed.cutMetric_tree4_bool
+#print axioms BareDefinition.NoSeed.tree4_cutMetric
+#print axioms BareDefinition.NoSeed.isMetric4_add
+#print axioms BareDefinition.NoSeed.c4Dist_values
+#print axioms BareDefinition.NoSeed.c4Dist_metric
+#print axioms BareDefinition.NoSeed.c4Dist_violates4
+#print axioms BareDefinition.NoSeed.two_cut_metrics_not_tree
+#print axioms BareDefinition.NoSeed.rankDist_01
+#print axioms BareDefinition.NoSeed.rankDist_23
+#print axioms BareDefinition.NoSeed.rankDist_02
+#print axioms BareDefinition.NoSeed.rankDist_13
+#print axioms BareDefinition.NoSeed.rankDist_03
+#print axioms BareDefinition.NoSeed.rankDist_12
+#print axioms BareDefinition.NoSeed.rankDist_tree4
+#print axioms BareDefinition.NoSeed.rankDist_tie_w423312312
+#print axioms BareDefinition.NoSeed.diagCounter_metric
+#print axioms BareDefinition.NoSeed.diagCounter_tree4
+#print axioms BareDefinition.NoSeed.diagCounter_not_diag
+#print axioms BareDefinition.NoSeed.tree4_not_diag_comparison
