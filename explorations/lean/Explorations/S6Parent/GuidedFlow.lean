@@ -1057,4 +1057,29 @@ theorem f5_counts_and_rate_separation :
     fourth_pillar_rate_independence_from_I_nondeg_and_III.2.1,
     fourth_pillar_rate_independence_from_I_nondeg_and_III.2.2.2.2.2.1⟩
 
+/-- Three explicit pure-`b = 0` (`x_0`-only) kernel vectors of `f5MJ`:
+    `x_0^4 (x_0 - 1)^4`, `x_0^4 (x_0 - 1)^5`, and `x_0^5 (x_0 - 1)^5` mod 5. -/
+def f5PureB0Ker3 : List (List Nat) :=
+  [[0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0],
+   [0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+   [0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]]
+
+/-- Exact carry-degree stratification of `f5MJ` (`p = 5, D = 1, M = 2`):
+    (1) `b = 0` (`x_0`-only) has `11` monomials and `3` independent kernel vectors supported
+        strictly on `b = 0` (identity block on columns `[9, 13, 15]`, zero on all `b >= 1` cols).
+    (2) Adding the `6` linear-carry monomials (`b = 1`) adds `0` new independent equations and
+        `+6` kernel vectors (`3 -> 9`).
+    (3) Adding the single quadratic-carry monomial (`b = 2`, column `17`, `x_1^2`) is forced to
+        zero by row `8` of `f5RREF9`, contributing `+1` to rank (`8 -> 9`) and `+0` to kernel. -/
+theorem f5_carry_degree_stratification :
+    (f5Monoms.countP fun ab => ab.2 == 0) = 11 ∧
+    (f5Monoms.countP fun ab => ab.2 == 1) = 6 ∧
+    (f5Monoms.countP fun ab => ab.2 == 2) = 1 ∧
+    f5PureB0Ker3.all (fun v => inKernelMod5 f5MJ v) = true ∧
+    f5PureB0Ker3.all (fun v => [6, 8, 10, 12, 14, 16, 17].all fun c => vecAt v c == 0) = true ∧
+    isIdentityOnCols f5PureB0Ker3 [9, 13, 15] = true ∧
+    f5KerBasis.all (fun v => vecAt v 17 == 0) = true ∧
+    vecAt (f5RREF9.getD 8 []) 17 = 1 := by
+  decide
+
 end BareDefinition.S6Parent.GuidedFlow

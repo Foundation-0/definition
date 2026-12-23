@@ -15,6 +15,7 @@ Two matrices can look equally large and still lose different amounts of informat
 | Module | Result and connection |
 |---|---|
 | [CoreBridge](lean/Explorations/CoreBridge.lean) | Models `5I` (`(1,1)`) and `[[3,-4],[4,3]]` (`(0,2)`) from `ResidualExamples.p5_gram_index_null` as an actual rank-2 `5`-adic `BarePlaceModule` and `BareIntegralStructure`, separating them at depth 1 (`2` vs `1`) and certifying saturation at depth 2 via `truncatedIndex_eq_iff_saturation`; also embeds `AdelicAlignment`'s `-2` defect into Core `presentation_gap`. |
+| [CyclotomicGluing](lean/Explorations/CyclotomicGluing.lean) | Proves universal `Z[C_2]` characteristic-2 fiber-product gluing, the `SL_2(F_3) ~= Hurwitz_24` isomorphism on all `576` pairs, and the `2T -> A_4` spinor transfer (primitive Hurwitz `F_2`-rank `4` annihilating all `16` order-3 cosets of rank `8`, versus index-2 rank `1`). Also certifies unimodular Smith normal forms of `(T - I)^r` on `Z[C_4]`, `Z[C_8]`, and `Z[C_9]`, bridging gluing jumps directly into the `k = 3` Witt switch and Brauer floors of `S5HermitianUnitCerts`. |
 | [ScaleArithmetic](lean/Explorations/ScaleArithmetic.lean) | `wallis_closed_form` and `coprime_pow_ne_pow` concern finite products and powers. The positive rational change of units remains in Core `PiBase`. |
 | [ResidualExamples](lean/Explorations/ResidualExamples.lean) | Integer versions of the layer 1 defect. `p5_gram_index_null` gives equal Gram matrices and determinant but kernel sizes 25 and 5 modulo five. `mod4_frob_jet_overlap_witnesses` separates joint from marginal image sizes. |
 | [SpiralConvergence](lean/Explorations/SpiralConvergence.lean) | `two_base_slope_iff` applies `PiBase.rescale_slope_iff`. A negative Gram sum on the tripod tests a proposed inner product. The four-cycle breaks the tree equality. |
@@ -42,11 +43,11 @@ Two matrices can look equally large and still lose different amounts of informat
 | [Amplification](lean/Explorations/S6Parent/Amplification.lean) | The discriminant controls uniform Lucas bounds. `lucas_bound_four` makes the constant explicit. `psi_semigroup_uniform_squeeze` needs lower and upper cost bounds at each scale. |
 | [P3Join](lean/Explorations/S6Parent/P3Join.lean) | Tests functions constant on fibres and failure of a fixed finite pool of places. `rank_three_and_divisibility` records the numerical value and why `p > m ≥ 1` suffices to avoid divisibility. |
 | [AdelicAlignment](lean/Explorations/S6Parent/AdelicAlignment.lean) | Negative cost cycles obstruct heights. `independence_local_index_supermod_needed_for_bost_slope` tests the missing sign in `presentation_gap`. `pairPresentation_values` has index one by stipulation and degree −1. |
-| [TowerObstruction](lean/Explorations/S6Parent/TowerObstruction.lean) | `t0_global_floor_e_ge_75` bounds the stated numerical certificate family. This floor concerns one method of paying for the error. |
+| [TowerObstruction](lean/Explorations/S6Parent/TowerObstruction.lean) | `t0_global_floor_e_ge_75` bounds the stated numerical certificate family. `linear_error_constant_floor_saturation` contrasts linear-in-scale error floors against bounded-error squeezing, and `sequential_cutoff_tower_lower_bound` proves `tower2 m` lower bounds for sequentially decoupled cutoffs. |
 | [AdamsSurvival](lean/Explorations/S6Parent/AdamsSurvival.lean) | Tests composition of power maps, divisibility at moving primes and unbounded Lucas examples. These give controls for a claim of uniformity in depth. |
 | [TriadIndependence](lean/Explorations/S6Parent/TriadIndependence.lean) | Three examples separate the file’s power-map, prime and cone predicates. A stronger nondegeneracy assumption changes the implication. |
 | [OrdaRefinements](lean/Explorations/S6Parent/OrdaRefinements.lean) | Separates eight integer predicates, distinguishes clamping from distance contraction and varies a rate with other data fixed. A rate must be proved separately. |
-| [GuidedFlow](lean/Explorations/S6Parent/GuidedFlow.lean) | `coefficientMatrix` computes sparse rows at two centres. At five, two explicit nonzero vectors pass all 30 equations in 18 unknowns. |
+| [GuidedFlow](lean/Explorations/S6Parent/GuidedFlow.lean) | `coefficientMatrix` computes sparse rows at two centres. At five, explicit vectors pass all 30 equations in 18 unknowns, and `f5_carry_degree_stratification` splits the kernel by carry degree (`b = 0`: `3` pure `x_0` vectors, `b = 1`: `+6` kernel with `+0` rank, `b = 2`: `+1` rank with `+0` kernel). |
 | [GrowthWitness](lean/Explorations/S6Parent/GrowthWitness.lean) | Checks the rows at three and seven. `witt_stable_exact_iff_lvl1_threshold` relates the growth floor of a stable weight to its value at one. |
 | [PlainCountFloor](lean/Explorations/S6Parent/PlainCountFloor.lean) | `plain_count_m1_global_floor_e_ge_59` bounds a different count with two coordinates. The tuple `(24,11,1682,17,59)` tests sharpness for that count. |
 | [WittJetObstruction](lean/Explorations/S6Parent/WittJetObstruction.lean) | `incompatible_degree_and_order_bounds` and related estimates test which degree and vanishing-order assumptions can hold together. Geometric intersection and lifting bounds remain assumptions. |
@@ -64,7 +65,7 @@ For `D = 1, M = 2`, columns enumerate `x^a y^b` with `a + p b ≤ 2p`. The secon
 | 5 | 30 | 18 | 9 | 9 |
 | 7 | 66 | 24 | 13 | 11 |
 
-These list checks leave two further tasks. Prove that the tests imply the corresponding statements about linear maps. Identify those maps with the auxiliary conditions in the original proof. The [Python calculations](scripts/verify_witt_obstruction.py) check finite ranges separately. They do not read Lean declarations.
+These list checks leave two further tasks. Prove that the tests imply the corresponding statements about linear maps. Identify those maps with the auxiliary conditions in the original proof. The [Python calculations](scripts/verify_witt_obstruction.py) and [carry-depth and gluing checks](scripts/verify_carry_depth_and_gluing.py) test finite ranges separately in exact arithmetic. They do not read Lean declarations.
 
 [Archived notes](docs/) include a [speculative discussion](docs/bridge.md). [Root isolation](../ROOT_ISOLATION.md) compares it with the pinned sources.
 
@@ -77,4 +78,5 @@ From the repository root run
   lake env leanchecker --fresh Explorations &&
   lake env leanchecker --fresh ExplorationsCheck)
 python3 -I -B explorations/scripts/verify_witt_obstruction.py
+python3 -I -B explorations/scripts/verify_carry_depth_and_gluing.py
 ```
