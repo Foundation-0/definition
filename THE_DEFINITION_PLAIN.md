@@ -13,15 +13,15 @@ DEFINITION.md is marked **[speculation]**.*
 `AdelicModel.nonempty` that has exactly two call sites in the whole 2,515-file
 repository. The object is a number field `K` (with ring of integers `O_K`, the
 absolute house `house(x) = max over all embeddings sigma of |sigma(x)|`, and
-finite places written `p` with normalized weights `w_p = log(Np) / [K : Q]`,
-where `Np` is the size of the residue field at `p`), together with four nested
+finite places written `𝔭` with normalized weights `w_𝔭 = log(N𝔭) / [K : Q]`,
+where `N𝔭` is the size of the residue field at `𝔭`), together with four nested
 layers: (1) a lattice of subobjects of finite powers `W^i` of one abstract
 "infinite-dimensional line" `W`, carrying a real dimension `dim` with `dim W = 1`
 and an exact generalized rank-nullity law; (2) a map `F` sending finite-site
 profiles to decreasing filtrations of subobjects living in a CAT(0) cone, where
 the cone sum `x ∔ y` is non-cancellative and non-associative, so variance
-additivity and permutation symmetry can coexist; (3) at every prime `p` of `O_K`
-a family of integral lattices compatible modulo `p^n` with the abstract `dim`;
+additivity and permutation symmetry can coexist; (3) at every prime `𝔭` of `O_K`
+a family of integral lattices compatible modulo `𝔭^n` with the abstract `dim`;
 (4) a height `η` on the definable subobjects that is additive on direct sums,
 invariant under local permutations, and obeys a kernel-index law with matrix
 houses. There is no probability distribution, no archimedean metric, and no
@@ -118,12 +118,15 @@ assigns every subspace `S` a ray of lattices `lat(S, n)` (modelling
 `(S ∩ o^i) + π^n o^i`) with `π^n o^i ≤ lat(S, n) ≤ o^i`,
 `dim(lat(S, n)) = n (dim S - |i|)`, and laxness: every integral matrix `t`
 with `t S ≤ T` satisfies `t(lat(S, n)) ≤ lat(T, n)`. For a Gaussian model `G`
-over `K`, `GlobalLattices` supplies at every prime `p` of `O_K` a local
-lattice structure over `O_{K̄}` whose `n`-th ideal power `p^e` annihilates
-`o / π^e o`, with a symmetry action commuting with `S ↦ lat(S, n)`.
+over `K`, `GlobalLattices` supplies at every prime `𝔭` of `O_K` a local
+lattice structure over `O_{K̄}` whose ideal powers `𝔭^e` annihilate
+`o / π^e o` for every `e` (DEFINITION.md:89 prints "the `n`-th ideal power
+`𝔭^e`"; upstream `LocalLattices.pow_le_annihilator (e : ℕ) : 𝔭^e ≤
+(place.ballInterval e).annihilator`, `Adelic/Lattices/Defs.lean:41`, makes `e` the
+index), with a symmetry action commuting with `S ↦ lat(S, n)`.
 
-**What breaks without it.** Nothing can be reduced modulo `p`. There is no
-special fibre, no local pairing `b_p`, and no Arakelov-style degree built out
+**What breaks without it.** Nothing can be reduced modulo `𝔭`. There is no
+special fibre, no local pairing `b_𝔭`, and no Arakelov-style degree built out
 of prime-by-prime data.
 
 ### Layer 4: adelic height and thin tails (`AdelicModel`)
@@ -136,17 +139,17 @@ from the filtration steps `{F(x)_b}` by `mapSup` and `infComap`. An
 2. Exponentially thin tails: for every profile `x` and truncation radius
    `r ≥ 0`, `d(F(x), truncate_r(F(x)))² ≤ exp(2¹⁷ ‖F(x)‖² + 5 - r)`.
 3. Global lattices: `lattices : GlobalLattices G`.
-4. Modulo-`π` step sandwich: writing `V(ζ, c) = lat_p(F(ζ)_c, 1)` for every
-   prime `p`, coefficient vectors `ξ, η`, and thresholds `a, b`,
+4. Modulo-`π` step sandwich: writing `V(ζ, c) = lat_𝔭(F(ζ)_c, 1)` for every
+   prime `𝔭`, coefficient vectors `ξ, η`, and thresholds `a, b`,
    `V(ξ, a) ∩ V(η, b) ≤ V(ξ + η, a + b) ≤ V(ξ, a) + V(η, b)`. This guarantees
-   that reduction modulo `π` at `p` yields a `GaussianModel` over the residue
+   that reduction modulo `π` at `𝔭` yields a `GaussianModel` over the residue
    field `F̄_p` (`AdelicModel.fibre`).
 5. A height `η : Definable -> R` obeying three laws: direct-sum additivity
    `η(A ⊕ B) = η(A) + η(B)`; the kernel-index Hadamard law, for every
    definable `A ⊆ W^i`, integral matrix `p ∈ Mat(O_K)`, finite set of primes
    `s`, and depth `n`,
    `η(A ∩ ker p) + index(s, n, p, A) ≤ η(A) + hadamardSize(p)`, where
-   `index(s, n, p, A) = sum over p in s of w_p (dim(lat_p(p A, n)) - dim(p(lat_p(A, n)) + π^n o^κ))`
+   `index(s, n, p, A) = sum over 𝔭 in s of w_𝔭 (dim(lat_𝔭(p A, n)) - dim(p(lat_𝔭(A, n)) + π^n o^κ))`
    and `hadamardSize(p) = sum over rows j of log(1 + sum over entries i of house(p_ji))`;
    and local-permutation invariance `η(g • A) = η(A)` for all `g ∈ LocalPerm`.
 
@@ -174,8 +177,8 @@ re-entered once the object exists:
    plane with a curved norm `ν(t, 1) = 1 + t² + o(t²)` obeying tensor Liouville
    inequalities across non-archimedean absolute values.
 3. **Gaussian.** A generalized limit of dilation slopes yields a global log
-   volume `J` and local log volumes `Δ_p ≤ J` obeying Hadamard's loss bound.
-4. **Adelic.** `J` is realized as the `GaussianModel`, each `Δ_p` as
+   volume `J` and local log volumes `Δ_𝔭 ≤ J` obeying Hadamard's loss bound.
+4. **Adelic.** `J` is realized as the `GaussianModel`, each `Δ_𝔭` as
    `LocalLattices`, and `η` is extracted by Hahn-Banach separation plus
    finite-group averaging over `LocalPerm`.
 
@@ -230,7 +233,7 @@ simultaneously:
   lets Gaussian variance additivity and permutation symmetry coexist.
 - **Obstruction B, archimedean versus non-archimedean without a global
   metric.** *Dissolution:* drop archimedean metrics completely. Glue
-  independent prime-by-prime lattices (`Δ_p`) to global matrix houses
+  independent prime-by-prime lattices (`Δ_𝔭`) to global matrix houses
   (`hadamardSize`) via the tensor Liouville inequality and Hahn-Banach
   separation. This recovers Arakelov degrees (`boxDeg`), Bost's slope
   inequality, and Harder-Narasimhan capacity bounds with zero Hermitian
@@ -241,7 +244,7 @@ simultaneously:
   the continuous spectral circle `R_+ / p^Z` with measure `dμ / μ`. Lifting
   full-norm digit filtrations back to characteristic 0 gives `FiltrationCone`,
   an arithmetic space of divisor classes with a nonnegative subadditive height
-  `H` and local pairings `β_p`.
+  `H` and local pairings `β_𝔭`.
 - **Obstruction D, non-constructibility of curved tensor functionals.**
   *Dissolution:* complexity hardness. Cantor circuit diagonalization refutes
   tree-compressibility, so curvature exists. Hardness is the existence
@@ -250,8 +253,8 @@ simultaneously:
 With the four dissolved, the object exits through two branches:
 
 - **Branch A (Zeta: RH, GRH Dirichlet, ERH Dedekind, Artin).** Digits at
-  `(τ, p μ)` and `(Frob_p τ, μ)` are orthogonal in characteristic 0 yet
-  coincide modulo `p`, producing local intersection gains that force the prime
+  `(τ, p μ)` and `(Frob_𝔭 τ, μ)` are orthogonal in characteristic 0 yet
+  coincide modulo `𝔭`, producing local intersection gains that force the prime
   Castelnuovo-Severi inequality `D · D ≤ 2 d₁ d₂`. The one-sided ladder bound
   gives zero-freeness for `Re s > 1/2`; the functional equation `s ↦ 1 - s`
   reflects it; all nontrivial zeros land on `Re s = 1/2`.
@@ -295,16 +298,22 @@ Precise math kept precise, every symbol named.
   + adelicDeg(s, v, z, t S + U)`. Here `boxDeg` is the box Arakelov degree
   (a supremum of presentation degrees over coefficient boxes of size
   `q exp(l_j)`, uniformly bounded above), and `pair(s, ·, ·)` is the global
-  prime-weighted sum of local Rees pairings `b_p`. For a single row `r` of
+  prime-weighted sum of local Rees pairings `b_𝔭`. For a single row `r` of
   norm `≤ exp(b)` the row form carries `+1` slack:
   `deg_(l,x)(S) + deg_(0,z)(U) ≤ deg_(l,x)(S ∩ r⁻¹ U) + deg_(0,z)(r S + U)
-  + b (dim V - dim U) + 1`.
+  + b (dim V - dim U) + 1`, where `V = r S + U` is the image subspace and
+  `Z = S ∩ r⁻¹ U` is the preimage (`LocalPairing.lean:86-89`).
 - **Arithmetic product formula.** In `FiltrationCone`, the ultralimit kills
   all `+1` and `O(k! log k!)` discretization errors and the Lipschitz height
   `H_Λ` obeys
   `H_Λ(x ∔ y) + (T(x) + T(y) - T(x ∔ y)) ≤ H_{Λ + 2G}(x) + H_{Λ + 2G}(y)`,
   with the mirror inequality for `x ⊓ y` and `x ⊔ y`, and
-  `H_Λ(𝓘(Z)) = 0` on information points.
+  `H_Λ(𝓘(Z)) = 0` on information points. Here `Λ` is the Lipschitz constant of
+  the Pasch-Hausdorff envelope `H_Λ` (the source always uses `Λ` for a
+  Lipschitz constant), `Λ + 2G` is the enlarged constant, `T` is the fall of
+  heights when the lattices at finitely many primes are moved
+  (`T = ∑ w_𝔭 β_𝔭(·, x_𝔭)`, a `G`-Lipschitz function) and `G` is its norm
+  budget `G ≥ ∑ w_𝔭 ‖x_𝔭‖`.
 
 **[speculation]** Calling rank-nullity and the product formula
 "load-bearing" is my organizing choice. The identities themselves are
@@ -362,7 +371,7 @@ at this branch's base commit.
 | Page section | Claim | Source |
 |---|---|---|
 | 1 (paragraph) | object identity, single existence theorem, two call sites, 2,515 files | D:3-9 |
-| 1 | number field data, `house`, `w_p` | D:30 |
+| 1 | number field data, `house`, `w_𝔭` | D:30 |
 | 1 | four-layer summary | D:32-115 (each layer heading) |
 | 1 | `Sub_1` event lattice, `dim W = 1`, von Neumann | D:55 |
 | 1 | distribution law never axiomatized; rotations replace Gaussian law | D:77 |
@@ -374,21 +383,22 @@ at this branch's base commit.
 | 2 L1 | "what breaks": contraction of matrix operations | D:136-138; PF Stage 3 table row 1 |
 | 2 L2 | filtration definition, CAT(0) cone, inner product, `∔` laws | D:61-65 |
 | 2 L2 | `PartitionProfile`, `LocalPerm`, `Symmetry`, rotations | D:67 |
-| 2 L2 | axioms 1 to 7 (page merges 2 into 1, states 1 and 2 as one) | D:69-75 |
+| 2 L2 | axioms 1 to 6; the rank module `M` over `K` sits in the lead-in sentence | D:69-75 |
 | 2 L2 | distribution never axiomatized; rotations force orthogonality | D:77 |
 | 2 L2 | "what breaks": cancellation collapse in `L²` | D:77; PF Stage 4 item 1 |
 | 2 L3 | `PlaceModule`, `twist`, `π o ≤ o`, `dim((π^s o)^i) = -s \|i\|` | D:83 |
 | 2 L3 | `IntegralStructure` ray axioms, `IsLax` | D:83-87 |
-| 2 L3 | `GlobalLattices`, `p^e` annihilates `o / π^e o` | D:89 |
+| 2 L3 | `GlobalLattices`, `𝔭^e` annihilates `o / π^e o` (source prints `n`-th for `e`-th) | D:89 |
+| 2 L3 | "what breaks": no reduction mod `𝔭`, no special fibre or local pairing `b_𝔭`, no prime-by-prime degree | D:83-89, D:146; PF Stage 4 item 2 |
 | 2 L4 | `Definable` generation | D:95 |
 | 2 L4 | axioms 1 to 5 (density; thin tails `2¹⁷`; lattices; sandwich; `η` laws) | D:97-115 |
 | 2 L4 | `V(ζ, c)` sandwich and fibre statement | D:103-107 |
 | 2 L4 | `index` and `hadamardSize` formulas | D:114 |
-| 2 L4 | "what breaks": fibre, pairings, Rees lattices | D:146 (PF Stage 3, item 3) |
+| 2 L4 | "what breaks": thin-tails bound, step sandwich, `η` kernel-index law | D:98-115 |
 | 3 | four existence steps and their mechanisms | D:119-130 (table) |
 | 3 | non-tree four-point violation statement | D:127 |
 | 3 | curved norm `ν(t, 1) = 1 + t² + o(t²)`; complexity exits after Step 2 | D:128; PF Stage 4 item 4; RI section 5 item 3 |
-| 3 | `Δ_p`, Hadamard loss bound, Hahn-Banach extraction of `η` | D:129-130 |
+| 3 | `Δ_𝔭`, Hadamard loss bound, Hahn-Banach extraction of `η` | D:129-130 |
 | 4 (not-a-distribution) | O2 | PF section 2 table row O2 |
 | 4 (not-a-group) | O1, tripod witnesses | PF section 2 table row O1; D:176 (`Tripod.non_cancellative`, `Tripod.non_associative`) |
 | 4 (not-GL-equivariant) | Stage 2 basis-swap survival test | PF Stage 2 |
@@ -407,11 +417,13 @@ at this branch's base commit.
 | 6 (rank-nullity) | exact identity | D:47-49 |
 | 6 (`∔` laws) | superadditivity and forced-equality norm bound | D:63-65 |
 | 6 (thin tails) | `2¹⁷` bound verbatim | D:98-100 |
-| 6 (master Bost) | `adelicDeg` inequality and row form with `+1` slack | D:148-154 |
-| 6 (product formula) | `H_Λ` inequality, `⊓`/`⊔` mirror, information points | D:160-166 |
+| 6 (master Bost) | `adelicDeg` inequality and row form with `+1` slack; `V = r S + U` | D:148-154; LocalPairing.lean:81-89 |
+| 6 (product formula) | `H_Λ` inequality, `⊓`/`⊔` mirror, information points; naming of `Λ`, `T`, `G` | D:160-166; LH:15-25 |
 | 7 (self-check) | answers trace to sections above; Q3 to D:72-74 and D:77; Q6 to D:100; Q8 to PF Stage 4 | as per sections 2, 5 |
 
 Sources abbreviated: `D` = DEFINITION.md, `PF` = PEELING_AND_FRONTIERS.md,
-`RI` = ROOT_ISOLATION.md. Every page section maps to at least one `D` line
+`RI` = ROOT_ISOLATION.md, `LH` = `lsernau/abc-lean:src/New/Lift/Height/Lipschitz.lean`
+(the pages' `LocalPairing.lean` is `lsernau/abc-lean:src/New/Model/Adelic/LocalPairing.lean`).
+Every page section maps to at least one `D` line
 except the pure framing sentences marked **[speculation]**, which are the only
 unmapped text on the page.
