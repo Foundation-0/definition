@@ -115,7 +115,7 @@ Each direction below states the exact operator taken from the root object, a fal
   | certificate table, `AbcImproved.Tuned` ([Foundation-0/math0#301](https://github.com/Foundation-0/math0/pull/301)) | 75 | 87 | 99 | 111 | 123 | 135 | 147 | 158 | 170 | 182 | 193 | 205 | 216 |
   | two Witt coordinates, `AbcImproved.PlainCount` (same pull request, `7aa2c2c`) | 59 | – | – | – | – | – | – | – | – | – | – | – | – |
 
-  The last row is `Abc.Tuned.abc_explicit_tuned`: `c ≤ exp(2^{2^{e(n)}}) · rad(abc)^{1 + 1/(n+1)}`; its case `n = 0` is `Abc.Tuned.abc_quadratic`, `c ≤ exp(2^{2^{75}}) · rad(abc)²`. The module is `lean/AbcImproved/Tuned.lean` in `studies/abc-improved`, proposed in the same pull request. It keeps v1's range constant `211815584` and v1's generic count `Abc.exists_aux`, and changes three things:
+  The certificate-table row is `Abc.Tuned.abc_explicit_tuned`: `c ≤ exp(2^{2^{e(n)}}) · rad(abc)^{1 + 1/(n+1)}`; its case `n = 0` is `Abc.Tuned.abc_quadratic`, `c ≤ exp(2^{2^{75}}) · rad(abc)²`. The module is `lean/AbcImproved/Tuned.lean` in `studies/abc-improved`, proposed in the same pull request. It keeps v1's range constant `211815584` and v1's generic count `Abc.exists_aux`, and changes three things:
 
   1. the parameter tuple `(d, u, b, l)` is chosen per `n` instead of once;
   2. power-of-two rounding is replaced by the exact product `n (2m + 7) · 211815584 · 4000 · r · (m + 1) ≤ 2^e`;
