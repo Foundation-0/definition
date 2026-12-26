@@ -68,6 +68,10 @@ These list checks leave two further tasks. Prove that the tests imply the corres
 
 [Archived notes](docs/) include a [speculative discussion](docs/bridge.md). [Root isolation](../ROOT_ISOLATION.md) compares it with the pinned sources.
 
+## Standalone pure-Init rigidity and congruence package
+
+- [Rigidity and congruence proofs](rigidity_and_congruence/README.md): standalone Lean 4.36.0 (`Init` only) modules `DefinitionMasterTheorem.lean` (51 theorems) and `WdCsdMasterTheorem.lean` (46 theorems), paired with exact rational Python verifiers and `#print axioms` output.
+
 ## Reproduce the checks
 
 From the repository root run
