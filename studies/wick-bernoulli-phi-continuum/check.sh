@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES=""
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+python3 -I -B verify_wick_continuum_phi.py > "$tmp/r1"
+python3 -I -O -B verify_wick_continuum_phi.py > "$tmp/r2"
+python3 -I -B -W error verify_wick_continuum_phi.py > "$tmp/r3"
+cmp -s "$tmp/r1" "$tmp/r2"
+cmp -s "$tmp/r1" "$tmp/r3"
+tail -n 1 "$tmp/r1"
+sha256sum "$tmp/r1"
+sha256sum -c SHA256SUMS
+echo "ALL_CHECKS_PASS=1"
