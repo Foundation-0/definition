@@ -1,0 +1,45 @@
+name: desalination-second-law-bounds
+
+on:
+  push:
+    paths:
+      - 'studies/desalination-second-law-bounds/**'
+      - '.github/workflows/desalination-second-law-bounds.yml'
+  pull_request:
+    paths:
+      - 'studies/desalination-second-law-bounds/**'
+      - '.github/workflows/desalination-second-law-bounds.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: checksum
+            run: sha256sum -c SHA256SUMS
+          - name: run-all
+            run: python3 -I -B run_all.py
+          - name: run-all-optimized
+            run: python3 -I -O -B run_all.py
+          - name: run-all-warnings-as-errors
+            run: python3 -I -B -W error -m py_compile *.py
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install dependencies
+        run: pip install numpy==2.5.5 scipy==1.18.1 sympy==1.14.0
+      - name: ${{ matrix.name }}
+        working-directory: studies/desalination-second-law-bounds
+        run: ${{ matrix.run }}
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          PYTHONDONTWRITEBYTECODE: "1"
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
