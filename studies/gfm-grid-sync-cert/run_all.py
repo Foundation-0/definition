@@ -48,13 +48,26 @@ def validate_report(report,extended):
         print(name, 'passed',d['passed'],'/',d['total'],'resynced',d['resync'],'median s',d['median_s'])
 
 
+# Final voltage deviation of the deliberately unfiltered (wf=0) chaotic
+# negative-control orbit, the model of Theorem 2 without its stabilising
+# filter. The orbit diverges exponentially, so 1-ulp libm differences between
+# x86_64 CPUs (glibc IFUNC dispatches sin/cos/cexp to CPU-specific code)
+# amplify to O(0.1) spread in the final sample. The certifiable invariant is
+# that both machines exceed the judge resync threshold, not float equality.
+CHAOTIC_DV_PATH = re.compile(r'^\.unfiltered_steps\[\d+\]\[3\]$')
+DIVERGENCE_THRESHOLD = 0.1
+
+
 def close(a,b,path=''):
     if isinstance(a,bool) or isinstance(b,bool):
         if a!=b: raise ValueError(f"adversarial mismatch at {path}: {a} vs {b}")
         return
     if isinstance(a,(int,float)) and isinstance(b,(int,float)):
         if isinstance(a,float) or isinstance(b,float):
-            if abs(a-b)>1e-6*max(1.0,abs(a),abs(b)):
+            if CHAOTIC_DV_PATH.match(path):
+                if not (a>DIVERGENCE_THRESHOLD and b>DIVERGENCE_THRESHOLD):
+                    raise ValueError(f"unfiltered orbit not diverging at {path}: {a} vs {b}")
+            elif abs(a-b)>1e-6*max(1.0,abs(a),abs(b)):
                 raise ValueError(f"adversarial mismatch at {path}: {a} vs {b}")
         elif a!=b:
             raise ValueError(f"adversarial mismatch at {path}: {a} vs {b}")
@@ -74,8 +87,8 @@ def close(a,b,path=''):
 
 def suite(tmp,extended):
     lib = tmp/'kernel.so'
-    call(['cc','-Wall','-Wextra','-Werror','-std=c11','-O3','-ffp-contract=off',
-          '-fno-math-errno','-fcx-limited-range','-fPIC','-shared','gfm_kernel.c','-lm','-o',lib])
+    call(['cc','-Wall','-Wextra','-Werror','-std=c11','-O2','-ffp-contract=off',
+          '-fno-fast-math','-fPIC','-shared','gfm_kernel.c','-lm','-o',lib])
     extra = ['--extended'] if extended else []
     report, traces = tmp/'report.json', tmp/'trajectories.json'
     # Launch independent processes. Each script uses its own interpreter and imports.
