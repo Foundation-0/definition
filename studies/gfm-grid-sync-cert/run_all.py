@@ -50,7 +50,7 @@ def validate_report(report,extended):
 
 def suite(tmp,extended):
     lib = tmp/'kernel.so'
-    call(['cc','-Wall','-Wextra','-Werror','-std=c11','-O3','-march=native','-ffp-contract=off',
+    call(['cc','-Wall','-Wextra','-Werror','-std=c11','-O3','-ffp-contract=off',
           '-fno-math-errno','-fcx-limited-range','-fPIC','-shared','gfm_kernel.c','-lm','-o',lib])
     extra = ['--extended'] if extended else []
     report, traces = tmp/'report.json', tmp/'trajectories.json'
