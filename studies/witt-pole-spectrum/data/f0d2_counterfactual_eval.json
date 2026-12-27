@@ -1,0 +1,103 @@
+{
+  "cancellation_and_pole_witnesses": {
+    "D": 2,
+    "H": 13,
+    "M": 3,
+    "N": 65,
+    "difference_cleared_orders": [
+      0,
+      15,
+      30,
+      70,
+      20,
+      5,
+      15,
+      25
+    ],
+    "k_neg1_difference_order": 20,
+    "k_neg1_monomial_order": -5,
+    "ks": [
+      1,
+      2,
+      3,
+      4,
+      -1,
+      -2,
+      -3,
+      -4
+    ],
+    "monomial1_cleared_orders": [
+      25,
+      15,
+      30,
+      45,
+      -5,
+      5,
+      15,
+      50
+    ],
+    "monomial2_cleared_orders": [
+      0,
+      15,
+      30,
+      45,
+      -5,
+      5,
+      15,
+      25
+    ],
+    "p": 5,
+    "upper_half_counterexample_k_neg1_order": -25,
+    "upper_half_counterexample_monomial": "x1^15",
+    "upper_half_counterexample_weight": 75
+  },
+  "decoy_trials": {
+    "decoy_cyclic_shift_matches": 0,
+    "decoy_plus_shear_cancels": 0,
+    "decoy_pos_only_exact_matches": 14,
+    "n_census_triples": 36,
+    "n_nonzero_carry_cases": 18,
+    "real_formula_exact_matches": 36,
+    "real_minus_shear_cancels": 18
+  },
+  "equivariance_trials": {
+    "generic_2vec_checked": 14,
+    "generic_2vec_exact_matches": 14,
+    "output_shear_checked": 15,
+    "output_shear_passed": 15,
+    "superadditive_scale_checked": 24,
+    "superadditive_scale_passed": 24,
+    "teichmuller_checked": 18,
+    "teichmuller_passed": 18
+  },
+  "frame_inventory": {
+    "actual_census_rows": 36,
+    "actual_power_carry_rows": 24,
+    "actual_superadditive_rows": 24,
+    "actual_total_frames": 84,
+    "expected_census_rows": 36,
+    "expected_power_carry_rows": 24,
+    "expected_superadditive_rows": 24,
+    "expected_total_frames": 84
+  },
+  "headline_triples": {
+    "3_2_3": {
+      "dim": 122,
+      "mono": 120
+    },
+    "3_3_5": {
+      "dim": 449,
+      "mono": 396
+    },
+    "5_2_3": {
+      "dim": 441,
+      "mono": 431
+    },
+    "7_1_2": {
+      "dim": 496,
+      "mono": 496
+    }
+  },
+  "schema": "f0d2_counterfactual_eval.v1",
+  "study": "f0d2_witt_pole_spectrum"
+}
