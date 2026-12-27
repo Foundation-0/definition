@@ -1,0 +1,68 @@
+{
+  "eps": "1/20",
+  "gates": {
+    "decoy_collapse": {
+      "chance": 0,
+      "decoy_score": "0",
+      "max_decoy_ratio": "1/10",
+      "real_score": "1"
+    },
+    "equivariance": {
+      "base_score": "1",
+      "max_drop": 0,
+      "perturbed_scores": {
+        "active_component_permutation": "1",
+        "finite_place_order_reversal": "1",
+        "positive_weight_rescaling": "1",
+        "zero_weight_padding": "1"
+      },
+      "required": [
+        "positive_weight_rescaling",
+        "active_component_permutation",
+        "zero_weight_padding",
+        "finite_place_order_reversal"
+      ]
+    },
+    "frame_parity": {
+      "actual_count": 45555,
+      "expected_count": 45555
+    },
+    "positive_control": {
+      "control_score": "1",
+      "min_control": 1
+    }
+  },
+  "schema": "counterfactual_harness.verdict.v1",
+  "slices": [
+    {
+      "id": "concavity_universal",
+      "nop_floor": 0,
+      "physical_ceiling": 1,
+      "raw": "1"
+    },
+    {
+      "id": "finite_support_realization",
+      "nop_floor": 0,
+      "physical_ceiling": 1,
+      "raw": "1"
+    },
+    {
+      "id": "infinite_tail_realization",
+      "nop_floor": 0,
+      "physical_ceiling": 1,
+      "raw": "1"
+    },
+    {
+      "id": "fourier_lub_refutation",
+      "nop_floor": 0,
+      "physical_ceiling": 1,
+      "raw": "1"
+    },
+    {
+      "id": "upstream_core_pinning",
+      "nop_floor": 0,
+      "physical_ceiling": 1,
+      "raw": "1"
+    }
+  ]
+}
