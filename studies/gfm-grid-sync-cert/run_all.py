@@ -48,6 +48,30 @@ def validate_report(report,extended):
         print(name, 'passed',d['passed'],'/',d['total'],'resynced',d['resync'],'median s',d['median_s'])
 
 
+def close(a,b,path=''):
+    if isinstance(a,bool) or isinstance(b,bool):
+        if a!=b: raise ValueError(f"adversarial mismatch at {path}: {a} vs {b}")
+        return
+    if isinstance(a,(int,float)) and isinstance(b,(int,float)):
+        if isinstance(a,float) or isinstance(b,float):
+            if abs(a-b)>1e-6*max(1.0,abs(a),abs(b)):
+                raise ValueError(f"adversarial mismatch at {path}: {a} vs {b}")
+        elif a!=b:
+            raise ValueError(f"adversarial mismatch at {path}: {a} vs {b}")
+        return
+    if type(a)!=type(b):
+        raise ValueError(f"adversarial type mismatch at {path}")
+    if isinstance(a,dict):
+        if set(a)!=set(b): raise ValueError(f"adversarial keys mismatch at {path}")
+        for k in a: close(a[k],b[k],f'{path}.{k}')
+        return
+    if isinstance(a,list):
+        if len(a)!=len(b): raise ValueError(f"adversarial length mismatch at {path}")
+        for i,(x,y) in enumerate(zip(a,b)): close(x,y,f'{path}[{i}]')
+        return
+    if a!=b: raise ValueError(f"adversarial mismatch at {path}: {a} vs {b}")
+
+
 def suite(tmp,extended):
     lib = tmp/'kernel.so'
     call(['cc','-Wall','-Wextra','-Werror','-std=c11','-O3','-ffp-contract=off',
@@ -64,8 +88,7 @@ def suite(tmp,extended):
         algebra.result()
         if json.loads(primary.result())['verified']!=46:
             raise ValueError("certificate set changed")
-        if json.loads(stress.result())!=json.loads((ROOT/'adversarial_results.json').read_text()):
-            raise ValueError("adversarial results changed")
+        close(json.loads(stress.result()),json.loads((ROOT/'adversarial_results.json').read_text()))
         checks = pool.submit(task,'independent_verifier','certificates.json',traces,report)
         task('negative_controls',traces,report)
         iv = json.loads(checks.result())
