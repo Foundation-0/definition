@@ -1,0 +1,1006 @@
+'WittPoleSpectrum.CRing' does not depend on any axioms
+'WittPoleSpectrum.CRing.zero_eq' does not depend on any axioms
+'WittPoleSpectrum.CRing.one_eq' does not depend on any axioms
+'WittPoleSpectrum.CRing.add_zero'' does not depend on any axioms
+'WittPoleSpectrum.CRing.zero_add' does not depend on any axioms
+'WittPoleSpectrum.CRing.mul_one'' does not depend on any axioms
+'WittPoleSpectrum.CRing.one_mul' does not depend on any axioms
+'WittPoleSpectrum.CRing.add_neg'' does not depend on any axioms
+'WittPoleSpectrum.CRing.neg_add'' does not depend on any axioms
+'WittPoleSpectrum.CRing.add_mul' does not depend on any axioms
+'WittPoleSpectrum.CRing.add_left_cancel' does not depend on any axioms
+'WittPoleSpectrum.CRing.add_right_cancel' does not depend on any axioms
+'WittPoleSpectrum.CRing.mul_zero' does not depend on any axioms
+'WittPoleSpectrum.CRing.zero_mul' does not depend on any axioms
+'WittPoleSpectrum.CRing.neg_eq_of_add' does not depend on any axioms
+'WittPoleSpectrum.CRing.neg_neg' does not depend on any axioms
+'WittPoleSpectrum.CRing.neg_mul' does not depend on any axioms
+'WittPoleSpectrum.CRing.mul_neg' does not depend on any axioms
+'WittPoleSpectrum.CRing.neg_add' does not depend on any axioms
+'WittPoleSpectrum.CRing.neg_zero' does not depend on any axioms
+'WittPoleSpectrum.CRing.sub_self' does not depend on any axioms
+'WittPoleSpectrum.CRing.intCast_zero' does not depend on any axioms
+'WittPoleSpectrum.CRing.intCast_one' does not depend on any axioms
+'WittPoleSpectrum.CRing.intCast_neg' depends on axioms: [propext]
+'WittPoleSpectrum.CRing.intCast_sub' depends on axioms: [propext]
+'WittPoleSpectrum.CRing.intCast_natCast_succ' does not depend on any axioms
+'WittPoleSpectrum.CRing.pow_zero'' does not depend on any axioms
+'WittPoleSpectrum.CRing.pow_one' does not depend on any axioms
+'WittPoleSpectrum.CRing.pow_add' depends on axioms: [propext]
+'WittPoleSpectrum.CRing.pow_mul' depends on axioms: [propext]
+'WittPoleSpectrum.CRing.mul_pow' depends on axioms: [propext]
+'WittPoleSpectrum.CRing.one_pow' depends on axioms: [propext]
+'WittPoleSpectrum.CRing.zero_pow' does not depend on any axioms
+'WittPoleSpectrum.CRing.intCast_pow' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.RE' does not depend on any axioms
+'WittPoleSpectrum.RingNF.getAtom' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.RE.denote' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.Mon' does not depend on any axioms
+'WittPoleSpectrum.RingNF.minsert' does not depend on any axioms
+'WittPoleSpectrum.RingNF.mmul' does not depend on any axioms
+'WittPoleSpectrum.RingNF.mlt' does not depend on any axioms
+'WittPoleSpectrum.RingNF.NF' does not depend on any axioms
+'WittPoleSpectrum.RingNF.pins' does not depend on any axioms
+'WittPoleSpectrum.RingNF.padd' does not depend on any axioms
+'WittPoleSpectrum.RingNF.tmul' does not depend on any axioms
+'WittPoleSpectrum.RingNF.pmulTerm' does not depend on any axioms
+'WittPoleSpectrum.RingNF.pmul' does not depend on any axioms
+'WittPoleSpectrum.RingNF.pneg' does not depend on any axioms
+'WittPoleSpectrum.RingNF.ppow' does not depend on any axioms
+'WittPoleSpectrum.RingNF.pconst' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.norm' does not depend on any axioms
+'WittPoleSpectrum.RingNF.mden' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.nden' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.mden_minsert' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.mden_mmul' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.nden_cons' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.nden_pins' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.nden_padd' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.nden_pmulTerm' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.nden_pmul' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.nden_pneg' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.nden_ppow' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.nden_pconst' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.nden_norm' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.eq_of_norm_eq' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.AtomIdx' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.AtomIdx.head' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.AtomIdx.nil' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.AtomIdx.tail' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.IsNatLit' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_0' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_1' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_2' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_3' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_4' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_5' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_6' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_7' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_8' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_9' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_10' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_11' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_12' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_13' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_14' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_15' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_16' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_17' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_18' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_19' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_20' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_21' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_22' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_23' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_24' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_25' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_26' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_27' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_28' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_29' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_30' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_31' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_32' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_33' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_34' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_35' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_36' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_37' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_38' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_39' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_40' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_41' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_42' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_43' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_44' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_45' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_46' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_47' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_48' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_49' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_50' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_51' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_52' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_53' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_54' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_55' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_56' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_57' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_58' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_59' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_60' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_61' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_62' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_63' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_64' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_65' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_66' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_67' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_68' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_69' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_70' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_71' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_72' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_73' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_74' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_75' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_76' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_77' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_78' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_79' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_80' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_81' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_82' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_83' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_84' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_85' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_86' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_87' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_88' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_89' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_90' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_91' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_92' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_93' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_94' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_95' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_96' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_97' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_98' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_99' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_100' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_101' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_102' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_103' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_104' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_105' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_106' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_107' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_108' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_109' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_110' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_111' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_112' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_113' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_114' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_115' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_116' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_117' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_118' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_119' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_120' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_121' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_122' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_123' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_124' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_125' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_126' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_127' does not depend on any axioms
+'WittPoleSpectrum.RingNF.isNatLit_128' does not depend on any axioms
+'WittPoleSpectrum.RingNF.Reify' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.reify_trans' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.reify_lift' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.Reify.atom' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.Reify.add' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.Reify.mul' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.Reify.sub' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.Reify.neg' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.Reify.pow' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.Reify.lit' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.cring_eq' depends on axioms: [propext]
+'WittPoleSpectrum.instCRingInt' depends on axioms: [propext]
+'WittPoleSpectrum.intCast_int' depends on axioms: [propext]
+'WittPoleSpectrum.sumR' does not depend on any axioms
+'WittPoleSpectrum.sumR_zero' does not depend on any axioms
+'WittPoleSpectrum.sumR_succ' does not depend on any axioms
+'WittPoleSpectrum.sumR_congr' does not depend on any axioms
+'WittPoleSpectrum.sumR_add' depends on axioms: [propext]
+'WittPoleSpectrum.mul_sumR' depends on axioms: [propext]
+'WittPoleSpectrum.sumR_mul' depends on axioms: [propext]
+'WittPoleSpectrum.sumR_neg' depends on axioms: [propext]
+'WittPoleSpectrum.sumR_const_zero' does not depend on any axioms
+'WittPoleSpectrum.sumR_zero_fun' does not depend on any axioms
+'WittPoleSpectrum.sumR_shift' depends on axioms: [propext]
+'WittPoleSpectrum.intCast_sumR' depends on axioms: [propext]
+'WittPoleSpectrum.sumR_single' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.choose' does not depend on any axioms
+'WittPoleSpectrum.choose_zero_right' does not depend on any axioms
+'WittPoleSpectrum.choose_zero_succ' does not depend on any axioms
+'WittPoleSpectrum.choose_succ_succ' does not depend on any axioms
+'WittPoleSpectrum.choose_eq_zero_of_lt' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.choose_self' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.choose_one_right' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.succ_mul_choose' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.add_pow' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.add_pow_first_order' depends on axioms: [propext]
+'WittPoleSpectrum.IsPrime' does not depend on any axioms
+'WittPoleSpectrum.IsOddPrime' does not depend on any axioms
+'WittPoleSpectrum.isPrime_iff_bounded' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.decIsPrime' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.decIsOddPrime' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.PrimeP' does not depend on any axioms
+'WittPoleSpectrum.OddPrime' does not depend on any axioms
+'WittPoleSpectrum.OddPrime.isOddPrime' does not depend on any axioms
+'WittPoleSpectrum.isPrime_3' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.isPrime_5' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.isPrime_7' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.isPrime_11' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.isOddPrime_3' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.isOddPrime_5' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.isOddPrime_7' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.isOddPrime_11' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.oddPrime_3' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.oddPrime_5' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.oddPrime_7' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.oddPrime_11' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.IsPrime.two_le' does not depend on any axioms
+'WittPoleSpectrum.IsPrime.pos' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.IsPrime.dvd_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.IsPrime.not_dvd_of_pos_lt' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.IsPrime.dvd_choose' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.IsPrime.int_dvd_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.xgcdAux' does not depend on any axioms
+'WittPoleSpectrum.extGcd' does not depend on any axioms
+'WittPoleSpectrum.xgcdAux_succ' does not depend on any axioms
+'WittPoleSpectrum.xgcdAux_spec' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.extGcd_spec' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp' does not depend on any axioms
+'WittPoleSpectrum.Fp.p_pos' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.p_int_pos' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.p_int_ne' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.instDecEq' does not depend on any axioms
+'WittPoleSpectrum.Fp.val' does not depend on any axioms
+'WittPoleSpectrum.Fp.val_lt' does not depend on any axioms
+'WittPoleSpectrum.Fp.ext' does not depend on any axioms
+'WittPoleSpectrum.Fp.ofInt' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.val_ofInt' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.ofInt_val' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.ofInt_eq_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.ofInt_emod' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.ofInt_eq_zero_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.instAdd' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.instMul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.instNeg' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.instSub' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.instOfNat' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.npow' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.instHPow' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.add_def' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.mul_def' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.ofInt_add' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.ofInt_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.ofInt_neg' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.sub_def' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.ofInt_sub' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.instCRing' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.intCast_eq' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.zero_eq_ofInt' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.one_eq_ofInt' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.intCast_eq_zero_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.char_eq_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.val_eq_zero_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.inv' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.mul_inv_cancel' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.inv_mul_cancel' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.mul_eq_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.mul_ne_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.one_ne_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.inv_ne_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.pow_ne_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.intCast_choose_prime_eq_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.frobenius' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.frobenius_sub' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.neg_pow_odd' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.zero_pow_pos' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.pow_char' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp.pow_char_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.int_dvd_sub_pow' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.carryInt' depends on axioms: [propext]
+'WittPoleSpectrum.mul_carryInt' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.sub_p_pow_modsq' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.carryInt_sub_p' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.tau' does not depend on any axioms
+'WittPoleSpectrum.p_mul_tau' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.carryPoly' does not depend on any axioms
+'WittPoleSpectrum.p_mul_carryPoly' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.carryPoly_homog' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.intCast_carryPoly' depends on axioms: [propext]
+'WittPoleSpectrum.carryPoly_scale_left' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.p_mul_carryPoly_int' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.cf' does not depend on any axioms
+'WittPoleSpectrum.cf_nil' does not depend on any axioms
+'WittPoleSpectrum.cf_cons_zero' does not depend on any axioms
+'WittPoleSpectrum.cf_cons_succ' does not depend on any axioms
+'WittPoleSpectrum.addL' does not depend on any axioms
+'WittPoleSpectrum.cf_addL' depends on axioms: [propext]
+'WittPoleSpectrum.scaleL' does not depend on any axioms
+'WittPoleSpectrum.cf_scaleL' depends on axioms: [propext]
+'WittPoleSpectrum.mulL' does not depend on any axioms
+'WittPoleSpectrum.conv' does not depend on any axioms
+'WittPoleSpectrum.cf_mulL' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.negL' does not depend on any axioms
+'WittPoleSpectrum.cf_negL' depends on axioms: [propext]
+'WittPoleSpectrum.trimL' does not depend on any axioms
+'WittPoleSpectrum.trimL_cons_of_nil' does not depend on any axioms
+'WittPoleSpectrum.trimL_cons_of_ne' does not depend on any axioms
+'WittPoleSpectrum.cf_trimL' does not depend on any axioms
+'WittPoleSpectrum.trimL_eq_nil_of_cf' does not depend on any axioms
+'WittPoleSpectrum.trimL_cons_of_trim' does not depend on any axioms
+'WittPoleSpectrum.trimL_ext' does not depend on any axioms
+'WittPoleSpectrum.trimL_trimL' does not depend on any axioms
+'WittPoleSpectrum.sumR_reverse' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.conv_comm' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.conv_add_right' depends on axioms: [propext]
+'WittPoleSpectrum.sum_triangle' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.conv_assoc' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.delta0' does not depend on any axioms
+'WittPoleSpectrum.conv_delta0' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly' does not depend on any axioms
+'WittPoleSpectrum.Poly.ext_list' does not depend on any axioms
+'WittPoleSpectrum.Poly.instDecEq' does not depend on any axioms
+'WittPoleSpectrum.Poly.coeff' does not depend on any axioms
+'WittPoleSpectrum.Poly.ext' does not depend on any axioms
+'WittPoleSpectrum.Poly.mk' does not depend on any axioms
+'WittPoleSpectrum.Poly.coeff_mk' does not depend on any axioms
+'WittPoleSpectrum.Poly.instAdd' does not depend on any axioms
+'WittPoleSpectrum.Poly.instMul' does not depend on any axioms
+'WittPoleSpectrum.Poly.instNeg' does not depend on any axioms
+'WittPoleSpectrum.Poly.instSub' does not depend on any axioms
+'WittPoleSpectrum.Poly.ofInt' does not depend on any axioms
+'WittPoleSpectrum.Poly.instOfNat' does not depend on any axioms
+'WittPoleSpectrum.Poly.npow' does not depend on any axioms
+'WittPoleSpectrum.Poly.instHPow' does not depend on any axioms
+'WittPoleSpectrum.Poly.coeff_add' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.coeff_neg' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.coeff_sub' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.coeff_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.coeff_ofInt' does not depend on any axioms
+'WittPoleSpectrum.Poly.instCRing' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.coeff_intCast' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.coeff_zero'' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.coeff_one' does not depend on any axioms
+'WittPoleSpectrum.Poly.zero_toList' does not depend on any axioms
+'WittPoleSpectrum.Poly.eq_zero_iff' does not depend on any axioms
+'WittPoleSpectrum.Poly.C' does not depend on any axioms
+'WittPoleSpectrum.Poly.X' does not depend on any axioms
+'WittPoleSpectrum.Poly.coeff_C' does not depend on any axioms
+'WittPoleSpectrum.Poly.coeff_X' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.coeff_C_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.coeff_X_mul_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.coeff_X_mul_succ' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.coeff_X_pow_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.coeff_X_pow' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.C_add' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.C_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.C_neg' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.C_intCast' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.C_one' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.C_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.tail' does not depend on any axioms
+'WittPoleSpectrum.Poly.coeff_tail' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.eq_C_add_X_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.tail_length' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.tail_lt' depends on axioms: [propext]
+'WittPoleSpectrum.RHom' does not depend on any axioms
+'WittPoleSpectrum.RHom.map_zero' does not depend on any axioms
+'WittPoleSpectrum.RHom.map_one' does not depend on any axioms
+'WittPoleSpectrum.RHom.map_neg' does not depend on any axioms
+'WittPoleSpectrum.RHom.map_sub' does not depend on any axioms
+'WittPoleSpectrum.RHom.map_pow' does not depend on any axioms
+'WittPoleSpectrum.RHom.map_ofNat' does not depend on any axioms
+'WittPoleSpectrum.RHom.map_sumR' does not depend on any axioms
+'WittPoleSpectrum.RHom.comp' does not depend on any axioms
+'WittPoleSpectrum.RHom.id' does not depend on any axioms
+'WittPoleSpectrum.RHom.ofIntHom' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.Chom' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.evalL' does not depend on any axioms
+'WittPoleSpectrum.Poly.evalL_zero_of_cf' does not depend on any axioms
+'WittPoleSpectrum.Poly.evalL_trimL' does not depend on any axioms
+'WittPoleSpectrum.Poly.evalL_addL' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.evalL_scaleL' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.evalL_mulL' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.evalL_negL' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.eval₂' does not depend on any axioms
+'WittPoleSpectrum.Poly.eval₂_mk' does not depend on any axioms
+'WittPoleSpectrum.Poly.eval₂Hom' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.eval₂_add' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.eval₂_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.eval₂_sub' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.eval₂_neg' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.eval₂_pow' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.eval₂_one' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.eval₂_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.eval₂_intCast' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.eval₂_C' does not depend on any axioms
+'WittPoleSpectrum.Poly.eval₂_X' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.hom_ext' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.comp' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.compHom' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.comp_C' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.comp_add' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.comp_sub' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.comp_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.comp_pow' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.comp_one' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.C_pow' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.C_sub' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.comp_X' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.comp_comp' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.comp_X_right' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.eval₂_comp' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.len' does not depend on any axioms
+'WittPoleSpectrum.Poly.lead' does not depend on any axioms
+'WittPoleSpectrum.Poly.cf_eq_zero_of_length_le' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.coeff_eq_zero_of_len_le' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.cf_last_ne_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.lead_ne_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.len_le_of_coeff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.len_eq_of' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.len_zero_iff' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.len_C_le' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.len_add_le' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.len_neg' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.len_sub_le' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.coeff_mul_top' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.coeff_mul_above' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.len_mul_le' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.len_mul_of_lead' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.lead_mul_of' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.Monic' does not depend on any axioms
+'WittPoleSpectrum.Poly.instDvd' does not depend on any axioms
+'WittPoleSpectrum.Poly.dvd_refl' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.dvd_trans' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.dvd_mul_right' does not depend on any axioms
+'WittPoleSpectrum.Poly.dvd_mul_left' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.dvd_add' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.dvd_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.dvd_mul_of_dvd' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.RHom_dvd' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.shiftDown' does not depend on any axioms
+'WittPoleSpectrum.Poly.cf_drop' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.X_pow_dvd_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.divModAux' does not depend on any axioms
+'WittPoleSpectrum.Poly.divModMonic' does not depend on any axioms
+'WittPoleSpectrum.Poly.divModAux_succ' does not depend on any axioms
+'WittPoleSpectrum.Poly.divModAux_eq' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.len_sub_step' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.divModAux_len' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.divModMonic_eq' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.divModMonic_len' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.Monic.ne_zero' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.Monic.len_pos' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.div_unique' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.divMonic' does not depend on any axioms
+'WittPoleSpectrum.Poly.divMonic_of_eq' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.mul_divMonic_of_dvd' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.PolyF' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.coeff_sumR' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.polyF_mul_ne_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.polyF_mul_left_cancel' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.monic_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.monic_one' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.len_one' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.monic_pow' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.linFactor' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.coeff_linFactor' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.linFactor_len' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.linFactor_monic' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.linFactor_pow_monic' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.peval' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.coeff0Hom' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.coeff_zero_comp_shift' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.peval_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.peval_pow' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.peval_linFactor' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.sub_ne_zero_of_ne' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.X_pow_dvd_of_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.comp_linFactor' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.affine_dvd_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.rootProd' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.totalMult' does not depend on any axioms
+'WittPoleSpectrum.DistinctRoots' does not depend on any axioms
+'WittPoleSpectrum.rootProd_monic' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.peval_rootProd_ne' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.linFactor_pow_dvd_rootProd' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.root_mult_dvd_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.FpVec' does not depend on any axioms
+'WittPoleSpectrum.finVec' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.FpLinEquiv' does not depend on any axioms
+'WittPoleSpectrum.DegBound' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.RootSpace' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.len_C_mul_le' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.rootSpaceVec' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.ofVec' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.coeff_ofVec' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.len_ofVec' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.ofVec_coeff_eq' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.divMonic_add' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.divMonic_C_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.rootSpaceEquiv' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.root_mult_subspace_dim' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.WVar' does not depend on any axioms
+'WittPoleSpectrum.WMono' does not depend on any axioms
+'WittPoleSpectrum.level' does not depend on any axioms
+'WittPoleSpectrum.weight' does not depend on any axioms
+'WittPoleSpectrum.IsSuperadditive' does not depend on any axioms
+'WittPoleSpectrum.SumShape' does not depend on any axioms
+'WittPoleSpectrum.pairMono' does not depend on any axioms
+'WittPoleSpectrum.prodMono' does not depend on any axioms
+'WittPoleSpectrum.pairWeight' does not depend on any axioms
+'WittPoleSpectrum.ProdShape' does not depend on any axioms
+'WittPoleSpectrum.WittLevelStable' does not depend on any axioms
+'WittPoleSpectrum.level_append' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.level_pairMono' depends on axioms: [propext]
+'WittPoleSpectrum.superadditive_mono' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.superadditive_cross' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.sum_shape_level_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.sum_shape_level_le' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.witt_sum_substitution_closure' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.pairMono_level' depends on axioms: [propext]
+'WittPoleSpectrum.prod_shape_level_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.prod_shape_isolation' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.witt_level_stable_iff_superadditive' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.upperHalfLevel' does not depend on any axioms
+'WittPoleSpectrum.upper_half_superadditive' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.upper_half_charging_stable' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.x1pow15' does not depend on any axioms
+'WittPoleSpectrum.upper_half_low_coord_pole_failure' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.GPred' does not depend on any axioms
+'WittPoleSpectrum.GPred.sub' does not depend on any axioms
+'WittPoleSpectrum.GPred.congrB' does not depend on any axioms
+'WittPoleSpectrum.GPred.pow' depends on axioms: [propext]
+'WittPoleSpectrum.GPred.sumR_mem' does not depend on any axioms
+'WittPoleSpectrum.GPred.filt' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.GPred.grad' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.conv_mem' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.GPred.lift' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.GPred.lift_C' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.GPred.lift_X' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.GPred.lift_coeff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.eval₂_mem' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.map' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.mapHom' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.coeff_map' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.map_C' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Poly.map_X' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.BiPoly' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.z1' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.z2' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.bcoeff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.CC' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.CC_apply' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEval' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEvalHom' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEval_CC' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEval_z1' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEval_z2' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.bi_hom_ext' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEval_comp' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEval_subst' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEval_id' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.bcoeff_add' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.bcoeff_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.bcoeff_sumR' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.bi_ext' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wfiltW' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wfiltW_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.gradW' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.gradW_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wfiltW_mono' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wfiltW_one' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.gradW_one' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wfiltW_CC' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.gradW_CC' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.bcoeff_z1' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.bcoeff_z2' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wfiltW_z1' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wfiltW_z2' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.gradW_z1' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.gradW_z2' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEval_mem' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.choose2' does not depend on any axioms
+'WittPoleSpectrum.two_dvd_mul_pred' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.two_mul_choose2' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.choose2_succ' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.choose2_neg' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.choose2_zero' does not depend on any axioms
+'WittPoleSpectrum.carryInt_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.carryInt_succ' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.carryInt_neg' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.carryPoly_int_one_neg' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.carryPoly_int_neg_one' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.intCast_pow_char' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.carryPoly_zero_right' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.carryPoly_zero_left' does not depend on any axioms
+'WittPoleSpectrum.carryPoly_neg_right' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.carryPoly_neg_left' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.RHom.map_carryPoly' does not depend on any axioms
+'WittPoleSpectrum.NVec' does not depend on any axioms
+'WittPoleSpectrum.nOne' does not depend on any axioms
+'WittPoleSpectrum.nmul' does not depend on any axioms
+'WittPoleSpectrum.ninv' does not depend on any axioms
+'WittPoleSpectrum.npowN' does not depend on any axioms
+'WittPoleSpectrum.w3Pow' does not depend on any axioms
+'WittPoleSpectrum.nmap' does not depend on any axioms
+'WittPoleSpectrum.NVec.ext'' does not depend on any axioms
+'WittPoleSpectrum.nmul_one' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.nmul_ninv' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.ninv_nmul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.nmap_nmul' does not depend on any axioms
+'WittPoleSpectrum.nmap_ninv' does not depend on any axioms
+'WittPoleSpectrum.nmap_npowN' does not depend on any axioms
+'WittPoleSpectrum.nmap_w3Pow' does not depend on any axioms
+'WittPoleSpectrum.powFormula' depends on axioms: [propext]
+'WittPoleSpectrum.npowN_formula' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.w3_normalized_pow_formula' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.w3Pow_mul_neg' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.w3Pow_nmul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.nroot' depends on axioms: [propext]
+'WittPoleSpectrum.nroot_pow' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.intCast_emod_char' depends on axioms: [propext]
+'WittPoleSpectrum.fpHom' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.intCast_char_Fp' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEval_add' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEval_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEval_sub' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEval_neg' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEval_pow' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEval_intCast' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEval_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.CC_intCast' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.innerDeg' does not depend on any axioms
+'WittPoleSpectrum.outerDeg' does not depend on any axioms
+'WittPoleSpectrum.wdegW' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.innerDeg_le_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.outerDeg_le_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wdegW_le_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.eq_zero_of_bcoeff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wfiltW_iff_wdegW' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wfiltW_wdegW' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wdegW_le_of_wfiltW' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.charBi' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Ugen' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fk' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.phiK' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.shear' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.shearCoef' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wdeg' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wfilt' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fk_eq' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fk_one' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.shear_add' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.shear_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.shear_neg_shear' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.shear_wfilt' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.shear_eq_zero_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.shear_wfilt_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.shear_preserves_wdeg' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.shear_Fk' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biEval_congr_hom' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.mapBi' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.UgenS' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wfiltS' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.FkW' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.mapBi_wfilt' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wfiltS_of_CC' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wfiltS_intCast' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.charS' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.charBiS' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.carryPoly_wfiltS' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.nmul_const_wfilt' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.wfiltS_closure_CC' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.nmap_UgenS' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.mapBi_Fk' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.slice_equiv_generic_w' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Q' does not depend on any axioms
+'WittPoleSpectrum.budgetPos' does not depend on any axioms
+'WittPoleSpectrum.budgetNeg' does not depend on any axioms
+'WittPoleSpectrum.budget' does not depend on any axioms
+'WittPoleSpectrum.poleBound' does not depend on any axioms
+'WittPoleSpectrum.Bs' does not depend on any axioms
+'WittPoleSpectrum.ceilQ' does not depend on any axioms
+'WittPoleSpectrum.rS' does not depend on any axioms
+'WittPoleSpectrum.rSum' does not depend on any axioms
+'WittPoleSpectrum.blockDim' does not depend on any axioms
+'WittPoleSpectrum.nsum' does not depend on any axioms
+'WittPoleSpectrum.predictedDim' does not depend on any axioms
+'WittPoleSpectrum.monoCount' does not depend on any axioms
+'WittPoleSpectrum.monomialDim' does not depend on any axioms
+'WittPoleSpectrum.lt_toNat_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Q_pos' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.lt_ceilQ_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.ceilQ_mono' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.ceilQ_sub_min' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.two_ne_zero_Fp' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.intCast_ne_zero_of_lt' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fp_mul_left_cancel' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.critPt' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.critPt_eq' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.critPt_sub_p' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.critPt_one' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.critical_points_distinct' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.blk' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.blockPoly' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.two_p_pos' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.le_of_lt_div_succ' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.lt_div_succ_of_le' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.coeff_blk' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.len_blk' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.bcoeff_mono' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.bcoeff_blockPoly' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.hgrad' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.hgrad_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.hgrad_blockPoly' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.phiK_hgrad' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.dehom' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.coeff_dehom' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.peval_single' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.coeff_dehom_homog' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.homog_wfilt_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.dehom_CC' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.dehom_z1' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.dehom_z2' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.dehom_intCast' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.dehom_phiK' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.comp_expand' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.pow_block_identity' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.dehom_phiK_block' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.X_pow_dvd_C_mul_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.phiK_block_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.block_pole_iff_divisible' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.blk_eq_zero_of' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.bi_decomp' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.h_grading_disjoint_support' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.bcoeff_bound' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fk_cond_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.admissible' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.csL' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.csList' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.mem_csL' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.distinct_csL' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.foldl_csL' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.totalMult_csList' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.pow_dvd_pow'' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.admissible_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.poleBound_one' depends on axioms: [propext]
+'WittPoleSpectrum.admissible_bound' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.blk_add' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.bcoeff_CC_mul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.blk_smul' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.blk_sum' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.FpSpace' does not depend on any axioms
+'WittPoleSpectrum.LinPred' does not depend on any axioms
+'WittPoleSpectrum.SubT' does not depend on any axioms
+'WittPoleSpectrum.subTVec' does not depend on any axioms
+'WittPoleSpectrum.SubPi' does not depend on any axioms
+'WittPoleSpectrum.subPiVec' does not depend on any axioms
+'WittPoleSpectrum.prodVec' does not depend on any axioms
+'WittPoleSpectrum.FpLinEquiv.trans' does not depend on any axioms
+'WittPoleSpectrum.FpLinEquiv.prodCongr' does not depend on any axioms
+'WittPoleSpectrum.finSumEquiv' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.finCast' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.subPiZero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.subPiSucc' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.subPiEquiv' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.polySpace' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.biSpace' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.K0Pred' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.rootPred' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.K0' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.rootEquiv' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.blockEquivN' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.one_centre_witt_pole_dim_exact' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.mono' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.blk_mono' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.X_pow_dvd_X_pow_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.linFactor_pow_dvd_X_pow_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.linFactor_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.critPt_ne_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.monomial_admissible_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.monoOK' does not depend on any axioms
+'WittPoleSpectrum.all_rS_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.monoOK_iff' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.nsum_indicator' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.nsum_zero_fun' does not depend on any axioms
+'WittPoleSpectrum.monoCount_eq' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.clearedOrder' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.pole_condition_iff_clearedOrder' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.witness523' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.cancellation_witness_5_2_3' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.Fk_witness_ne_zero' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.admissible_of_orders' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.int_cases_lt5' depends on axioms: [propext]
+'WittPoleSpectrum.witness_admissible' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.lt_ceilQ_iff_pos' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.foldl_range_add' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.le_nsum' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.nsum_zero_of_lt' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.rS_zero_budget' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.blockDim_zero_budget' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.rS_two_pos' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.blockDim_pos_budget' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.census_witnesses' depends on axioms: [propext, Quot.sound]
+'WittPoleSpectrum.CRing.add_assoc' does not depend on any axioms
+'WittPoleSpectrum.CRing.add_comm' does not depend on any axioms
+'WittPoleSpectrum.CRing.add_neg' does not depend on any axioms
+'WittPoleSpectrum.CRing.add_zero' does not depend on any axioms
+'WittPoleSpectrum.CRing.ctorIdx' does not depend on any axioms
+'WittPoleSpectrum.CRing.intCast' does not depend on any axioms
+'WittPoleSpectrum.CRing.intCast_add' does not depend on any axioms
+'WittPoleSpectrum.CRing.intCast_mul' does not depend on any axioms
+'WittPoleSpectrum.CRing.mk' does not depend on any axioms
+'WittPoleSpectrum.CRing.mul_add' does not depend on any axioms
+'WittPoleSpectrum.CRing.mul_assoc' does not depend on any axioms
+'WittPoleSpectrum.CRing.mul_comm' does not depend on any axioms
+'WittPoleSpectrum.CRing.mul_one' does not depend on any axioms
+'WittPoleSpectrum.CRing.noConfusionType' does not depend on any axioms
+'WittPoleSpectrum.CRing.ofNat' does not depend on any axioms
+'WittPoleSpectrum.CRing.ofNat_eq' does not depend on any axioms
+'WittPoleSpectrum.CRing.pow_succ' does not depend on any axioms
+'WittPoleSpectrum.CRing.pow_zero' does not depend on any axioms
+'WittPoleSpectrum.CRing.rec' does not depend on any axioms
+'WittPoleSpectrum.CRing.sub_eq' does not depend on any axioms
+'WittPoleSpectrum.CRing.toAdd' does not depend on any axioms
+'WittPoleSpectrum.CRing.toHPow' does not depend on any axioms
+'WittPoleSpectrum.CRing.toMul' does not depend on any axioms
+'WittPoleSpectrum.CRing.toNeg' does not depend on any axioms
+'WittPoleSpectrum.CRing.toSub' does not depend on any axioms
+'WittPoleSpectrum.FpLinEquiv.ctorIdx' does not depend on any axioms
+'WittPoleSpectrum.FpLinEquiv.invFun' does not depend on any axioms
+'WittPoleSpectrum.FpLinEquiv.left_inv' does not depend on any axioms
+'WittPoleSpectrum.FpLinEquiv.map_add' does not depend on any axioms
+'WittPoleSpectrum.FpLinEquiv.map_smul' does not depend on any axioms
+'WittPoleSpectrum.FpLinEquiv.mk' does not depend on any axioms
+'WittPoleSpectrum.FpLinEquiv.mk.inj' does not depend on any axioms
+'WittPoleSpectrum.FpLinEquiv.mk.injEq' depends on axioms: [propext]
+'WittPoleSpectrum.FpLinEquiv.mk.sizeOf_spec' does not depend on any axioms
+'WittPoleSpectrum.FpLinEquiv.noConfusionType' does not depend on any axioms
+'WittPoleSpectrum.FpLinEquiv.rec' does not depend on any axioms
+'WittPoleSpectrum.FpLinEquiv.right_inv' does not depend on any axioms
+'WittPoleSpectrum.FpLinEquiv.toFun' does not depend on any axioms
+'WittPoleSpectrum.FpSpace.ctorIdx' does not depend on any axioms
+'WittPoleSpectrum.FpSpace.mk' does not depend on any axioms
+'WittPoleSpectrum.FpSpace.noConfusionType' does not depend on any axioms
+'WittPoleSpectrum.FpSpace.rec' does not depend on any axioms
+'WittPoleSpectrum.FpSpace.toFpVec' does not depend on any axioms
+'WittPoleSpectrum.FpSpace.vadd_zero' does not depend on any axioms
+'WittPoleSpectrum.FpSpace.vsmul_zero' does not depend on any axioms
+'WittPoleSpectrum.FpSpace.vzero' does not depend on any axioms
+'WittPoleSpectrum.FpVec.ctorIdx' does not depend on any axioms
+'WittPoleSpectrum.FpVec.mk' does not depend on any axioms
+'WittPoleSpectrum.FpVec.noConfusionType' does not depend on any axioms
+'WittPoleSpectrum.FpVec.rec' does not depend on any axioms
+'WittPoleSpectrum.FpVec.vadd' does not depend on any axioms
+'WittPoleSpectrum.FpVec.vsmul' does not depend on any axioms
+'WittPoleSpectrum.GPred.P' does not depend on any axioms
+'WittPoleSpectrum.GPred.add' does not depend on any axioms
+'WittPoleSpectrum.GPred.ctorIdx' does not depend on any axioms
+'WittPoleSpectrum.GPred.mk' does not depend on any axioms
+'WittPoleSpectrum.GPred.mk.inj' does not depend on any axioms
+'WittPoleSpectrum.GPred.mk.injEq' depends on axioms: [propext]
+'WittPoleSpectrum.GPred.mk.sizeOf_spec' does not depend on any axioms
+'WittPoleSpectrum.GPred.mul' does not depend on any axioms
+'WittPoleSpectrum.GPred.neg' does not depend on any axioms
+'WittPoleSpectrum.GPred.noConfusionType' does not depend on any axioms
+'WittPoleSpectrum.GPred.rec' does not depend on any axioms
+'WittPoleSpectrum.GPred.zero' does not depend on any axioms
+'WittPoleSpectrum.LinPred.P' does not depend on any axioms
+'WittPoleSpectrum.LinPred.add' does not depend on any axioms
+'WittPoleSpectrum.LinPred.ctorIdx' does not depend on any axioms
+'WittPoleSpectrum.LinPred.mk' does not depend on any axioms
+'WittPoleSpectrum.LinPred.mk.inj' does not depend on any axioms
+'WittPoleSpectrum.LinPred.mk.injEq' depends on axioms: [propext]
+'WittPoleSpectrum.LinPred.mk.sizeOf_spec' does not depend on any axioms
+'WittPoleSpectrum.LinPred.noConfusionType' does not depend on any axioms
+'WittPoleSpectrum.LinPred.rec' does not depend on any axioms
+'WittPoleSpectrum.LinPred.smul' does not depend on any axioms
+'WittPoleSpectrum.LinPred.zero' does not depend on any axioms
+'WittPoleSpectrum.NVec.ctorIdx' does not depend on any axioms
+'WittPoleSpectrum.NVec.d1' does not depend on any axioms
+'WittPoleSpectrum.NVec.d2' does not depend on any axioms
+'WittPoleSpectrum.NVec.mk' does not depend on any axioms
+'WittPoleSpectrum.NVec.mk.inj' does not depend on any axioms
+'WittPoleSpectrum.NVec.mk.injEq' depends on axioms: [propext]
+'WittPoleSpectrum.NVec.mk.sizeOf_spec' does not depend on any axioms
+'WittPoleSpectrum.NVec.noConfusionType' does not depend on any axioms
+'WittPoleSpectrum.NVec.rec' does not depend on any axioms
+'WittPoleSpectrum.OddPrime.mk' does not depend on any axioms
+'WittPoleSpectrum.OddPrime.odd' does not depend on any axioms
+'WittPoleSpectrum.OddPrime.rec' does not depend on any axioms
+'WittPoleSpectrum.OddPrime.toPrimeP' does not depend on any axioms
+'WittPoleSpectrum.Poly.ctorIdx' does not depend on any axioms
+'WittPoleSpectrum.Poly.isTrim' does not depend on any axioms
+'WittPoleSpectrum.Poly.mkRaw' does not depend on any axioms
+'WittPoleSpectrum.Poly.mkRaw.inj' does not depend on any axioms
+'WittPoleSpectrum.Poly.mkRaw.injEq' depends on axioms: [propext]
+'WittPoleSpectrum.Poly.mkRaw.sizeOf_spec' does not depend on any axioms
+'WittPoleSpectrum.Poly.noConfusionType' does not depend on any axioms
+'WittPoleSpectrum.Poly.rec' does not depend on any axioms
+'WittPoleSpectrum.Poly.toList' does not depend on any axioms
+'WittPoleSpectrum.PrimeP.mk' does not depend on any axioms
+'WittPoleSpectrum.PrimeP.prime' does not depend on any axioms
+'WittPoleSpectrum.PrimeP.rec' does not depend on any axioms
+'WittPoleSpectrum.RHom.ctorIdx' does not depend on any axioms
+'WittPoleSpectrum.RHom.map_add' does not depend on any axioms
+'WittPoleSpectrum.RHom.map_intCast' does not depend on any axioms
+'WittPoleSpectrum.RHom.map_mul' does not depend on any axioms
+'WittPoleSpectrum.RHom.mk' does not depend on any axioms
+'WittPoleSpectrum.RHom.mk.inj' does not depend on any axioms
+'WittPoleSpectrum.RHom.mk.injEq' depends on axioms: [propext]
+'WittPoleSpectrum.RHom.mk.sizeOf_spec' does not depend on any axioms
+'WittPoleSpectrum.RHom.noConfusionType' does not depend on any axioms
+'WittPoleSpectrum.RHom.rec' does not depend on any axioms
+'WittPoleSpectrum.RHom.toFun' does not depend on any axioms
+'WittPoleSpectrum.RingNF.AtomIdx.ext' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.AtomIdx.get' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.AtomIdx.mk' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.AtomIdx.rec' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.IsNatLit.mk' does not depend on any axioms
+'WittPoleSpectrum.RingNF.IsNatLit.rec' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.add' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.add.inj' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.add.injEq' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.RE.add.sizeOf_spec' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.atom' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.atom.inj' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.atom.injEq' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.RE.atom.sizeOf_spec' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.brecOn.eq' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.brecOn.go' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.ctorElimType' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.ctorIdx' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.int' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.int.inj' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.int.injEq' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.RE.int.sizeOf_spec' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.lit' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.lit.inj' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.lit.injEq' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.RE.lit.sizeOf_spec' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.mul' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.mul.inj' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.mul.injEq' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.RE.mul.sizeOf_spec' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.neg' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.neg.inj' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.neg.injEq' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.RE.neg.sizeOf_spec' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.noConfusionType' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.pow' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.pow.inj' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.pow.injEq' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.RE.pow.sizeOf_spec' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.rec' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.sub' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.sub.inj' does not depend on any axioms
+'WittPoleSpectrum.RingNF.RE.sub.injEq' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.RE.sub.sizeOf_spec' does not depend on any axioms
+'WittPoleSpectrum.RingNF.Reify.den' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.Reify.ext' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.Reify.mk' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.Reify.rec' depends on axioms: [propext]
+'WittPoleSpectrum.RingNF.minsert.eq_def' does not depend on any axioms
+'WittPoleSpectrum.RingNF.pins.eq_def' does not depend on any axioms
+'WittPoleSpectrum.tacticCring' does not depend on any axioms
+'WittPoleSpectrum.trimL.eq_def' does not depend on any axioms
+leanchecker_fresh_exit=0
