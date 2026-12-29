@@ -28,6 +28,7 @@ Two matrices can look equally large and still lose different amounts of informat
 | [Lpi259PiCerts](lean/Explorations/Lpi259PiCerts.lean) | `w3_detects_swan_bit_w2_blind` distinguishes a third digit invisible at length two. Equal-product examples and kernel checks test how much depth a proposed invariant needs. |
 | [S5HermitianUnitCerts](lean/Explorations/S5HermitianUnitCerts.lean) | `sl2List_eq_filter` checks the list of 24 determinant-one matrices against all 81 matrices over the field of three elements. Subsequent tests concern multiplication, Hermitian units and congruences. |
 | [S5MilgramCerts](lean/Explorations/S5MilgramCerts.lean) | Signed forms and gluing test integral constraints. `s5_jet_threshold_loss_universal` gives a length loss of `n−1` under its threshold assumptions. |
+| [Phi quotient convergence](docs/PHI_QUOTIENT_CONVERGENCE.md) | Shows why the golden ratio is a unit, when a summary loses information, and how two lines in a lattice at five give a negative index gap. |
 | [S6PhylogeneticCore](lean/Explorations/S6PhylogeneticCore.lean) | Integer cancellation, a four-cycle, finite character sums of squares and a derivative that vanishes in characteristic three test the limits of sign and divisibility arguments. |
 
 ## S6Parent

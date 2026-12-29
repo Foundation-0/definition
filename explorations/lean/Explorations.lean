@@ -14,3 +14,4 @@ import Explorations.S5HermitianUnitCerts
 import Explorations.S5MilgramCerts
 import Explorations.S6PhylogeneticCore
 import Explorations.S6Parent
+import Explorations.PhiQuotientConvergence
