@@ -1,5 +1,6 @@
 import sys
-sys.path.insert(0, "/home/user/math0/studies/abc-improved/scripts")
+import pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import verify_auxiliary_rank as V
 
 def crude(p, D, j):

@@ -1,6 +1,7 @@
 """Test the grid laws posted on definiton#7 (21:58) with the independent code."""
 import sys, time
-sys.path.insert(0, "/home/user/math0/studies/abc-improved/scripts")
+import pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import verify_auxiliary_rank as V
 
 def L0(p, m, D):

@@ -10,6 +10,6 @@ A copy, so the work survives if the pull request in Foundation-0/math0 or the se
 | `scripts/grid_laws_scratch.py`, `scripts/plain_cert_scratch.py` | scratch scripts behind the grid-law and enumeration claims; superseded by `--grid-laws` and the new checks in the verifier |
 
 To rebuild: clone `Foundation-0/math0` at `7aa2c2c`, `cd studies/abc-improved`, `bash scripts/check-package.sh sharp` (Lean 4.36.0).
-The scratch scripts import `verify_auxiliary_rank` from the path of the original session; fix the `sys.path` line to run them.
+The scratch scripts import `verify_auxiliary_rank` from their own directory, so they run as they are.
 
 The discussion is on issues #4, #7 and #10 of this repository.
