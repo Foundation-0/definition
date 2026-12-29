@@ -1,0 +1,49 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+6b1a33c1a32933e35fb9584b09ac00f74f4eea16
+ℹ [19445/19455] Replayed AbcImproved.Rational
+info: lean/AbcImproved/Rational.lean:44:0: 'Abc.abc_explicit_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19451/19455] Built AbcImproved.PlainCount (35s)
+✔ [19453/19455] Built AbcImproved (4.7s)
+Build completed successfully (19455 jobs).
+== Kernel replay: AbcImproved.Defs
+replaying AbcImproved.Defs
+== Kernel replay: AbcImproved.GluedSystem
+replaying AbcImproved.GluedSystem
+== Kernel replay: AbcImproved.OnLine
+replaying AbcImproved.OnLine
+== Kernel replay: AbcImproved.Pullback
+replaying AbcImproved.Pullback
+== Kernel replay: AbcImproved.Range
+replaying AbcImproved.Range
+== Kernel replay: AbcImproved.Vanishing
+replaying AbcImproved.Vanishing
+== Kernel replay: AbcImproved.Count
+replaying AbcImproved.Count
+== Kernel replay: AbcImproved.Rational
+replaying AbcImproved.Rational
+== Kernel replay: AbcImproved.Slope
+replaying AbcImproved.Slope
+== Kernel replay: AbcImproved.Comparison
+replaying AbcImproved.Comparison
+== Kernel replay: AbcImproved.Tuned
+replaying AbcImproved.Tuned
+== Kernel replay: AbcImproved.StableLevel
+replaying AbcImproved.StableLevel
+== Kernel replay: AbcImproved.PlainCount
+replaying AbcImproved.PlainCount
+'Abc.abc_explicit_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbcImproved.abc_sharp_strictly_better_than_upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.Tuned.abc_explicit_tuned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.Tuned.abc_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.Tuned.endpoint_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.StableLevel.IsStable.levelWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.StableLevel.isStable_levelWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.StableLevel.IsStable.gibbsMeanWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.PlainCount.exists_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.PlainCount.exists_imitatesDifferential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abc.PlainCount.abc_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	2m27.760s
+user	1m14.441s
+sys	0m56.957s
+exit=0
