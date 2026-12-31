@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Independent Exact-Fraction Oracle for WdCsdMasterTheorem.lean.
+Independent Exact-Fraction Oracle for CongruenceCauchySchwarz.lean.
 
 Verifies every universal identity, inequality, exact optimality theorem,
 certified zero-violation pruning bound, non-commuting SPD witness, and

@@ -1,7 +1,7 @@
 /-
-  WdCsdMasterTheorem.lean
+  CongruenceCauchySchwarz.lean
   Woodbury-Dial Certified Sparse-Delta (WD-CSD) Congruence Enclosure &
-  Kubo-Ando Operator Geometric Mean Optimality Theorem
+  Kubo-Ando-inspired congruence and trace lemmas
 
   Pure-`Init` Lean 4.36.0 (`packages = []`, zero Mathlib, zero Std,
   zero `sorry`, zero `native_decide`, zero custom axioms).
@@ -25,7 +25,7 @@
         proving `J(M*) = 81 < 97 < inf_{diag} J(diag) < 98 = J(Σ_K) = J(Σ_Q⁻¹) < 170 = J(I)`.
 -/
 
-namespace WdCsdMasterTheorem
+namespace CongruenceCauchySchwarz
 
 /-! ## Section 1: Pure-`Init` `Rat` & Finite-Sum Linear Algebra Primitives -/
 
@@ -1096,4 +1096,4 @@ theorem approx_congruence_residual_bound (n : Nat) (L Linv : Nat → Nat → Rat
   have hmul := Rat.mul_le_mul_of_nonneg_left hfrob (normSq_nonneg n q)
   grind
 
-end WdCsdMasterTheorem
+end CongruenceCauchySchwarz

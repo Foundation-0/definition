@@ -1,9 +1,9 @@
-name = "DefinitionMasterTheorem"
+name = "CatZeroGramDefect"
 version = "0.1.0"
-defaultTargets = ["DefinitionMasterTheorem", "WdCsdMasterTheorem"]
+defaultTargets = ["CatZeroGramDefect", "CongruenceCauchySchwarz"]
 
 [[lean_lib]]
-name = "DefinitionMasterTheorem"
+name = "CatZeroGramDefect"
 
 [[lean_lib]]
-name = "WdCsdMasterTheorem"
+name = "CongruenceCauchySchwarz"

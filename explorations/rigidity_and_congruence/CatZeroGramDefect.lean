@@ -1,31 +1,15 @@
 /-!
-# The Equidistant Schur-Delsarte-Cone Rigidity Theorem (`DefinitionMasterTheorem.lean`)
+# Cat-zero Gram defect and equidistant rational identities
 
-Pure-`Init` Lean 4.36.0 formalization (zero external imports, zero Mathlib,
-zero `sorry`, zero `native_decide`, zero custom axioms).
-
-Unites four core structures in arbitrary dimension `n` and `k`:
-  1. `Foundation-0/definition` Layer 2 (`BareCatZeroCone`): universal `n`-point
-     Gram-Defect Telescoping Law (`‖S_n‖² = aᵀ G a + 2 Σ Δ_cone`) and
-     arbitrary `n`-branch `StarPoint n` non-cancellation witness (`n ≥ 3`).
-  2. Arbitrary-Dimension Woodbury-Schur (`SchurEig`): closed-form equidistant
-     Schur renormalization (`σ_k²`, `c_k = c / (1 + k c)`), exact Mobius
-     semigroup `(c_k)_j = c_{k+j}`, determinant telescoping, variance
-     contraction, and exact simplex equilibrium fixed-family invariance.
-  3. Golden-Ratio / Metallic-Mean Infinite Tower (`k ≥ 1`, `n = 2k + 2`):
-     exact feasibility-margin identity `(k+1)²(4k+1) - (3k+1)² = 4 k³ > 0`,
-     oblong rational thresholds `k = m(m+1) → r = 1/(m+1)`, and the exact
-     zero-duality-gap Rank-1 Quotient-LP / Delsarte dual certificate over the
-     full `(2k + 2) × (2k + 2)` bipartite bridge quadratic form.
-  4. `C_5` Golden-Ratio Affine Conjugacy (`4r² - 2r - 1 = (2r-1)² + (2r-1) - 1`)
-     and universal rank-3 chord-cancelling `C_5` SOS identity.
-  5. Exact 4-Point Non-Tree Curvature vs Non-Cancellation Separation: exact
-     rational `69/32` four-point violation on the `k = 1` Golden-Ratio bridge,
-     and the Cartesian `ProductCone` (`StarPoint n × Q²`) proving simultaneous
-     non-cancellation (`O1`) and strict 4-point non-tree curvature.
+Standalone pure-Init Lean 4.36.0 lemmas. The cone structure is a local copy,
+not an imported Core structure. The rational Schur and determinant identities
+do not formalize matrices or Schur complements. The bridge quadratic form
+is formalized for the stated parameters; the C5 and four-point arithmetic
+identities do not establish rank, PSD or a geometric four-point violation.
+The product result establishes defect equality, not non-cancellation or curvature.
 -/
 
-namespace DefinitionMasterTheorem
+namespace CatZeroGramDefect
 
 /-! ## Section 1: Pure-`Init` Arithmetic, Finite Sums, Products, and Division Helpers -/
 
@@ -657,7 +641,7 @@ def eqCorr (c : Rat) (k : Nat) : Rat :=
   c / (1 + natRat k * c)
 
 /-- **Theorem 5a (Equidistant Schur Diagonal Law, Arbitrary `k : Nat`):**
-Conditioning out `k` vertices of `G_n(c) = (1-c)I + cJ` yields exact diagonal `σ_k²`. -/
+Closed-form rational identity for the scalar function σ_k², motivated by equidistant Schur conditioning; no matrix is defined. -/
 theorem equidistant_schur_diag_eq (c : Rat) (k : Nat)
     (hd : 1 + (natRat k - 1) * c ≠ 0) :
     1 - (natRat k * c * c) / (1 + (natRat k - 1) * c) = eqSigmaSq c k := by
@@ -675,7 +659,7 @@ theorem equidistant_schur_diag_eq (c : Rat) (k : Nat)
   grind
 
 /-- **Theorem 5b (Equidistant Schur Off-Diagonal Law, Arbitrary `k : Nat`):**
-Conditioning out `k` vertices of `G_n(c)` yields exact off-diagonal `σ_k² · c_k`. -/
+Closed-form rational identity for σ_k² · c_k; no Schur complement is formalized. -/
 theorem equidistant_schur_offdiag_eq (c : Rat) (k : Nat)
     (hd : 1 + (natRat k - 1) * c ≠ 0) (hk : 1 + natRat k * c ≠ 0) :
     c - (natRat k * c * c) / (1 + (natRat k - 1) * c) = eqSigmaSq c k * eqCorr c k := by
@@ -698,7 +682,7 @@ theorem equidistant_schur_offdiag_eq (c : Rat) (k : Nat)
   grind
 
 /-- **Theorem 6 (Exact Mobius Semigroup Law, Arbitrary `k, j : Nat`):**
-Iterated equidistant Woodbury-Schur conditioning obeys `(c_k)_j = c_{k + j}`. -/
+Composition of the rational transforms obeys `(c_k)_j = c_{k + j}` under the stated hypotheses. -/
 theorem equidistant_mobius_semigroup (c : Rat) (k j : Nat)
     (hk : 1 + natRat k * c ≠ 0) (hkj : 1 + natRat (k + j) * c ≠ 0) :
     eqCorr (eqCorr c k) j = eqCorr c (k + j) := by
@@ -733,7 +717,7 @@ theorem equidistant_mobius_semigroup (c : Rat) (k j : Nat)
   grind
 
 /-- **Theorem 7 (Exact Telescoping Determinant Law, Arbitrary `n : Nat`):**
-`∏_{k=0}^{n} σ_k² = (1 - c)^n (1 + n c) = det G_{n+1}(c)`. -/
+`∏_{k=0}^{n} σ_k² = (1 - c)^n (1 + n c)` under the stated hypotheses. The classical determinant interpretation is not formalized. -/
 theorem equidistant_det_telescoping (c : Rat) (n : Nat)
     (h1c : 1 - c ≠ 0) (hd : ∀ k, k < n → 1 + natRat k * c ≠ 0) :
     prodFin (n + 1) (fun k => eqSigmaSq c k) =
@@ -1612,7 +1596,7 @@ theorem oblong_k2_witness (x : Rat)
   simp only [natRat] at hub
   grind
 
-/-! ## Section 5 (Parts IV & V / DMT-4 & DMT-5): `C_5` Conjugacy, 4-Point Violation, & Product Cone -/
+/-! ## Section 5: C5 polynomial and rational arithmetic identities, product cone -/
 
 /-- **Theorem 14 (Exact Golden-Ratio Affine Conjugacy `C_5 ↔ k = 1`):**
 The `C_5` Chebyshev critical polynomial `4r² - 2r - 1` (root `cos(π/5) = φ/2`) is
@@ -1621,8 +1605,8 @@ theorem c5_golden_affine_conjugacy (r : Rat) :
     4 * r * r - 2 * r - 1 = (2 * r - 1) * (2 * r - 1) + (2 * r - 1) - 1 := by
   grind
 
-/-- **Theorem 15 (Universal `C_5` Rank-3 Chord-Cancelling SOS Identity):**
-All five chords vanish identically and `<Z_c5, M_c5(r)> = -4 r (r + 1) (4 r² - 2 r - 1)`. -/
+/-- **Theorem 15 (Scalar C5 polynomial identities):**
+Five specified scalar entries vanish and the displayed polynomial equality holds. No matrix rank or PSD statement is formalized. -/
 theorem c5_universal_rank3_sos_identity (r : Rat) :
     let w1 := 4 * r * r - 1
     let w2 : Rat := 1
@@ -1648,9 +1632,8 @@ theorem c5_universal_rank3_sos_identity (r : Rat) :
   dsimp only
   refine ⟨by grind, by grind, by grind, by grind, by grind, by grind⟩
 
-/-- **Theorem 16 (Exact Pure-`Q` Four-Point Non-Tree Curvature Gap on the `k = 1` Golden Bridge):**
-Because `D_{03} · D_{12} = (75/32)(2/3) = (5/4)²` is an exact rational square,
-`(√D_{02} + √D_{13})² - (√D_{03} + √D_{12})² = 69/32 > 0` with zero square roots. -/
+/-- **Theorem 16 (Two rational arithmetic identities):**
+Checks the arithmetic used in a proposed four-point example; no metric configuration or four-point inequality is formalized. -/
 theorem golden_bridge_exact_rational_4pt_violation :
     ((75 : Rat) / 32) * (2 / 3) = (5 / 4) * (5 / 4) ∧
     4 * ((23 : Rat) / 12) - ((75 : Rat) / 32 + 2 / 3 + 2 * (5 / 4)) = 69 / 32 := by
@@ -1734,11 +1717,11 @@ def productCone {X Y : Type} (CX : BareCatZeroCone X) (CY : BareCatZeroCone Y) :
 
 /-- **Theorem 17b (Exact Defect Invariance Under Flat Product):**
 Taking the product of any `BareCatZeroCone` `CX` with `euclid2Cone` preserves
-`coneDefect` identically while injecting strict 4-point non-tree curvature (`16 > 8`). -/
+`coneDefect` identically. No product non-cancellation or four-point inequality is asserted. -/
 theorem product_cone_defect_eq_left {X : Type} (CX : BareCatZeroCone X)
     (z u v : X × (Rat × Rat)) :
     (productCone CX euclid2Cone).coneDefect z u v = CX.coneDefect z.1 u.1 v.1 := by
   unfold BareCatZeroCone.coneDefect productCone euclid2Cone
   grind
 
-end DefinitionMasterTheorem
+end CatZeroGramDefect
