@@ -1,0 +1,38 @@
+name: aero-cert-q
+
+on:
+  push:
+    paths:
+      - 'tracks/aero-cert-q/**'
+      - '.github/workflows/aero-cert-q.yml'
+  pull_request:
+    paths:
+      - 'tracks/aero-cert-q/**'
+      - '.github/workflows/aero-cert-q.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Check file integrity
+        working-directory: tracks/aero-cert-q
+        run: sha256sum -c SHA256SUMS
+      - name: Verify certificates (pinned)
+        working-directory: tracks/aero-cert-q
+        run: python3 -I -B verify_aero_certs.py
+      - name: Verify certificates (optimised)
+        working-directory: tracks/aero-cert-q
+        run: python3 -I -O -B verify_aero_certs.py
+      - name: Verify certificates (warnings as errors)
+        working-directory: tracks/aero-cert-q
+        run: python3 -I -B -W error verify_aero_certs.py
+      - name: Run mutation tests
+        working-directory: tracks/aero-cert-q
+        run: python3 -I -B mutation_tests.py
