@@ -1,0 +1,4 @@
+import WittPoleSpectrum.FieldPoly
+import WittPoleSpectrum.Superadditive
+import WittPoleSpectrum.Witt3Power
+import WittPoleSpectrum.PoleDimension

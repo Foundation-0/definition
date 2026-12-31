@@ -1,0 +1,13 @@
+name = "WittPoleSpectrum"
+version = "0.1.0"
+defaultTargets = ["WittPoleSpectrum", "Check", "CheckSignatures"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "WittPoleSpectrum"
+
+[[lean_lib]]
+name = "Check"
+
+[[lean_lib]]
+name = "CheckSignatures"

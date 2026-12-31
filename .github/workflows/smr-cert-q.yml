@@ -1,0 +1,40 @@
+name: smr-cert-q
+
+on:
+  push:
+    paths:
+      - 'studies/smr-cert-q/**'
+      - '.github/workflows/smr-cert-q.yml'
+  pull_request:
+    paths:
+      - 'studies/smr-cert-q/**'
+      - '.github/workflows/smr-cert-q.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: checksum
+            run: sha256sum -c SHA256SUMS
+          - name: verify-pinned
+            run: python3 -I -B verify_smr_certs.py
+          - name: verify-optimized
+            run: python3 -I -O -B verify_smr_certs.py
+          - name: verify-warnings-as-errors
+            run: python3 -I -B -W error verify_smr_certs.py
+          - name: mutation-tests
+            run: python3 -I -B mutation_tests.py
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: ${{ matrix.name }}
+        working-directory: studies/smr-cert-q
+        run: ${{ matrix.run }}

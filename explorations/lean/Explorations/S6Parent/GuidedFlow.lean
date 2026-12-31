@@ -1064,13 +1064,10 @@ def f5PureB0Ker3 : List (List Nat) :=
    [0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
    [0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]]
 
-/-- Exact carry-degree stratification of `f5MJ` (`p = 5, D = 1, M = 2`):
-    (1) `b = 0` (`x_0`-only) has `11` monomials and `3` independent kernel vectors supported
-        strictly on `b = 0` (identity block on columns `[9, 13, 15]`, zero on all `b >= 1` cols).
-    (2) Adding the `6` linear-carry monomials (`b = 1`) adds `0` new independent equations and
-        `+6` kernel vectors (`3 -> 9`).
-    (3) Adding the single quadratic-carry monomial (`b = 2`, column `17`, `x_1^2`) is forced to
-        zero by row `8` of `f5RREF9`, contributing `+1` to rank (`8 -> 9`) and `+0` to kernel. -/
+/-- Explicit carry-degree checks for f5MJ at p = 5, D = 1, M = 2.
+    Three x_0-only kernel vectors have identity columns 9, 13, 15.
+    The listed kernel vectors have zero column 17; row 8 has a pivot there.
+    The restricted-system rank and kernel counts are separate Python calculations. -/
 theorem f5_carry_degree_stratification :
     (f5Monoms.countP fun ab => ab.2 == 0) = 11 ∧
     (f5Monoms.countP fun ab => ab.2 == 1) = 6 ∧
