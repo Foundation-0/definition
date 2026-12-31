@@ -1,0 +1,9 @@
+name = "CatZeroGramDefect"
+version = "0.1.0"
+defaultTargets = ["CatZeroGramDefect", "CongruenceCauchySchwarz"]
+
+[[lean_lib]]
+name = "CatZeroGramDefect"
+
+[[lean_lib]]
+name = "CongruenceCauchySchwarz"
