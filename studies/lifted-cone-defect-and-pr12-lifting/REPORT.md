@@ -1,4 +1,4 @@
-# LiftedConeDefect, Universal Transpose Rigidity, and the PR #12 General-F Lifting Refutations
+# LiftedConeDefect, Candidate Universal Transpose Rigidity, and the PR #12 General-F Lifting Refutations
 
 Scope: exact-arithmetic evidence only (integers and `Fraction`, F_2/F_3/F_5/F_p arithmetic, zero floats in any check). Honest status: **0 of 6** open target conjectures are proved here. What follows are verified sharp boundaries, two refutations, and one rescue hypothesis.
 
@@ -11,12 +11,12 @@ python3 -I -B studies/lifted-cone-defect-and-pr12-lifting/verify_cubic_cone_kill
 python3 -I -B studies/lifted-cone-defect-and-pr12-lifting/verify_lifted_cone_and_lifting.py
 ```
 
-| Script | Final line | stdout SHA-256 (identical under `-I -B`, `-I -O -B`, `-I -B -W error`) |
+| Script | Final line | stdout SHA-256 (`-I -B` replay of corrected scripts with current helper) |
 |---|---|---|
-| `verify_cubic_cone_killgate.py` | `CHECKS=295 FAILURES=0` | `d1af45e456d88957035960f65874b15c3d91733199746ded25da75f3a2ad4241` |
-| `verify_lifted_cone_and_lifting.py` | `CHECKS=5933 FAILURES=0` | `85bed6d73980cb824977638fe10718441fc7c90d18c76dd2be5d9d1025fefca3` |
+| `verify_cubic_cone_killgate.py` | `CHECKS=295 FAILURES=0` | `1578aee6fcec3582dd33fb095fc0b1728d961a177adb4a1386c96824c3b6c397` |
+| `verify_lifted_cone_and_lifting.py` | `CHECKS=5936 FAILURES=0` | `2d32055162da41f863b3324f67c766f9d66afbb32ea652c0ad038913883499c0` |
 
-Both exit 0 with empty stderr and use no bare `assert`. The first script embeds the 13 exact `Z^3` witnesses it replays, so it needs nothing outside this folder. The second imports `scripts/verify_witt_obstruction.py` from this repository and embeds the one witness it needs. Lean side: `lean/Definition/S6Parent/PluckerTransposeRigidity.lean` at commit `0d19826a` (8 pure-`Init` theorems, `leanchecker --fresh` rc=0, no `sorry`, no `Classical.choice`).
+Both corrected scripts exited 0 with empty stderr in the in-memory replay; other modes on this revision remain to be rerun and use no bare `assert`. The first script embeds the 13 exact `Z^3` witnesses it replays, so it needs nothing outside this folder. The second imports `explorations/scripts/verify_witt_obstruction.py` from this repository and embeds the one witness it needs. Lean side: `explorations/lean/Explorations/S6Parent/PluckerTransposeRigidity.lean` at commit `0d19826a` (8 pure-`Init` theorems, `leanchecker --fresh` rc=0, no `sorry`, no `Classical.choice`).
 
 ## 1. LiftedConeDefect
 
@@ -31,7 +31,7 @@ A `LiftedConeDefect` is a 5-tuple `(C, C_fact, Sym^2, W, mu_3)`:
 
 With `r` the axial parameter, the moment envelope is `max(0, 1 - 3r^2 - 2r^3) <= 27F <= 1 - 3r^2 + 2r^3`.
 
-- **Upper boundary (`tau = +1`).** All 5 of 5 sharp `n >= 10` witnesses in `DNN \ CP` have `D_3 > 0` and `tau^2` between 0.952 and 0.999996 (11 of 13 witnesses lie in `D_3 > 0`). The heptagon cone point `S = diag(1/4, 1/4, 1/2)` gives `(E, F) = (5/16, 1/32)`, `H = 1/32`, exactly on this arc.
+- **Upper boundary (`tau = +1`).** All 5 of 5 sharp `n >= 10` spectral-Turan integer-vector witnesses have `D_3 > 0` and `tau^2` between 0.952 and 0.999996 (11 of 13 witnesses lie in `D_3 > 0`). The heptagon cone point `S = diag(1/4, 1/4, 1/2)` gives `(E, F) = (5/16, 1/32)`, `H = 1/32`, exactly on this arc.
 - **Lower boundary (`tau = -1`).** The iterated square incentre fractal has `tau^2 = 1` at every level, `D_3 -> -1/256`, `Delta_4 -> 1/4`, with limit `s = (3/8, 1/4, 3/8)`.
 - **Interior.** The rectangle family `Q_rect(a)` lies strictly in `D_3 > 0`, with `Delta_4(a) = 2(a^2 - 1)/(a^4 + 4a^2 + 1)`. The star `K_{1,4}` is the apex (`D_3 = 0`, `Delta_4 = 0`).
 
@@ -42,7 +42,7 @@ So the same cubic envelope carries two polar objects: acute-cone witnesses conce
 - On the 9-vertex `K_4`-free witness `w3_n9_nonobtuse_sharp`, the Motzkin-Straus copositive matrix `W = 2J - 3A` satisfies `<W, G> = +669790 > 0` but `<W, G o G> = -261387886 < 0`. The sign pattern over `k = 1..5` is `[+, -, +, +, +]`: blind at degree 1, exposed at degree 2, healed at higher degree.
 - The opposite direction also occurs. For the 52-orbit `5 x 5` rank-3 block `G_B` in `DNN_5 \ CP_5`, the Horn pairing is `<J - 2A(C_5), G_B> = -1 < 0`, yet `G_B o G_B` has an exact nonnegative CP decomposition and pairs to `+9`.
 
-Hence Hadamard squaring is neither uniformly exposing nor uniformly healing on `DNN \ CP`. The Clebsch 16-vertex mixture shows the degree-1-blind, degree-2-exposed signature too: mean `mono_deg = 3/2`, variance `3/4 > 0`.
+The two examples show opposite sign behavior under Hadamard squaring. The 9-vertex witness is doubly nonnegative, and its square is certified outside CP; its original CP membership is not established. The Clebsch block alone is certified DNN outside CP before squaring. The other twelve spectral-Turan witnesses need not be DNN. The Clebsch 16-vertex mixture shows the degree-1-blind, degree-2-exposed signature too: mean `mono_deg = 3/2`, variance `3/4 > 0`.
 
 ### Honest kills
 
@@ -51,20 +51,20 @@ Hence Hadamard squaring is neither uniformly exposing nor uniformly healing on `
 
 ## 2. Universal Transpose Rigidity
 
-**Theorem** (`char K != 2`). For every `M >= 1` and all `P, Q` in `Mat_{M x M}(K)`: `rank(SWAP_M - P (x) Q^T) >= M(M-1)/2`, with equality at `P = Q = I`.
+**Candidate bound** (`char K != 2`; finite evidence and a proved multiplicity inequality, but no established general reduction for singular or non-diagonalizable matrices). For every `M >= 1` and all `P, Q` in `Mat_{M x M}(K)`: `rank(SWAP_M - P (x) Q^T) >= M(M-1)/2`, with equality at `P = Q = I`.
 
 Setup: `A_m = EPR_02 (x) EPR_13` is the crossing tensor and `B_m = (EPR_01 (x) EPR_23) (+) (EPR_03 (x) EPR_12)` is the planar direct sum, each with bond dimension `m`.
 
 - **`m = 2`.** `A_2 <= B_2` holds over `Z` by the Plucker identity `delta_02 delta_13 = eps_01 eps_23 + delta_03 delta_12` (`dim Alt^2(K^2) = 1`).
 - **`m = 3`.** `dim Alt^2(K^3) = 3`, and all 167 non-identity `M` in `GL_3(F_2)` give `rank(M (x) M - I_9) >= 4`.
-- **Squares.** A restriction `A_m^{(x)2} <= B_m^{(x)2}` needs `C(m^2, 2) <= 2m^2 + 1`, i.e. `m^4 - 5m^2 - 2 <= 0`. At `m = 3` this reads `36 > 19`. For all `m >= 3`, `m^4 - 5m^2 - 2 = (m^2-9)^2 + 13(m^2-9) + 34 >= 34 > 0`. So `A_m^{(x)2} <= B_m^{(x)2}` fails for every `m >= 3` over any field of characteristic not 2.
+- **Squares.** A restriction `A_m^{(x)2} <= B_m^{(x)2}` needs `C(m^2, 2) <= 2m^2 + 1`, i.e. `m^4 - 5m^2 - 2 <= 0`. At `m = 3` this reads `36 > 19`. For all `m >= 3`, `m^4 - 5m^2 - 2 = (m^2-9)^2 + 13(m^2-9) + 34 >= 34 > 0`. The arithmetic violates this proposed necessary condition for every `m >= 3`; the general tensor obstruction remains conditional on the universal rank bound.
 - **Evidence.** The eigenvalue-partition bound `<= d(d+1)/2` was checked on 5004 splits (`d = 1..9`), and `min rank(SWAP_3 - P (x) Q^T) = 3` on 49 structured pairs over `F_3` and `F_5`.
 
 **Open boundary.** For `N >= 3` copies, the multi-Kronecker bound `min rank(SWAP_M - sum_a P_a (x) Q_a^T)` for more than one term is not proved. A single `M = 3` probe has rank 5.
 
 ## 3. PR #12: general-F lifting bound
 
-The question in PR #12 was whether `e_eff(F) >= e_eff(A) + m q` holds for arbitrary homogeneous `F`, with `A = [x_m^b] F` and `q = p^m`. The exact computations (`F_p`, `p = 5, 7`) give two refutations and one rescue.
+The question in PR #12 was whether `e_eff(F) >= e_eff(A) + m q` holds for arbitrary homogeneous `F`, with `A = [x_m^b] F` and `q = p^m`. The exact computations (`F_p`, `p = 5, 7`) support two proposed refutations and one rescue. The verifier samples units (including all 0 < |k| < p); the displayed maxima are for tested arms, not an exhaustive assertion over arbitrary integers.
 
 **Refutation 1: `m = 4`, `b = 1`.**
 
@@ -106,4 +106,4 @@ Axioms: 5 of 8 theorems use none, 3 of 8 use only `propext`; no `Classical.choic
 
 ## Note on verifier output
 
-Section headers in the two scripts were relabelled to neutral names for publication; every numeric line, check count, and verdict is unchanged from the original runs.
+The G1 label identifies spectral-Turan witnesses rather than asserting cone membership.

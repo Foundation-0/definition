@@ -6,19 +6,19 @@ Deterministic stdout across -I -B, -I -O -B, and -I -B -W error.
 
 Certifies:
 1. Transpose rigidity: Asymptotic Tensor-Squaring Survival (A^{otimes 2} vs B^{otimes 2} at m >= 3):
-   - Universal Transpose-Rigidity theorem min_{P,Q} rank(SWAP_M - P otimes Q^T) = M(M-1)/2:
+   - Candidate universal transpose-rigidity bound min_{P,Q} rank(SWAP_M - P otimes Q^T) = M(M-1)/2:
      * Verified exact eigenvalue-partition bound <= d(d+1)/2 for all partitions up to d = 9,
      * Verified exact F_3 / F_5 matrix rank checks on M = 3 (invertible, singular, Jordan blocks),
-     * Proves A_m <= B_m SUCCEEDS at m = 2 (Plucker: C(2,2) = 1 <= 1) and FAILS for m >= 3 (C(m,2) >= 3 > 1),
-     * Proves A_m^{otimes 2} <= B_m^{otimes 2} SUCCEEDS at m = 2 (C(4,2) = 6 <= 9) and FAILS for ALL m >= 3
+     * Tests the arithmetic criterion: A_m <= B_m SUCCEEDS at m = 2 (Plucker: C(2,2) = 1 <= 1) and FAILS for m >= 3 (C(m,2) >= 3 > 1),
+     * Tests the proposed arithmetic criterion: A_m^{otimes 2} <= B_m^{otimes 2} SUCCEEDS at m = 2 (C(4,2) = 6 <= 9) and FAILS for ALL m >= 3
        (at m = 3, M = 9: C(9,2) = 36 > 19 = 2*9 + 1; universally m^4 - 5 m^2 - 2 >= 34 > 0 for m >= 3!).
    - Honest N >= 3 multi-term Kronecker boundary check at M = 3 (R_1 = 2 Kronecker products).
 2. General-F lifting: Direct Resolution of General-F Lifting Bound e_eff(F) >= e_eff(A) + m*q (PR #12):
    - REFUTATION 1 (m = 4, b = 1, p = 5 and p = 7): F = S_sel^2 * (3 x_0^q x_4 + x_1^{p^3} x_3^p)
-     achieves e_eff(F) = e_eff(A_lead) + 3 q < e_eff(A_lead) + 4 q across all unit k (p \nmid k),
+     achieves e_eff(F) = e_eff(A_lead) + 3 q < e_eff(A_lead) + 4 q over the sampled unit k (p \nmid k),
      refuting e_eff(F) >= e_eff(A) + m q for general non-monomial F at m = 4!
    - REFUTATION 2 (m = 3, b = p, p = 5 and p = 7): F_p = S_sel^{p+1} * (x_0^{(p-1)q} x_3^p - x_1^{2(p-1)p^2} x_3)
-     achieves e_eff(F_p) = e_eff(A_lead) + (3 p - 1) q < e_eff(A_lead) + 3 p q across all unit k,
+     achieves e_eff(F_p) = e_eff(A_lead) + (3 p - 1) q < e_eff(A_lead) + 3 p q over the sampled unit k,
      refuting even the weakened 3*b*q induction threshold AT Frobenius saturation b = p!
    - POSITIVE FLOOR BELOW SATURATION (1 <= b < p):
      * At m = 3 (p = 5, 7, 11), verifies the exact 2x2 shift-2q invariant
@@ -39,7 +39,11 @@ import pathlib
 import sys
 from fractions import Fraction as F
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "scripts"))
+root = pathlib.Path(__file__).resolve().parents[2]
+helper = root / "explorations" / "scripts"
+if not (helper / "verify_witt_obstruction.py").is_file():
+    helper = root / "scripts"  # compatibility with the branch before repository reorganization
+sys.path.insert(0, str(helper))
 import verify_witt_obstruction as vwo
 
 
@@ -234,7 +238,7 @@ def run_task_b_pr12_general_F_lifting():
     #    Achieves L_eff(F) = L_eff(A_lead) + 2 q => e_eff(F) = e_eff(A_lead) + 3 q < e_eff(A_lead) + 4 q!
     for p, ks in [
         (5, list(range(1, 27)) + [-1, -2, -3, -4, -6]),
-        (7, [1, 2, 3, 4, 5, 6, 8, 9, 15, -1, -2, -6]),
+        (7, [1, 2, 3, 4, 5, 6, 8, 9, 15, -1, -2, -3, -4, -5, -6]),
     ]:
         q = p ** 4
         max_LA = 0
@@ -266,14 +270,14 @@ def run_task_b_pr12_general_F_lifting():
     #    F_p = S_sel^{p + 1} * H_p,  where H_p = x_0^{(p-1)q} x_3^p - x_1^{2(p-1)p^2} x_3!
     #    Notice d(H_p) = (2p - 1) q, leading coeff [x_3^p] F_p = A_lead = x_0^{(p-1)q} S_sel^{p+1} has
     #    d(A_lead) = d(S_sel^{p+1}) + (p - 1) q, so d(F_p) - d(A_lead) = p q!
-    #    Compute L_eff(F_p) - L_eff(A_lead) across all unit k:
+    #    Compute L_eff(F_p) - L_eff(A_lead) over the sampled unit k:
     #      - At k == 1 mod p: L_k(A_lead) = 2(p-2)(p+1) q, and L_k(H_p) <= (2p - 1) q!
     #      - At k != 1 mod p: L_k(A_lead) <= (2(p-2)(p+1) - (p+1)) q, and L_k(H_p) <= 3 p q!
     #      - Sum for k != 1 mod p: <= 2(p-2)(p+1) q + (3p - p - 1) q = L_eff(A_lead) + (2p - 1) q!
     #    THEREFORE: e_eff(F_p) = (d(A_lead) + p q) + (L_eff(A_lead) + (2p - 1) q) = e_eff(A_lead) + (3p - 1) q < e_eff(A_lead) + 3 p q!!
     for p, ks in [
         (5, list(range(1, 27)) + [-1, -2, -3, -4, -6]),
-        (7, [1, 2, 3, 4, 5, 6, 8, 9, 15, -1, -2, -6]),
+        (7, [1, 2, 3, 4, 5, 6, 8, 9, 15, -1, -2, -3, -4, -5, -6]),
     ]:
         q = p ** 3
         max_LA = 0

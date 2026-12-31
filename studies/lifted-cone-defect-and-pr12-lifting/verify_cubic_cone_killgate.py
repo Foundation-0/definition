@@ -22,7 +22,7 @@ discriminant D_3(S) = det(3S - I) = 27F - 9E + 2 and four-point curvature gap De
       - Verify F^theta(A) < F^theta(B) on ALL star-tree quantum functionals,
       - Exhaustively test over F_2 whether A = A_1 + A_2 with rank_{01|23}(A_1) <= 1 and
         rank_{03|12}(A_2) <= 1 has ANY solution (proving A \not\le B at N = 1 over F_2!).
-  G4 (Door C4 Dual Pricing x C2 DNN\CP + Door C1 Clebsch Quadratic Variance):
+  G4 (Door C4 Dual Pricing x C2 Gram Witness + Door C1 Clebsch Quadratic Variance):
       - Compute <2J - 3A, G^{\circ k}> for k = 1, 2, 3, 4, 5 on w3_n9_nonobtuse_sharp, proving
         the non-monotone degree-2 amplification window (k=1 > 0, k=2 < 0, k>=3 flips back > 0!).
       - Verify Clebsch 16-vertex mixture ghost (mask=7 weight 3, mask=1 weight 1): first-moment
@@ -136,11 +136,11 @@ def approx_rat(q, digits=6):
 
 
 # ----------------------------------------------------------------------------
-# G1: All 13 DNN\CP (DNN \ CP) Z^3 Witnesses on C3 Cubic Moment Cone
+# G1: All 13 spectral-Turan Z^3 Witnesses on C3 Cubic Moment Cone
 # ----------------------------------------------------------------------------
 
 def run_g1_c2_on_c3():
-    print("=== G1: ALL 13 DNN \\ CP Z^3 WITNESSES ON C3 CUBIC MOMENT CONE ===")
+    print("=== G1: ALL 13 SPECTRAL-TURAN Z^3 WITNESSES ON C3 CUBIC MOMENT CONE ===")
     c2 = _Witnesses
 
     neg_D3 = pos_D3 = 0
