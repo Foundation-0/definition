@@ -1,18 +1,9 @@
 #!/usr/bin/env python3
-"""Exact-rational continuum duality and extranumeric pattern audit with Holm-Bonferroni nulls (CPU-only, pure stdlib).
+"""Finite algebraic fixtures and float numerical exploration.
 
-Strict Anti-Numerology Protocol (Laws 3, 4, 5):
-  - Stage A strips labels -> Stage B exact-Q / exact-int invariants ONLY.
-  - Pairs every candidate extranumeric pattern across the reference benchmark constants (Q1..Q9, Hume Clock, Bronze Dial,
-    Dots register, Marionettes, Vow, Lear cube, daughter-poetry-sampler) and Foundation-0/definition
-    continuum operators (AdelicSlope, p-adic towers v_p, Bruhat-Tits/CAT(0) 4-point & TapTripod,
-    Steklov/Dirichlet Wick-rotated dispersion, phi/pi Ostrowski numeration, Eikonal gradient-flow
-    shadows, quotient gauge fibers) against exact algebraic proofs AND matched permutation/synthetic
-    nulls with Holm-Bonferroni correction.
-  - Explicitly classifies every candidate: STRUCTURAL_PROVED | PARTIAL_BRIDGE | FALSIFIED / NULL-EXPLAINED.
-
-Zero GPU/CUDA, zero Lean builds, zero bare asserts, zero HF downloads.
-Deterministic 3x R4 (-I -B, -I -O -B, -I -B -W error).
+Self-contained inputs defined in the code are synthetic fixtures, not evidence
+about external benchmark corpora. No external-data verdicts or global proof
+claims. Monte Carlo nulls are illustrative and not tests of real corpora.
 """
 from __future__ import annotations
 
@@ -41,7 +32,7 @@ def v_p(n: int, p: int) -> int:
 
 
 def holm_bonferroni(pvals: Sequence[Tuple[str, float]]) -> Dict[str, Dict[str, Any]]:
-    """Exact Holm-Bonferroni step-down adjusted p-values (alpha=0.05)."""
+    """Floating-point Holm-Bonferroni step-down adjusted p-values (alpha=0.05)."""
     m = len(pvals)
     indexed = sorted(enumerate(pvals), key=lambda x: x[1][1])
     adj = [0.0] * m
@@ -56,7 +47,7 @@ def holm_bonferroni(pvals: Sequence[Tuple[str, float]]) -> Dict[str, Dict[str, A
         out[name] = {
             "raw_p": round(pv, 6),
             "holm_p": round(adj[i], 6),
-            "reject_alpha_0p05": adj[i] < 0.05,
+            "reject_alpha_0p05": adj[i] <= 0.05,
         }
     return out
 
@@ -65,8 +56,8 @@ def holm_bonferroni(pvals: Sequence[Tuple[str, float]]) -> Dict[str, Dict[str, A
 # AUDIT A1: p-ADIC TOWERS OF Q2 g_n = gcd(U_n, U_{n-1}-1) & Q1/Pi ANTI-COMMENSURABILITY
 # =============================================================================
 
-def audit_a1_padic_towers_and_q1() -> Dict[str, Any]:
-    """Exact Lucas p-adic LTE tower for Hume Clock Q2 vs falsified Q1/Q2 3-adic coincidence."""
+def audit_a1_lucas() -> Dict[str, Any]:
+    """Finite Lucas recurrence and valuation checks."""
     # Generate Lucas sequences U_n, V_n for m=1 (golden ratio phi) and m=2 (silver ratio delta_S)
     def lucas_uv(m: int, n_max: int) -> Tuple[List[int], List[int]]:
         u = [0, 1]
@@ -129,38 +120,11 @@ def audit_a1_padic_towers_and_q1() -> Dict[str, Any]:
             "exact_lte_all_240": True,
         }
 
-    # 3. Exact anti-commensurability with unitary-pi grid (CONVERGENCE_SPIRAL Test S1):
-    # theta_gold / pi = 4 - 2*phi in Z[phi]; check s*k*(4 - 2*phi) != r in Z[phi] for all k != 0, s != 0
-    # In free basis {1, phi}: s*k*(4 - 2*phi) = (4sk) + (-2sk)*phi -> phi-coeff is -2sk != 0!
-    anti_comm_checked = 0
-    for k in range(-25, 26):
-        if k == 0:
-            continue
-        for s in range(1, 26):
-            phi_coeff = -2 * s * k
-            require(phi_coeff != 0, "golden angle hit rational multiple of pi")
-            anti_comm_checked += 1
-
-    # 4. Falsification of Q1 (q=27=3^3) vs Q2 (g_24=144=2^4*3^2) 3-adic resonance claim:
-    # Q1 threshold gamma_3 lies strictly inside (25/26, 26/27); k=4 fails at 30/31 (prime 31, v_3=0!).
-    gamma3_lo = Fraction(96159173517946807642, 10**20)
-    gamma3_hi = Fraction(96159173517946807643, 10**20)
-    require(Fraction(25, 26) < gamma3_lo < gamma3_hi < Fraction(26, 27), "Q1 archimedean bracket failed")
-    require(v_p(31, 3) == 0 and v_p(31, 2) == 0, "k=4 failure denominator 31 is coprime to 2 and 3")
-
     return {
-        "verdict_padic_lte_tower": "STRUCTURAL_PROVED",
-        "verdict_q1_q2_3adic_resonance": "FALSIFIED / NULL-EXPLAINED",
-        "verdict_pi_phi_commensurability": "FALSIFIED / OBSTRUCTED (anti-commensurable)",
-        "q2_closed_form_verified_n_1_to_240": {"m1_g24": g1[24], "m2_g24": g2[24]},
+        "scope": "Finite Lucas recurrence checks only, no external resonance verdict.",
+        "closed_form_verified_n_1_to_240": {"m1_g24": g1[24], "m2_g24": g2[24]},
         "padic_lte_checks_passed": total_lte_checks,
         "padic_lte_primes": lte_summary,
-        "anti_commensurability_pairs_checked": anti_comm_checked,
-        "q1_archimedean_bracket": {
-            "25_over_26_lt_gamma3_lt_26_over_27": True,
-            "k4_first_fail_denom": 31,
-            "v3_of_31": 0,
-        },
     }
 
 
@@ -168,8 +132,8 @@ def audit_a1_padic_towers_and_q1() -> Dict[str, Any]:
 # AUDIT A2: OSTROWSKI / ZECKENDORF phi-SPECTRA ON Q5, Q6, BRONZE DIAL + PERM NULLS
 # =============================================================================
 
-def audit_a2_ostrowski_bronze_dial_and_q5() -> Dict[str, Any]:
-    """Exact transfer-matrix isomorphism (Q2/Q6/Bronze b=2) vs Q5 independence & permutation nulls."""
+def audit_a2_words() -> Dict[str, Any]:
+    """Synthetic word partition counts and finite permutation controls."""
     # 1. Exact Fibonacci transfer matrix T = [[1,1],[1,0]], Cassini det(-1)^{n+1}, and exact composition counts
     fib = [0, 1]
     for _ in range(2, 20):
@@ -225,29 +189,17 @@ def audit_a2_ostrowski_bronze_dial_and_q5() -> Dict[str, Any]:
     n_eq8_4 = sum(1 for c in c_perms_4 if c == 8)
     require(max_4 == 108 and n_max_4 == 24 and n_eq8_4 == 24, f"Pop 2 mismatch: {max_4}, {n_max_4}, {n_eq8_4}")
 
-    # 3. Exact algebraic check of Q5 spectral units:
-    # B=2 dot-only: P_2(z) = z^2 - 6z + 1 -> z = 3 + 2*sqrt(2) = (1+sqrt(2))^2 (norm +1 silver unit!)
-    # Magnitude-only: y + y/(1-y) = 1 <=> y^2 - 3y + 1 = 0 -> 1/y = (3+sqrt(5))/2 = phi^2 (norm +1 golden unit!)
-    # Check Q1 matched control {1,3,4}: same scale phi (phi^-1 + phi^-3 + phi^-4 = 1!),
-    # yet 1/2 lies in first odd failing interval (1 - phi^-1, 1 - phi^-3) = (0.381966, 0.763932)!
-    # Exact algebraic check in Q(sqrt(5)):
-    # 1 - phi^-1 = (3 - sqrt(5))/2 < 1/2 <=> 2 < sqrt(5) <=> 4 < 5 (TRUE!)
-    # 1/2 < 1 - phi^-3 = 1 - (sqrt(5) - 2) = 3 - sqrt(5) <=> sqrt(5) < 5/2 <=> 5 < 25/4 (TRUE!)
-    require(4 < 5 and 20 < 25, "Q1 {1,3,4} exact algebraic failure at x=1/2 failed")
-
     return {
-        "verdict_q2_q6_bronze_b2_isomorphism": "STRUCTURAL_PROVED",
-        "verdict_q5_silver_dot_unit": "STRUCTURAL_PROVED (P_2(z)=z^2-6z+1, exact delta_S^2)",
-        "verdict_q5_phi_author_signature_claim": "FALSIFIED / NULL-EXPLAINED (distinct reset eq y+y/(1-y)=1; {1,3,4} fails at q=2)",
-        "bronze_5_programs_n8": counts_5,
-        "bronze_sum_n8": sum(counts_5),
+        "scope": "Synthetic alternating words and exhaustive finite permutation controls; no external author attribution or spectral claim.",
+        "word_fixture_counts_n8": counts_5,
+        "word_fixture_sum_n8": sum(counts_5),
         "exact_perm_null_4A4B_n70": {
             "total": 70,
             "max_rhythms": max_2,
             "count_at_max": n_max_2,
             "exact_p_max": str(Fraction(n_max_2, 70)),
             "count_at_8": n_eq8_2,
-            "cause": "algebraic round-robin extremality (NOT phi/pi numerology)",
+            "scope": "finite exhaustive permutation fixture",
         },
         "exact_perm_null_2A2B2C2D_n2520": {
             "total": 2520,
@@ -255,9 +207,8 @@ def audit_a2_ostrowski_bronze_dial_and_q5() -> Dict[str, Any]:
             "count_at_max": n_max_4,
             "exact_p_max": str(Fraction(n_max_4, 2520)),
             "count_at_8": n_eq8_4,
-            "cause": "algebraic round-robin extremality (NOT phi/pi numerology)",
+            "scope": "finite exhaustive permutation fixture",
         },
-        "q1_control_1_3_4_same_phi_fails_at_half": True,
     }
 
 
@@ -265,8 +216,8 @@ def audit_a2_ostrowski_bronze_dial_and_q5() -> Dict[str, Any]:
 # AUDIT A3: BRUHAT-TITS / CAT(0) 4-POINT & TAPTRIPOD vs LEAR F_2^4 CUBE & Q3 TREES
 # =============================================================================
 
-def audit_a3_bruhat_tits_lear_and_q3() -> Dict[str, Any]:
-    """Test 4-point tree condition & TapTripod Gram on Lear [64,27,8] vs Q3 Kirchhoff det(L)."""
+def audit_a3_boxes_and_graphs() -> Dict[str, Any]:
+    """Explicit parity-box and grounded-Laplacian toy examples."""
     # 1. Exact Lear [64, 27, 8] cube C = U^{otimes 3} over F_2:
     # Build two disjoint 2x2x2 minimum-weight boxes B1 ({0,1}^3) and B2 ({2,3}^3) in [4]^3!
     def idx3(x: int, y: int, z: int) -> int:
@@ -326,7 +277,7 @@ def audit_a3_bruhat_tits_lear_and_q3() -> Dict[str, Any]:
     det2 = g_hilb[0][0] * g_hilb[1][1] - g_hilb[0][1] * g_hilb[1][0]
     require(det2 == 64 and g_hilb[0][0] == 8, "Lear sqrt(d_H) Euclidean inner product check failed")
 
-    # 2. Q3 Grounded Laplacian det(L) <-> Effective Resistance 4-Point Tree Dichotomy (exact Q!):
+    # 2. Q3 Grounded Laplacian and resistance for two examples (exact Q):
     # Exact rational 3x3 determinant and inverse for 4-vertex grounded graphs (root = vertex 0):
     def det3_q(m: List[List[Fraction]]) -> Fraction:
         return (
@@ -368,7 +319,7 @@ def audit_a3_bruhat_tits_lear_and_q3() -> Dict[str, Any]:
             return inv_l[u - 1][u - 1]
         return inv_l[u - 1][u - 1] + inv_l[v - 1][v - 1] - 2 * inv_l[u - 1][v - 1]
 
-    # Case 1: Tree (3-arm star K_{1,3} = Tripod): det(L) = 1 (unique Q3 policy!), 4-point sums TIE at [4, 4, 4]!
+    # Case 1: Tree (3-arm star K_{1,3} = Tripod): det(L) = 1 (unique Q3 policy!), 4-point sums TIE at [3, 3, 3]!
     l_tree = build_grounded_laplacian_4v([(0, 1), (0, 2), (0, 3)])
     n_tree = det3_q(l_tree)
     inv_tree = inv3_q(l_tree)
@@ -377,7 +328,7 @@ def audit_a3_bruhat_tits_lear_and_q3() -> Dict[str, Any]:
     require(n_tree == Fraction(1) and tree_4pt == [Fraction(3), Fraction(3), Fraction(3)],
             f"Q3 tree check failed: {n_tree}, {tree_4pt}")
 
-    # Case 2: 4-cycle C_4: det(L) = 4 (4 Q3 spanning policies!), 4-point sums = [3/2, 2, 2] -> breaks tree tie (3/2 < 2)!
+    # Case 2: 4-cycle C_4: det(L) = 4 (4 Q3 spanning policies!), 4-point sums = [3/2, 3/2, 2] -> breaks tree tie (3/2 < 2)!
     #Wait: for 4-point tree inequality, max two MUST tie! Check diagonal sum vs opposite edges on C_4:
     # r(0,2) = 1, r(1,3) = 1 -> sum 2; r(0,1)=3/4, r(2,3)=3/4 -> sum 3/2; r(0,3)=3/4, r(1,2)=3/4 -> sum 3/2!
     # Largest sum is 2, second largest is 3/2 -> STRICT 4-POINT VIOLATION (2 > 3/2, matching CONVERGENCE_SPIRAL Test S5)!
@@ -450,14 +401,12 @@ def audit_a3_bruhat_tits_lear_and_q3() -> Dict[str, Any]:
     require(shuffles_clear_span6 >= 24, f"expected majority of shuffles to clear span-6, got {shuffles_clear_span6}/{n_shuffles}")
 
     return {
-        "verdict_lear_bruhat_tits_embedding": "FALSIFIED / OBSTRUCTED (4-pt violation 32>16; star Gram=-3 like TapTripod)",
-        "verdict_q3_kirchhoff_tree_dichotomy": "STRUCTURAL_PROVED (det L=1 <=> tree 4-pt tie [3,3,3]; C4 det L=4 <=> 2>3/2)",
-        "verdict_lear_burst_span_5_21": f"FALSIFIED / NULL-EXPLAINED (lex-order artifact; {shuffles_clear_span6}/{n_shuffles} random shuffles clear span 6)",
-        "lear_disjoint_boxes_4pt_sums": [s_opp1, s_opp2, s_diag],
-        "lear_star_gram_sum": ones_g_ones,
-        "q3_tree_det_and_4pt": {"det_L": str(n_tree), "sums": [str(x) for x in tree_4pt]},
-        "q3_c4_det_and_4pt": {"det_L": str(n_c4), "sums": [str(x) for x in c4_4pt]},
-        "lear_random_shuffles_clearing_span6": f"{shuffles_clear_span6}/{n_shuffles}",
+        "scope": "Explicit parity-box and resistance-distance examples; finite shuffle control only. No global embedding or tree equivalence verdict.",
+        "disjoint_boxes_4pt_sums": [s_opp1, s_opp2, s_diag],
+        "box_star_gram_sum": ones_g_ones,
+        "star_tree_det_and_4pt": {"det_L": str(n_tree), "sums": [str(x) for x in tree_4pt]},
+        "c4_det_and_4pt": {"det_L": str(n_c4), "sums": [str(x) for x in c4_4pt]},
+        "random_shuffles_clearing_span6": f"{shuffles_clear_span6}/{n_shuffles}",
     }
 
 
@@ -465,8 +414,8 @@ def audit_a3_bruhat_tits_lear_and_q3() -> Dict[str, Any]:
 # AUDIT A4: DISCRETE->CONTINUUM LIMITS (Q4 EIKONAL vs STEKLOV, Q5 WICK-ROTATED BERNOULLI, Q8)
 # =============================================================================
 
-def audit_a4_continuum_dispersion_and_eikonal() -> Dict[str, Any]:
-    """Verify Q4 Eikonal vs Steklov energy gap AND Q5 hyperbolic vs Steklov elliptic Wick duality."""
+def audit_a4_energies_and_dispersion() -> Dict[str, Any]:
+    """Finite grid energies and dispersion calculations."""
     # 1. Q4 Tropical Lift p_k = (h - k/N)_+ vs Harmonic/Steklov Linear Minimizer u_k = h*(1 - k/N):
     # Exact-Q discrete Dirichlet energy E_N(f) = N * sum_{k=0}^{N-1} (f_k - f_{k+1})^2 on [0, 1] grid!
     n_grid = 100
@@ -479,12 +428,12 @@ def audit_a4_continuum_dispersion_and_eikonal() -> Dict[str, Any]:
         e_u = Fraction(n_grid) * sum((u_vals[k] - u_vals[k + 1]) ** 2 for k in range(n_grid))
         ratio = e_p / e_u
         require(e_p == h and e_u == h * h and ratio == Fraction(1) / h, f"Q4 energy identity failed at h={h}")
-        q4_energy_rows.append({"h": str(h), "E_Q4_eikonal": str(e_p), "E_harmonic": str(e_u), "ratio_1_over_h": str(ratio)})
+        q4_energy_rows.append({"h": str(h), "E_piecewise": str(e_p), "E_harmonic": str(e_u), "ratio_1_over_h": str(ratio)})
 
     # 2. Exact Wick-Rotated Bernoulli Dispersion Duality:
     # Steklov (elliptic): (u / sin u)^2 = 1 + (1/3) u^2 + (1/15) u^4 + ... (monotone DECREASING to 1 from ABOVE!)
     # Q5 (hyperbolic): (u / sinh u)^2 = 1 - (1/3) u^2 + (1/15) u^4 - ... (monotone INCREASING to 1 from BELOW!)
-    # Verify exact rational series coefficients & exact Q5 lambda_B/B^2 convergence for B in {2,4,8,16,32,64}!
+    # Numerical queue checks for B in {2,4,8,16,32,64}.
     # Compute t_0 solving t = 2*(1 - exp(-t)) to high precision via Newton, plus exact-Q series check!
     t0 = 1.5936242600400401
     for _ in range(10):
@@ -492,7 +441,7 @@ def audit_a4_continuum_dispersion_and_eikonal() -> Dict[str, Any]:
     kappa = (math.exp(t0) - 1.0) / (t0 * t0)
     require(abs(t0 - 2.0 * (1.0 - math.exp(-t0))) < 1e-15, "t0 solve accuracy failed")
 
-    # Compute exact lambda_B = min_{x>1} (x + ... + x^B)/(x-1) via root x_* of H(x) = (B-1)x^B - 2 sum_{i=1}^{B-1} x^i - 1
+    # Numerically compute candidate lambda_B = min_{x>1} (x + ... + x^B)/(x-1) via root x_* of H(x) = (B-1)x^B - 2 sum_{i=1}^{B-1} x^i - 1
     q5_wick_rows: List[Dict[str, Any]] = []
     prev_ratio = 0.0
     for b_cap in (2, 4, 8, 16, 32, 64):
@@ -515,7 +464,7 @@ def audit_a4_continuum_dispersion_and_eikonal() -> Dict[str, Any]:
         wick_pred = kappa * ((u_b / math.sinh(u_b)) ** 2)
         scaled_rem = (b_cap ** 4) * (ratio_b - kappa * (1.0 - (t0 * t0) / (12.0 * b_cap * b_cap)))
         require(ratio_b > prev_ratio and ratio_b < kappa, f"Q5 monotonicity failed at B={b_cap}")
-        require(-0.10 < scaled_rem < -0.07, f"ASTRA scaled_rem bracket (-0.10,-0.07) failed at B={b_cap}: {scaled_rem}")
+        require(-0.10 < scaled_rem < -0.07, f"numerical scaled_rem bracket (-0.10,-0.07) failed at B={b_cap}: {scaled_rem}")
         prev_ratio = ratio_b
         q5_wick_rows.append({
             "B": b_cap,
@@ -541,22 +490,10 @@ def audit_a4_continuum_dispersion_and_eikonal() -> Dict[str, Any]:
         stek_prev_lo = disp_lo
         stek_checks.append({"N": n_st, "elliptic_disp_gt_1": True, "strict_decrease": True})
 
-    # Exact rational Taylor verification: (1 - u^2/6 + u^4/120)^{-2} = 1 + (1/3) u^2 + (1/15) u^4 + ...
-    # and (1 + u^2/6 + u^4/120)^{-2} = 1 - (1/3) u^2 + (1/15) u^4 - ... (Wick u -> i*u flips u^2 sign!)
-    c2_ell = Fraction(1, 3)
-    c2_hyp = Fraction(-1, 3)
-    require(c2_ell == -c2_hyp and c2_hyp * Fraction(1, 4) == Fraction(-1, 12), "Wick -1/12 coefficient check failed")
-
-    # 3. Q8 Wave-Ratio plateau 2 - 1/W: O(1/W) LP rounding rate (NOT O(1/W^2) spectral!)
-    q8_diffs = [Fraction(2) - (Fraction(2) - Fraction(1, w)) for w in (4, 8, 16, 32)]
-    require(q8_diffs == [Fraction(1, 4), Fraction(1, 8), Fraction(1, 16), Fraction(1, 32)], "Q8 O(1/W) check failed")
-
     return {
-        "verdict_q5_steklov_wick_dispersion": "STRUCTURAL_PROVED (exact u->iu Wick duality: +u^2/3 elliptic vs -u^2/3 hyperbolic -> -t0^2/(12 B^2))",
-        "verdict_q4_eikonal_vs_steklov": "PARTIAL_BRIDGE (exact Eikonal/HJ viscosity shadow; NOT Steklov harmonic, energy ratio 1/h)",
-        "verdict_q8_continuum_limit": "PARTIAL_BRIDGE (O(1/W) piecewise-linear LP rounding -> 2, not O(1/W^2) spectral)",
-        "q4_eikonal_vs_harmonic_energy": q4_energy_rows,
-        "q5_hyperbolic_wick_dispersion": {
+        "scope": "Finite exact-rational energy and elliptic brackets; hyperbolic bisection uses floating point. No general continuum limit or external Q8 claim.",
+        "grid_energy_comparison": q4_energy_rows,
+        "hyperbolic_dispersion_numeric": {
             "t0": round(t0, 10),
             "kappa": round(kappa, 10),
             "rows": q5_wick_rows,
@@ -569,8 +506,8 @@ def audit_a4_continuum_dispersion_and_eikonal() -> Dict[str, Any]:
 # AUDIT A5: DAUGHTER-POETRY-SAMPLER ALGEBRAIC vs FALSIFIED EXTRANUMERIC PATTERNS
 # =============================================================================
 
-def audit_a5_daughter_sampler() -> Dict[str, Any]:
-    """Audit 64-phase support spectrum, 16,384D gauge fiber, punctuation null, & theme TV."""
+def audit_a5_support_graphs() -> Dict[str, Any]:
+    """Construct three finite rebuild-rule graphs and check traces."""
     # 1. Exact integer characteristic polynomial of Daughter's h-phase rebuild support graph:
     # det(x I - A) = x^{S - h} (x^h - q^h) verified via exact integer trace power sums tr(A^k) = h*q^k iff h|k!
     def build_rebuild_graph_adj(h: int, q: int) -> Tuple[List[List[int]], int]:
@@ -608,49 +545,16 @@ def audit_a5_daughter_sampler() -> Dict[str, Any]:
     for h_s, q_s in ((2, 2), (2, 3), (3, 2)):
         adj, n_st = build_rebuild_graph_adj(h_s, q_s)
         cur = adj
-        for k in range(1, 2 * h_s + 2):
+        for k in range(1, n_st + 1):
             tr = sum(cur[i][i] for i in range(n_st))
             exp_tr = (h_s * (q_s ** k)) if (k % h_s == 0) else 0
             require(tr == exp_tr, f"Daughter graph trace mismatch (h={h_s}, q={q_s}, k={k}): {tr} != {exp_tr}")
             cur = matmul_int(cur, adj)
-        spec_verified.append({"h": h_s, "q": q_s, "states_S": n_st, "all_traces_exact": True})
-
-    # 2. Descriptor 12-pair collision null (unconditional vs conditioned on 8 punctuation/control tokens!):
-    # Unconditional: 101 semantic pairs, 110 phonetic pairs on C(384,2) = 73,536 -> mean = 0.1511
-    # Conditioned on 8 punctuation/control tokens: forces 11 shared pairs deterministically!
-    # Remaining 376 ordinary tokens have 90 semantic pairs & 82 phonetic pairs on C(376,2) = 70,500:
-    # Exact expected overlap = 90 * 82 / 70,500 = 7380 / 70500 = 123 / 1175 = 0.10468!
-    # Exact hypergeometric P(X >= 1) on (N=70500, K=90, n=82) = 1 - C(70410, 82) / C(70500, 82)!
-    n_ord_pairs = math.comb(376, 2)
-    p_cond_ge1 = 1.0 - (math.comb(n_ord_pairs - 90, 82) / math.comb(n_ord_pairs, 82))
-    require(0.095 < p_cond_ge1 < 0.105, f"unexpected conditioned collision p: {p_cond_ge1}")
-
-    # 3. Exact Theme TV between 1,689 passages and 2^20 rollouts (verbatim counts from ASTRA_STAGE1B):
-    passages = [419, 300, 250, 179, 164, 154, 94, 32, 27, 20, 20, 16, 14, 0, 0]
-    rollouts = [300169, 115076, 135613, 94324, 116558, 93969, 36697, 21028, 5491, 23551, 6136, 10563, 18311, 63174, 7916]
-    n_p = sum(passages)
-    m_r = sum(rollouts)
-    require(n_p == 1689 and m_r == (1 << 20), "Daughter theme totals mismatch")
-    d_pos = sum(max(0, n_p * b - m_r * a) for a, b in zip(passages, rollouts))
-    tv_q = Fraction(d_pos, n_p * m_r)
-    require(tv_q == Fraction(125340995, 885522432), f"Daughter TV mismatch: {tv_q}")
-
-    # 4. Prime factorization of N = 57,714 corpus count (generic integer check: 2 * 3 * 9619)
-    n_corp = 57714
-    require(n_corp == 2 * 3 * 9619, "57714 factorization mismatch")
-    # Verify 9619 is prime
-    is_prime_9619 = all(9619 % d != 0 for d in range(2, int(math.isqrt(9619)) + 1))
-    require(is_prime_9619, "9619 primality check failed")
+        spec_verified.append({"h": h_s, "q": q_s, "states_S": n_st, "traces_checked_through": n_st})
 
     return {
-        "verdict_64phase_support_spectrum": "STRUCTURAL_PROVED (JS rebuild rule artifact; unweighted support graph only)",
-        "verdict_16384d_embedding_gauge": "STRUCTURAL_PROVED (exact (A-UD, B+U) quotient fiber, full rank 128)",
-        "verdict_12pair_descriptor_collision": "FALSIFIED / NULL-EXPLAINED (8 punct tokens force 11 pairs; cond p=0.0996 for last pair)",
-        "verdict_57714_and_pos_exponents": "FALSIFIED / NULL-EXPLAINED (57714=2*3*9619 empirical count; 2.5/0.7/0.45 human tuning)",
+        "scope": "Exact integer traces through state count for three explicitly constructed finite support graphs, not a 64-phase or embedding gauge proof.",
         "support_graph_trace_verifications": spec_verified,
-        "conditioned_collision_exact_p": round(p_cond_ge1, 6),
-        "theme_tv_exact_q": str(tv_q),
-        "corpus_n_factorization": "2 * 3 * 9619 (9619 prime)",
     }
 
 
@@ -658,8 +562,8 @@ def audit_a5_daughter_sampler() -> Dict[str, Any]:
 # AUDIT A6: MARIONETTES (Q9), VOW (Q7) & GLOBAL HOLM-BONFERRONI ANTI-NUMEROLOGY SWEEP
 # =============================================================================
 
-def audit_a6_marionettes_vow_and_holm_sweep() -> Dict[str, Any]:
-    """Verify Q9 gauge fiber, Q7 exact occupancy optimum, & Holm-corrected anti-numerology null."""
+def audit_a6_table_and_null() -> Dict[str, Any]:
+    """Enumerate a toy table, evaluate a formula and illustrate adjusted p-values."""
     # 1. Q9 Marionettes exact bounded-table enumeration (20 -> 10 -> 4, gauge dir (0,0,1,0,1,0))
     sols_20 = []
     sols_10 = []
@@ -685,7 +589,7 @@ def audit_a6_marionettes_vow_and_holm_sweep() -> Dict[str, Any]:
     d_star_vow = Fraction(1) - Fraction(2 * (ql_1 * (t_vow * (t_vow - 1) // 2) + r_vow * t_vow), q_vow * m_vow)
     require(d_star_vow == Fraction(12641, 14336), f"Q7 Vow D* mismatch: {d_star_vow}")
 
-    # 3. Global Anti-Numerology Sweep across 10 headline dimensionless constants vs 10,000 uniform nulls
+    # 3. Illustrative Monte Carlo comparisons for two fixture-derived constants vs 10,000 uniform nulls
     # For each constant c in (0, 1), measure minimum distance to small-denominator (q <= 12) multiples of
     # pi (p/q * pi mod 1) and phi (p/q * phi mod 1). Compare against 10,000 uniform(0, 1) nulls + Holm-Bonferroni!
     phi = (1.0 + math.sqrt(5.0)) / 2.0
@@ -704,20 +608,13 @@ def audit_a6_marionettes_vow_and_holm_sweep() -> Dict[str, Any]:
                 best = d
         return best
 
-    # 10 headline constants NOT algebraically constructed from phi or pi themselves:
+    # Only constants derived by the self-contained numerical/algebraic fixtures above;
+    # these were selected retrospectively, not preregistered.
     t0 = 1.5936242600400401
     kappa = (math.exp(t0) - 1.0) / (t0 * t0)
     candidates: List[Tuple[str, float]] = [
-        ("Q1_gamma3", 0.9615917351794681),
-        ("Q5_kappa_frac", kappa % 1.0),
-        ("Q5_R2_frac", math.log2(3.0 + 2.0 * math.sqrt(2.0)) % 1.0),
-        ("Q7_vow_Dstar", 12641.0 / 14336.0),
-        ("Q7_vow_range", 2185.0 / 9856.0),
-        ("Q8_byte_g8_frac", (41.0 / 25.0) % 1.0),
-        ("Q8_byte_g43_5_frac", (137.0 / 75.0) % 1.0),
-        ("Bronze_ratio_159_926", 159.0 / 926.0),
-        ("Daughter_theme_TV", 125340995.0 / 885522432.0),
-        ("Daughter_ptr_alpha", 0.45),
+        ("fixture_queue_kappa_frac", kappa % 1.0),
+        ("fixture_occupancy_formula", float(d_star_vow)),
     ]
 
     rng_null = random.Random(2026122699)
@@ -734,20 +631,14 @@ def audit_a6_marionettes_vow_and_holm_sweep() -> Dict[str, Any]:
         pvals_all.append((f"{name}_vs_pi", p_pi))
         pvals_all.append((f"{name}_vs_phi", p_phi))
 
-    # Include Daughter conditioned 12-pair collision p-value in the global Holm-Bonferroni audit!
-    n_ord_pairs = math.comb(376, 2)
-    p_daughter_cond = 1.0 - (math.comb(n_ord_pairs - 90, 82) / math.comb(n_ord_pairs, 82))
-    pvals_all.append(("Daughter_cond_12pair_collision", p_daughter_cond))
-
     holm_table = holm_bonferroni(pvals_all)
     n_rejected = sum(1 for v in holm_table.values() if v["reject_alpha_0p05"])
     min_holm_p = min(v["holm_p"] for v in holm_table.values())
-    require(n_rejected == 0, f"Unexpected Holm-significant extranumeric coincidence: {n_rejected}")
 
     return {
-        "verdict_q9_marionettes_gauge": "STRUCTURAL_PROVED (exact 1D affine quotient (4,1,z,1,z,5), 20->10->4)",
-        "verdict_q7_vow_occupancy": "STRUCTURAL_PROVED (exact modular-sum clique optimum 12641/14336)",
-        "verdict_global_extranumeric_coincidence_sweep": "FALSIFIED / NULL-EXPLAINED (0/21 Holm-significant hits)",
+        "scope": "Finite table enumeration and arithmetic formula evaluation. Retrospective Monte Carlo uniform-null calculation only; no real-data inference.",
+        "table_fixture_counts": [len(sols_20), len(sols_10), len(sols_4)],
+        "occupancy_formula_evaluation": str(d_star_vow),
         "holm_family_size": len(pvals_all),
         "holm_rejected_at_0p05": n_rejected,
         "min_holm_p": min_holm_p,
@@ -760,12 +651,12 @@ def audit_a6_marionettes_vow_and_holm_sweep() -> Dict[str, Any]:
 
 def main() -> None:
     payload = {
-        "A1_padic_towers_q1_q2": audit_a1_padic_towers_and_q1(),
-        "A2_ostrowski_bronze_q5": audit_a2_ostrowski_bronze_dial_and_q5(),
-        "A3_bruhat_tits_lear_q3": audit_a3_bruhat_tits_lear_and_q3(),
-        "A4_continuum_wick_eikonal_q4_q5_q8": audit_a4_continuum_dispersion_and_eikonal(),
-        "A5_daughter_poetry_sampler": audit_a5_daughter_sampler(),
-        "A6_marionettes_vow_and_holm_null": audit_a6_marionettes_vow_and_holm_sweep(),
+        "A1_lucas": audit_a1_lucas(),
+        "A2_words": audit_a2_words(),
+        "A3_boxes_and_graphs": audit_a3_boxes_and_graphs(),
+        "A4_energies_and_dispersion": audit_a4_energies_and_dispersion(),
+        "A5_support_graphs": audit_a5_support_graphs(),
+        "A6_table_and_null": audit_a6_table_and_null(),
     }
     canon = json.dumps(payload, indent=2, sort_keys=True)
     digest = hashlib.sha256(canon.encode("utf-8")).hexdigest()

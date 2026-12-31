@@ -1,30 +1,24 @@
-# Continuum Wick Duality and Extranumeric Pattern Audit
+# Finite continuum-inspired calculations and synthetic controls
 
-Pure Python standard-library verifier testing discrete-to-continuum algebraic bridges and candidate extranumeric patterns against matched permutation and synthetic nulls with Holm-Bonferroni correction (`m = 21`, `alpha = 0.05`). Zero GPU, zero Lean build, zero downloads, and zero bare `assert` statements.
+This standalone Python study checks only explicitly constructed fixtures; no external benchmark corpus or proof of a Definition lead is claimed. The original draft included unattributed numerical inputs and unsupported verdicts about external benchmarks; they are removed, not interpreted as falsified.
 
-## Structural invariants proved (exact rational and integer)
+## Exact finite checks
 
-- **Wick-rotated dispersion duality (section `A4`):** rotation `u -> i*u` unifies the elliptic Steklov ratio `(u/sin u)^2 = 1 + u^2/3 + ...` (decreasing to `1` across `N = 10..200`) with the hyperbolic bounded-queue ratio `kappa*(u/sinh u)^2 = kappa*(1 - t_0^2/(12 B^2))` (increasing to `kappa = 1.5441386524` across `B = 2..64`, `B^4` remainder `-0.08533..-0.07502`).
+- Lucas recurrence/gcd closed forms for m=1,2 and 1≤n≤240; 2160 exact integer divisibility/valuation comparisons over the nine listed primes. No universal lifting theorem follows from the finite checks.
+- Fibonacci comparison for alternating words up to length 14, Cassini checks up to n=16, exhaustive permutation counts for two explicitly given eight-symbol multisets.
+- Explicit parity-box examples and rational grounded-Laplacian calculations for K1,3 and C4. The determinants count spanning trees by the classical matrix-tree theorem; these examples are not a general equivalence to a four-point condition. The finite shuffle control is exploratory.
+- Four explicit grid energy comparisons and rational elliptic brackets at N=10,20,50,100,200 (using the stated rational pi bounds).
+- Rebuild-rule support graph traces through the full dimension S=24,108,112 for the three specified (h,q) pairs, sufficient by Newton identities to establish those finite characteristic polynomials. No 64-phase or high-dimensional gauge claim.
+- Toy bounded-table enumeration (20→10→4) and arithmetic evaluation of the displayed occupancy formula (12641/14336); no general optimality theorem.
 
-- **`p`-adic Lucas lifting-the-exponent tower (section `A1`):** across `2,160/2,160` checks (`p in {2..23}`, `n <= 240`), `p | g_n` iff `tau(p) | n` and `v_p(g_n) = v_p(g_{tau(p)}) + v_p(n / tau(p))` (`g_24 = 144 = 2^4 * 3^2`; `m = 2` gives `27720`).
+## Floating-point calculations
 
-- **Fibonacci and silver-unit transfers (section `A2`):** exact round-robin count `F_{n+1}` for `n <= 14` (Cassini `(-1)^{n+1}`) and `P_2(z) = z^2 - 6z + 1` yielding `lambda_2 = delta_S^2`.
+The queue root and bisection use math.exp and binary floating point; the six B values show monotone ratios in these runs and B^4 scaled remainders about −0.08533..−0.07502. No rigorous asymptotic remainder or Wick-duality proof is asserted.
 
-- **Kirchhoff vs 4-point tree dichotomy (section `A3`):** tree `K_{1,3}` has grounded Laplacian determinant `det L = 1` iff 4-point tie `[3, 3, 3]`, while 4-cycle `C_4` has `det L = 4` iff strict break `[3/2, 3/2, 2]`.
-
-- **Quotient fibers and partial shadows (sections `A4`, `A5`, `A6`):** `det(xI - A) = x^{S-h}(x^h - q^h)` verified by exact traces on `(2,2), (2,3), (3,2)`; exact `20 -> 10 -> 4` affine quotient `(4, 1, z, 1, z, 5)`; occupancy optimum `D* = 12641/14336`; tropical lift shows an Eikonal `E = h` shadow rather than harmonic `h^2` (wave-ratio rounding converges at `O(1/W)`).
-
-## Falsified or null-explained patterns (negative controls)
-
-- **Global Holm-Bonferroni sweep (section `A6`, `m = 21`, `10,000` uniform nulls):** **`0/21` rejected** (`min holm_p = 0.20368`; raw `0.009699` fails correction).
-
-- **Specific negative controls (sections `A1`, `A2`, `A3`, `A5`):** 3-adic resonance fails at prime `31` (`1,250/1,250` pairs non-rational); `{1, 3, 4}` matches `phi` yet fails at `1/2`; disjoint code boxes fail the 4-point inequality (`32 > 16`, `31/32` shuffles clear span `6`); `8` punctuation tokens force `11` pairs (`cond p = 0.099503`, Holm `1.0`), and `57,714 = 2 * 3 * 9619`.
+A retrospective synthetic Monte Carlo sweep uses 10,000 uniform null draws per target family and two self-contained fixture-derived constants, four comparisons total. Here Holm-Bonferroni rejects 0/4 (minimum adjusted p=0.548745); this illustrative result is not an inference about any actual corpus and does not falsify a hypothesis. There is no preregistration.
 
 ## Reproduce
 
-```sh
-cd studies/eim1-continuum-wick-duality
-./check.sh
-```
+Run `./check.sh` here. It checks identical stdout in three interpreter modes, matches the pinned stdout digest `9dd16514560b5b3fd35513c06ef02585f71b914b7a7f7567a0fc57959392dd73`, and verifies SHA256SUMS. Payload digest: `e5ca13a43668965ca043716f692442fdb665055073564924cc139805c90a7e40`.
 
-`./check.sh` runs `verify_continuum_wick_duality.py` under `python3 -I -B`, `-I -O -B`, and `-I -B -W error`, checks byte-identical stdout (`7742d38408ba582e0343ceaf3f17b04089c0a1ead3df6aa3811424022afb8bb9`, `PAYLOAD_SHA256=0b9fa2cd929cfe21ecc36a535a32473b58c9d25d64b7768bcbbed7a1d003b0f9`), and verifies `SHA256SUMS`.
+No external downloads, GPU or Lean are used. The inputs are defined directly by the fixture construction code.
