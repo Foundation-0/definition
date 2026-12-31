@@ -6,9 +6,9 @@ Every identity is replayed in pure `int`/`Fraction` arithmetic by `verify_operat
 
 ## 1. Wick-Bernoulli Factorization of the Viscous Shear Threshold
 
-Family 388's viscous ratchet threshold for a non-normal shear factors identically through the Steklov/Wick-Bernoulli kernel of PR #22, $K(-1;u) = u^2/\sinh^2 u$:
+The single-pass threshold for $R=U^{-1}DU$ with $U=I+sE_{12}$ factors identically through the Steklov/Wick-Bernoulli kernel of PR #22, $K(-1;u) = u^2/\sinh^2 u$:
 
-$$s_{\mathrm{crit}}(\nu)^2 = \frac{16\lambda_1\lambda_2}{(\lambda_2-\lambda_1)^2} \cdot \frac{K\!\left(-1;\, \frac{\nu(\lambda_2-\lambda_1)}{2}\right)}{\sqrt{K(-1;\, \nu\lambda_1)\, K(-1;\, \nu\lambda_2)}}$$
+$$s_{\mathrm{crit}}(\nu)^2 = \frac{4\lambda_1\lambda_2}{(\lambda_2-\lambda_1)^2} \cdot \frac{K\!\left(-1;\, \frac{\nu(\lambda_2-\lambda_1)}{2}\right)}{\sqrt{K(-1;\, \nu\lambda_1)\, K(-1;\, \nu\lambda_2)}}$$
 
 Wick rotation $\nu \mapsto i\omega$ collapses $s_{\mathrm{crit}} \to 0$, because any nonzero shear amplifies distinct unit-circle phases. The factorization is exact hyperbolic-Bernoulli algebra and carries no PDE claim on its own.
 

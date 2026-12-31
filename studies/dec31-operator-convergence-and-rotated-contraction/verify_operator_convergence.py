@@ -857,11 +857,11 @@ def verify_module4_wick_bernoulli() -> str:
     check(prod_hyp == [Fraction(1)] + [Fraction(0)] * deg,
           "Exact formal series identity (sinh(u)/u)^2 * K(-1; u) == 1 through u^12")
 
-    # 4.2 Exact representation of Family 388 viscous shear threshold in terms of PR #22 K(-1; u):
-    # s_crit(nu)^2 = 4*sinh(nu*l1)*sinh(nu*l2) / sinh^2(nu*(l2-l1)/2)
-    #              = (16*l1*l2 / (l2-l1)^2) * (sinh(a)/a)*(sinh(b)/b) / (sinh(c)/c)^2
-    #              = (16*l1*l2 / (l2-l1)^2) * K(-1; c) / sqrt(K(-1; a) * K(-1; b))!
-    # Verify exact formal power series in nu^2 for rational pairs (l1, l2)!
+    # 4.2 Single pass R = U^-1 D U. Set a = nu*l1, b = nu*l2, c = (b-a)/2.
+    # s_crit(nu)^2 = sinh(a)*sinh(b) / sinh(c)^2
+    #              = (4*l1*l2 / (l2-l1)^2) * (sinh(a)/a)*(sinh(b)/b) / (sinh(c)/c)^2
+    #              = (4*l1*l2 / (l2-l1)^2) * K(-1; c) / sqrt(K(-1; a) * K(-1; b)).
+    # Verify both the normalized series and its scale against det(I - R^T R).
     for l1, l2 in ((Fraction(1), Fraction(2)), (Fraction(1), Fraction(3)), (Fraction(2), Fraction(5)), (Fraction(1), Fraction(9))):
         c_rate = (l2 - l1) / 2
         # Series of sinh(l1*nu)/(l1*nu) in x = nu^2
@@ -876,14 +876,9 @@ def verify_module4_wick_bernoulli() -> str:
         ratio_sq_from_K = series_mul(series_mul(kc, kc, deg), series_inv(series_mul(ka, kb, deg), deg), deg)
         ratio_sq_direct = series_mul(ratio_direct, ratio_direct, deg)
         check(ratio_sq_from_K == ratio_sq_direct,
-              f"Exact Wick-Bernoulli kernel identity for s_crit(nu)^2 at ({l1},{l2})")
+              f"Exact Wick-Bernoulli kernel identity for normalized s_crit(nu)^2 at ({l1},{l2})")
 
         # Verify exact nu^2 and nu^4 closed-form rational coefficients!
-        # Let's check:
-        # coeff[0] == 1
-        # coeff[1] == (l1 + l2)^2 / 12
-        # coeff[2] == (1/1440) * (3 l1^4 + 20 l1^3 l2 + 34 l1^2 l2^2 + 20 l1 l2^3 + 3 l2^4)?
-        # Let's compute exact closed form:
         # sa*sb = (1 + (a^2+b^2)/6 + (3a^4+10a^2b^2+3b^4)/360)
         # kc = 1 - c^2/3 + c^4/15 with c = (b-a)/2 => c^2 = (a-b)^2/4, c^4 = (a-b)^4/16
         # nu^2 term: (a^2+b^2)/6 - (a-b)^2/12 = (a+b)^2 / 12!
@@ -892,7 +887,18 @@ def verify_module4_wick_bernoulli() -> str:
         #         = (-a^4 + 8a^3b + 18a^2b^2 + 8ab^3 - b^4) / 720!
         c1_exact = ((l1 + l2) ** 2) / 12
         c2_exact = (-l1**4 + 8*l1**3*l2 + 18*l1**2*l2**2 + 8*l1*l2**3 - l2**4) / 720
-        check(ratio_direct[0] == 1, "s_crit ratio nu^0 == 1")
+        # Cross-multiply before truncating. The denominator starts at order two.
+        order = 2 * deg + 2
+        scale = 4 * l1 * l2 / (l2 - l1)**2
+        full = [Fraction(0)] * (order + 1)
+        for i, coeff in enumerate(ratio_direct):
+            full[2 * i] = scale * coeff
+        diff = [((-l1)**i - (-l2)**i) / math.factorial(i) for i in range(order + 1)]
+        losses = [[Fraction(0)] + [-(-2*rate)**i / math.factorial(i) for i in range(1, order + 1)]
+                  for rate in (l1, l2)]
+        check(ratio_direct[0] == 1 and
+              series_mul(full, series_mul(diff, diff, order), order)
+              == series_mul(losses[0], losses[1], order), "absolute single-pass threshold")
         check(ratio_direct[1] == c1_exact and c1_exact > 0, f"s_crit ratio nu^2 == (l1+l2)^2/12 > 0 at ({l1},{l2})")
         check(ratio_direct[2] == c2_exact, f"s_crit ratio exact nu^4 coefficient at ({l1},{l2})")
 
