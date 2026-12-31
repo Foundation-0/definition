@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Unified Wick-Bernoulli kernel, and golden ratio (phi) vs pi vs sqrt(2) vs uniform grids.
+"""Wick-Bernoulli kernel and second-order bounded-queue match, and golden ratio (phi) vs pi vs sqrt(2) vs uniform grids.
 
 CPU only, Python 3 standard library, int / fractions.Fraction arithmetic (no floats, no assert statements).
 
   Part 1A: K(s) = (sqrt(s)/sin(sqrt(s)))^2 = sum_{n>=0} c_n s^n, c_n = (2n-1) * 2^{2n} * |B_{2n}| / (2n)! > 0.
-           s > 0 is the elliptic Steklov case, s = 0 is flat, s < 0 is the hyperbolic bounded queue.
+           s > 0 is the elliptic Steklov case, s = 0 is flat, s < 0 is the hyperbolic kernel, matching the bounded queue only through second order.
   Part 1B: O(1/B^4) constant C_4^(Q5) = t_0^3 (3 t_0 - 8) / (720 (2-t_0)(t_0-1)), and Steklov +2 pi^2 / 15.
   Part 1C: dissipation of one gradient-descent example, equal to (3/4) V(x) at every step.
   Part 2:  what phi does and does not buy, with matched controls:
@@ -325,6 +325,13 @@ def part1_wick_bernoulli_and_equilibrium() -> Dict[str, Any]:
     t_mid = (t_lo + t_hi) / 2
     kap_mid = Fraction(1) / (t_mid * (Fraction(2) - t_mid))
     c4_mid = c4_q5_formula_b(t_mid)
+    # The fixed-t kernel fourth-order term differs from the optimized queue term.
+    kernel_c4 = kap_mid * t_mid ** 4 / 240
+    shift_c4 = -kap_mid * t_mid ** 4 / (144 * (t_mid - 1))
+    require(c4_mid == kernel_c4 + shift_c4 and kernel_c4 > 0 > c4_mid,
+            "queue fourth-order minimizer shift mismatch")
+    kernel_gap_rows: List[Dict[str, Any]] = []
+    kernel_gap_errs: List[Fraction] = []
     q5_conv_rows: List[Dict[str, Any]] = []
     c4_errs: List[Fraction] = []
     for b_cap in (2, 4, 8, 16, 32, 64):
@@ -354,6 +361,15 @@ def part1_wick_bernoulli_and_equilibrium() -> Dict[str, Any]:
         lam_b = xs * ((xs ** b_cap) - 1) / ((xs - 1) ** 2)
         ratio_b = lam_b / (b_cap * b_cap)
         b4_rem = (b_cap ** 4) * (ratio_b - kap_mid * (Fraction(1) - (t_mid * t_mid) / (12 * b_cap * b_cap)))
+        # Evaluate the full hyperbolic kernel directly, not its fourth-order truncation.
+        u_queue = t_mid / (2 * b_cap)
+        sh_queue = sinh_iv(u_queue, terms=12)
+        kernel_queue = kap_mid * (2 * u_queue / (sh_queue.lo + sh_queue.hi)) ** 2
+        full_kernel_gap = b_cap ** 4 * (ratio_b - kernel_queue)
+        kernel_gap_error = abs(full_kernel_gap - shift_c4)
+        kernel_gap_errs.append(kernel_gap_error)
+        kernel_gap_rows.append({"B": b_cap, "B4_queue_minus_full_kernel": q_str_dec(full_kernel_gap, 9),
+                                "abs_err_vs_shift": q_str_dec(kernel_gap_error, 9)})
         diff_to_c4 = abs(b4_rem - c4_mid)
         c4_errs.append(diff_to_c4)
         q5_conv_rows.append({
@@ -363,6 +379,10 @@ def part1_wick_bernoulli_and_equilibrium() -> Dict[str, Any]:
         })
     # Verify exact O(1/B^2) convergence of B4_rem to C_4^(Q5): at B=64 error < 2e-5!
     require(c4_errs[-1] < Fraction(2, 10**5), f"B=64 C4 error too large: {q_str_dec(c4_errs[-1], 7)}")
+    require(kernel_gap_errs[-1] < Fraction(3, 10**5)
+            and all(a > b for a, b in zip(kernel_gap_errs, kernel_gap_errs[1:]))
+            and full_kernel_gap < Fraction(-11, 100),
+            "queue minus full hyperbolic kernel does not approach the nonzero fourth-order shift")
     drops = [c4_errs[i] / c4_errs[i + 1] for i in range(len(c4_errs) - 1)]
     require(Fraction(45, 10) < drops[0] < Fraction(46, 10)
             and all(Fraction(39, 10) < r < Fraction(42, 10) for r in drops[1:]),
@@ -428,6 +448,9 @@ def part1_wick_bernoulli_and_equilibrium() -> Dict[str, Any]:
             "C4_Q5_closed_form": "t0^3 * (3*t0 - 8) / (720 * (2 - t0) * (t0 - 1))",
             "C4_Q5_dec": q_str_dec(c4_mid, 9),
             "C4_Q5_convergence_B2_to_B64": q5_conv_rows,
+            "hyperbolic_kernel_C4_dec": q_str_dec(kernel_c4, 9),
+            "minimizer_shift_C4_dec": q_str_dec(shift_c4, 9),
+            "queue_minus_full_kernel_B2_to_B64": kernel_gap_rows,
             "C4_Q5_error_drop_per_doubling": [q_str_dec(r, 2) for r in drops],
             "C4_Steklov_closed_form": "+2 * pi^2 / 15",
             "C4_Steklov_dec": q_str_dec((c4_stek_lo + c4_stek_hi) / 2, 7),

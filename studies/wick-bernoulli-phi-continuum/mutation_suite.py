@@ -77,6 +77,10 @@ ADDED: List[Tuple[str, str, str, str]] = [
      "    num = Fraction(1)\n    den = 1\n", "    num = Fraction(2)\n    den = 1\n"),
     ("N12", "1/sqrt(5) uses the radicand 5",
      "inv_sqrt5 = Surd(Fraction(0), Fraction(1, 5), 5)", "inv_sqrt5 = Surd(Fraction(0), Fraction(1, 5), 6)"),
+    ("N13", "hyperbolic kernel fourth-order contribution",
+     "kernel_c4 = kap_mid * t_mid ** 4 / 240", "kernel_c4 = Fraction(0)"),
+    ("N14", "queue/full-kernel gap is not zero",
+     "full_kernel_gap = b_cap ** 4 * (ratio_b - kernel_queue)", "full_kernel_gap = Fraction(0)"),
 ]
 
 

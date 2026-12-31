@@ -1,10 +1,15 @@
 # Wick-Bernoulli Dispersion Kernel, and the Golden Ratio Against Pi, sqrt(2) and Uniform Grids
 
-A Python verifier that uses only the standard library and exact integer and rational arithmetic (`fractions.Fraction`, no floats, no GPU). It checks one kernel that covers both the elliptic Steklov and the hyperbolic bounded-queue dispersion ratios. It then measures what the golden ratio `phi` does and does not buy as a grid step, next to matched controls.
+A Python verifier that uses only the standard library and exact integer and rational arithmetic (`fractions.Fraction`, no floats, no GPU). It checks a kernel that is exact for the elliptic Steklov ratio and shares the second-order coefficient with the hyperbolic bounded-queue ratio; the fourth-order terms differ. It then measures what the golden ratio `phi` does and does not buy as a grid step, next to matched controls.
 
 ## Kernel results
 
-- **One kernel, `K(kappa; u) = (u*sqrt(kappa)/sin(u*sqrt(kappa)))^2`:** the coefficients `c_0..c_6` are `(1, 1/3, 1/15, 2/189, 1/675, 2/10395, 1382/58046625)`, all positive. All seven are checked by a second route that uses no Bernoulli numbers. At `u = 1/5`, `kappa = +1` gives `1.01344068`, flat gives `1`, and `kappa = -1` gives `0.98677266`.
+Here `sigma` is the curvature sign, not the queue normalization. The Steklov expression is `C(1,N) = 2/(N^2 sin^2(pi/N)) = (2/pi^2) K(+1; pi/N)`. For integer queue capacity `B >= 2`, define `lambda_B = min_{x>1} x*(x^B - 1)/(x - 1)^2`, the bounded-queue (Q5) quantity. Let `t_0` be the positive root in (3/2,2) of `t = 2*(1-exp(-t))`, and `kappa = 1/(t_0*(2-t_0))`. Put `u = t_0/(2B)`. The ratio `lambda_B/B^2` shares the constant and second-order terms of `kappa K(-1; u)`: `kappa*(1 - t_0^2/(12B^2))`. This is not an identity for the full ratio.
+
+The fixed-t hyperbolic kernel predicts the positive fourth-order coefficient `kappa*t_0^4/240 = +0.041497199`. Optimization shifts the minimizer, contributing the extra `-kappa*t_0^4/(144*(t_0-1)) = -0.116508039`. Their sum is the negative queue `C_4` below. The verifier checks this exact rational algebra at its bracket midpoint and samples `B=2,4,8,16,32,64` by rational bisection and direct sinh evaluation, not by replacing the full kernel with its series. The scaled difference `B^4*(lambda_B/B^2 - kappa*K(-1;t_0/(2B)))` approaches the nonzero minimizer-shift coefficient in these finite tests: `-0.116628893` at B=16, `-0.116515573` at B=64. Error relative to the shift is below 0.00003 at B=64 and decreases at each tested doubling. These finite checks support the asymptotic comparison, not a standalone proof of its limit.
+
+
+- **Dispersion kernel, `K(sigma; u) = (u*sqrt(sigma)/sin(u*sqrt(sigma)))^2`:** the coefficients `c_0..c_6` are `(1, 1/3, 1/15, 2/189, 1/675, 2/10395, 1382/58046625)`, all positive. All seven are checked by a second route that uses no Bernoulli numbers. At `u = 1/5`, `sigma = +1` gives `1.01344068`, flat gives `1`, and `sigma = -1` gives `0.98677266`.
 
 - **Fourth-order constant:** `C_4^(Q5) = t_0^3*(3*t_0 - 8)/(720*(2 - t_0)*(t_0 - 1)) = -0.075010840`. The error falls from `0.0103146` at `B = 2` to `0.0000086` at `B = 64`, by `4.54x` on the first doubling and close to `4x` after that. The Steklov constant is `+2*pi^2/15 = +1.3159473` (`N = 100` gives `1.3161534`).
 
@@ -48,11 +53,11 @@ A Python verifier that uses only the standard library and exact integer and rati
 
 - **Equal gaps:** at `N = 13` the `phi` grid has `8` long and `5` short gaps with ratio `1.61803399`, so it lacks the equal spacing that the discrete Fourier basis needs.
 
-- **No gain either way:** a positive rescaling never changes an inequality, whether it comes from `pi`, `phi` or a mixture. The norm `N(2 + 3*phi) = 1` gives `4*cos^2(theta)` a minimal polynomial with coefficients `7/2` and `1/4`, so `theta/pi` is irrational by Niven's argument.
+- **No gain either way:** a positive rescaling never changes an inequality, whether it comes from `pi`, `phi` or a mixture. The norm `N(2 + 3*phi) = 1`, called the V120 example in the verifier, with `4*cos^2(theta) = (2 + 3*phi)/2`, gives `4*cos^2(theta)` a minimal polynomial with coefficients `7/2` and `1/4`, so `theta/pi` is irrational by Niven's argument.
 
 ## Mutation tests
 
-`mutation_suite.py` breaks one claim at a time and requires the verifier to stop on its own named check. Crashes and changed hashes do not count. `M01` to `M12` cover one published claim each: the first version of this study (`b5936ad9`) stops `4/12`, and this version stops `12/12`. `N01` to `N12` cover the added controls, also `12/12`.
+`mutation_suite.py` breaks one claim at a time and requires the verifier to stop on its own named check. Crashes and changed hashes do not count. `M01` to `M12` cover one published claim each: the first version of this study (`b5936ad9`) stops `4/12`, and this version stops `12/12`. `N01` to `N14` cover the added controls, also `14/14`; N13 checks the fourth-order coefficient identity and N14 rejects a false zero queue/kernel gap.
 
 ## Reproduce
 
@@ -63,6 +68,6 @@ cd studies/wick-bernoulli-phi-continuum
 
 `check.sh` runs both scripts under `-I -B`, `-I -O -B` and `-I -B -W error`, requires identical output, and checks `SHA256SUMS` and the hashes below. To score another copy of the verifier against `M01` to `M12`, run `python3 -I -B mutation_suite.py --target FILE`.
 
-- Verifier output: `6ab0eebf339066b0b3af7e297848fb3051697d7917d60bda1e013ae193fdf3ec`
-- `PAYLOAD_SHA256=636fa6f89b4ed2541d405ad5ae6c9ec28a593677e50636a6ff25789deb463157`
-- Mutation output: `28eaa1a5eed261f819ebab185de4f8eb5e39bf8f557444034e86be9be560e762`
+- Verifier output: `f3c7f760b026b64d43da9e89bff246989718859d0bf928f3e83c802f44744bf1`
+- `PAYLOAD_SHA256=f4315a3c5441d5daf4e930d1400686655164978432073e6e4918ebec2cf33716`
+- Mutation output: `6df8380c7336d302535536fd4be19eec12d59cb2d099d4dd833b643ded681c6c`
