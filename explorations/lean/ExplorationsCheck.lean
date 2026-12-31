@@ -578,3 +578,17 @@ import Explorations
 #print axioms BareDefinition.PhiQuotientConvergence.layer_injective
 #print axioms BareDefinition.PhiQuotientConvergence.filtration_strict
 #print axioms BareDefinition.PhiQuotientConvergence.filtration_double
+
+-- Explorations.S6Parent.TowerObstruction & GuidedFlow additions
+#print axioms BareDefinition.S6Parent.TowerObstruction.linear_error_constant_floor_saturation
+#print axioms BareDefinition.S6Parent.TowerObstruction.sequential_cutoff_tower_lower_bound
+#print axioms BareDefinition.S6Parent.GuidedFlow.f5_carry_degree_stratification
+
+-- Explorations.CyclotomicGluing
+#print axioms BareDefinition.CyclotomicGluing.central_involution_fiber_product_gluing
+#print axioms BareDefinition.CyclotomicGluing.central_involution_gluing_reconstruct
+#print axioms BareDefinition.CyclotomicGluing.central_pair_odd_blind_mod2_transfer
+#print axioms BareDefinition.CyclotomicGluing.sl2f3_hurwitz_isomorphism_and_gram
+#print axioms BareDefinition.CyclotomicGluing.sl2f3_central_pair_hurwitz_4_eq_4
+#print axioms BareDefinition.CyclotomicGluing.rim_milnor_cyclotomic_gluing_snf_certs
+#print axioms BareDefinition.CyclotomicGluing.rim_milnor_gluing_k3_witt_switch_and_brauer_side_by_side

@@ -993,4 +993,124 @@ theorem divisibility_and_affine_bounds :
   intro h rad hstep l
   exact amplification_ledger_squeeze_and_affine_refutes_r1.1 (affineSlopeOneLedger h rad hstep) l
 
+/-! ### 4. Linear-Defect Constant-Floor Saturation & Sequential-Cutoff Tower Blowup
+
+When an additive-fiber bound has error growing linearly with the fiber count `p`
+(`A >= (c_num / c_den) * p * B - err(p)` with `err(p) >= k_err * p`), dividing by `p`
+leaves a positive constant floor `(c_den * k_err) / c_num` that never vanishes as `p` grows.
+By contrast, a fixed or sublinear error `err(p) <= E_0` drives `B` below every `1 / N`.
+Separately, breaking uniform-cutoff cancellation sequentially across `m` stages forces
+tower-exponential reciprocal cutoffs `tower2 m`, which stays bounded only when `m` is fixed.
+-/
+
+/-- Base-2 exponential tower: `tower2 0 = 1`, `tower2 (m + 1) = 2 ^ tower2 m`. -/
+def tower2 : Nat → Nat
+  | 0 => 1
+  | m + 1 => 2 ^ tower2 m
+
+private theorem nat_lt_pow2 (n : Nat) : n < 2 ^ n := by
+  induction n with
+  | zero => decide
+  | succ k ih =>
+    have hpow : 2 ^ (k + 1) = 2 ^ k + 2 ^ k := by rw [Nat.pow_succ, Nat.mul_two]
+    rw [hpow]
+    have h1 : 1 ≤ 2 ^ k := Nat.one_le_pow k 2 (by decide)
+    exact Nat.lt_of_lt_of_le (Nat.add_lt_add_right ih 1) (Nat.add_le_add_left h1 (2 ^ k))
+
+private theorem tower2_strict_mono_step (m : Nat) : tower2 m < tower2 (m + 1) :=
+  nat_lt_pow2 (tower2 m)
+
+private theorem m_le_tower2 (m : Nat) : m < tower2 m := by
+  induction m with
+  | zero => decide
+  | succ k ih =>
+    exact Nat.lt_of_le_of_lt ih (tower2_strict_mono_step k)
+
+/-- Theorem 12 (Linear-Defect Constant-Floor Saturation vs Sublinear-Error Squeezing):
+    For cleared-denominator fiber amplification `c_num * p * b_num <= c_den * b_den * (A + err p)`
+    (representing `A >= (c_num / c_den) * p * (b_num / b_den) - err p`):
+    (1) Linear-defect saturation wall: if `err p >= k_err * p` for all `p`, then EVERY rational
+        `b_num / b_den` below the constant floor `c_num * b_num <= c_den * b_den * k_err` satisfies
+        `c_num * p * b_num <= c_den * b_den * (0 + err p)` for every `p`, so increasing `p` can
+        never force `b_num / b_den` below the positive floor `(c_den * k_err) / c_num`.
+    (2) Sharp equality witness: at `c_num = 1, A = 0, err p = p, b_num = c_den, b_den = 1`, the
+        bound saturates identically for every `p`.
+    (3) Contrast (bounded / sublinear error `err p <= E0`): at the finite fiber count
+        `p0 = c_den * N * (A + E0) + 1`, `c_num * p0 * b_num <= c_den * b_den * (A + E0)` with
+        `1 <= c_num` and `1 <= b_den` forces `N * b_num < b_den` (i.e. `b_num / b_den < 1 / N`),
+        driving the ratio below every reciprocal `1 / N`. -/
+theorem linear_error_constant_floor_saturation :
+    (∀ (c_num c_den k_err b_num b_den : Nat) (err : Nat → Nat),
+      (∀ p : Nat, k_err * p ≤ err p) →
+      c_num * b_num ≤ c_den * b_den * k_err →
+      ∀ p : Nat, c_num * p * b_num ≤ c_den * b_den * (0 + err p)) ∧
+    (∀ c_den p : Nat, 1 * p * c_den = c_den * 1 * (0 + p)) ∧
+    (∀ (c_num c_den A E0 b_num b_den N : Nat),
+      1 ≤ c_num → 1 ≤ b_den →
+      c_num * (c_den * N * (A + E0) + 1) * b_num ≤ c_den * b_den * (A + E0) →
+      N * b_num < b_den) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro c_num c_den k_err b_num b_den err herr hfloor p
+    rw [Nat.zero_add]
+    have h1 : c_num * p * b_num = p * (c_num * b_num) := by ac_rfl
+    rw [h1]
+    have h2 : p * (c_num * b_num) ≤ p * (c_den * b_den * k_err) := Nat.mul_le_mul_left p hfloor
+    have h3 : p * (c_den * b_den * k_err) = c_den * b_den * (k_err * p) := by ac_rfl
+    rw [h3] at h2
+    exact Nat.le_trans h2 (Nat.mul_le_mul_left (c_den * b_den) (herr p))
+  · intro c_den p
+    rw [Nat.one_mul, Nat.mul_one, Nat.zero_add, Nat.mul_comm]
+  · intro c_num c_den A E0 b_num b_den N hc hb hbound
+    cases b_num with
+    | zero =>
+      rw [Nat.mul_zero]
+      exact hb
+    | succ bn =>
+      by_cases hlt : N * (bn + 1) < b_den
+      · exact hlt
+      · exfalso
+        have hge : b_den ≤ N * (bn + 1) := Nat.le_of_not_lt hlt
+        have h1 : (c_den * N * (A + E0) + 1) * (bn + 1) ≤
+            c_num * (c_den * N * (A + E0) + 1) * (bn + 1) := by
+          have hm := Nat.mul_le_mul_right (c_den * N * (A + E0) + 1) hc
+          rw [Nat.one_mul] at hm
+          exact Nat.mul_le_mul_right (bn + 1) hm
+        have h2 : c_den * b_den * (A + E0) + 1 ≤ (c_den * N * (A + E0) + 1) * (bn + 1) := by
+          rw [Nat.add_mul, Nat.one_mul]
+          have hmul : c_den * b_den * (A + E0) ≤ c_den * N * (A + E0) * (bn + 1) := by
+            have hre : c_den * N * (A + E0) * (bn + 1) = c_den * (N * (bn + 1)) * (A + E0) := by
+              ac_rfl
+            rw [hre]
+            exact Nat.mul_le_mul_right (A + E0) (Nat.mul_le_mul_left c_den hge)
+          exact Nat.add_le_add hmul (Nat.succ_pos bn)
+        exact Nat.not_le_of_gt (Nat.lt_succ_self (c_den * b_den * (A + E0)))
+          (Nat.le_trans h2 (Nat.le_trans h1 hbound))
+
+/-- Theorem 13 (Uniform-Cutoff Cancellation Trap & Sequential-Cutoff Tower Lower Bound):
+    (1) Uniform cutoff trap: for every cutoff `a >= 1` and ramification `d`, `2 * d <= a + 2 * d`,
+        so a scale-invariant multiplier `(a + 2 * d) / a` multiplied by `a` never drops below `2 * d`.
+    (2) Sequential decoupling blowup: if reciprocal cutoffs `A : Nat -> Nat` obey `1 <= A 0` and
+        `2 ^ A s <= A (s + 1)` for every `s < m`, then `tower2 m <= A m`.
+    (3) Strict tower growth and domination over single exponentials: `tower2 4 = 65536`,
+        `tower2 m < tower2 (m + 1)` for all `m`, and `2 ^ m < tower2 (m + 1)` for all `m`. -/
+theorem sequential_cutoff_tower_lower_bound :
+    (∀ a d : Nat, 2 * d ≤ a + 2 * d) ∧
+    (∀ (m : Nat) (A : Nat → Nat),
+      1 ≤ A 0 → (∀ s : Nat, s < m → 2 ^ A s ≤ A (s + 1)) → tower2 m ≤ A m) ∧
+    (tower2 4 = 65536 ∧
+      (∀ m : Nat, tower2 m < tower2 (m + 1)) ∧
+      (∀ m : Nat, 2 ^ m < tower2 (m + 1))) := by
+  refine ⟨fun a d => Nat.le_add_left (2 * d) a, ?_, ?_, tower2_strict_mono_step, ?_⟩
+  · intro m A h0 hstep
+    induction m with
+    | zero => exact h0
+    | succ k ih =>
+      have hk : tower2 k ≤ A k := ih (fun s hs => hstep s (Nat.lt_succ_of_lt hs))
+      have hpow : 2 ^ tower2 k ≤ 2 ^ A k := Nat.pow_le_pow_right (by decide : 0 < 2) hk
+      exact Nat.le_trans hpow (hstep k (Nat.lt_succ_self k))
+  · decide
+  · intro m
+    unfold tower2
+    exact Nat.pow_lt_pow_right (by decide : 1 < 2) (m_le_tower2 m)
+
 end BareDefinition.S6Parent.TowerObstruction

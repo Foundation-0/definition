@@ -1057,4 +1057,26 @@ theorem f5_counts_and_rate_separation :
     fourth_pillar_rate_independence_from_I_nondeg_and_III.2.1,
     fourth_pillar_rate_independence_from_I_nondeg_and_III.2.2.2.2.2.1⟩
 
+/-- Three explicit pure-`b = 0` (`x_0`-only) kernel vectors of `f5MJ`:
+    `x_0^4 (x_0 - 1)^4`, `x_0^4 (x_0 - 1)^5`, and `x_0^5 (x_0 - 1)^5` mod 5. -/
+def f5PureB0Ker3 : List (List Nat) :=
+  [[0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0],
+   [0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+   [0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]]
+
+/-- Explicit carry-degree checks for f5MJ at p = 5, D = 1, M = 2.
+    Three x_0-only kernel vectors have identity columns 9, 13, 15.
+    The listed kernel vectors have zero column 17; row 8 has a pivot there.
+    The restricted-system rank and kernel counts are separate Python calculations. -/
+theorem f5_carry_degree_stratification :
+    (f5Monoms.countP fun ab => ab.2 == 0) = 11 ∧
+    (f5Monoms.countP fun ab => ab.2 == 1) = 6 ∧
+    (f5Monoms.countP fun ab => ab.2 == 2) = 1 ∧
+    f5PureB0Ker3.all (fun v => inKernelMod5 f5MJ v) = true ∧
+    f5PureB0Ker3.all (fun v => [6, 8, 10, 12, 14, 16, 17].all fun c => vecAt v c == 0) = true ∧
+    isIdentityOnCols f5PureB0Ker3 [9, 13, 15] = true ∧
+    f5KerBasis.all (fun v => vecAt v 17 == 0) = true ∧
+    vecAt (f5RREF9.getD 8 []) 17 = 1 := by
+  decide
+
 end BareDefinition.S6Parent.GuidedFlow
