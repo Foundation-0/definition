@@ -3,10 +3,12 @@ import Explorations.S5HermitianUnitCerts
 /-!
 # Cyclotomic Gluing and Central-Involution Spinor Transfer
 
-Zero-Mathlib formalization (`Init` only, standard Lean axioms only) of two integral group-ring
-gluing bridges linking finite-group actions on `2T = SL_2(F_3) -> A_4` and cyclic `p`-groups
-`Z[C_{p^a}]` to the Hermitian unit and `k = 3` Witt-carry phase-transition certificates in
-`Explorations.S5HermitianUnitCerts`:
+Zero-Mathlib formalization (`Init` only, standard Lean axioms only) of selected
+integer identities and finite group-ring certificates for central involutions,
+`2T = SL_2(F_3) -> A_4`, and cyclic `p`-group examples.
+The module also records a side-by-side numerical comparison with separate
+results in `Explorations.S5HermitianUnitCerts`; it proves no connecting map,
+implication, or transfer theorem between the cyclotomic and Witt/Brauer objects.
 
 1. **Central-involution fiber-product gluing (`Z[C_2] = Z x_{F_2} Z`) and `2T -> A_4` spinor
    transfer (`4 == 4`).** Any central involution `z` splits `Z[G]` cleanly at every odd prime,
@@ -19,12 +21,13 @@ gluing bridges linking finite-group actions on `2T = SL_2(F_3) -> A_4` and cycli
    (`rank = 8`, `corank = 12 - 8 = 4 == 4`).
 2. **Rim-Milnor cyclotomic gluing Smith normal form certificates on `Z[C_{p^a}]`.** Exact
    unimodular certificates `U * U_inv = I`, `V * V_inv = I`, `U * Delta_N^r * V = diag` for
-   `Delta_N^r = (T - I)^r` on `C_4, C_8, C_9` show that the top invariant factor exceeds the
-   unglued cyclotomic ideal bound `ceil((r - 1) / phi(p^a))` by the gluing surplus `+(a - 1)`
-   at `r = 2`, jumping across the `d_2 = 2 -> 3` threshold of the `k = 3` Witt-carry switch
-   (`C_4` top factor `4 = 2^2` OFF vs `C_8` top factor `8 = 2^3` ON) and hitting `3^3 = 27`
-   on `C_9` (`r = 4`), matching the `v_2 >= 8, v_3 >= 3` Brauer valuation floors in
-   `S5HermitianUnitCerts`.
+   `Delta_N^r = (T - I)^r` on `C_4, C_8, C_9` give the top invariant factors. A
+   comparison with the unglued cyclotomic ideal exponent
+   `ceil((r - 1) / phi(p^a))` gives a surplus of `a - 1` at `r = 2` in these
+   examples. The top factors for `C_4` and `C_8` at `r = 2` are 4 and 8;
+   those for `C_8` and `C_9` at `r = 4` are 32 and 27.
+   Comparisons with Witt-switch exponents and Brauer valuation floors are
+   purely numerical; the latter follow from separate results.
 -/
 
 namespace BareDefinition.CyclotomicGluing
