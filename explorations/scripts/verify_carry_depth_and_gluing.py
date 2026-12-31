@@ -781,18 +781,18 @@ def check_part4_rim_milnor_snf() -> None:
                 )
             top_map[(N, r)] = nz[-1]
 
-    # Exact cross-seam milestones matching CyclotomicGluing.lean & S5HermitianUnitCerts.lean
-    require(top_map[(4, 2)] == 4, "C_4 r=2 top factor != 4 (d_2 = 2 OFF)")
-    require(top_map[(8, 2)] == 8, "C_8 r=2 top factor != 8 (d_2 = 3 ON)")
+    # Selected SNF factors and numerical comparisons, not a link to Witt or Brauer results
+    require(top_map[(4, 2)] == 4, "C_4 r=2 top factor != 4")
+    require(top_map[(8, 2)] == 8, "C_8 r=2 top factor != 8")
     require(top_map[(8, 4)] == 32, "C_8 r=4 top factor != 32")
-    require(top_map[(8, 2)] * top_map[(8, 4)] == 256, "8 * 32 != 2^8 Brauer floor")
+    require(top_map[(8, 2)] * top_map[(8, 4)] == 256, "C_8 top factors at distinct r=2 and r=4 do not multiply to 256")
     require(top_map[(9, 2)] == 9, "C_9 r=2 top factor != 9")
-    require(top_map[(9, 4)] == 27, "C_9 r=4 top factor != 27 (3^3 Brauer floor)")
+    require(top_map[(9, 4)] == 27, "C_9 r=4 top factor != 27")
 
     print(
         "PART4_RIM_MILNOR_SNF: PASS "
         "(C_4, C_8, C_9 r=1..5: sum v_p = (r-1)*a; "
-        "C_4 r=2 top=4 OFF -> C_8 r=2 top=8 ON (+2 jump); C_9 r=4 top=27)"
+        "C_4 r=2 top=4; C_8 r=2 top=8, r=4 top=32; C_9 r=4 top=27)"
     )
 
 

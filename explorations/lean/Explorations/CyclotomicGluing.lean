@@ -634,28 +634,26 @@ theorem rim_milnor_cyclotomic_gluing_snf_certs :
     checkSnfCert 9 4 c9_r4_U c9_r4_Ui c9_r4_V c9_r4_Vi [1, 1, 1, 1, 1, 3, 9, 27, 0] = true := by
   decide
 
-/-- Cross-seam bridge linking Rim-Milnor cyclotomic gluing SNF jumps directly to
-    `S5HermitianUnitCerts`:
-    (1) At `r = 2`, the `C_4` top invariant factor is `4 = 2^2` (`d_2 = 2`, where
-        `s5_w_extension_k3_witt_switch_bridge` certifies `S_3(m^3) <= im(Q_3)` for every odd
-        `2*m + 1`), while `C_8` jumps by the Rim-Milnor gluing surplus `+2` over unglued `2^1`
-        to `8 = 2^3` (`d_2 = 3`, switching `S_3_bar` ON with exact cyclic order-4 kernel `2*t^2`).
-    (2) On `C_9` at `r = 4`, the top factor `27 = 3^3` matches the universal `27 | D` floor
-        (`sl2f3_v3_floor_universal`) and tight witness `D(M_min) = -(2^8 * 3^3)`
-        (`tight_simultaneous_floor_witness_min_both`), while `8 * 32 = 256 = 2^8` matches the
-        universal `256 | D` Brauer floor (`sl2f3_brauer_v2_floor_universal`). -/
-theorem rim_milnor_gluing_k3_witt_switch_and_brauer_bridge (m : Int) :
-    -- (1) SNF certificates for C_4 (top 4 = 2^2), C_8 (top 8 = 2^3, 32 = 2^5), C_9 (top 27 = 3^3)
+/-- Side-by-side record of three separately established results and literal arithmetic:
+    SNF certificates for the indicated cyclic-group examples; the Witt-switch
+    statements from `S5HermitianUnitCerts` for odd `2*m+1`; and the tight
+    discriminant witness from that module. The numerical identities involving
+    8, 32 and 27 do not link the objects: 8 and 32 are C_8 top factors at distinct
+    exponents r = 2 and r = 4. The Brauer and v_3 floors are separate results,
+    not consequences of these SNF certificates. No map, implication or transfer
+    theorem connecting these objects is established here. -/
+theorem rim_milnor_gluing_k3_witt_switch_and_brauer_side_by_side (m : Int) :
+    -- (1) Selected SNF certificates: C_4 and C_8 at r = 2, C_9 at r = 4.
     (checkSnfCert 4 2 c4_r2_U c4_r2_Ui c4_r2_V c4_r2_Vi [1, 1, 4, 0] = true ∧
      checkSnfCert 8 2 c8_r2_U c8_r2_Ui c8_r2_V c8_r2_Vi [1, 1, 1, 1, 1, 1, 8, 0] = true ∧
      checkSnfCert 9 4 c9_r4_U c9_r4_Ui c9_r4_V c9_r4_Vi [1, 1, 1, 1, 1, 3, 9, 27, 0] = true) ∧
-    -- (2) C_4 top factor 4 = 2^2 (d_2 = 2 OFF) vs C_8 top factor 8 = 2^3 (d_2 = 3 ON) Witt switch
+    -- (2) Separate Witt-switch statements, not derived from (1).
     (let u2 := 2 * m + 1
      (4 * 2 = 8 ∧ (2 * u2) * 2 + 4 * (-u2) = 0 ∧ u2 * 2 + (2 * u2) * (-u2) + 4 * (u2 * m) = 0) ∧
      (∀ x0 x1 x2 : Int, 8 * x0 = 0 → 14 * x0 + 8 * x1 = 2 → 7 * x0 + 14 * x1 + 8 * x2 = 1 → False) ∧
      (∀ x0 x1 x2 : Int, (2 : Int) ^ 3 * x0 = 0 → 7 * x0 + (2 : Int) ^ 3 * x1 = 0 →
        7 * x1 + (2 : Int) ^ 3 * x2 = (2 : Int) ^ (3 - 1) → False)) ∧
-    -- (3) Exact divisibility match to universal Brauer/v_3 floors and tight M_min witness
+    -- (3) Literal arithmetic and divisibility of a fixed integer; not a claim of universal floors.
     ((8 : Int) * 32 = 2 ^ 8 ∧ (27 : Int) = 3 ^ 3 ∧
      (-(2 ^ 8 * 3 ^ 3 : Int) % (8 * 32) = 0) ∧
      (-(2 ^ 8 * 3 ^ 3 : Int) % 27 = 0)) ∧
