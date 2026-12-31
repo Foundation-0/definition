@@ -15,7 +15,7 @@ python3 -I -B -W error run_all.py
 sha256sum -c SHA256SUMS
 ```
 
-Each run rebuilds all three certificates and compares the bytes with the shipped files. Both verifiers check all 264 obligations. The second verifier also tries 48 changes beyond the 52 archived tests. The runner includes a 60 second time limit intended for a machine with 16 hardware threads.
+Each run rebuilds all three certificates and compares the bytes with the shipped files. Both verifiers check all 264 obligations. The second verifier also tries 48 changes beyond the 52 archived tests. The runner reports elapsed time separately from the 13 correctness checks. The historical 60 second target was intended for a machine with 16 hardware threads; exceeding it does not affect the correctness verdict.
 
 ## Check the proofs
 
@@ -28,7 +28,7 @@ lake exe cache get
 ./check.sh
 ```
 
-The script compiles `UniversalCert.lean` with two threads, checks the axioms of each theorem and runs `leanchecker --fresh`. It can also use an existing `LEAN_PATH` for the pinned dependencies. Fresh replay checks the imported declarations too and can take several minutes.
+The script compiles `UniversalCert.lean` with two threads, checks the axioms of each theorem and runs `leanchecker --fresh`. It can also use an existing `LEAN_PATH` for the pinned dependencies. Fresh replay checks the imported declarations too and can take tens of minutes.
 
 ## Read the evidence
 

@@ -1,4 +1,4 @@
-2b7d28409d5a9c4e4b0c0ea3aabfd70289bf687ef17c38f0a784fefca642f9c4  ./AUDIT_FINDINGS.md
+2985d8d251785180339d1172243d4eced89d6c5003a61d784eb14e080139b192  ./AUDIT_FINDINGS.md
 49e406e0f91d4142e1defa3974358f93de41ca5e72033e2220a1e7fd56c0f49c  ./certs/domain_a.cert.json
 88ae17d45e249bf74ba01eefb03c7dde5217cd183f525fa13a1e8cad4bef5829  ./certs/domain_b.cert.json
 31793939537615418b06bb76ca4e510b06e0bb784e678ee18b0584d06f1250ff  ./certs/domain_c.cert.json
@@ -13,8 +13,8 @@ e6e9b6b1589560bca1142cb9832eb3bb8e6f282be9715022577a063c1afa9190  ./lean/lakefil
 d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  ./lean/lean-toolchain
 bfbde42e6fee04fa0da9ebcc4efb777dcc2d177acee6c7974ee4ffc68ddc7de0  ./lean/replay.txt
 045faa6a44ca9ba05730704728d504ee9db648316351dfbc9a2f075f4f6f39a9  ./lean/UniversalCert.lean
-cb5156bb83837f5da1112654dabf2dd43e40ed55bb10437700af0c39f70ad0bf  ./README.md
-c5870d57fff87940591c463c27fbdf052ec199efc53bc3026299341a840e94a6  ./run_all.py
+3e44419a38271fa63ee390e4f7b1ef30e9eca20bfc85df433745067b3d086a4e  ./README.md
+57753912239f1a39a1d730d8ba15e1837a1eb12d74e4c90cba18244a3c075862  ./run_all.py
 f6826f535b6ff05f1dcbe0f4fda1e3af458d675242fcfd14857cf3c14bac621a  ./specs/domain_a.json
 b5d56ba6127d0983328c521c6e05bc87685adeed7351b737ae08f1d717ed138e  ./specs/domain_b.json
 ecde05e94cd9160e54e7db4b939c4e844f451893a5290bfe654d38505e9f88b8  ./specs/domain_c.json

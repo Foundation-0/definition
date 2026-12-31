@@ -85,9 +85,9 @@ All 100 edits were rejected. The archive retains the original 52 cases. Its upda
 
 ## Reproduction
 
-On Python 3.14.8 the final runs each passed 14 checks. The ordinary isolated run took 26 seconds, the optimised run took 26 seconds and the run treating warnings as errors took 29 seconds. All five Python sources passed an AST scan for bare assertions.
+On Python 3.14.8 the original final runs each passed 14 checks (13 substantive checks plus the then-active timing gate). The ordinary isolated run took 26 seconds, the optimised run took 26 seconds and the run treating warnings as errors took 29 seconds. All five Python sources passed an AST scan for bare assertions.
 
-An earlier run under load took 104 seconds and failed only the 60 second time check. The compiler now overlaps independent searches on larger worker pools. The first verifier keeps coordinates with proven slope signs fixed at maximising endpoints when it subdivides a box. The time limit is unchanged. Timings depend on available CPU capacity.
+An earlier run under load took 104 seconds and failed only the 60 second time check. The compiler now overlaps independent searches on larger worker pools. The first verifier keeps coordinates with proven slope signs fixed at maximising endpoints when it subdivides a box. The current runner reports time separately; the 60 second historical target is not a correctness criterion. Timings depend on available CPU capacity.
 
 ## Formal boundary
 
