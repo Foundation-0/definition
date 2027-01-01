@@ -1,43 +1,10 @@
 /-!
-# Crystalline `b21`-Tamagawa Parity Bridge, Bulka `delta`-Lift Rigidity, Eisenstein-Wilson Defect, and PM7 Prefix-Shift Obstruction
+# Finite modular, exponent-function, rational-series and counting identities
 
-Standalone pure-`Init` Lean 4.37.1 formalization (zero Mathlib, zero `Std`, zero `native_decide`,
-zero `ofReduceBool`, zero `sorry`, zero custom axioms) extending `Foundation-0/definition#77`
-across four unified structural pillars:
-
-1. **Pillar 1 (`CrysFrobW2`, `b21`-Tamagawa Parity Bridge & Orbifold Refutation of Naive `j`):**
-   Universal `W_2(F_p)` crystalline Hodge-Frobenius carriers, exact Hodge gauge group action
-   preserving `b21`, `tr`, and `det`, universal determinant coupling `b11 * a22 - a12 * b21 ≡ 1 (mod p)`,
-   anomalous linear coupling `b11 ≡ 1 + a12 * b21 (mod p)`, exact `Fil^1`-stability equivalence
-   `b21 ≡ 0 (mod p)`, canonical-lift gauge rigidity and diagonalization, universal double-zero
-   blindness of `j mod p^2` at `j = 1728` and triple-zero blindness of `j mod p^3` at `j = 0`,
-   universal uniqueness of `p = 5` as the sole odd anomalous `j = 1728` prime, and exact mod-`p^2`
-   elliptic group-law verification matching `b21 = 0` to Rudd's splitting criterion `[p]P = O (mod p^2)`
-   across all 55 anomalous ordinary curves (`p ∈ {3, 5, 7, 11, 19}`), refuting naive
-   `j ≡ j_can (mod p^2)` and `(mod p^3)`.
-2. **Pillar 2 (Universal Odd-Power `Sym^(2d-1)` Tamagawa Positivity Dichotomy):**
-   Universal pure-`Init` proof for every odd `p ≥ 3` and every `d ≥ 1` extending Tavis Rudd's
-   `ordinary-tamagawa` Corollary 6.4: `c_{p,p}(Sym^(2d-1) E) ≤ 1` universally whenever `p` is
-   non-anomalous or `b21 ≠ 0`, and `c_{p,p} > 1` holds if and only if `p` is anomalous, `b21 = 0`,
-   and either `p = 3` with `3 ≤ d ≤ 7` or `p ≥ 5` with `d ∈ {p, p + 1}`; plus universal proof of
-   Rudd's full `c_{p,p} = 1` classification, universal jump theorems at `d = p` and `d = p + 1`,
-   and concrete `176c2` witness (`c_{3,3}(Sym^7) = 1/3`).
-3. **Pillar 3 (Bulka Lambda-Ring `A_p` Cayley-Wilson Law & Joyal-Buium `delta`-Lift Rigidity):**
-   Exact 1-step shtuka functional equation `L(z) - (1/p) L(phi(z)) = z exp(L(z))`, universal proof
-   that `v_p(p^(p-1) / p!) = p - 2` for all `p ≥ 2`, universal resonance-pole characterization
-   at `g'(0) = 1` and `g'(0) ≡ 1 (mod p)`, exact kernel verification of the Cayley-Wilson identity
-   `A_p[1..p] = n^(n-1)/n!`, exact `(p - 2)r + 2` lock threshold under `phi(z) = z^p - p^s z^k`
-   (`p = 3`: `s = 3, 4`; `p = 5`: `s = 5, 8`), and exact `25z`-rescaled `p = 5` resonance blow-up
-   at `c = -1/4` verifying `v_5(A[5]) = -4` and `v_5(A[25]) = -28`.
-4. **Pillar 4 (Teichmuller `R*S = p*I`, Eisenstein-Wilson `W_2` Trace, Nygaard SNF & PM7 Obstruction):**
-   Universal diagonal identity for Teichmuller lifts `(R_Teich * S_Teich)_{e,e} ≡ p (mod p^2)`,
-   universal binomial shift and Lerch-Fermat quotient pairing `q_p(p - a) ≡ q_p(a) + a^(p-2) (mod p)`,
-   universal `k`-independence of balanced diagonal terms, exact matrix verification across all
-   11 `(p, k)` pairs (`p ∈ {5, 7, 11, 13, 17, 19}`) matching `1 + W_p + 2 q_p(2) (mod p)`
-   (including exact cancellation at `p = 11`), universal Nygaard syntomic `2 × 2` determinant
-   `p^k (1 + p)` for all `p, m, a`, exact invariants of conductor-162 curve, and universal
-   `2^(k-1)` lex-first prefix-shift obstruction blocking naive deterministic `owf → ¬avgCaseNP`
-   against every polynomial error budget without randomized Valiant-Vazirani isolation.
+Standalone arithmetic theorems and finite fixtures. The legacy names refer to
+motivating terminology; upstream attributions are withdrawn without pinned
+sources. No crystalline comparison, local Tamagawa-factor correspondence,
+Lambda-ring, shtuka, syntomic geometry, or complexity theorem is established.
 -/
 
 namespace TamagawaB21DeltaEisenstein
@@ -433,10 +400,9 @@ def natFoldAux {α : Type} (f : α → Nat → α) (acc : α) : Nat → α
   | 0 => acc
   | n + 1 => f (natFoldAux f acc n) n
 
-/-! ## Section 1: Pillar 1 — Crystalline `b21`-Tamagawa Parity Bridge & Orbifold Blindness of `j` -/
+/-! ## Section 1: Matrix coordinates and finite congruence fixtures -/
 
-/-- `W_2(F_p)` crystalline Hodge-Frobenius carrier on `H^1_dR(E / Z_p)` in basis `(omega_0, omega_1)`
-with Hodge line `Fil^1 = span(omega_0)`:
+/-- Four-integer carrier with the intended basis convention; no comparison to crystalline cohomology is formalized:
 `F = [[p * b11, a12], [p * b21, a22]] (mod p^2)`. -/
 structure CrysFrobW2 (p : Nat) where
   b11 : Int
@@ -765,7 +731,7 @@ def AnomalousWitness.valid (w : AnomalousWitness) : Bool :=
   (imod (C.detReduced - 1) w.p == 0) &&
   (ruddSplitsBool w.a2 w.a4 w.a6 w.p == (imod w.b21 w.p == 0))
 
-/-- Complete 55-curve anomalous witness dataset across `p ∈ {3, 5, 7, 11, 19}`. -/
+/-- Supplied finite table of 55 selected fixtures at p in {3,5,7,11,19}; see README for selection. Consistency checks do not establish that entries are crystalline Frobenius matrices. -/
 def all55AnomalousWitnesses : List AnomalousWitness :=
   [ ⟨3, 1, 0, 1, 1, 0, 6, 4⟩,
     ⟨3, 1, 0, 4, 1, 1, 6, 4⟩,
@@ -813,7 +779,7 @@ theorem all55_anomalous_count : all55AnomalousWitnesses.length = 55 := rfl
 theorem all55_anomalous_b21_matches_splitting :
     all55AnomalousWitnesses.all AnomalousWitness.valid = true := by decide
 
-/-- **Theorem 1.18 (Rudd Example 6.2 Canonical-Lift Identification at `p = 3`):** -/
+/-- **Theorem 1.18 (Finite p=3 coefficient fixture):** -/
 theorem rudd_ex62_canonical_lift_p3 :
     wJMod 1 0 1 9 = imod 8000 9 ∧
     wJMod 1 0 4 9 = 2 ∧
@@ -847,7 +813,7 @@ theorem refute_naive_j_mod_p3_p19 :
     ruddSplitsBool 0 0 10 19 = true ∧
     ruddSplitsBool 0 19 10 19 = false := by decide
 
-/-! ## Section 2: Pillar 2 — Universal Odd-Power `Sym^(2d-1)` Tamagawa Positivity Dichotomy -/
+/-! ## Section 2: Defined integer exponent function -/
 
 def ruddL (p : Nat) : Nat → Nat
   | 0 => 0
@@ -864,6 +830,7 @@ def countModDivAux (p d : Nat) (sgn : Int) : Nat → Nat
 def ruddMMinus (p d : Nat) : Nat := countModDivAux p d (-1) (ruddM p d)
 def ruddMPlus (p d : Nat) : Nat := countModDivAux p d 1 (ruddM p d)
 
+/-- Transcribed arithmetic formula taken as a definition, with Boolean inputs. No correspondence to a geometric factor or source is established. -/
 def tamagawaExp (p d : Nat) (anomalous b21Zero : Bool) : Int :=
   let e : Nat :=
     if !anomalous then 0
@@ -1080,7 +1047,7 @@ theorem tamagawaExp_nonanomalous_eq_zero_iff (p d : Nat) (b : Bool) (hp : 2 ≤ 
     rw [ruddL_zero_of_le p d h]
     rfl
 
-/-- **Theorem 2.5 (UNIVERSAL NON-SPLIT BOUND — Extending Rudd Corollary 6.4):** -/
+/-- **Theorem 2.5 (Nonpositive exponent bound for the stated Boolean inputs):** -/
 theorem tamagawaExp_nonsplit_le_zero (p d : Nat) (hp : 3 ≤ p) (hodd : p % 2 = 1) (hd : 1 ≤ d) :
     tamagawaExp p d true false ≤ 0 := by
   unfold tamagawaExp
@@ -1181,7 +1148,7 @@ theorem tamagawaExp_pos_iff (p d : Nat) (anomalous b21Zero : Bool)
                 · have hlt2 := two_ruddM_lt_ruddL_of_p_ge_5 p d hp5 (by omega)
                   omega
 
-/-- **Theorem 2.7 (Universal Rudd Corollary 6.4 — Complete `c_{p,p} = 1` Classification):** -/
+/-- **Theorem 2.7 (Zero classification of the defined exponent):** -/
 theorem rudd_cor64_nonsplit_eq_zero_iff (p d : Nat) (hp : 3 ≤ p) (hodd : p % 2 = 1) (hd : 1 ≤ d) :
     tamagawaExp p d true false = 0 ↔ d ≤ p + 1 ∨ (p = 3 ∧ d = 5) := by
   unfold tamagawaExp
@@ -1262,7 +1229,7 @@ theorem rudd_cor64_split_eq_zero_iff (p d : Nat) (hp : 3 ≤ p) (hodd : p % 2 = 
         · have h2 := two_ruddM_lt_ruddL_of_p_ge_5 p d hp5 (by omega)
           omega
 
-/-- **Theorem 2.8 (Universal Exact Tamagawa Jumps at `d = p` and `d = p + 1`):** -/
+/-- **Theorem 2.8 (Defined exponent values at `d = p` and `d = p + 1`):** -/
 theorem tamagawa_jump_at_p (p : Nat) (hp : 3 ≤ p) :
     tamagawaExp p p true true = 2 ∧ tamagawaExp p p true false = 0 := by
   unfold tamagawaExp
@@ -1301,7 +1268,7 @@ theorem curve_176c2_exact_invariants :
     countAp (-1) (-77) 289 29 = 0 ∧
     tamagawaExp 3 4 false false = -1 := by decide
 
-/-! ## Section 3: Pillar 3 — Bulka `A_p` Cayley-Wilson Law & Joyal-Buium `delta`-Lift Rigidity -/
+/-! ## Section 3: Rational-series arithmetic and finite fixtures -/
 
 /-- Pure structural power-series multiplication over `RatQ` through degree `maxN`. -/
 def serCoeffRat (u v : List RatQ) (n : Nat) : RatQ :=
@@ -1353,7 +1320,7 @@ def solveShtukaRatStep (p : Nat) (pows : List (List RatQ)) (phi1 : RatQ)
     let lSer' := listSet lSer n ln
     (aSer', lSer', phi1Pow)
 
-/-- Pure structural 1-step shtuka solver in `Q[[z]]`: `L(z) - (1/p) L(phi(z)) = z exp(L(z))`. -/
+/-- Finite rational coefficient recurrence for the supplied formal equation in `Q[[z]]`: `L(z) - (1/p) L(phi(z)) = z exp(L(z))`. -/
 def solveDeltaShtukaRat (p : Nat) (phi : List RatQ) (maxN : Nat) : List RatQ :=
   let phiTrunc := (List.range (maxN + 1)).map (fun i => listGetD phi i RatQ.zero)
   let phi1 := listGetD phiTrunc 1 RatQ.zero
@@ -1468,7 +1435,7 @@ def phiPerturbInt (p k s : Nat) : List Int :=
   if s == 0 then base else listSet base k (-((p ^ s : Nat) : Int))
 
 set_option maxRecDepth 8192 in
-/-- **Theorem 3.3 (Verified Cayley-Wilson Identity & Bulka Canyon at `p = 2, 3, 5`):** -/
+/-- **Theorem 3.3 (Finite coefficient identities at `p = 2, 3, 5`):** -/
 theorem bulka_cayley_identity_p2 :
     let A := solveDeltaShtukaRat 2 (phiPerturbRat 2 1 0) 8
     listGetD A 1 RatQ.zero = cayleyTerm 1 ∧
@@ -1589,7 +1556,7 @@ theorem bulka_magic_lift_resonance_p5_n25 :
     (vpNatFast 5 (listGetD A2 5 0).toNat : Int) - 8 = -4 ∧
     (vpNatFast 5 (listGetD A2 25 0).toNat : Int) - 48 = -28 := by decide
 
-/-! ## Section 4: Pillar 4 — Teichmuller `R*S = p*I`, Eisenstein-Wilson Trace, Nygaard SNF, & PM7 Obstruction -/
+/-! ## Section 4: Congruence and determinant arithmetic plus counting fixtures -/
 
 def balRep (x : Int) (p : Nat) : Int :=
   let r := imod x p
@@ -1766,7 +1733,7 @@ theorem wilson_primes_5_13_noncancel :
     wilsonQuotient 13 = 0 ∧ fermatQuotient2 13 = 3 ∧
     (1 + wilsonQuotient 13 + 2 * fermatQuotient2 13) % 13 = 7 := by decide
 
-/-- **Theorem 4.6 (Universal Nygaard Syntomic `2 × 2` Determinant — Rudd `sym5-fano-selmer` Thm 8.9):** -/
+/-- **Theorem 4.6 (Explicit 2 × 2 determinant identity):** -/
 def signInt (n : Nat) : Int := if n % 2 == 0 then 1 else -1
 
 theorem signInt_mul_odd_sum (a d : Nat) (hodd : d % 2 = 1) (hle : a ≤ d) :
@@ -1795,7 +1762,7 @@ theorem nygaard_syntomic_block_det (p m a : Nat) (hm : 1 ≤ m) (ha : a < m) :
   rw [hpow]
   grind
 
-/-- **Theorem 4.7 (Conductor-162 Curve Exact Invariants — Rudd `adjacent-odd-descent` §7):** -/
+/-- **Theorem 4.7 (Listed-coefficient finite fixture (legacy conductor label)):** -/
 def wGeneralDisc (a1 a2 a3 a4 a6 : Int) : Int :=
   let b2 := a1 * a1 + 4 * a2
   let b4 := 2 * a4 + a1 * a3
@@ -1823,7 +1790,7 @@ theorem curve_162_exact_invariants :
     (wGeneralC4 1 (-1) 1 25) ^ 3 * 2 = 3375 * (wGeneralDisc 1 (-1) 1 25 1) ∧
     countApGeneral 1 (-1) 1 25 1 5 = 0 := by decide
 
-/-! ### Baez Post-Millennium Problem 7 & Deterministic Prefix-Shift Obstruction -/
+/-! ### Separate Boolean and integer counting identities -/
 
 def impagliazzoValid (pNeNP avgHard owf pke : Bool) : Bool :=
   (!pke || owf) && (!owf || avgHard) && (!avgHard || pNeNP)
@@ -1835,7 +1802,7 @@ def impagliazzoValidCount : Nat :=
       bs.foldl (fun c3 o =>
         bs.foldl (fun c4 k => if impagliazzoValid p a o k then c4 + 1 else c4) c3) c2) c1) 0
 
-/-- **Theorem 4.8 (Impagliazzo 5-World Exact Count & Stratum Shannon Formula Check):** -/
+/-- **Theorem 4.8 (Five-of-sixteen Boolean predicate count and finite inequality):** -/
 theorem impagliazzo_five_of_sixteen : impagliazzoValidCount = 5 := by decide
 
 theorem stratum_shannon_formula_n4_s3 : (3 + 1) * (4 + 5) ^ 3 < 2 ^ (2 ^ 4) := by decide
@@ -1843,7 +1810,7 @@ theorem stratum_shannon_formula_n4_s3 : (3 + 1) * (4 + 5) ^ 3 < 2 ^ (2 ^ 4) := b
 def allZeroPrefixCount (k : Nat) : Nat :=
   if k == 0 then 1 else 2
 
-/-- **Theorem 4.9 (Universal `2^(k - 1)` Deterministic Lex-First Prefix-Shift Obstruction):** -/
+/-- **Theorem 4.9 (Defined count power-of-two arithmetic):** -/
 theorem lexfirst_prefix_shift_exact (k : Nat) (hk : 1 ≤ k) :
     allZeroPrefixCount k * 2 ^ (k - 1) = 2 ^ k := by
   unfold allZeroPrefixCount
@@ -1866,11 +1833,8 @@ theorem lexfirst_prefix_shift_exponential (k : Nat) (hk : 1 ≤ k) :
     | zero => omega
     | succ _ => simp)]
 
-/-- **Theorem 4.10 (Universal Zero-Accuracy Collapse under Arbitrary Negligible Budget `B < 2^(k-1)`):**
-For ANY error amplification factor `B < 2^(k - 1)` (including every polynomial `(k + 1)^d` for
-large `k`), an average-case decider erring on the 2 inputs with prefix `0^(k-1)` beats the
-`1 / B` uniform error bound (`B * errUniform < 2^k`) while suffering 100% failure on deterministic
-lex-first prefix search. -/
+/-- Elementary inequality using the supplied integer count. The legacy name does
+not assert any model of algorithms, hardness, or error probabilities. -/
 theorem deterministic_heuristic_100pct_failure_on_lexfirst (k B : Nat)
     (hk : 1 ≤ k) (hB : B < 2 ^ (k - 1)) :
     allZeroPrefixCount k * 2 ^ (k - 1) = 2 ^ k ∧
