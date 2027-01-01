@@ -130,7 +130,7 @@ The pillar atlas, lines 264 to 292, also requires an upper comparison on the ver
 
 ## Formal proof review
 
-I read the 872-line module and checked direct elaboration. It imports only the standard library. There were no diagnostics, declarations introducing extra assumptions, proof gaps or native evaluation shortcuts. Dependency queries on 140 declarations, including constructors, projections and recursors, returned 72 with no dependencies and 68 using only some of `propext`, `Classical.choice` and `Quot.sound`. Thus the source introduces no new axioms. Some proofs do use the standard ones.
+I read the 872-line module and checked direct elaboration. It imports only the standard library. There were no diagnostics, declarations introducing extra assumptions, proof gaps or native evaluation shortcuts. The original audit query selection of 140 declarations, including constructors, projections and recursors (distinct from the receipt’s 116-query selection and the independent PR review’s all-200 enumeration), returned 72 with no dependencies and 68 using only some of `propext`, `Classical.choice` and `Quot.sound`. Thus the source introduces no new axioms. Some proofs do use the standard ones.
 
 | Lines | Audit finding |
 |---|---|

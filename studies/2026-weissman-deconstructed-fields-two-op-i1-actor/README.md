@@ -8,7 +8,7 @@ This bundle cross-checks every chapter of Martin H. Weissman's *The Galois Theor
 
 `WEISSMAN_I1_ADVERSARIAL_AUDIT.md` checks the proof and its quantifier scope. `RECURSIVE_WHY_PEEL_WEISSMAN_I1.md` records the recursive review, and `WEISSMAN_I1_RECEIPT.md` records the original verification evidence.
 
-`TwoOpRelationActor.lean` is a standalone 872-line Lean 4 development. The supplied audit records 140 dependency probes using standard foundations only, with zero `sorry` and zero custom axioms.
+`TwoOpRelationActor.lean` is a standalone 872-line Lean 4 development. The source contains 82 theorems. The independent PR review replayed all 200 declarations, including generated ones, finding only the standard axioms `propext`, `Classical.choice` and `Quot.sound`, with zero `sorry` and zero custom axioms. The earlier receipt and audit used narrower query sets, not different theorem counts.
 
 NOR and relational composition with $J(M)=M$ force identity and transpose preservation. The accompanying proof gives sharp $|D|=\lambda$, repairs transitivity with unordered pairs with repetition, and obtains the full algebra colouring obstruction.
 
@@ -23,4 +23,4 @@ Both Python scripts passed as standalone files in the three required modes: `-I 
 
 `SHA256SUMS.txt` covers eight files, including this README, and excludes itself. Run `sha256sum -c SHA256SUMS.txt` from this directory to check all eight hashes.
 
-No Lean project build was run for this shipment. The dependency probe results above come from the supplied audit. A static check here confirmed the 872-line count, the sole `Std` import, and no proof placeholders or custom axiom declarations.
+The original authors ran direct file elaboration, not a project build. The independent PR reviewer independently compiled the file on Lean 4.37.1 with no diagnostics and ran `leanchecker --fresh` successfully. This documentation revision does not change the Lean source.

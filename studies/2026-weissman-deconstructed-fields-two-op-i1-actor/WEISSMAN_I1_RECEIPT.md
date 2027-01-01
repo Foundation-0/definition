@@ -8,7 +8,7 @@ The [recursive review](RECURSIVE_WHY_PEEL_WEISSMAN_I1.md) records the four tests
 
 ## Formal verification
 
-`TwoOpRelationActor.lean` imports only `Std`. Direct file elaboration returned success with zero bytes on either output stream. No project build was used. The source has 82 theorems and introduces no additional axioms. A temporary copy with dependency queries on 116 declarations, including all theorems, returned only subsets of `propext`, `Classical.choice` and `Quot.sound`. The independent review additionally covered generated declarations.
+`TwoOpRelationActor.lean` imports only `Std`. Direct file elaboration returned success with zero bytes on either output stream. No project build was used. The source has 82 theorems and introduces no additional axioms. A temporary copy with dependency queries on 116 declarations, including all theorems, returned only subsets of `propext`, `Classical.choice` and `Quot.sound`. A separate author-side audit queried 140 declarations including constructors, projections and recursors; these are distinct query sets, not theorem counts. The independent PR review at e5f31a9 compiled the source on Lean 4.37.1 and ran `leanchecker --fresh` successfully. Its broader dependency query covered all 200 declarations including generated ones, with only the standard axioms named above. This documentation revision leaves the source unchanged.
 
 | Declaration in `TwoOp` | Checked statement |
 |---|---|
