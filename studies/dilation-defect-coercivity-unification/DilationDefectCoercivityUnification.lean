@@ -1355,8 +1355,10 @@ theorem unified_finite_defect_closure_theorem (C : FiniteDefectClosureCertificat
     (normW := C.normW) (norm_v := norm_v) (normW_plus_v := normW_plus_v)
     hM hκ hBlin hqgate).2.2.2 hW hv_le htri
 
-/-- Concrete non-vacuity witness instantiating `FiniteDefectClosureCertificate` at
-    both classical 3D Navier-Stokes (`α = 1`, `c = 3/50`) and fractional (`α = 501/500`). -/
+/-- Toy non-vacuity witness for the abstract `FiniteDefectClosureCertificate` at
+    `α = 1` and `α = 501/500`, using hand-picked constants. Admissibility here
+    does not establish admissibility or validate numerical values in the published
+    Alpöge-Buckmaster certificates. -/
 def concreteClosureWitness (α_val : Rat) : FiniteDefectClosureCertificate where
   K_tot := 50 / 3
   gapSize := 1 / 100

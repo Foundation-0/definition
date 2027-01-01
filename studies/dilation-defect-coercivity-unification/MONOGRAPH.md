@@ -180,13 +180,13 @@ $$\gamma_{\mathrm{dil}}(\alpha) = 1 - \frac{3}{4\alpha}, \qquad \gamma_{L^2}(\al
 | Dissipation exponent $\alpha$ | $\dot{H}^1$ rate $\gamma_{\mathrm{dil}}(\alpha)$ | $L^2$ mass margin $\gamma_{L^2}(\alpha)$ | Conservation sum $2\gamma_{\mathrm{dil}} + \gamma_{L^2}$ | Nonlocal tail $\gamma_{\mathrm{nl}}(\alpha)$ | Status in `DilationDefectCoercivityUnification.lean` |
 |---|---|---|---|---|---|
 | $\alpha = 3/4$ ($\dot{H}^1$-critical wall) | $0$ (fails) | $4/3$ | $4/3 = 1 / (3/4)$ | $-1/2$ | **Blocked** (`t0_scaling_exponent_witnesses`) |
-| $\alpha = 1$ (classical 3D Navier-Stokes) | $1/4$ | $1/2$ | $1 = 1 / 1$ | $0$ (local $-\Delta$, 0 tail) | **Admissible** (`concreteClosureWitness 1`) |
-| $\alpha = 501/500$ (fractional certificate) | $42/167$ | $248/501$ | $500/501 = 1 / \alpha$ | $1/250 > 0$ | **Admissible** (`concreteClosureWitness (501/500)`) |
+| $\alpha = 1$ (classical 3D Navier-Stokes) | $1/4$ | $1/2$ | $1 = 1 / 1$ | $0$ (local $-\Delta$, 0 tail) | **Inside scaling window; toy closure witness admissible** (`concreteClosureWitness 1`) |
+| $\alpha = 501/500$ (fractional certificate) | $42/167$ | $248/501$ | $500/501 = 1 / \alpha$ | $1/250 > 0$ | **Inside fractional scaling window; toy closure witness admissible** (`concreteClosureWitness (501/500)`) |
 | $\alpha = 5/4$ (Lions regularity wall) | $2/5$ | $0$ (fails) | $4/5 = 1 / (5/4)$ | $1/2$ | **Blocked** (`obstruction_O4_lions_hyperdissipative_wall`) |
 
 When $64 T b^2 \le 1$ ($\sqrt{T}\, b \le 1/8$), $q_{\mathrm{shift}} < 1$, and $2\delta C_{\mathrm{st}} \le 1/2$, `shell_right_inverse_transfer_pos` certifies positive transferred $\mathbb{T}^3$ right-inverse norm $K_{\mathrm{torus}}$.
 
-Finally, `unified_finite_defect_closure_theorem` joins all six closure bounds in `FiniteDefectClosureCertificate` (witnessed at $\alpha = 1$ and $\alpha = 501/500$ in `concreteClosureWitness_admissible_ns_and_frac`), while `unified_four_gate_drop_one_sharpness` proves drop-one failure of each gate.
+Finally, `unified_finite_defect_closure_theorem` joins all six closure bounds in `FiniteDefectClosureCertificate` (non-vacuity witnessed on hand-picked constants at $\alpha = 1$ and $\alpha = 501/500$ in `concreteClosureWitness_admissible_ns_and_frac`; these do not validate the published certificates), while `unified_four_gate_drop_one_sharpness` proves drop-one failure of each gate.
 
 ---
 
