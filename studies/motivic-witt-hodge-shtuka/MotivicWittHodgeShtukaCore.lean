@@ -610,7 +610,7 @@ theorem prodRange_const (n : Nat) (c : Int) :
   | zero => simp [prodRange]
   | succ k ih => simp [prodRange_succ, ih, Int.pow_succ]
 
-/-! ## Section 1 (Pillar 1): `CrystallineHodgeCarrier`, Outer-Product Collapse, Isotropic Kill Gate, and `Sym^2` Dichotomy -/
+/-! ## Section 1 (Pillar 1): `CrystallineHodgeCarrier`, Outer-Product Collapse, Divisibility Criterion, and `Sym^2` Identities -/
 
 /-- Coordinate-free `W_2(F_p)` crystalline Hodge-Frobenius carrier over any commutative ring `R`,
 encoding `Phi = [[p*b11, a12], [p*b21, a22]] (mod p^2)` with `det(Phi) ≡ p (mod p^2)`. -/
@@ -643,7 +643,7 @@ The entry `b21` is invariant under the explicitly defined `hodgeGauge` transform
 theorem hodgeGauge_b21_invariant {R : Type u} [CR R] (lam : R) (C : CrystallineHodgeCarrier R) :
     (hodgeGauge lam C).b21 = C.b21 := rfl
 
-/-- **Theorem 1.2 (Supersingular Curvature Unit Lock)**:
+/-- **Theorem 1.2 (Lower-left Entry Unit Criterion)**:
 At a supersingular prime (`a22 = 0`), `-a12 * b21 = 1`, forcing `b21` to be a unit (never zero). -/
 theorem supersingular_b21_unit {R : Type u} [CR R] (C : CrystallineHodgeCarrier R)
     (hss : C.a22 = rZero) : rMul (rNeg C.a12) C.b21 = rOne := by
@@ -998,7 +998,7 @@ theorem sym2_F1_action_mod_p2 (p b11 a12 b21 a22 c1 c2 : Int) :
           ⟨2 * b11 * b21 * c1, by grind⟩,
           ⟨b21 * b21 * c1, by grind⟩⟩
 
-/-- **Theorem 1.11 (`Sym^2(Phi_crys)` Ordinary CM vs Transcendental Dichotomy)**:
+/-- **Theorem 1.11 (Ordinary-case Divisibility Criterion in the Matrix Model)**:
 At any ordinary prime `p` (`p ∤ a22`) with `b11*a22 - a12*b21 ≡ 1 (mod p)`, there exists
 a nontrivial `F^1` eigenvector `(c1, c2) ≢ (0, 0) (mod p)` of `Sym^2(Phi_crys)` with
 eigenvalue `+p (mod p^2)` IF AND ONLY IF `p ∣ b21`. -/
@@ -1178,7 +1178,7 @@ theorem choose_pm1_mod_p {p : Nat} (hp : IsPrime p) :
 
 /-- **Theorem 2.1 (Exact `W_2` Witt-Carry Binomial Identity)**:
 For every prime `p` and `1 ≤ k < p`, `p ∣ C(p, k)` and `k * (C(p, k) / p) ≡ (-1)^(k - 1) (mod p)`.
-This directly equates the coefficient of `x^(p - k) t^k` in `-S_1(p; x, t)` (`math0#670`) with
+This directly equates the coefficient of `x^(p - k) t^k` in `-S_1(p; x, t)` with
 `(-1)^(k - 1) / k (mod p)`. -/
 theorem choose_p_div_p_mod {p k : Nat} (hp : IsPrime p) (hk1 : 1 ≤ k) (hkp : k < p) :
     p ∣ binom p k ∧

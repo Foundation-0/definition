@@ -516,7 +516,7 @@ def verify_pillar_1() -> None:
 
 
 def verify_pillar_2() -> None:
-    # W_2 Stepanov-Cartier factorization, Hasse ladder, math0#670 S_1 bridge, and Global Moment Conservation
+    # W_2 Stepanov-Cartier factorization, Hasse ladder, carry-coefficient identity, and Global Moment Conservation
     fac_cnt = 0
     for p in (3, 5, 7, 11):
         p2 = p * p
