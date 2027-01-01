@@ -1,18 +1,18 @@
-# Motivic Witt-Carry, Crystalline Hodge Carriers, and Stepanov-Cartier Lifts
+# Algebraic matrix, carry-polynomial and derivative identities
 
-This study proves exact algebraic laws for crystalline Hodge-Frobenius splitting on elliptic curves and Witt-vector lifts of Stepanov's derivative method. It provides a standalone Lean 4.37.1 proof module with 159 public theorems and zero external library imports, plus an independent exact-arithmetic Python verifier.
+This study proves elementary algebraic laws for explicitly defined matrix and polynomial models. The legacy directory and Lean identifiers refer to motivational topics: no geometry of elliptic curves, crystalline cohomology, Hodge structures, Dieudonné modules, motives, shtukas or Tate-conjecture statement is modeled. It provides a standalone Lean 4.37.1 proof module with 159 public theorems and zero external library imports, plus an independent exact-arithmetic Python verifier.
 
 ## What the proofs establish
 
-All four results are proved universally over arbitrary commutative rings, primes `p`, and degree parameters `A`.
+The theorems have the algebraic hypotheses stated in the Lean source; geometry interpretations require independent bridges. No primary upstream source or historical priority has been verified for the attributed results, so no novelty or geometric identification is claimed. Babbage's congruence and Hilbert inverse identities are classical named identities, not claimed new.
 
 ### 1. Crystalline Hodge carriers (`CrystallineHodgeCarrier`)
 
-For a `2 x 2` crystalline Frobenius matrix modulo `p^2` preserving the Hodge line `F^1`, the off-diagonal curvature `b21 (mod p)` stays unchanged under every Hodge-preserving basis change. On tensor products `H^1(E_1) x H^1(E_2)`, all three `2 x 2` minors of the Hodge-Tate matrix `M_HT` factor through `a_2 - a_1`.
+The carrier is four ring elements with determinant one. The lower-left entry `b21` is invariant under the defined `hodgeGauge` transformation, and the model `M_HT` has the specified minor factorization. `b21` is not identified with Serre–Tate parameters, Witt vectors, or a geometric connection; `M_HT` is not identified with a cohomology tensor product.
 
-At any ordinary trace collision `a_1 = a_2 (mod p)`, `M_HT` collapses to a rank-1 outer product whose kernel vector has symplectic self-intersection `2 * b21_1 * b21_2`. When `b21_1 = 0` and `b21_2 != 0 (mod p)`, every Hodge-Tate class is isotropic, ruling out any prime-to-`p` isogeny at that single prime.
+Under the trace-equality assumption, the algebraic `M_HT` identity is an outer-product collapse. Theorem 1.9 proves that if `p ∤ a`, `p | b1`, `p ∤ b2`, and `b1*a*c2 + a*b2*c3 ≡ 0 (mod p)`, then `p | c3` and `p | (-2*c2*c3)`. If a geometric isogeny or Tate cycle produced such a solution with `p ∤ c3`, it would contradict this; that bridge is assumed, not formalized.
 
-For any prime-to-`p` isogeny of degree `d`, curvature scales as `d * b21_2 = lam^2 * b21_1 (mod p)`. On `Sym^2`, an ordinary eigenvalue `+p` survives in `F^1` if and only if `b21 = 0 (mod p)`, while at odd supersingular primes `+p` vanishes and `-p` survives.
+Theorem 1.10 establishes `d * b21_2 = lam^2 * b21_1 (mod p)` under the stated degree and matrix-intertwining hypothesis `Phi_1 S = S Phi_2 (mod p²)`. With unit hypotheses this directly rules out differing divisibility status, making the isotropy argument redundant in that setting. The symmetric-power identities are algebraic model statements; the geometric interpretation is not proved. The curve-labelled numeral examples are Python-side model calculations (`verify_pillar_1`, `kedlaya_mod_p2`); Lean only checks the displayed numerals, not their association with curves.
 
 ### 2. Stepanov-Cartier Witt cocycle (`omegaKCleared`)
 
@@ -30,15 +30,15 @@ The closed-form last column `u^(A + 1)` of `(H^(A + 1))^{-1}` certifies the Hilb
 
 The explicit first column `v^(A)` of `(H^(A))^{-1}` satisfies `H^(A) * v^(A) = e_0` with `v_0^(A) = A^2`. For every `A >= 2` and prime `p > 2A`, the linear lift `phi_A*(x) = x^p - (p / A^2) * x` places a nonzero kernel vector in the `A x A` leakage matrix at every point of `F_p`, refuting the naive `<= p - 1` singularity bound.
 
-Evaluating the next derivative row `r = A` (`k = 2A`) on `v^(A)` produces `(-1)^(A - 1) * A! != 0 (mod p)`. That single row ends the rank-drop bonus immediately at `M = 2A + 1`.
+Evaluating the next derivative row `r = A` (`k = 2A`) on `v^(A)` gives the rational value `(-1)^(A-1) / C(2A,A)`; clearing denominators by `A! * C(2A,A)` gives the integer `(-1)^(A-1) * A!`, nonzero modulo `p > 2A`. That single row ends the rank-drop bonus immediately at `M = 2A + 1`.
 
 ## Limits and boundaries
 
 | Boundary | Observation |
 |---|---|
-| Bare companion matrix `[[a_p, -p], [1, 0]] (mod p^2)` | Depends only on `a_p`; cannot separate CM from non-CM curves or algebraic from transcendental cycles |
-| Naive polynomial Hasse-Witt `[x^(p - 1)] f(x)^((p - 1) / 2) (mod p^2)` | Not gauge-invariant; differs from the unit root `u_p` on CM ordinary primes |
-| Distinct CM fields with equal ordinary `a_p` | Both curves are canonical lifts at `p`, hence locally `Z_p`-isogenous; single-prime invariants cannot separate them |
+| Bare companion matrix `[[a_p, -p], [1, 0]] (mod p^2)` | Depends only on `a_p` in this model; the geometric discrimination interpretation is unproved |
+| Naive polynomial Hasse-Witt `[x^(p - 1)] f(x)^((p - 1) / 2) (mod p^2)` | Python finite model comparisons; no general geometric statement |
+| Distinct CM fields with equal ordinary `a_p` | Withdrawn as an uncited and unformalized geometric claim |
 | Global theorems | Does not prove unconditional global isogeny theorems or full Diophantine height bounds over `Spec Z` |
 
 ## Files

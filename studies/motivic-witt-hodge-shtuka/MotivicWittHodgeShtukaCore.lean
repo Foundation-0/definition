@@ -1,15 +1,14 @@
 /-!
-# Motivic Witt-Carry, Crystalline Hodge Carriers, and Stepanov-Cartier Lifts
+# Algebraic matrix, carry-polynomial and derivative identities (legacy module name)
 
 Standalone pure-`Init` Lean 4.37.1 formalization (zero Mathlib, zero `Std`, zero `native_decide`,
 zero `ofReduceBool`, zero `sorry`, zero custom axioms) covering four unified structural pillars:
 
 1. **Pillar 1 (`CrystallineHodgeCarrier`)**: Universal `CR R` and `Z/p^2 Z` crystalline
-   Hodge-Frobenius pairs, Hodge gauge invariance of the Serre-Tate-Witt curvature `b21`,
-   exact 3-minor factorization and rank-1 outer-product collapse of `M_HT(Phi_1, Phi_2)` on
-   `H^1(E_1) ⊠ H^1(E_2)`, the 1-prime isotropic Tate-cycle refutation criterion, exact
-   isogeny-degree curvature covariance `d * b21_2 = lam^2 * b21_1`, and the `Sym^2` / `Sym^(2m)`
-   CM versus transcendental dichotomy.
+   matrix models, invariance of the lower-left entry `b21` under the defined gauge,
+   minor factorization and outer-product identities of the model `M_HT`, a prime-divisibility
+   criterion and covariance under an assumed triangular matrix intertwining. The geometric
+   and cohomological interpretations are not formalized; the legacy names are motivational.
 2. **Pillar 2 (`WittStepanovPlaceModule` & Cartier Cocycle)**: Universal `W_2` Stepanov-Cartier
    factorization `(1/p) D^[k](phi_g(f)) ≡ Omega_k(g) * f'(x^p) (mod p)`, exact generating-series
    bridge to the Witt carry `S_1(p; x, t)`, exact Hasse derivative ladder `D^[k-1](Omega_1) ≡ k Omega_k`,
@@ -25,7 +24,7 @@ zero `ofReduceBool`, zero `sorry`, zero custom axioms) covering four unified str
    `phi_A*` places an explicit nonzero kernel vector into the `A × A` `W_2`-Stepanov leakage matrix
    at every single `a ∈ F_p` simultaneously (refuting the naive `≤ p - 1` Toeplitz singularity bound),
    while row `r = A` (`k = 2A`) evaluates to `(-1)^(A-1) / C(2A, A) ≢ 0 (mod p)` for all `p > 2A`,
-   instantly extinguishing the bonus at `M = 2A + 1`.
+   with cleared-denominator value `(-1)^(A-1) * A!` after multiplying by `A! * C(2A,A)`.
 -/
 
 namespace MotivicWittHodgeShtuka
@@ -639,8 +638,8 @@ def hodgeGauge {R : Type u} [CR R] (lam : R) (C : CrystallineHodgeCarrier R) :
     rw [h1, h2, h3, cr_sub_sub_cancel_same]
     exact C.det_lock
 
-/-- **Theorem 1.1 (Gauge Invariance of Serre-Tate-Witt Curvature)**:
-The curvature `b21` is strictly invariant under all Hodge-preserving changes of `eta`. -/
+/-- **Theorem 1.1 (Invariance of the lower-left matrix entry)**:
+The entry `b21` is invariant under the explicitly defined `hodgeGauge` transformation. -/
 theorem hodgeGauge_b21_invariant {R : Type u} [CR R] (lam : R) (C : CrystallineHodgeCarrier R) :
     (hodgeGauge lam C).b21 = C.b21 := rfl
 
@@ -914,12 +913,10 @@ theorem mHT_canonical_kernel_and_pairing {R : Type u} [CR R] (C1 C2 : Crystallin
   · unfold sympSelf
     rw [cr_neg_mul C2.b21 C1.b21, cr_neg_mul_neg, cr_mul_comm C2.b21 C1.b21]
 
-/-- **Theorem 1.9 (One-Prime Isotropic Tate-Cycle Refutation Criterion)**:
-At any ordinary prime `p` (`p ∤ a`) where `a22_1 ≡ a22_2 ≡ a (mod p)`, if `E_1` is canonical
-(`p ∣ b21_1`, e.g., CM) and `E_2` is non-canonical (`p ∤ b21_2`, e.g., non-CM), then EVERY
-solution `(c2, c3)` to the `W_2` crystalline Hodge-Tate system `M_HT` satisfies `p ∣ c3` and
-hence `p ∣ (-2 * c2 * c3)` (isotropic `z ⌣ z ≡ 0 (mod p)`), refuting any prime-to-`p` isogeny
-at that single prime even when `a_p(E_1) = a_p(E_2)` identically over `Z`. -/
+/-- **Theorem 1.9 (Divisibility criterion in the matrix model)**:
+For a prime `p`, with `p ∤ a`, `p ∣ b1`, `p ∤ b2`, any integer solution of
+`b1*a*c2 + a*b2*c3 ≡ 0 (mod p)` satisfies `p ∣ c3` and `p ∣ (-2*c2*c3)`.
+An isogeny interpretation would require a separate unproved bridge supplying a solution with `p ∤ c3`. -/
 theorem isotropic_tate_refutation {p : Nat} (hp : IsPrime p)
     {a b1 b2 c2 c3 : Int}
     (ha : ¬ ((p : Int) ∣ a))
@@ -942,11 +939,10 @@ theorem isotropic_tate_refutation {p : Nat} (hp : IsPrime p)
     rcases hc3 with ⟨k, hk⟩
     exact ⟨-2 * c2 * k, by grind⟩
 
-/-- **Theorem 1.10 (Exact Isogeny-Degree Curvature Covariance)**:
-If a Hodge-preserving map `S = [[lam, mu], [0, nu]]` of degree `d = lam * nu` intertwines
-crystalline Frobenii `Phi_1 * S ≡ S * Phi_2 (mod p^2)`, then `lam * b21_1 ≡ nu * b21_2 (mod p)`
-and hence `d * b21_2 ≡ lam^2 * b21_1 (mod p)`. For prime-to-`p` isogenies (`p ∤ d`, `p ∤ lam`),
-canonicality is an exact isogeny invariant (`p ∣ b21_1 ↔ p ∣ b21_2`). -/
+/-- **Theorem 1.10 (Triangular matrix covariance)**:
+Under the stated degree and modular matrix-intertwining hypotheses, the entry relation
+`d * b21_2 ≡ lam^2 * b21_1 (mod p)` follows. With the additional unit hypotheses,
+the two divisibility statuses agree. The existence of such matrices for geometric isogenies is not proved. -/
 theorem isogeny_curvature_covariance {p : Nat} (hp : IsPrime p)
     {b11_1 a12_1 b21_1 a22_1 b11_2 a12_2 b21_2 a22_2 lam mu nu d : Int}
     (hdeg : lam * nu = d)
@@ -1089,11 +1085,13 @@ theorem sym2m_top_leakage {R : Type u} [CR R] (b21 a22 : R) (m : Nat) :
     rMul (rPow b21 m) (rPow a22 m) = rPow (rMul b21 a22) m :=
   (cr_rPow_mul b21 a22 m).symm
 
-/-- Concrete verified witnesses instantiating Pillar 1 on `11a1/11a3`, `32a1/37a1`, and `32a1/E_5`. -/
+/-- Concrete numeral congruences; curve names are labels for the Python-side data, not Lean-certified curve identifications. -/
 theorem witness_11a1_11a3_deg5_p7 :
     ModEq 7 (5 * 6) 2 ∧ ModEq 7 (5 * 1) 5 ∧ ModEq 19 (5 * 12) 3 := by
   refine ⟨⟨4, by decide⟩, ⟨0, by decide⟩, ⟨3, by decide⟩⟩
 
+/-- Bare numeral congruence with `b1=0`, `a=-2`, `b2=4`. Curve association is an author-side
+interpretation of the Python `verify_pillar_1` / `kedlaya_mod_p2` calculations, not proved here. -/
 theorem witness_32a1_37a1_p5_isotropic :
     ∀ c2 c3 : Int, ModEq 5 (0 * (-2) * c2 + (-2) * 4 * c3) 0 →
       (5 : Int) ∣ c3 ∧ (5 : Int) ∣ (-2 * c2 * c3) := by
@@ -1400,12 +1398,12 @@ theorem stepanov_cartier_poly_w2 {p k : Nat} (hp : IsPrime p) (hk1 : 1 ≤ k) (h
     rcases hmul with ⟨q, hq⟩
     exact ⟨q, by grind⟩
 
-/-- Exact `math0#670` Witt-carry polynomial `wittS1 p x t = (x^p + t^p - (x + t)^p) / p`
+/-- Coefficient formula for the carry polynomial `wittS1 p x t = (x^p + t^p - (x + t)^p) / p`
 expanded termwise as `-∑_{k=1}^{p-1} (C(p, k)/p) x^(p - k) t^k`. -/
 def wittS1TermCoeff (p k : Nat) : Int :=
   -((binom p k / p : Nat) : Int)
 
-/-- **Theorem 2.5 (Direct `math0#670` Witt-Carry Bridge)**:
+/-- **Theorem 2.5 (Carry-coefficient identity)**:
 For every prime `p`, every `1 ≤ k < p`, and every lift `g`, the non-`g` part of `k * Omega_k(g; x)`
 equals `-k * wittS1TermCoeff p k * x^(p - k)` modulo `p`, identifying `∑ Omega_k t^k`
 identically with `g(x + t) - g(x) - S_1(p; x, t) (mod p, t^p)`. -/
