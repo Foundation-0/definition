@@ -1088,7 +1088,7 @@ theorem tamagawaExp_nonsplit_le_zero (p d : Nat) (hp : 3 ≤ p) (hodd : p % 2 = 
               have h2 := two_ruddM_lt_ruddL_of_p_ge_5 p d hp5 (by omega)
               omega
 
-/-- **Theorem 2.6 (UNIVERSAL SHARP POSITIVITY DICHOTOMY — `c_{p,p} > 1`):** -/
+/-- **Theorem 2.6 (Positivity classification of the defined exponent):** -/
 theorem tamagawaExp_pos_iff (p d : Nat) (anomalous b21Zero : Bool)
     (hp : 3 ≤ p) (hodd : p % 2 = 1) (hd : 1 ≤ d) :
     0 < tamagawaExp p d anomalous b21Zero ↔
