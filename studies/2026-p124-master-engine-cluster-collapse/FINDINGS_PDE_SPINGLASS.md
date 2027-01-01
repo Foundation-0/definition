@@ -27,4 +27,4 @@ PASS (7,579 exact rational checks, 3-mode byte-identical, 0 B stderr, PYCACHE=0,
 ## Artifacts and Digests
 
 - `PDE_SPINGLASS_P124_TRANSFER.md`: monograph and proofs.
-- `verify_pde_spinglass_p124.py`: SHA-256 `93ab1a9a6df7478766082e54e5ebad1cdbda3d904d0d0214e08d9708900317fa` (3-mode stdout `83c388e7d42ecc1d4f13a0b55dabda1f0d18d69e620428fb0bde9e4ec0acd0d7`, 490 B).
+- `verify_pde_spinglass_p124.py`: SHA-256 `a804a816d8f62050df298324b054bf0de5b457af94aa914f5437774c4927463c` (3-mode stdout `83c388e7d42ecc1d4f13a0b55dabda1f0d18d69e620428fb0bde9e4ec0acd0d7`, 490 B).

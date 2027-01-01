@@ -12,4 +12,4 @@
 
 6. **Wall 3 (Reversibility / `P5`, `NO_FORCED_LINK`):** Separated normal Frobenius similitude `F_+` (`F_+^t G F_+ = 9G`), trace-matching Jordan `F_- = 3(I + E_12)` (traces `k = 1..10`, Jacobson radical, isotropic nilpotent control), reversible halving `x -> x/2` (expanding dual), and viscous shear `2^(-k^2)` (no conservative lift, bounded-inverse refutations to `C = 10^12`, invisible forced shear `(-1, 3, -3, 1)`).
 
-7. **Verification & Scope:** `verify_motives_walls_p124.py` (`SHA-256 f530f8a09e3db502fa6fa8a4915205252ee09bee49b58837cce9742cd6e4a9dc`) passes 4,796 exact checks standalone across 3 modes (`SHA-256 fe38524a9c8ebf2368523bfc2ddc2ea09238786a73d34c136bb8c279885ac9e0`, `0 B` stderr, `PYCACHE=0`). No global Millennium conjecture is claimed proved.
+7. **Verification & Scope:** `verify_motives_walls_p124.py` (`SHA-256 3f3fa305946a77f1f7ad660455d5870bf45442086c591718a6237b00b12e0ea5`) passes 4,796 exact checks standalone across 3 modes (`SHA-256 fe38524a9c8ebf2368523bfc2ddc2ea09238786a73d34c136bb8c279885ac9e0`, `0 B` stderr, `PYCACHE=0`). No global Millennium conjecture is claimed proved.

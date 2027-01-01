@@ -197,6 +197,6 @@ On the periodic three-torus, `u_pm(t) = (a_pm(t) sin(k y), 0, 0)` with `a(0) = 1
 Running `verify_pde_spinglass_p124.py` standalone in a clean temporary directory without `./refs/` under Python 3 (`-I -B`, `-I -O -B`, and `-I -B -W error`) exits with code `0`, `0 B` stderr, `PYCACHE=0`, and byte-identical 490-byte stdout across all three modes:
 
 - Exact checks passed: `7,579`
-- Verifier file SHA-256: `93ab1a9a6df7478766082e54e5ebad1cdbda3d904d0d0214e08d9708900317fa`
+- Verifier file SHA-256: `a804a816d8f62050df298324b054bf0de5b457af94aa914f5437774c4927463c`
 - 3-mode stdout SHA-256: `83c388e7d42ecc1d4f13a0b55dabda1f0d18d69e620428fb0bde9e4ec0acd0d7`
 - Summary digest (`SUMMARY_SHA256`): `50722680d04d157b1da9b748549b9e67d7c7a5ccb0cc8e3f7b8f107410f4827f`
