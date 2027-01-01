@@ -7,12 +7,12 @@ exact claims; zero bare asserts; matched null controls).
 
 ## Oracle identity and parity record
 
-- Script SHA-256: `d8872deab2bb139fc27bc38170afdc57c63cbac11faae8d36229d41254a7c310` (1021 lines)
+- Script SHA-256: `9cd6e7d0db92f12651dbcb85548b668d8018326c89f4aa0933da15b18992ae51` (1021 lines)
 - Checks: **1226** total, **1058** matched null controls, **0** failures, exit code 0
 - 3-mode byte-identical stdout: `-I -B`, `-I -O -B`, `-I -B -W error` (all RC=0)
 - stderr: **0 B** in all three modes; `__pycache__` count: **0** (`PYCACHE=0`)
-- stdout SHA-256: `7bb514452c60dc25410253b7ece83a76848faf31b92803628f2c2a78d5d877f2`
-- payload SHA-256 (printed by the script): `d55f11c93155a01d7470c7664495b32e1b8552fceae4f282a5c024c630d7c84d`
+- stdout SHA-256: `076bc070956c71cb2eb4fd8df2863304224a8ef013c5db7d0142f5e045dcf182`
+- payload SHA-256 (printed by the script): `d52b24eb16a4c9f989ef8a6761617fd3b98d082e89f25e7dada15962b8adb358`
 
 ## Normalization under attack (standard, corpus-validated)
 
@@ -114,16 +114,16 @@ Primary script artifacts verified and attacked with the self-contained addendum 
 `verify_wick_bernoulli_addendum.py` (0-shared-code with the primary script; 448 checks,
 8 matched nulls, 0 failures; 3-mode byte-identical `-I -B` / `-I -O -B` / `-I -B -W error`,
 0 B stderr, PYCACHE=0; stdout SHA-256
-`0dbf1083130a5be19b0abae3f4f4f52968c97fe70f06ad3d9535bc1891c557b5`).
+`acb6654d7e2e3d776d07f34dbeb566f16d75c4029cc2b0e5307928e30b75a93d`).
 
-**Primary script parity (independent re-run):** file SHA-256
-`0985433c011c7d10d04f2296b7cbe7a3004ca0ca2e8b390b57219103c703ea7a` and doc SHA-256
-`e49d1d5e3b7b27a7278e68e96e30efb7ffe007dcf24652f7c66050338e9dcc26` match the claimed values
-exactly; 3-mode parity PASS (byte-identical stdout, RC=0 all modes, 0 B stderr, PYCACHE=0);
-9869 checks / 0 failures / 3 matched nulls as claimed. Labeling note: the true stdout
-byte-stream SHA-256 is `9abf283dba880476cce1bf0e94dec01fafdcf6596082875d41f27bb71733883b`;
-the self-reported `da6969c9...` is a payload digest (excludes the digest line), mislabeled
-as "stdout sha256" in the source material.
+**Primary script parity (current files, externally replayed):** file SHA-256
+`ef495426fddc59cc4906df6746ad50566d430a6247feb46a5121c0418c2bcffc` and unification document SHA-256
+`42263505b99d2ead59598fb08603d0c4a2660f2c17efa32132a8e211c9716fb6`.
+Three-mode parity passes with identical stdout, exit 0 and empty stderr;
+9,875 checks, 0 failures, 3 matched nulls. Full stdout SHA-256
+`6d0f7bf68ac1926e2806b5e165094e461b10e46a8bf68dbb6925a6eda3f6b7b8`;
+the self-reported `aa281a05a5bfdb4ff39a693ffb29d49e40089249cf07f33f06281256dce6e35b`
+is a payload digest excluding the digest line. These are external replay observations, not assertions computed by the addendum.
 
 **Confirmed (independent reproduction):** primary script's bivariate h_{2m} table equals this
 auditor's S(m) polynomials coefficient-wise for all m=0..6; h(nu)==G(nu) (K path vs
@@ -177,12 +177,9 @@ infinite tail. This auditor's earlier F5 grid-only caveat is withdrawn for this 
 
 Revised primary artifacts verified: script SHA-256
 `ef495426fddc59cc4906df6746ad50566d430a6247feb46a5121c0418c2bcffc`, doc SHA-256
-`de362d8c32484d8a92edac002269997bc1205629775a52de253350d12ff39848`; both match the claimed
-values exactly. Independent 3-mode parity re-run: byte-identical stdout across
+`42263505b99d2ead59598fb08603d0c4a2660f2c17efa32132a8e211c9716fb6`; both computed from the current files. Independent 3-mode parity re-run: byte-identical stdout across
 `-I -B` / `-I -O -B` / `-I -B -W error`, RC=0 all modes, 0 B stderr, PYCACHE=0;
-9875 checks / 0 failures / 3 matched nulls as claimed (+6 vs the previous revision,
-consistent with the six new per-h_{2m} reconstruction checks). All digest claims verified
-externally: stdout md5 `58c83f9ff763aa7cbd3ef92fb87fef66`, full stdout SHA-256
+9875 checks / 0 failures / 3 matched nulls in this replay. Full stdout SHA-256
 `6d0f7bf68ac1926e2806b5e165094e461b10e46a8bf68dbb6925a6eda3f6b7b8`, payload digest
 `aa281a05a5bfdb4ff39a693ffb29d49e40089249cf07f33f06281256dce6e35b` (SHA-256 of stdout
 minus the digest line; reproduced exactly).

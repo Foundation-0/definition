@@ -1211,19 +1211,13 @@ def modF_so_identity():
 
 
 # ---------------------------------------------------------------------------
-# MOD G: hash labeling audit
+# MOD G: digest scope note (no sibling-file assertions)
 # ---------------------------------------------------------------------------
 
 def modG_hashlabel():
-    finding("FINDING_G_HASHLABEL: the primary script's true stdout byte-stream SHA-256 is "
-            "9abf283dba880476cce1bf0e94dec01fafdcf6596082875d41f27bb71733883b (computed "
-            "externally over all three parity modes, byte-identical); the self-reported "
-            "STDOUT_SHA256 da6969c92daa018afaf351387c5900d42075be7700938f65952d5791d8ac4369 "
-            "is a payload digest (excludes the digest line), matching the source material claim but "
-            "mislabeled as 'stdout sha256'. File hashes 0985433c... (script) and e49d1d5e... "
-            "(unification doc) verified exact. 3-mode parity on the primary script: PASS "
-            "(-I -B / -I -O -B / -I -B -W error byte-identical, RC=0, 0 B stderr, "
-            "PYCACHE=0, 9869 checks / 0 failures / 3 matched nulls as claimed).")
+    finding("FINDING_G_HASHLABEL: a self-reported payload digest excludes the digest line; "
+            "the complete stdout digest and sibling file hashes must be computed externally. "
+            "This script makes no claims about other files' bytes or check counts.")
     return True
 
 
@@ -1244,7 +1238,7 @@ def main():
     lines.append("MODD_DWELL_ATTACKS: " + run(modD_dwell))
     lines.append("MODE_JORDAN_BRACKETS: " + run(modE_jordan))
     lines.append("MODF_SO_IDENTITY: " + run(modF_so_identity))
-    lines.append("MODG_HASHLABEL: " + run(modG_hashlabel))
+    lines.append("MODG_DIGEST_SCOPE_NOTE: " + run(modG_hashlabel))
     for f in FINDINGS:
         lines.append(f)
     lines.append("TOTAL_CHECKS=%d NULL_CONTROLS=%d FAILURES=%d" % (CHECKS, NULLS, len(FAILURES)))
