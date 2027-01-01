@@ -2,7 +2,7 @@
 
 This study records exact identities between the finite operators of `Foundation-0/definition` and four Dec 31 preprint families (388-391), mirrored from the upstream `openai/math` repository at commit `a2bbc6fd`.
 
-Every identity is replayed in pure `int`/`Fraction` arithmetic by `verify_operator_convergence.py`: 82,311 exact checks, 80,971 matched null controls, 0 failures, byte-identical stdout across three interpreter modes.
+Selected finite instances and arithmetic identities are replayed in pure `int`/`Fraction` arithmetic by `verify_operator_convergence.py`: 82,311 exact checks, 80,971 legacy-tagged checks (including identities and tautologies), 0 failures, byte-identical stdout across three interpreter modes.
 
 ## 1. Wick-Bernoulli Factorization of the Viscous Shear Threshold
 
@@ -26,25 +26,23 @@ For a finite-length DVR torsion cokernel $T = \bigoplus_i O/\varpi^{e_i}$, `trun
 
 The profinite falsifier $B = (\mathbb{Z}_p e_0 \oplus \prod_{k \ge 1} \mathbb{Z}/p^k)/\mathbb{Z}_p(p e_0 - x)$ lifts to every finite level yet satisfies $\operatorname{Hom}_{\mathbb{Z}_p}^{\mathrm{cts}}(B, \mathbb{Z}_p) = 0$, so all-level finite lifting does not force an integral lift. Rim-Milnor gluing on $\mathbb{Z}[C_{p^a}]$ preserves the total area $\sum e_i = (r-1)a$ while inflating $e_{\max}$ by $a-1$.
 
-## 4. Left-C.E. Depth Horizon and Clean-Scratch Pebbling
+## 4. Finite subdivision and proposed computability comparison
 
-Dyadic subdivision ($M_m = \lceil \delta_m/\Delta_{\mathrm{prev}} \rceil$) turns any computable positive Kraft-sum stream into an antitone rational `ConcaveProfile`, so height-bounded computable depth suprema in `BareIntegralStructure` sweep out exactly the left-c.e. ($\Sigma^0_1$) reals.
+Module 6 checks three finite Kraft codebooks for antitone subdivision and exact mass conservation; it also checks finite scratch-map fixtures and arithmetic on defined bracket widths. It does not certify an infinite halting probability, a continuum system, or a clean-scratch implementation.
 
-This realizes Family 391's $N \ge 6$ survival probability $\Omega^R$ while provably excluding $1-\Omega^R$ and the higher arithmetical jumps.
-
-Combinatorially, the clean-scratch hierarchy of `reversible-pebbling-thermodynamic-wall` ($n \le 2^{s-1}$ path ceiling, dirty-register corruption `(0,0,1,0) -> (0,0,1,1)`) transfers to Family 391's reversible uncomputation; Landauer resistive drag does not, because Newtonian gravity is symplectic.
+The atlas sketches the classical fact that the supremum of an increasing computable bounded rational sequence is left-c.e. and the converse at the sequence level. Applying this to the repository's abstract structures requires a computable presentation and realization theorem, and comparisons with the preprint probability hierarchy are not verified here.
 
 ## 5. Honest Scope and `NO_FORCED_LINK` Demarcation
 
-Everything here is a strictly finite-operator exact identity over $\mathbb{Q}$ or $\mathbb{Z}$. Nothing in this study claims PDE blowup, GR cosmic censorship, Langlands fullness, or progress on the open conjectures of `Foundation-0/definition`.
+The machine-checked part consists of finite-operator arithmetic over $\mathbb{Q}$ or $\mathbb{Z}$. Nothing in this study claims PDE blowup, GR cosmic censorship, Langlands fullness, or progress on the open conjectures of `Foundation-0/definition`.
 
-Each cross-family bridge carries an explicit `NO_FORCED_LINK` marker where the finite identity stops, and the matched null controls in the verifier record every negative result alongside the positive ones.
+Each cross-family bridge carries an explicit `NO_FORCED_LINK` marker where the finite identity stops, and the legacy-tagged category mixes positive identities, tautologies and negative examples; it is not a negative-control or mutation count.
 
 ## Files
 
 | File | Content |
 |---|---|
-| `OPERATOR_CONVERGENCE_ATLAS.md` | master convergence matrix and the three verified theorems |
+| `OPERATOR_CONVERGENCE_ATLAS.md` | master convergence matrix, finite checks and a separate classical argument sketch |
 | `RECURSIVE_WHY_PEEL_CONVERGENCE.md` | four-stage false-bedrock sieve across three peels |
 | `verify_operator_convergence.py` | exact `int`/`Fraction` verification oracle, standard library only |
 | `SHA256SUMS.txt` | checksums of all staged files |
@@ -56,4 +54,4 @@ python3 -I -B verify_operator_convergence.py
 sha256sum -c SHA256SUMS.txt
 ```
 
-The script prints `TOTAL_CHECKS=82311 NULL_CONTROLS=80971 FAILURES=0` followed by a payload SHA-256. Stdout is byte-identical under `python3 -I -B`, `python3 -I -O -B`, and `python3 -I -B -W error`, with empty stderr and no bytecode caches written.
+The script prints `TOTAL_CHECKS=82311 TAGGED_CHECKS=80971 FAILURES=0` followed by payload SHA-256 `d175932a85a8958cad8f7c25effdb80590b8a364c9f9dac5a6f9be808b380f6d`. Full stdout SHA-256 is `08440f517f192efd40d26beff1f0647964768d558188e16d65c0d4aabe1f4c94`. Stdout is byte-identical under `python3 -I -B`, `python3 -I -O -B`, and `python3 -I -B -W error`, with empty stderr and no bytecode caches written.

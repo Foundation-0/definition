@@ -2,7 +2,7 @@
 
 This analysis applies a four-stage False-Bedrock Sieve (**T1** concrete prototype $\to$ **T2** representation change $\to$ **T3** false-bedrock trap / counterexample $\to$ **T4** sharp stopping criterion + explicit `NO_FORCED_LINK`) to the convergence between `Foundation-0/definition` (`main`, 10 open PRs, and merged studies) and the four Dec 31 preprint families.
 
-The families are 388 (3D Navier-Stokes), 389 (Arithmetic Tensor Curve), 390 (Vacuum GR), and 391 (Newtonian Computation). Every finite witness is verified in exact `int`/`Fraction` arithmetic by `verify_operator_convergence.py` (82,311 checks, 80,971 matched nulls, 0 failures).
+The families are 388 (3D Navier-Stokes), 389 (Arithmetic Tensor Curve), 390 (Vacuum GR), and 391 (Newtonian Computation). Selected finite witnesses are replayed in exact `int`/`Fraction` arithmetic by `verify_operator_convergence.py` (82,311 checks, 80,971 matched nulls, 0 failures).
 
 ---
 
@@ -90,31 +90,19 @@ The families are 388 (3D Navier-Stokes), 389 (Arithmetic Tensor Curve), 390 (Vac
 
 - **Why 3:** Comparing the exact closure class of `BareIntegralStructure` depth suprema against Family 391's jump table pins the **exact arithmetical horizon** of `Foundation-0/definition`'s core axioms.
 
-### T1-T4 False-Bedrock Sieve (Peel 3)
+### Peel 3: finite subdivision checks and open effective-structure comparison
 
-- **T1 (Prototype):** Dyadic subdivision $M_m = \lceil \delta_m / \Delta_{\mathrm{prev}} \rceil$ converts any computable positive Kraft-sum stream $(\delta_m)$ (even with arbitrarily late short halting programs, e.g., $1/2$ arriving after $1/64$, forcing $M = 32$) into an antitone rational `ConcaveProfile` $1 \ge \Delta_0 \ge \Delta_1 \ge \dots > 0$ conserving $\sum \Delta_n = \sum \delta_m$ (`Module 6`).
-
-- **T2 (Representation Change):** Compare (a) computable `BareIntegralStructure` with uniform rational height budget $B$ (monotone increasing lower cut $S_K = \mathrm{truncatedIndex}(K) \nearrow \sup \in \text{Left-C.E.}[0, B]$), (b) unbounded-height tail limits $\inf_n \Delta_n \in \text{Right-C.E.}[0, 1]$, and (c) Family 391's survival/explosion and whole-orbit probabilities (`Thm 1:prob`).
-
-- **T3 (False-Bedrock Traps Killed):**
-
-  1. *"Height-bounded computable `BareIntegralStructure` suprema only fail rationality (like $e - 1$), staying computable."* **FALSE:** Exact dyadic subdivision realizes $\Omega_U^R$ (non-computable, Martin-Löf random, Turing-equivalent to $0'$).
-
-  2. *"Any real in Family 391's `Thm 1:prob` table can be realized as a computable `BareIntegralStructure` depth supremum."* **FALSE:** A computable monotone increasing bounded sequence of rationals produces ONLY left-c.e. reals ($\Sigma^0_1$). It **cannot** realize $1 - \Omega_U^R$ (right-c.e., non-computable) or any higher jump $\Omega^{R'}, 1-\Omega^{R''}, \dots$ without oracle access.
-
-  3. *"Landauer resistive dissipation (`reversible-pebbling-thermodynamic-wall`) obstructs Family 391's reversible Newtonian computer."* **FALSE:** Newtonian gravity is Hamiltonian/symplectic (zero resistive drag); only the **combinatorial clean-scratch & pebble-count move bounds** (`reversible_iff` $n \le 2^{s-1}$, `superlinear` $k 2^k + 1$, dirty-register corruption `(0,0,1,0) -> (0,0,1,1)`) transfer.
-
-- **T4 (Stopping Criterion):** The exact outer horizon of computable height-bounded `BareIntegralStructure` is **Left-C.E. ($\Sigma^0_1$)**, matching Family 391's finite-time $N \ge 6$ survival probability $\Omega^R$ and strictly separating it from higher arithmetical jumps (`ii`-`iv`) and finite-horizon computable $N \le 5$ ODE certification (PR 41).
+Module 6 checks three finite Kraft codebooks and their antitone rational subdivisions, and finite scratch fixtures. Classical left-c.e. sequence facts motivate a possible effective presentation and realization theorem, but no infinite probability, jump exclusion or Martin-Löf randomness statement is machine-verified here. The cited preprint comparison is contextual, not independently replayed.
 
 ---
 
 ## Net Synthesis: What `Foundation-0/definition` Is Truly Converging Toward
 
-After Dec 31, `Foundation-0/definition` is converging on **two sharply separated, machine-checkable pillars**:
+After Dec 31, `Foundation-0/definition` is converging on **two finite-operator research directions**:
 
 1. **Arithmetic-Lattice Pillar (Core + PR 13, PR 15, PR 17, PR 18 + `definition-depth-spectrum` $\leftrightarrow$ Family 389):** Exact finite-length Hom-dual / Smith-depth invariants (`truncatedIndex` $\leftrightarrow$ $\operatorname{Hom}(T, O_n)$) and bounded-torsion vs profinite saturation walls.
 
-   The $\Sigma^0_1$ left-c.e. definability horizons sit cleanly one floor below Family 389's global stack $C_F$ and open fullness wall.
+   The proposed effective-structure comparison remains a classical argument sketch, not a machine-checked classification.
 
 2. **Exact-$\mathbb Q$ Non-Normal Stability Pillar (`control-stability-waterbed` + `floquet-gyroscopic-escape` + PR 20, PR 22, PR 41 $\leftrightarrow$ Families 388 & 390):** Exact rational certificates for non-normal, frame-switched, and dwell-windowed dynamics.
 

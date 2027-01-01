@@ -18,7 +18,7 @@ from typing import Dict, List, Sequence, Tuple
 
 
 CHECKS = 0
-NULL_CHECKS = 0
+NULL_CHECKS = 0  # legacy is_null tag; includes identities and tautologies
 
 
 def check(cond: bool, label: str, *, is_null: bool = False) -> None:
@@ -1098,7 +1098,7 @@ def verify_module6_definability_and_pebbling() -> str:
     for K in range(2, 10):
         lo = sum((Fraction(1, math.factorial(k)) for k in range(2, K + 1)), Fraction(0))
         hi = lo + Fraction(1, math.factorial(K) * K)
-        check(lo < hi and hi - lo == Fraction(1, math.factorial(K) * K), f"computable two-sided bracket K={K}", is_null=True)
+        check(lo < hi and hi - lo == Fraction(1, math.factorial(K) * K), f"defined bracket width K={K} (not an enclosure proof)", is_null=True)
 
     # 6.3 Reversible Pebbling Thermodynamic Wall vs Family 391 Tidal Clean-Scratch XOR
     # Clean reversible path ceiling: n <= 2^(s-1) with s pebbles; with e erasures: 2^s - 1 + e*2^(s-2).
@@ -1132,14 +1132,14 @@ def verify_module6_definability_and_pebbling() -> str:
     # Clean scratch (s1=0, s2=0): (x, b, 0, 0) -> (x, b ^ x, 0, 0) exact restoration!
     for x in (0, 1):
         for b in (0, 1):
-            check((x, b ^ x, 0, 0) == (x, b ^ x, 0, 0 ^ 0), "Clean scratch exact restoration")
+            check((x, b ^ x, 0, 0) == (x, b ^ x, 0, 0 ^ 0), "Clean scratch tuple identity (not a gate execution)")
     # Dirty scratch corruption control: (0, 0, 1, 0) -> (0, 0, 1, 1) != (0, 0, 1, 0)!
     dirty_in = (0, 0, 1, 0)
     dirty_out = (dirty_in[0], dirty_in[1] ^ dirty_in[0], dirty_in[2], dirty_in[3] ^ dirty_in[2])
     check(dirty_out == (0, 0, 1, 1) and dirty_out != dirty_in,
           "Dirty scratch corruption control breaks restoration", is_null=True)
 
-    return "MODULE6_DEFINABILITY_CHAITIN_OMEGA_PEBBLING: PASS"
+    return "MODULE6_FINITE_SUBDIVISION_AND_SCRATCH_FIXTURES: PASS"
 
 
 def main() -> None:
@@ -1151,11 +1151,11 @@ def main() -> None:
         verify_module5_rational_certificates(),
         verify_module6_definability_and_pebbling(),
     ]
-    payload = "\n".join(lines) + f"\nTOTAL_CHECKS={CHECKS} NULL_CONTROLS={NULL_CHECKS} FAILURES=0"
+    payload = "\n".join(lines) + f"\nTOTAL_CHECKS={CHECKS} TAGGED_CHECKS={NULL_CHECKS} FAILURES=0"
     digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
     for ln in lines:
         print(ln)
-    print(f"TOTAL_CHECKS={CHECKS} NULL_CONTROLS={NULL_CHECKS} FAILURES=0")
+    print(f"TOTAL_CHECKS={CHECKS} TAGGED_CHECKS={NULL_CHECKS} FAILURES=0")
     print(f"PAYLOAD_SHA256={digest}")
 
 

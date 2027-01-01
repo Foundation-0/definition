@@ -2,7 +2,7 @@
 
 **Scope & Epistemic Boundary.** All comparisons strip domain vocabulary to bare finite-dimensional, lattice-theoretic, or computability operators before checking exact morphisms, dualities, obstructions, or `NO_FORCED_LINK`.
 
-Every finite algebraic identity, witness, and negative control is replayed in pure `int`/`Fraction` arithmetic by `verify_operator_convergence.py` (82,311 checks, 80,971 matched null controls, 0 floats, 0 bare assertions, 3-mode byte-identical stdout `76ef19d52ae33be79f45415446b8aeb2052fcdc078ce83b506ae961cbc11aa2b`).
+Selected finite identities and witnesses are replayed in pure `int`/`Fraction` arithmetic by `verify_operator_convergence.py` (82,311 checks, 80,971 legacy-tagged checks (including identities and tautologies), 0 floats, 0 bare assertions, 3-mode byte-identical stdout `08440f517f192efd40d26beff1f0647964768d558188e16d65c0d4aabe1f4c94`).
 
 None of these finite-operator theorems implies PDE blowup, global cosmic censorship, Langlands fullness, or resolution of the six open conjectures in `Foundation-0/definition`.
 
@@ -21,7 +21,7 @@ Novelty tags follow strict prior-art discipline: `N0` = classical / already know
 | `Foundation-0/definition` Target (Branch / Ref) | Bare Operator | Dec 31 Family & Source Anchor | Exact Relationship (Morphism / Duality / Obstruction / `NO_FORCED_LINK`) | Novelty |
 |---|---|---|---|---|
 | **Core `AdelicModel` + `DEFINITION.md` + `ROOT_ISOLATION.md` + PR `#15` (`l10-say-its-name`, `40adc41`)** | Four-layer axiomatic root (`RankModule` + `GaussianModel` CAT(0) cone + `PlaceLattices` + height `η`), non-constructive `Seed` existence | **389** (*Arithmetic Tensor Curve*, `Guide:102-115`, `I:322-357, 1149-1174`, `XXIX:247-262, 376, 789`) | **DIRECT ARCHITECTURAL LINEAGE.** Family 389 extends the exact same tensor-price foundation (explicitly citing the Nov 24 Euclidean tensor-price and Dec 14-15 adelic tensor-comparison preprints) from `Spec Z` height/zeta models to foliated stacks `C_F`, Hilbert-Pólya harmonic 1-forms, and `Z_F`. Replaces opaque `Seed` existence with Rodgers' $p=2$ admissible tensor price, exposing the open price-dependence/fullness wall (`XXIX:247, 789`). | `N0` |
-| **Core `lean/Definition/PlaceLattices.lean` (`origin/l05-place-lattices`, `bb3d050`, merged) + `studies/definition-depth-spectrum` (`098bc7e`, merged)** | `truncatedIndex(t, S, n)` and universally antitone `depthStep(n)` (`1 >= Delta_0 >= Delta_1 >= ... >= 0`), saturation permanence, rational-height irrational supremum (`e - 1`) | **389** (`XXV:414-435` exact sequence; `XI` Smith depth $w - e_d$; `VII.A:175-238` gallery polarization); **391** (`Universal:196-202, 259-275` Chaitin $\Omega^R$ & jump hierarchy) | **EXACT HOM-DUAL ISOMORPHISM (H1) & SHARP $\Sigma^0_1$ DEFINABILITY WALL (H3).** (1) For any finite-rank DVR cokernel $T = \bigoplus O/\varpi^{e_i}$, `truncatedIndex(n)` $= \operatorname{len}\operatorname{Hom}_O(T, O_n) = \sum \min(e_i, n)$, `depthStep(n)` $= \#\{i: e_i > n\}$, and finite saturation depth $n_{\mathrm{sat}} = e_d$ is identical to the bounded-torsion exponent $\varpi^r T = 0$ required by `XXV:414-435` and the Smith loss $e_d$ in `XI`. (2) Via exact dyadic subdivision, computable `BareIntegralStructure` depth suprema sweep out **all left-c.e. reals** in $[0, B]$, realizing Family 391's $\Omega^R$ (`1:prob (i)`) while **provably excluding** $1 - \Omega^R$ and $\Omega^{R'}, 1-\Omega^{R''}, \dots$ (`1:prob (ii)-(iv)`). | `N1` |
+| **Core `lean/Definition/PlaceLattices.lean` (`origin/l05-place-lattices`, `bb3d050`, merged) + `studies/definition-depth-spectrum` (`098bc7e`, merged)** | `truncatedIndex(t, S, n)` and universally antitone `depthStep(n)` (`1 >= Delta_0 >= Delta_1 >= ... >= 0`), saturation permanence, rational-height irrational supremum (`e - 1`) | **389** (`XXV:414-435` exact sequence; `XI` Smith depth $w - e_d$; `VII.A:175-238` gallery polarization); **391** (`Universal:196-202, 259-275` Chaitin $\Omega^R$ & jump hierarchy) | **EXACT HOM-DUAL ISOMORPHISM (H1) & FINITE SUBDIVISION CHECKS / CLASSICAL SKETCH (H3).** (1) For any finite-rank DVR cokernel $T = \bigoplus O/\varpi^{e_i}$, `truncatedIndex(n)` $= \operatorname{len}\operatorname{Hom}_O(T, O_n) = \sum \min(e_i, n)$, `depthStep(n)` $= \#\{i: e_i > n\}$, and finite saturation depth $n_{\mathrm{sat}} = e_d$ is identical to the bounded-torsion exponent $\varpi^r T = 0$ required by `XXV:414-435` and the Smith loss $e_d$ in `XI`. (2) Module 6 checks finite subdivision only; the classical sequence argument and proposed probability comparisons are separate and not certified. | `N1` |
 | **PR `#13` (`feat/lifted-cone-defect-verifiers`, `275fb9b`)** | `LiftedConeDefect`: Hadamard squaring `Sym^2(G) = G o G`, rank-3 discriminant `D_3`, Clebsch `G_B` Horn flip (`-1 -> +9`), `PluckerTransposeRigidity` | **389** (`I:1027-1155` tensor powers $T^{\otimes k}$; `VII.A:230-238`; `XXIX:258`) | **EXACT COMPRESSION IDENTITY + PARTIAL `NO_FORCED_LINK`.** Exact matrix identity $G \circ G = P^\top (G \otimes G) P$ (diagonal principal compression of Kronecker square $G^{\otimes 2}$): CP factorizability is closed under both, whereas copositive pairings flip sign across compression (`G_B`: `-1 -> +9`, exact rational CP$_5$ verified). `PiBase` positive rescaling $\kappa G$ is invisible to normalized $S = G/\operatorname{tr}(G)$ (killed null). `NO_FORCED_LINK` from Hadamard cone polarity to general `m >= 3` Strassen tensor rank or `389` fullness. | `N1` |
 | **PR `#17` (`l01-no-seed`, `86d0b94`)** | `NoSeed.lean`: cut metrics are `Tree4`, `c4Dist = cutA + cutB` breaks `Tree4` (`4 > 2`), all 2-vertex networks `rankDist w` satisfy `sum0231 = sum0312` | **389** (`I:341, 1130`, `XXIX:258` *"All prices agree on matrices"*) | **EXACT 2-SITE DEGENERACY MATCH.** Every 2-vertex network (`rankDist w`) is identically tree-like (`sum0231 == sum0312`), matching `389 XXIX:258`'s invariance of all Euclidean tensor prices on 2-site tensors (matrices: $d \log \operatorname{rank} M$). Non-tree curvature (`c4Dist` $4 > 2$) appears only at $\ge 4$ sites; constructing a concrete multiplicative restriction-monotone non-tree functional over `Fin 4` remains open on both sides. | `N0` |
 | **PR `#18` (`feat/tower-carry-and-cyclotomic-bridges`, `286665f`)** | Rim-Milnor SNF for $\Delta_{p^a}^r = (T - I)^r$ on $\mathbb Z[C_{p^a}]$ ($C_4, C_8, C_9$), top-factor gluing surplus $a - 1$ at $r = 2$; `TowerObstruction.lean` Gibbs floor `e >= 75` | **389** (`XI` Smith splitting $(0, 2k)$ vs $(k, k)$; `XXV:414-435`) | **EXACT SNF MASS-SHIFT MORPHISM.** Rim-Milnor gluing preserves total area $\sum e_i = (r-1)a$ (asymptotic `truncatedIndex`) while shifting weight rightward to inflate $e_{\max} = n_{\mathrm{sat}}$ (`C_4: 4`, `C_8: 8/32`, `C_9: 9/27`), the exact dual of Curve XI's Smith split separating $(0, 2k)$ (depth $w - 2k$) from $(k, k)$ (depth $w - k$) at identical determinant valuation $2k$. `NO_FORCED_LINK` between `TowerObstruction`'s two-centre Gibbs abc exponent `75` and Curve XXV lifting. | `N1` |
@@ -37,7 +37,7 @@ Novelty tags follow strict prior-art discipline: `N0` = classical / already know
 
 ---
 
-## 2. Three Deep Mathematical Theorems Verified in Exact $\mathbb Q$
+## 2. Finite operator identities and a separate classical argument sketch
 
 ### Theorem A (H1): Exact Hom-Dual Isomorphism & Bounded-Torsion Saturation
 
@@ -77,17 +77,11 @@ where $K(-1; u) = u^2/\sinh^2(u)$ is PR 22's exact hyperbolic Wick-Bernoulli ker
 
 Frame-switched stability across all $Q \in \mathrm{SO}(d)$ is decided over $\mathbb Q$ with zero square roots by Sylvester positivity of $I - M^\top M \succ 0$ (verified in 2D and 3D).
 
-### Theorem C (H3): Exact Left-C.E. Realization & $\Sigma^0_1$ Sharp Wall in `BareIntegralStructure`
+### C (H3): classical left-c.e. sequence argument (not machine-verified)
 
-By `definition-depth-spectrum`'s `depth_spectrum_classification`, every computable sequence of positive rational halting-mass increments $(\delta_m)_{m \ge 1}$ with Kraft sum $\sum \delta_m = \Omega \in (0, 1]$ can be subdivided via $M_m = \lceil \delta_m / \Delta_{\mathrm{prev}} \rceil \ge 1$ into $M_m$ copies of $\delta_m / M_m$.
+Module 6 checks antitone subdivision and mass conservation for three finite codebooks. At the abstract sequence level, a computable increasing bounded rational sequence has a left-c.e. supremum by definition; conversely a nonnegative left-c.e. real has a computable increasing rational approximation. Positive increments can be split into finitely many equal rational pieces, chosen small enough to preserve antitonicity and preserve their total. The zero case uses zero steps. This sketches a classical sequence-level argument, not a proof of realizability in the repository's `BareIntegralStructure`: its effective presentation and the corresponding realization require separate justification.
 
-This produces a computable antitone rational sequence $1 \ge \Delta_0 \ge \Delta_1 \ge \dots > 0$ whose partial sums $S_K = \mathrm{truncatedIndex}(K)$ satisfy $\sup_K S_K = \Omega$ (`Module 6`).
-
-**Sharp Boundary against Family 391 (`Universal:196-275`):** Under a uniform rational height budget $B$, computable `BareIntegralStructure` depth suprema sweep out **exactly the left-c.e. reals in $[0, B]$** ($\Sigma^0_1$ lower cuts).
-
-This realizes Family 391's finite-time $N \ge 6$ survival probability $\Omega^R$ (`1:prob (i)`), upgrading `definition-depth-spectrum`'s classical `e - 1` obstruction from computable irrational ($\Delta^0_1$) to Martin-Löf random ($\Sigma^0_1$-complete).
-
-It **provably excludes** the complementary explosion probability $1 - \Omega^R$ (right-c.e., non-left-c.e.) and all higher jump probabilities $\Omega^{R'}, 1-\Omega^{R''}, 1-\Omega^{R^{(3)}}, \Omega^{R^{(4)}}$ (`1:prob (ii)-(iv)`).
+If a real is both left- and right-c.e., interleaving lower and upper approximations until the gap is sufficiently small computes it. The claimed comparisons to Family 391's probabilities would additionally require verifying their characterizations and the effective structure realization. Neither those comparisons, Martin-Löf randomness, Solovay completeness, nor exclusion of higher jumps is established by Module 6.
 
 ---
 
@@ -99,7 +93,7 @@ It **provably excludes** the complementary explosion probability $1 - \Omega^R$ 
 
 2. **PR Candidate 2 (`feat/place-lattice-hom-dual-and-left-ce-depth`, extends `PlaceLattices.lean` & `definition-depth-spectrum`):** Pure-`Init` Lean 4 module formalizing (a) the finite-length Hom-dual conjugacy `truncatedIndex(n) = len Hom(T, O_n)`, Smith-split separation at depth $k$ ($(0, 2k)$ vs $(k, k)$), and bounded-torsion saturation $\varpi^r T = 0 \iff \Delta_r = 0$ (bridging PR 18 Rim-Milnor SNF),
 
-   plus (b) the exact dyadic-subdivision lemma realizing arbitrary computable Kraft-sum streams as antitone `ConcaveProfile`s with sharp $\Sigma^0_1$ boundary.
+   plus (b) a proposed effective realization theorem, following the finite subdivision checks; infinite scope remains open here.
 
 3. **PR Candidate 3 (`docs/arithmetic-tensor-curve-lineage`, updates `DEFINITION.md` & `ROOT_ISOLATION.md`):** Adds the third architectural generation (`grh-lean` $\to$ `abc-lean` `AdelicModel` $\to$ `Arithmetic Tensor Curve` admissible Euclidean tensor price $C_F$),
 
