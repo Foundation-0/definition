@@ -1182,11 +1182,13 @@ theorem StepanovShtukaZeroLock.zero_free {M : MotivicLData} (lock : StepanovShtu
     (lock.capacity Z hZ s hz) (lock.gap Z hZ s hz)
   exact Nat.not_lt_of_ge h (lock.detect Z hZ s off)
 
+/-- Conditional reduction in the abstract MotivicLData record. The lock supplies the per-zero exclusion hypotheses; automorphy and absolute shtuka existence are assumptions, not constructed here. -/
 theorem RH_of_automorphy {M : MotivicLData} (aut : M.Automorphy)
     (abs : AbsoluteShtukaExistence M) (lock : StepanovShtukaZeroLock M) : M.RH := by
   intro s hz
   exact Classical.byContradiction fun off => lock.zero_free abs aut s off hz
 
+/-- Conditional abstract-record implication, not a theorem about a constructed elliptic curve or its L-function. Interpreting the record predicates for actual elliptic curves and supplying the absolute shtuka, lock and modularity hypotheses require external theory. -/
 theorem RH_for_E_over_Q {E : MotivicLData} (modularity : EllipticCurveAutomorphyHypothesis E)
     (abs : AbsoluteShtukaExistence E) (lock : StepanovShtukaZeroLock E) :
     E.RH ∧ ∀ s, E.nontrivialZero s → (E.re s).onLine 1 := by
@@ -1194,6 +1196,7 @@ theorem RH_for_E_over_Q {E : MotivicLData} (modularity : EllipticCurveAutomorphy
   have c : E.center = 1 := by rw [MotivicLData.center, modularity.weight]; decide +kernel
   exact ⟨rh, fun s hz => c ▸ rh s hz⟩
 
+/-- Conditional abstract-record implication, not a theorem about a constructed motive or its L-function. An external theory must identify the predicates with actual analytic and arithmetic objects and discharge the converse, continuation, absolute shtuka and lock hypotheses. -/
 theorem RH_for_Motive {M : MotivicLData} (hd : 2 ≤ M.d)
     (ct : ConverseTheoremAutomorphy M) (pack : ConversePackage M)
     (cont : ContinuationOverTheLine M) (abs : AbsoluteShtukaExistence M)
