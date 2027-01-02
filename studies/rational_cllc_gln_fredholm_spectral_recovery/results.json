@@ -1,0 +1,248 @@
+{
+  "checks": [
+    {
+      "check_id": "C01",
+      "exact_q": {
+        "braid_and_quadratic_relations_q_neg1_to_5": true,
+        "det_trace_gram_by_q": {
+          "-1": 0,
+          "1": -46656,
+          "2": -67765824,
+          "3": -11120967936,
+          "4": -548903174400,
+          "5": -12780053006400
+        },
+        "satake_minuscule_d_n_minus_d_and_2rho_ok": true,
+        "trap_H2_S3_ranks_Q_mod5_mod3_mod7_mod2": [
+          6,
+          6,
+          5,
+          2,
+          2
+        ],
+        "universal_det_formula_neg16_q2_qp1_2_q2qp1_6": true
+      },
+      "pass": true,
+      "title": "Iwahori-Hecke H_q(S_3) Exact Universal Trace-Gram Formula, Satake Normalization (N) & Non-Banal Collapse",
+      "traps": {
+        "T01_nonbanal_prime_collapse_mod2_mod3_mod7_vs_banal_mod5": true
+      }
+    },
+    {
+      "check_id": "C02",
+      "exact_q": {
+        "deg2_quat_mod4_sols_empty": true,
+        "deg3_Qzeta7plus_all343_norms_mod7": [
+          0,
+          1,
+          6
+        ],
+        "deg4_Qzeta5_all625_norms_mod5": [
+          0,
+          1
+        ],
+        "odd_n_no_sqrt_q_and_even_n_requires_sqrt_q": [
+          true,
+          true
+        ],
+        "trap_odd_prime_splitting_and_trivial_norm_classes": [
+          true,
+          true,
+          true
+        ]
+      },
+      "pass": true,
+      "title": "Rational Descent Obstructions for GL_n (n=2,3,4): sqrt(q) Parity & Degree-2/3/4 Brauer Division Algebras",
+      "traps": {
+        "T02_local_unramified_splitting_and_brauer_order_sharpness": true
+      }
+    },
+    {
+      "check_id": "C03",
+      "exact_q": {
+        "first_6_fredholm_coeffs": [
+          "1/1",
+          "0/1",
+          "-11/36",
+          "-23/324",
+          "1/81",
+          "73/7290"
+        ],
+        "recursion_matches_exact_D_thru_M14": true,
+        "sec3_and_sec4_exact_rational_bounds_ok": [
+          true,
+          true
+        ],
+        "spectrum_B_sum_sq": "11/18",
+        "trap_unregularized_newton_b1_zero_at_2_and_neg3": [
+          "-64/81",
+          "1/6"
+        ]
+      },
+      "pass": true,
+      "title": "Regularized Fredholm Determinant Recursion (M=14, Zero b_1) & Sec 3-4 Inequalities",
+      "traps": {
+        "T03_unregularized_newton_with_missing_b1_corrupts_reciprocal_zeros": true
+      }
+    },
+    {
+      "check_id": "C04",
+      "exact_q": {
+        "thm1_noisy_diff_lt_bound_M8_eps1e5": true,
+        "thm1_trunc_err_lt_bound_M10_R1": true,
+        "trap_ghost_shift_and_recip_zero": [
+          "1/10000",
+          100
+        ],
+        "trap_puiseux_amplification_and_rouche_margin": [
+          200,
+          "1/400",
+          "1/10000"
+        ]
+      },
+      "pass": true,
+      "title": "Theorem 1-2 Stability Bounds, Ghost-Multiplier Cutoff & Puiseux sqrt(eps) Cluster Split",
+      "traps": {
+        "T04_ghost_cutoff_and_double_root_200x_puiseux_split_with_cluster_conservation": true
+      }
+    },
+    {
+      "check_id": "C05",
+      "exact_q": {
+        "gl3_closed_form_zeros_at_1_4_9_and_p5_p10": [
+          true,
+          "0/1",
+          "1/270",
+          "0/1",
+          "-1/2419200"
+        ],
+        "gl3_deregularized_exact_recovery": true,
+        "sl3_exact_poly_p0_to_p3": [
+          "1/1",
+          "0/1",
+          "-7/36",
+          "-1/36"
+        ],
+        "sl3_tail_p4_to_p12_identically_zero": true
+      },
+      "pass": true,
+      "title": "Satake-to-Fredholm Bridge: SL_3 Trace-Zero Termination vs GL_3 Accidental-Zero Tail Trap",
+      "traps": {
+        "T05_gl3_nonzero_trace_and_accidental_p4_p9_zero_trap_caught": true
+      }
+    },
+    {
+      "check_id": "C06",
+      "exact_q": {
+        "fake_a5_5_det_T2_and_lucas_b1_to_b6": [
+          "-5/4",
+          [
+            4,
+            8,
+            19,
+            48,
+            124,
+            323
+          ]
+        ],
+        "fredholm_recovers_sym2_euler_palindromic": true,
+        "genuine_E5_c1_and_det_T2": [
+          "4/5",
+          "99/100"
+        ],
+        "trap_near_hasse_p7_a5_margin_safe_vs_break_detT2": [
+          "3/7",
+          "41/441",
+          "-57/784"
+        ]
+      },
+      "pass": true,
+      "title": "definition#85 Convergence: Pure-Q Sym^2 Satake Fredholm + Toeplitz Positivity & Fake a_5=5 Lucas Explosion",
+      "traps": {
+        "T06_near_hasse_noise_ceiling_3_7_flips_genuine_packet_nontempered": true
+      }
+    },
+    {
+      "check_id": "C07",
+      "exact_q": {
+        "antisymmetrizer_vanishes_iff_n_gt_r": true,
+        "robinson_schensted_n1_to_6": true,
+        "schur_weyl_img_and_ker_dims": {
+          "r2_n2": [
+            2,
+            0
+          ],
+          "r2_n3": [
+            5,
+            1
+          ],
+          "r2_n4": [
+            14,
+            10
+          ],
+          "r3_n3": [
+            6,
+            0
+          ],
+          "r3_n4": [
+            23,
+            1
+          ]
+        },
+        "trap_Q_idempotent_split_vs_F2_nilpotent_M2_zero": [
+          true,
+          true
+        ]
+      },
+      "pass": true,
+      "title": "Schur-Weyl Kernel Dimensions (r,n) & Char-2 Collision Norm Obstruction",
+      "traps": {
+        "T07_char2_collision_norm_1_plus_tau_nilpotent_blocks_splitting": true
+      }
+    },
+    {
+      "check_id": "C08",
+      "exact_q": {
+        "fredholm_root_z2_derivs_f_f1_f2": [
+          "0/1",
+          "0/1",
+          "5/6"
+        ],
+        "hankel_det_H3_and_H2": [
+          "0/1",
+          "25/18"
+        ],
+        "prony_poly_and_recovered_weights": [
+          [
+            "-1/6",
+            "-1/6"
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "trap_cyclic_m4_P3_vs_P4_at_z2": [
+          "1/1",
+          "0/1"
+        ]
+      },
+      "pass": true,
+      "title": "Hankel-Prony Rank Drop vs Fredholm Multiplicity Encoding & Sharp m=4 Cyclic-Aliasing Wall",
+      "traps": {
+        "T08_cyclic_m4_roots_blind_at_M3_and_exact_snap_at_M4": true
+      }
+    }
+  ],
+  "mission": "rational_categorical_local_langlands_gln_x_arithmetic_tensor_curve_spectral_recovery",
+  "payload_sha256_12": "1a4bedd90b41",
+  "rubric": {
+    "R_HBoK": "1/1",
+    "R_trap": "1/1",
+    "all_zero_float": true,
+    "checks_passed": "8/8",
+    "schema": "exact-rational-zero-float-v1",
+    "traps_passed": "8/8",
+    "verdict": "ALL_CHECKS_PASS (Iwahori-Hecke H_q(S_3) universal trace-Gram + deg-2/3/4 Brauer obstructions + Schur-Weyl kernel x regularized Fredholm stability & cyclic-aliasing wall x definition#85 Sym^2 Lucas explosion)"
+  }
+}
