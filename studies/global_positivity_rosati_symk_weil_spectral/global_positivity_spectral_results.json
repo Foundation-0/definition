@@ -1,0 +1,458 @@
+{
+  "checks": [
+    {
+      "E_9_good_primes_det_GRos": {
+        "11": 40,
+        "13": 36,
+        "17": 68,
+        "19": 75,
+        "23": 76,
+        "29": 80,
+        "3": 12,
+        "5": 11,
+        "7": 19
+      },
+      "X0_11_9_good_primes_det_GRos": {
+        "13": 36,
+        "17": 64,
+        "19": 76,
+        "2": 4,
+        "23": 91,
+        "29": 116,
+        "3": 11,
+        "5": 19,
+        "7": 24
+      },
+      "id": "C01",
+      "pass": true,
+      "title": "Rosati / Castelnuovo-Severi Polarization Axiom (S5) Closing the Local Positivity Gap",
+      "universal_witness_negative_degrees": {
+        "p=11,a=7": -5,
+        "p=2,a=3": -1,
+        "p=3,a=4": -4,
+        "p=5,a=-5": -5,
+        "p=5,a=5": -5,
+        "p=7,a=6": -8
+      }
+    },
+    {
+      "cases": [
+        {
+          "case": "genuine_E5xE5",
+          "det_H0": 0,
+          "det_HW": 0,
+          "factorization_exact": true,
+          "m0": 22
+        },
+        {
+          "case": "genuine_E5xE5_prime",
+          "det_H0": 25,
+          "det_HW": 4400,
+          "factorization_exact": true,
+          "m0": 27
+        },
+        {
+          "case": "genuine_X011_x_E5",
+          "det_H0": 16,
+          "det_HW": 3344,
+          "factorization_exact": true,
+          "m0": 30
+        },
+        {
+          "case": "fake_a5_5_x_E5",
+          "det_H0": 64,
+          "det_HW": -3520,
+          "factorization_exact": true,
+          "m0": 6
+        },
+        {
+          "case": "complex_nonreal",
+          "det_H0": -20,
+          "det_HW": -12500,
+          "factorization_exact": true,
+          "m0": 50
+        }
+      ],
+      "id": "C02",
+      "pass": true,
+      "title": "Higher-Rank GSp_4 Markov-Krein Interval Positivity Matrix & Exact Factorization"
+    },
+    {
+      "all_18_euler_factors_palindromic": true,
+      "id": "C03",
+      "pass": true,
+      "sym5_comparison": {
+        "E_5_fake_a5_5": {
+          "all_within_hasse": false,
+          "euler_poly": [
+            1,
+            -1000,
+            275000,
+            -25781250,
+            859375000,
+            -9765625000,
+            30517578125
+          ],
+          "hasse_ratios": [
+            "5/4",
+            "5",
+            "125/4"
+          ],
+          "real_sums_x2_x1_x0": [
+            125,
+            250,
+            625
+          ]
+        },
+        "E_5_genuine": {
+          "all_within_hasse": true,
+          "euler_poly": [
+            1,
+            -72,
+            3480,
+            -65250,
+            10875000,
+            -703125000,
+            30517578125
+          ],
+          "hasse_ratios": [
+            "9/20",
+            "81/125",
+            "3249/12500"
+          ],
+          "real_sums_x2_x1_x0": [
+            -75,
+            90,
+            57
+          ]
+        },
+        "X0_11_p5_genuine": {
+          "all_within_hasse": true,
+          "euler_poly": [
+            1,
+            -56,
+            3080,
+            -173250,
+            9625000,
+            -546875000,
+            30517578125
+          ],
+          "hasse_ratios": [
+            "1/20",
+            "49/125",
+            "10201/12500"
+          ],
+          "real_sums_x2_x1_x0": [
+            25,
+            -70,
+            101
+          ]
+        }
+      },
+      "title": "Exact Integer Sym^k (k=1..6) Euler Factors & Sym^5 31.25x Hasse Amplification"
+    },
+    {
+      "fake_1of9_hankel_W0_to_W4_signs": [
+        1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "fake_1of9_scalar_M0_to_M4_signs": [
+        1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "genuine_9p_W_d_signs": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "id": "C04",
+      "pass": true,
+      "sato_tate_catalan_W_minors": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "title": "Stieltjes Hasse-Hankel Sharp Sym^6 Kill (1/9 Fake) & Sato-Tate Catalan Positivity"
+    },
+    {
+      "cases": [
+        {
+          "c1": "4/5",
+          "case": "Sym2_E5_genuine",
+          "det_T2": "99/100",
+          "tempered": true
+        },
+        {
+          "c1": "-4/5",
+          "case": "Sym2_X0_11_p5_genuine",
+          "det_T2": "19/100",
+          "tempered": true
+        },
+        {
+          "c1": "4",
+          "case": "Sym2_E5_fake_a5_5",
+          "det_T2": "-5/4",
+          "tempered": false
+        },
+        {
+          "c1": "7/2",
+          "case": "GL3_rational_nontempered_2_1_half",
+          "det_T2": "-9/16",
+          "tempered": false
+        },
+        {
+          "c1": "0",
+          "case": "GL3_tempered_root_of_unity",
+          "det_T2": "3/4",
+          "tempered": true
+        }
+      ],
+      "id": "C05",
+      "pass": true,
+      "title": "Rational CLLC GL_3 Self-Dual Satake Positivity: exact det(T_2) = (c_1+1)(3-c_1)/4"
+    },
+    {
+      "E_fake_a5_uniform_harmonic": [
+        [
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "E_genuine_uniform_harmonic": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "X0_11_fake_a5_uniform_harmonic": [
+        [
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "X0_11_genuine_uniform_harmonic": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "id": "C06",
+      "pass": true,
+      "title": "Exact-Q Global Weil-Explicit Caratheodory-Toeplitz Positivity Barrier G_N(S)"
+    },
+    {
+      "a_2_3_5_7_11_13": [
+        -2,
+        -1,
+        1,
+        -2,
+        1,
+        4
+      ],
+      "coprime_pairs_verified": 89,
+      "hecke_p2_ok": true,
+      "id": "C07",
+      "pass": true,
+      "title": "Global X_0(11) Hecke Multiplicativity (89 Coprime Pairs) & Prime-Square Recurrence"
+    },
+    {
+      "cusp_curve_recovered_spectrum": [
+        -3,
+        2,
+        5
+      ],
+      "det_H3_equals_Vandermonde_sq": 14400,
+      "id": "C08",
+      "pass": true,
+      "prony_Q_and_F29_exact": [
+        true,
+        true
+      ],
+      "sign_collision_still_unique": true,
+      "title": "Hankel-Prony Recovery (Q & F_29) & Cusp-Curve Y^2=X^3 Cyclic-Intersection Theorem"
+    },
+    {
+      "all_16_stride23_moments_n1_to_24_identical": true,
+      "all_8_coprime6_moments_incl_m1_m5_opposite": true,
+      "id": "C09",
+      "moments_1_to_12_PA": [
+        3,
+        1,
+        0,
+        1,
+        3,
+        4,
+        3,
+        1,
+        0,
+        1,
+        3,
+        4
+      ],
+      "moments_1_to_12_PB": [
+        -3,
+        1,
+        0,
+        1,
+        -3,
+        4,
+        -3,
+        1,
+        0,
+        1,
+        -3,
+        4
+      ],
+      "pass": true,
+      "title": "Sharp Degree-4 Cyclic-Intersection Non-Uniqueness Pair P_A vs P_B (6th-Root Wall)"
+    }
+  ],
+  "core_summary": "9/9 PASS",
+  "payload_sha256_12": "acd178389b41",
+  "study": "Global Positivity (Rosati S5) x Sym^k / Rational CLLC x Weil-Explicit x Cusp-Curve Spectral Recovery",
+  "trap_summary": "8/8 FIRED",
+  "traps": [
+    {
+      "deg_u_star": -5,
+      "det_G_Ros": -5,
+      "fired": true,
+      "id": "T01",
+      "title": "Trap: Rosati S5 kills the fake a_5=5 lift via explicit deg(2F_5 - 5I_2) = -5 < 0"
+    },
+    {
+      "fake_a5_turan_values_k1_to_6": [
+        5,
+        25,
+        125,
+        625,
+        3125,
+        15625
+      ],
+      "fired": true,
+      "id": "T02",
+      "title": "Trap: Unweighted Cassini-Turan tau_k = p^k stays strictly positive on FAKE a_5=5"
+    },
+    {
+      "G3_pos_G4_neg": [
+        true,
+        true
+      ],
+      "M0_M1_pos_M2_neg": [
+        true,
+        true,
+        true
+      ],
+      "fired": true,
+      "id": "T03",
+      "title": "Trap: 1/9 fake a_5=5 fools Sym^2, Sym^4, and G_1..G_3 before flipping at Sym^6 and G_4"
+    },
+    {
+      "complex_det_H0": -20,
+      "fake_real_det_H0_and_HW": [
+        64,
+        -3520
+      ],
+      "fired": true,
+      "id": "T04",
+      "title": "Trap: GSp_4 Markov-Krein separates complex roots (det H_0=-20) from fake real (det H_W=-3520)"
+    },
+    {
+      "det_T2": "-9/16",
+      "fired": true,
+      "id": "T05",
+      "title": "Trap: Non-tempered rational GL_3 Satake (2,1,1/2) flips Chebyshev-Toeplitz minor to -9/16"
+    },
+    {
+      "fired": true,
+      "hecke_residual_gap": 24,
+      "id": "T06",
+      "rosati_det": -5,
+      "title": "Trap: Perturbing X_0(11) a_5=1->5 triggers Hecke gap +24 (a_25=-4 vs 20) & Rosati -5",
+      "true_a5_a25": [
+        1,
+        -4
+      ]
+    },
+    {
+      "divergent_m3": [
+        0,
+        3
+      ],
+      "fired": true,
+      "id": "T07",
+      "shared_m0_m1_m2": [
+        2,
+        0,
+        2
+      ],
+      "title": "Trap: Sub-threshold L=2d-1=3 moments fail uniqueness for weighted d=2 spectra (m_3: 0 vs 3)"
+    },
+    {
+      "coprime_stride23_6th_root_fooled": true,
+      "fired": true,
+      "id": "T08",
+      "noncoprime_stride24_fooled": true,
+      "title": "Trap: Stride-(2,4) sign ambiguity & stride-(2,3) 6th-root cusp collision (separated at m_1, m_5)"
+    }
+  ],
+  "verdict": "PASS"
+}
