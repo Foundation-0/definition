@@ -1,0 +1,24 @@
+B_101 S_7 HEPTIC / B_83 S_6 / 2^k-ADIC REDEI / CFI TWIN IFF VERIFIER: PASS
+CHECKS: 10/10 PASS | TRAPS: 9/9 FIRED | PAYLOAD_SHA256_12: b7d015d6bcab
+  [PASS] C01_b101_from_scratch_s7_heptic_and_exact_field_disc
+  [PASS] C02_b101_algebraic_sturm_deg14_ihara_rh_and_manin_m2_101
+  [PASS] C03_b83_s6_rank12_exhaustive_hunt_100k_and_pos_split
+  [PASS] C04_general_2kadic_redei_eichler_theorem_and_manin_s2_17
+  [PASS] C05_exact_iff_compact_cfi_false_twin_characterization
+  [PASS] C06_exact_k_star_bare_vs_with_I_benchmark_table
+  [PASS] C07_connectedness_necessity_and_exact_fvs_audit_correction
+  [PASS] C08_unbroken_galois_tower_deg1_to_7
+  [PASS] C09_cross_pillar_consistency
+  [PASS] C10_unified_registry
+  [FIRED] T01_b101_non_maximal_Z_a2_index_64_trap
+  [FIRED] T02_b101_ihara_rh_perturbed_poly_trap
+  [FIRED] T03_b101_atkin_lehner_parity_switch_and_rank2_D_m24_trap
+  [FIRED] T04_b83_s6_zero_hits_lt_100k_and_near_miss_m25959_trap
+  [FIRED] T05_redei_4rank0_zero_vanishing_on_manin_s2_17_trap
+  [FIRED] T06_compact_cfi_K24_K26_bare_blind_vs_edge_added_cured_trap
+  [FIRED] T07_octahedron_compact_antipodal_mimicry_trap
+  [FIRED] T08_disconnected_K4_plus_K4_refutes_unqualified_law_trap
+  [FIRED] T09_fvs_K23_correction_and_triforce_refutation_trap
+HEADLINE_1: From-scratch B_{101,inf}=(-2,-101/Q) yields FIRST UNSOLVABLE S_7 HEPTIC HECKE FIELD (P_7=[14,-43,-16,47,2,-13,0,1], Frob 29/17/5/883, exact D_K=1124401088=2^6*17568767, deg-14 Ihara RH, Manin M_2(101) matched); B_83 S_6 has 0 hits <100k (near-miss -25959 l1=8)
+HEADLINE_2: General 2^k-adic Redei-Eichler theorem v_2(m_p)=v_2(p-1)-2 certified on Manin S_2(17)^- (m_17=4: 0/63 1-prime & 0/57 2-prime Redei-0 vs 24/46 Redei-1 & 17/45 3+-prime, 41/41 div 4; odd m_101=25 contrast)
+HEADLINE_3: Exact compact-CFI false-twin IFF (deg-2 base false twins, 11/11) + even K_{2,2r} collapse vs K_{2,4}+(0,1) cure + disconnected K_4+K_4 (mod=2, k*=1) & exact fvs(K_{2,3})=1 / Triforce fvs=2 refutation
