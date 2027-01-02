@@ -1,0 +1,332 @@
+{
+  "checks": [
+    {
+      "exact_commutator_torsion_pi_d_ViFi_zero": true,
+      "id": "C01",
+      "odd_p_R_abs_realizations_3_to_13": true,
+      "p2_hopf_4x4_non_nilpotent_d2_eq_eta_d_d3_zero": true,
+      "pass": true,
+      "title": "2612.50916v1 Art.#13 R_abs x Big-Witt/Dieudonne: Ex.4 Z/p^i Torsion & Exact 4x4 p=2 Hopf Realization",
+      "witt_W4_ghost_FV_and_Ex4_separation": true
+    },
+    {
+      "adams_psi_ell_primitive_roots": {
+        "11": 2,
+        "13": 2,
+        "3": 2,
+        "5": 2,
+        "7": 3
+      },
+      "bp_En_MU_windows": {
+        "11": [
+          19,
+          24
+        ],
+        "2": [
+          5,
+          6
+        ],
+        "3": [
+          5,
+          8
+        ],
+        "5": [
+          7,
+          12
+        ],
+        "7": [
+          11,
+          16
+        ]
+      },
+      "collapse_bounds_p_2_3_5_7": {
+        "2": 23,
+        "3": 719,
+        "5": 4882799,
+        "7": 226074357599
+      },
+      "id": "C02",
+      "pass": true,
+      "sparsity_equivalence_all_odd_p": true,
+      "title": "2612.50916v1 Art.#9 TC(BP) Collapse (23, 719, 4882799) & Art.#10 BP E_n-MU Window"
+    },
+    {
+      "art4_gauss_degrees_from_vogel_E7_E75_E8": [
+        56,
+        126,
+        240
+      ],
+      "art5_bfm_primes_mod_120": [
+        239,
+        359,
+        479,
+        599
+      ],
+      "eisenstein_order6_and_order2_reflections": true,
+      "id": "C03",
+      "pass": true,
+      "title": "2612.50916v1 AG Bridge: Art.#1 I_{2,1}^E Reflections, Art.#4 Gauss (56,126,240), Art.#5 BFM Primes"
+    },
+    {
+      "bridge_RB_eq_2C_k_0_to_25": true,
+      "catalan_OP_orthonormal_k_0_to_12": true,
+      "christoffel_Pk_at_4_eq_2k_plus_1": true,
+      "det_R2B_d0_to_d6": [
+        6,
+        20,
+        56,
+        144,
+        352,
+        832,
+        1920
+      ],
+      "det_RC_d0_to_d12": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27
+      ],
+      "id": "C04",
+      "pass": true,
+      "title": "Rosati-Christoffel-Jeffreys All-d Theorem (d=0..12): P_k(4)=2k+1, det(RC)=2d+3, det(R^2 B)=2^(d+1)(2d+3)"
+    },
+    {
+      "d0_exact_binom_2m_plus_1_choose_m": true,
+      "det_RmC_d0_to_d4": {
+        "m=0": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m=1": [
+          3,
+          5,
+          7,
+          9,
+          11
+        ],
+        "m=2": [
+          10,
+          35,
+          84,
+          165,
+          286
+        ],
+        "m=3": [
+          35,
+          294,
+          1386,
+          4719,
+          13013
+        ],
+        "m=4": [
+          126,
+          2772,
+          28314,
+          184041,
+          884884
+        ],
+        "m=5": [
+          462,
+          28314,
+          674817,
+          9038458,
+          81662152
+        ]
+      },
+      "grid_54_exact_match_B": true,
+      "grid_54_exact_match_C": true,
+      "id": "C05",
+      "m2_exact_binom_2d_plus_5_choose_3": true,
+      "pass": true,
+      "title": "Higher Rosati Iterates det H_d(R^m C) & det H_d(R^m B): Exact Selberg-Jacobi Closed Form (m=0..5, d=0..8)"
+    },
+    {
+      "A3_D3_split_so6_vs_sl4": [
+        "5",
+        "0"
+      ],
+      "B2_C2_split_so5_vs_sp2": [
+        "21/8",
+        "-15/8"
+      ],
+      "id": "C06",
+      "pass": true,
+      "slN_exact_birdtrack_N2_to_N7_and_symbolic_zero": true,
+      "soM_spn_exact_9points_match": true,
+      "sp1_eq_sl2_root_at_M_minus_2": "0",
+      "title": "Universal All-N A_4 Annihilator z_4: W_{sl_N}(z_4)==0 All N, W_{so_M}(z_4)=(M-1)(M-2)(M+2)/32"
+    },
+    {
+      "deligne_master_and_X2_all_14": true,
+      "id": "C07",
+      "mobius_u_to_4_over_u_all_14": true,
+      "pass": true,
+      "title": "Universal Vogel S^2(g) Trace Laws (d+2, 2d+9, 4d+33) & Mobius u->4/u Across All 14 u|120 Points",
+      "u_div_120_ge_3_list": [
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        12,
+        15,
+        20,
+        24,
+        30,
+        40,
+        60,
+        120
+      ],
+      "universal_S2_traces_k1_k2_k3_all_21_points": true
+    },
+    {
+      "e6_palindrome_Y0_to_Y5_beta": [
+        1,
+        78,
+        650,
+        650,
+        78,
+        1
+      ],
+      "e75_Y1_to_Y5_beta": [
+        190,
+        2640,
+        1520,
+        -1045,
+        -57
+      ],
+      "id": "C08",
+      "partition_counts_simple_e75_deg3_deg2": [
+        6,
+        1,
+        2,
+        5
+      ],
+      "pass": true,
+      "title": "Exhaustive 14 u|120 Obstruction Partition & 3-Pillar Grand Convergence Synthesis",
+      "vogel_isomorphisms_B2_C2_and_A3_D3_dims": [
+        10,
+        15
+      ]
+    }
+  ],
+  "core_summary": "8/8 PASS",
+  "payload_sha256_12": "7853141ba715",
+  "study": "Exact R_abs Hopf-Witt x All-m Rosati-Selberg Hankel x A_4/Vogel Quartic Wall Convergence (arXiv:2612.50916v1)",
+  "trap_summary": "8/8 FIRED",
+  "traps": [
+    {
+      "fired": true,
+      "id": "T01",
+      "p_eta_mod_2": 1,
+      "title": "Trap: Odd-prime p=3 Hopf class eta breaks R_abs associativity (3*eta = eta != 0)"
+    },
+    {
+      "fired": true,
+      "ghost_V1_vs_p_at_p3": [
+        [
+          0,
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "id": "T02",
+      "title": "Trap: Naive F_p identity V(1)=p fails in W_4(Z_p) ghost coord 0 (0 != p), forcing Ex.4 torsion"
+    },
+    {
+      "fired": true,
+      "id": "T03",
+      "p5_factors_k1_vs_k4": [
+        1,
+        0
+      ],
+      "title": "Trap: Art.#9 Prop.3 kills d_3 at p=5 (2^1-1=1 unit mod 5); first admissible is d_9 (2^4-1=0 mod 5)"
+    },
+    {
+      "RB_leak_signs_d0_to_d7": [
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "RC_leak_signs_d0_to_d7": [
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "fired": true,
+      "id": "T04",
+      "title": "Trap: Support leak x0=5>4 (p0=5/4>1, eps=1/1000) keeps H_d(C),H_d(B)>0 yet flips R(C)@d=3 & R(B)@d=4 <0"
+    },
+    {
+      "bad_shift_d0_d1_d2": [
+        "2",
+        "1",
+        "-1"
+      ],
+      "fired": true,
+      "id": "T05",
+      "title": "Trap: Mis-shifted Rosati 3*C_k - C_{k+1} cuts [0,4] support and flips det H_2 = -1 < 0"
+    },
+    {
+      "fired": true,
+      "id": "T06",
+      "raw_sl2_z4": "45/32",
+      "title": "Trap: Un-deframed z_4 on sl_2(V_2) violates 1T annihilation (raw W(z_4) = 45/32 != 0)"
+    },
+    {
+      "e75_Y3_Y4_beta": [
+        "1520",
+        "-1045"
+      ],
+      "fired": true,
+      "id": "T07",
+      "title": "Trap: Vogel impostor u=20 dies at Y_3(b)=-30888 & E_{7.5} (u=10) dies at degree-4 Y_4(b)=-1045",
+      "u20_Y3_beta": "-30888"
+    },
+    {
+      "fired": true,
+      "id": "T08",
+      "quartic_k4_split_B3_vs_C3": [
+        "34227/125",
+        "8793/32"
+      ],
+      "shared_k1_k2_k3": [
+        23,
+        51,
+        117
+      ],
+      "title": "Trap: B_3 vs C_3 (dim=21) identical through k=1,2,3 (23,51,117), split at quartic k=4 (34227/125 vs 8793/32)"
+    }
+  ],
+  "verdict": "VERIFIED"
+}
