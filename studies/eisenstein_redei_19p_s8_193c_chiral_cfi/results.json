@@ -1,0 +1,924 @@
+{
+  "checks": {
+    "C01_factor_level_eisenstein_localization_19_primes": {
+      "all_W_plus1_factors_have_m_f_1": true,
+      "localization_table": {
+        "101": {
+          "factors": [
+            {
+              "L_nonzero": false,
+              "deg": 1,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": true,
+              "deg": 7,
+              "m_f": 25
+            }
+          ],
+          "m_p": 25,
+          "prod_m_f": 25
+        },
+        "109": {
+          "factors": [
+            {
+              "L_nonzero": true,
+              "deg": 1,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": false,
+              "deg": 3,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": true,
+              "deg": 4,
+              "m_f": 9
+            }
+          ],
+          "m_p": 9,
+          "prod_m_f": 9
+        },
+        "113": {
+          "factors": [
+            {
+              "L_nonzero": true,
+              "deg": 1,
+              "m_f": 2
+            },
+            {
+              "L_nonzero": true,
+              "deg": 2,
+              "m_f": 2
+            },
+            {
+              "L_nonzero": false,
+              "deg": 3,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": true,
+              "deg": 3,
+              "m_f": 7
+            }
+          ],
+          "m_p": 28,
+          "prod_m_f": 28
+        },
+        "17": {
+          "factors": [
+            {
+              "L_nonzero": true,
+              "deg": 1,
+              "m_f": 4
+            }
+          ],
+          "m_p": 4,
+          "prod_m_f": 4
+        },
+        "193": {
+          "factors": [
+            {
+              "L_nonzero": false,
+              "deg": 2,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": false,
+              "deg": 5,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": true,
+              "deg": 8,
+              "m_f": 16
+            }
+          ],
+          "m_p": 16,
+          "prod_m_f": 16
+        },
+        "37": {
+          "factors": [
+            {
+              "L_nonzero": false,
+              "deg": 1,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": true,
+              "deg": 1,
+              "m_f": 3
+            }
+          ],
+          "m_p": 3,
+          "prod_m_f": 3
+        },
+        "41": {
+          "factors": [
+            {
+              "L_nonzero": true,
+              "deg": 3,
+              "m_f": 10
+            }
+          ],
+          "m_p": 10,
+          "prod_m_f": 10
+        },
+        "43": {
+          "factors": [
+            {
+              "L_nonzero": false,
+              "deg": 1,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": true,
+              "deg": 2,
+              "m_f": 7
+            }
+          ],
+          "m_p": 7,
+          "prod_m_f": 7
+        },
+        "47": {
+          "factors": [
+            {
+              "L_nonzero": true,
+              "deg": 4,
+              "m_f": 23
+            }
+          ],
+          "m_p": 23,
+          "prod_m_f": 23
+        },
+        "53": {
+          "factors": [
+            {
+              "L_nonzero": false,
+              "deg": 1,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": true,
+              "deg": 3,
+              "m_f": 13
+            }
+          ],
+          "m_p": 13,
+          "prod_m_f": 13
+        },
+        "59": {
+          "factors": [
+            {
+              "L_nonzero": true,
+              "deg": 5,
+              "m_f": 29
+            }
+          ],
+          "m_p": 29,
+          "prod_m_f": 29
+        },
+        "61": {
+          "factors": [
+            {
+              "L_nonzero": false,
+              "deg": 1,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": true,
+              "deg": 3,
+              "m_f": 5
+            }
+          ],
+          "m_p": 5,
+          "prod_m_f": 5
+        },
+        "67": {
+          "factors": [
+            {
+              "L_nonzero": true,
+              "deg": 1,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": false,
+              "deg": 2,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": true,
+              "deg": 2,
+              "m_f": 11
+            }
+          ],
+          "m_p": 11,
+          "prod_m_f": 11
+        },
+        "71": {
+          "factors": [
+            {
+              "L_nonzero": true,
+              "deg": 3,
+              "m_f": 5
+            },
+            {
+              "L_nonzero": true,
+              "deg": 3,
+              "m_f": 7
+            }
+          ],
+          "m_p": 35,
+          "prod_m_f": 35
+        },
+        "73": {
+          "factors": [
+            {
+              "L_nonzero": true,
+              "deg": 1,
+              "m_f": 2
+            },
+            {
+              "L_nonzero": false,
+              "deg": 2,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": true,
+              "deg": 2,
+              "m_f": 3
+            }
+          ],
+          "m_p": 6,
+          "prod_m_f": 6
+        },
+        "79": {
+          "factors": [
+            {
+              "L_nonzero": false,
+              "deg": 1,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": true,
+              "deg": 5,
+              "m_f": 13
+            }
+          ],
+          "m_p": 13,
+          "prod_m_f": 13
+        },
+        "83": {
+          "factors": [
+            {
+              "L_nonzero": false,
+              "deg": 1,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": true,
+              "deg": 6,
+              "m_f": 41
+            }
+          ],
+          "m_p": 41,
+          "prod_m_f": 41
+        },
+        "89": {
+          "factors": [
+            {
+              "L_nonzero": false,
+              "deg": 1,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": true,
+              "deg": 1,
+              "m_f": 2
+            },
+            {
+              "L_nonzero": true,
+              "deg": 5,
+              "m_f": 11
+            }
+          ],
+          "m_p": 22,
+          "prod_m_f": 22
+        },
+        "97": {
+          "factors": [
+            {
+              "L_nonzero": false,
+              "deg": 3,
+              "m_f": 1
+            },
+            {
+              "L_nonzero": true,
+              "deg": 4,
+              "m_f": 8
+            }
+          ],
+          "m_p": 8,
+          "prod_m_f": 8
+        }
+      },
+      "passed": true,
+      "primes_certified": 19,
+      "prod_m_f_equals_m_p_all_19": true
+    },
+    "C02_live_manin_localization_97_113_73_89_71": {
+      "p113_localization": {
+        "113_d1_m2_all_even_zero_primes": true,
+        "113_d1_m2_inert_hits_lt600": 19,
+        "113_d1_m2_witness_h2_not_div4": [
+          -123,
+          2
+        ],
+        "113_d3a_m7_prime_hits": [
+          [
+            -71,
+            7,
+            true
+          ],
+          [
+            -431,
+            21,
+            true
+          ],
+          [
+            -1163,
+            7,
+            true
+          ]
+        ]
+      },
+      "p71_localization": {
+        "71a_m5_only_m119_m739_m1367": true,
+        "71b_m7_only_m287_h14": true
+      },
+      "p73_localization": {
+        "73a1_m2_all_even_zero_primes": true,
+        "73a1_m2_hits_lt700": 19,
+        "73c_m3_hits_lt700": 10,
+        "73c_m3_odd_prime_hits": [
+          [
+            -31,
+            3
+          ],
+          [
+            -59,
+            3
+          ],
+          [
+            -307,
+            3
+          ],
+          [
+            -331,
+            3
+          ],
+          [
+            -379,
+            3
+          ]
+        ]
+      },
+      "p97_localization": {
+        "97a_m1_split_primes": [
+          [
+            -727,
+            13
+          ],
+          [
+            -1487,
+            37
+          ]
+        ],
+        "97b_m8_inert_hits_div_8": [
+          [
+            -2739,
+            16
+          ],
+          [
+            -4767,
+            32
+          ]
+        ],
+        "97b_m8_inert_lt1000_hits": 0
+      },
+      "passed": true
+    },
+    "C03_localized_s6_83b_and_s7_101b_twist_sieve": {
+      "B101_S7_localized_m_25": {
+        "P7_const_term_14_nonzero": true,
+        "closest_near_miss": {
+          "D": -39115,
+          "h": 50,
+          "l1_dev": 4,
+          "r_vec": [
+            12,
+            10,
+            12,
+            12,
+            12,
+            12,
+            12,
+            14,
+            12
+          ],
+          "target_r": 12
+        },
+        "cutoff_absD": 60000,
+        "eichler_sum_39115_eq_2h": "100",
+        "inert_25_div_h_cands": 282,
+        "inert_hits": [],
+        "pos_split_hits": [],
+        "pos_split_lt500_checked": 69,
+        "units_u101": [
+          2,
+          2,
+          2,
+          2,
+          6,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "B83_S6_localized_m_41": {
+        "eichler_sum_25959_eq_2h": "328",
+        "near_miss_D_m25959_r_vec": [
+          48,
+          50,
+          44,
+          48,
+          48,
+          48,
+          48,
+          50
+        ],
+        "near_miss_l1_dev": 8,
+        "units_u83": [
+          4,
+          2,
+          2,
+          2,
+          6,
+          2,
+          2,
+          2
+        ]
+      },
+      "passed": true
+    },
+    "C04_first_unsolvable_s8_octic_hecke_field_p193": {
+      "P8_at_3_and_m_193c": [
+        496,
+        16
+      ],
+      "deg16_ihara_R16": [
+        1,
+        -2,
+        7,
+        -10,
+        25,
+        -32,
+        65,
+        -77,
+        141,
+        -154,
+        260,
+        -256,
+        400,
+        -320,
+        448,
+        -256,
+        256
+      ],
+      "galois_S8_witness_primes": {
+        "7_cycle": 31,
+        "8_cycle": 3,
+        "distinct_cycle_types_lt_1500": 17,
+        "transposition": 941
+      },
+      "ihara_fe_exact": true,
+      "octic_193c_P8": [
+        1,
+        27,
+        -11,
+        -44,
+        21,
+        18,
+        -9,
+        -2,
+        1
+      ],
+      "p193_factor_split": [
+        {
+          "L_nonzero": false,
+          "deg": 2,
+          "m_f": 1
+        },
+        {
+          "L_nonzero": false,
+          "deg": 5,
+          "m_f": 1
+        },
+        {
+          "L_nonzero": true,
+          "deg": 8,
+          "m_f": 16
+        }
+      ],
+      "passed": true,
+      "sturm_P8_real_and_y_in_0_8": [
+        8,
+        8
+      ],
+      "unbroken_galois_tower_deg1_to_8": [
+        {
+          "deg": 1,
+          "group": "C_1",
+          "m_f": 5,
+          "p": 11
+        },
+        {
+          "deg": 2,
+          "group": "C_2",
+          "m_f": 11,
+          "p": 23
+        },
+        {
+          "deg": 3,
+          "group": "S_3",
+          "m_f": 10,
+          "p": 41
+        },
+        {
+          "deg": 4,
+          "group": "S_4",
+          "m_f": 23,
+          "p": 47
+        },
+        {
+          "deg": 5,
+          "group": "S_5",
+          "m_f": 29,
+          "p": 59
+        },
+        {
+          "deg": 6,
+          "group": "S_6",
+          "m_f": 41,
+          "p": 83
+        },
+        {
+          "deg": 7,
+          "group": "S_7",
+          "m_f": 25,
+          "p": 101
+        },
+        {
+          "deg": 8,
+          "group": "S_8",
+          "m_f": 16,
+          "p": 193
+        }
+      ]
+    },
+    "C05_explicit_base_mixing_automorphisms_taxonomy": {
+      "k44_phi_collapses_4_gadgets_to_1": true,
+      "octa_and_k44_zero_open_twins": true,
+      "passed": true,
+      "taxonomy": {
+        "C_4": {
+          "base_mixing_phi": false,
+          "compact_twins": 4,
+          "nv": 8,
+          "phi_b_u_hits_bases": [],
+          "target_same_v_idx": null
+        },
+        "Cube_Q3": {
+          "base_mixing_phi": false,
+          "compact_twins": 0,
+          "nv": 32,
+          "phi_b_u_hits_bases": [],
+          "target_same_v_idx": null
+        },
+        "K_2_3": {
+          "base_mixing_phi": false,
+          "compact_twins": 4,
+          "nv": 14,
+          "phi_b_u_hits_bases": [],
+          "target_same_v_idx": null
+        },
+        "K_2_4": {
+          "base_mixing_phi": false,
+          "compact_twins": 8,
+          "nv": 24,
+          "phi_b_u_hits_bases": [],
+          "target_same_v_idx": null
+        },
+        "K_2_4_plus_2e": {
+          "base_mixing_phi": true,
+          "compact_twins": 0,
+          "nv": 32,
+          "phi_b_u_hits_bases": [
+            0,
+            1
+          ],
+          "target_same_v_idx": 1
+        },
+        "K_3_3": {
+          "base_mixing_phi": false,
+          "compact_twins": 0,
+          "nv": 24,
+          "phi_b_u_hits_bases": [],
+          "target_same_v_idx": null
+        },
+        "K_3_4": {
+          "base_mixing_phi": false,
+          "compact_twins": 0,
+          "nv": 40,
+          "phi_b_u_hits_bases": [],
+          "target_same_v_idx": null
+        },
+        "K_4_4": {
+          "base_mixing_phi": true,
+          "compact_twins": 0,
+          "nv": 64,
+          "phi_b_u_hits_bases": [
+            0,
+            3
+          ],
+          "target_same_v_idx": 1
+        },
+        "Octahedron_K222": {
+          "base_mixing_phi": true,
+          "compact_twins": 0,
+          "nv": 48,
+          "phi_b_u_hits_bases": [
+            0,
+            5
+          ],
+          "target_same_v_idx": 1
+        },
+        "W_4": {
+          "base_mixing_phi": false,
+          "compact_twins": 0,
+          "nv": 24,
+          "phi_b_u_hits_bases": [],
+          "target_same_v_idx": null
+        }
+      }
+    },
+    "C06_k44_compact_cfi_chiral_asymmetry_and_subdiv_cure": {
+      "K_4_4_chiral_reversal_1to0_A1_08_sep_all63_bare": true,
+      "K_4_4_compact_nv_twins_f2ranks": [
+        64,
+        0,
+        12,
+        14
+      ],
+      "K_4_4_mod_tw_le2": 2,
+      "K_4_4_one_sided_0to1_ALL_63_pairs_blind_with_I": true,
+      "K_4_4_one_sided_0to1_k3_same_side_and_k4_081624_blind": [
+        true,
+        true
+      ],
+      "K_4_4_vertex_transitive_A0_A1": [
+        true,
+        true
+      ],
+      "Octahedron_chiral_reversal_1to0_Ao1_040_sep_all47_bare": true,
+      "counting_2wl_0to1_K44_and_Octa": [
+        [
+          false,
+          101,
+          101
+        ],
+        [
+          false,
+          209,
+          209
+        ]
+      ],
+      "counting_2wl_1to0_K44_and_Octa": [
+        [
+          true,
+          101,
+          103
+        ],
+        [
+          true,
+          181,
+          189
+        ]
+      ],
+      "passed": true,
+      "subdiv_K44_96v_twins_and_symmetric_k2_bare_NOR": [
+        0,
+        true,
+        true
+      ]
+    },
+    "C07_three_way_base_mixing_mechanism": {
+      "passed": true,
+      "three_way_taxonomy": {
+        "K_2_4_plus_2e": {
+          "has_phi": true,
+          "k_star_0to1_compact": 1,
+          "k_star_1to0_compact": 1,
+          "mechanism": "mod=1 escapes phi symmetrically",
+          "mod": 1
+        },
+        "K_4_4": {
+          "has_phi": true,
+          "k_star_0to1_compact_lb": 3,
+          "k_star_1to0_compact": 2,
+          "mechanism": "twins=0, zero adj modulators -> ALL 4,032 k=2 pairs collapse 0->1 even w/ I & C^3, yet twist bumps rank_F2 12->14 breaking phi so A1(0,8) separates 1->0 at k=2 bare",
+          "mod": 2
+        },
+        "Octahedron_K222": {
+          "has_phi": true,
+          "k_star_0to1_compact": 2,
+          "k_star_1to0_compact": 2,
+          "mechanism": "twins=0; antipodal (0,40) collapses 0->1 (209==209) & separates 1->0 (181!=189); adj (0,1) escapes 0->1",
+          "mod": 2
+        }
+      }
+    },
+    "C08_complete_4tier_cfi_hierarchy": {
+      "hierarchy": {
+        "tier1_compact_bare_NOR": "fails symmetrically on deg-2 even twins (K_{2,4}, K_{2,6} at k=0) AND fails one-sided 0->1 on twin-free base-mixing K_{4,4}",
+        "tier2_compact_with_I_and_C3": "cures K_{2,2r} twins, STILL suffers 100% one-sided 0->1 collapse on K_{4,4} (k*_{0->1}>=3 > 2==k*_{1->0}, chiral twist breaks phi)",
+        "tier3_disconnected_base": "K_4+K_4 has k*=1 < 2=mod (connectedness required)",
+        "tier4_connected_subdiv_CFI_bare_NOR": "twin-free & base-mixing-free -> universal SYMMETRIC k*_{0->1}==k*_{1->0}==mod_{tw<=2}(G)"
+      },
+      "passed": true
+    },
+    "C09_cross_pillar_consistency": {
+      "compact_vs_subdiv_cfi_hierarchy_consistent": true,
+      "eisenstein_localization_and_s8_consistent": true,
+      "passed": true
+    },
+    "C10_unified_registry": {
+      "passed": true,
+      "pillar_1_localization": "exact_prod_mf_eq_mp_19of19_primes_Manin_97_113_73_89_71_certified",
+      "pillar_2_s6_s7_s8": "B101_0_hits_lt60k_near_m39115_l1_4_plus_FIRST_S8_octic_p193_m16_deg16_RH",
+      "pillar_3_cfi_chiral_base_mixing": "explicit_phi_proves_COMPACT_K44_100pct_0to1_collapse_even_with_I_and_C3_yet_1to0_separates_at_k2_bare_symmetric_cure_SUBDIV",
+      "verified_pillars": "9/9"
+    }
+  },
+  "checks_passed": "10/10",
+  "payload_sha256_12": "0cd7284e26f0",
+  "study": "Factor-Level Eisenstein-Redei Localization across 19 Primes, First Unsolvable S_8 Octic Hecke Field at p=193 & Localized S_6/S_7 Sieves, and Compact-CFI Chiral Base-Mixing Collapse on K_{4,4} & Octahedron",
+  "traps": {
+    "T01_naive_global_m_p_falsified_on_97a_and_113_cubic_trap": {
+      "97a_and_113_d3a_primes": [
+        [
+          [
+            -727,
+            13
+          ],
+          [
+            -1487,
+            37
+          ]
+        ],
+        [
+          [
+            -71,
+            7,
+            true
+          ],
+          [
+            -431,
+            21,
+            true
+          ],
+          [
+            -1163,
+            7,
+            true
+          ]
+        ]
+      ],
+      "fired": true
+    },
+    "T02_113_d1_enforces_2_not_4_trap": {
+      "fired": true,
+      "witness_D_h": [
+        -123,
+        2
+      ]
+    },
+    "T03_71_and_73_clean_factor_modulus_separation_trap": {
+      "73c_odd_primes": [
+        [
+          -31,
+          3
+        ],
+        [
+          -59,
+          3
+        ],
+        [
+          -307,
+          3
+        ],
+        [
+          -331,
+          3
+        ],
+        [
+          -379,
+          3
+        ]
+      ],
+      "fired": true
+    },
+    "T04_97b_redei8_positive_hits_all_div_8_trap": {
+      "97b_hits": [
+        [
+          -2739,
+          16
+        ],
+        [
+          -4767,
+          32
+        ]
+      ],
+      "fired": true
+    },
+    "T05_b101_s7_near_miss_m39115_l1_dev_4_trap": {
+      "fired": true,
+      "near_miss": {
+        "D": -39115,
+        "h": 50,
+        "l1_dev": 4,
+        "r_vec": [
+          12,
+          10,
+          12,
+          12,
+          12,
+          12,
+          12,
+          14,
+          12
+        ],
+        "target_r": 12
+      }
+    },
+    "T06_p193_s8_ihara_rh_perturbed_poly_trap": {
+      "fired": true,
+      "perturbed_Q2_roots_in_0_8": 2
+    },
+    "T07_k44_compact_cfi_chiral_asymmetry_0to1_vs_1to0_trap": {
+      "chiral_0to1_lb_vs_1to0_vs_subdiv": [
+        3,
+        2,
+        2
+      ],
+      "fired": true
+    },
+    "T08_counting_2wl_chiral_flip_on_k44_and_octahedron_trap": {
+      "c2wl_0to1_vs_1to0": [
+        [
+          [
+            false,
+            101,
+            101
+          ],
+          [
+            false,
+            209,
+            209
+          ]
+        ],
+        [
+          [
+            true,
+            101,
+            103
+          ],
+          [
+            true,
+            181,
+            189
+          ]
+        ]
+      ],
+      "fired": true
+    },
+    "T09_k24_2e_has_phi_yet_mod1_escapes_trap": {
+      "fired": true,
+      "mechanism": "mod=1 escapes phi symmetrically"
+    }
+  },
+  "traps_fired": "9/9",
+  "verdict": "PASS"
+}
