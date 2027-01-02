@@ -1,0 +1,618 @@
+{
+  "checks": {
+    "C01_twist_models_live_ap_and_trivial_torsion": {
+      "ap_37a1_p5_to_23": {
+        "11": -5,
+        "13": -2,
+        "17": 0,
+        "19": 0,
+        "23": 2,
+        "5": -2,
+        "7": -1
+      },
+      "ap_37b1_p5_to_23": {
+        "11": 3,
+        "13": -4,
+        "17": 6,
+        "19": 2,
+        "23": 6,
+        "5": 0,
+        "7": -1
+      },
+      "passed": true,
+      "trivial_torsion_37a1_twists": {
+        "-15": [
+          [
+            7,
+            7
+          ],
+          [
+            11,
+            7
+          ],
+          [
+            13,
+            12
+          ]
+        ],
+        "-3": [
+          [
+            5,
+            4
+          ],
+          [
+            7,
+            9
+          ]
+        ],
+        "5": [
+          [
+            7,
+            7
+          ],
+          [
+            11,
+            17
+          ]
+        ]
+      },
+      "trivial_torsion_37b1_twists": {
+        "-23": [
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            7
+          ]
+        ],
+        "-31": [
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            13,
+            10
+          ]
+        ],
+        "-59": [
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            13,
+            10
+          ]
+        ],
+        "-8": [
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            7
+          ]
+        ]
+      }
+    },
+    "C02_rank2_37b1_m23_and_m31": {
+      "passed": true,
+      "twist_m23": {
+        "D": -23,
+        "P1": [
+          "368",
+          "2116"
+        ],
+        "P1_u": "-4",
+        "P2": [
+          "-3496/25",
+          "979708/125"
+        ],
+        "P2_u": "38/25",
+        "mod2_witnesses": {
+          "P1": {
+            "order_2E_Fp": 3,
+            "order_E_Fp": 6,
+            "p": 5
+          },
+          "P1_plus_P2": {
+            "order_2E_Fp": 3,
+            "order_E_Fp": 6,
+            "p": 5
+          },
+          "P2": {
+            "order_2E_Fp": 12,
+            "order_E_Fp": 24,
+            "p": 17
+          }
+        },
+        "passed": true,
+        "third_point_matches_aP1_bP2": [
+          2,
+          -1,
+          true
+        ],
+        "third_point_u": "109/36",
+        "trivial_torsion_witnesses": [
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            7
+          ]
+        ]
+      },
+      "twist_m31": {
+        "D": -31,
+        "P1": [
+          "248",
+          "3844"
+        ],
+        "P1_u": "-2",
+        "P2": [
+          "1953/4",
+          "24025/8"
+        ],
+        "P2_u": "-63/16",
+        "mod2_witnesses": {
+          "P1": {
+            "order_2E_Fp": 9,
+            "order_E_Fp": 18,
+            "p": 19
+          },
+          "P1_plus_P2": {
+            "order_2E_Fp": 3,
+            "order_E_Fp": 6,
+            "p": 5
+          },
+          "P2": {
+            "order_2E_Fp": 3,
+            "order_E_Fp": 6,
+            "p": 5
+          }
+        },
+        "passed": true,
+        "third_point_matches_aP1_bP2": [
+          2,
+          0,
+          true
+        ],
+        "third_point_u": "-132/31",
+        "trivial_torsion_witnesses": [
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            13,
+            10
+          ]
+        ]
+      }
+    },
+    "C03_rank2_37b1_m59_and_twist_controls": {
+      "passed": true,
+      "rank0_controls_empty_search": {
+        "37a1_m3_pts": 0,
+        "37a1_p5_pts": 0,
+        "37b1_m8_pts": 0
+      },
+      "twist_37a1_m15_rank_ge_1": {
+        "2P": [
+          "184",
+          "2348"
+        ],
+        "P": [
+          "-20",
+          "100"
+        ],
+        "passed": true,
+        "trivial_torsion_witnesses": [
+          [
+            7,
+            7
+          ],
+          [
+            11,
+            7
+          ],
+          [
+            13,
+            12
+          ]
+        ]
+      },
+      "twist_37b1_m59": {
+        "D": -59,
+        "P1": [
+          "-1180",
+          "13924"
+        ],
+        "P1_u": "5",
+        "P2": [
+          "243788/289",
+          "11682236/4913"
+        ],
+        "P2_u": "-1033/289",
+        "mod2_witnesses": {
+          "P1": {
+            "order_2E_Fp": 3,
+            "order_E_Fp": 6,
+            "p": 5
+          },
+          "P1_plus_P2": {
+            "order_2E_Fp": 3,
+            "order_E_Fp": 6,
+            "p": 5
+          },
+          "P2": {
+            "order_2E_Fp": 9,
+            "order_E_Fp": 18,
+            "p": 19
+          }
+        },
+        "passed": true,
+        "third_point_matches_aP1_bP2": [
+          2,
+          0,
+          true
+        ],
+        "third_point_u": "-4493/59",
+        "trivial_torsion_witnesses": [
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            13,
+            10
+          ]
+        ]
+      }
+    },
+    "C04_all_q_barbell_spectrum_and_quotient": {
+      "barbell_family_q2_to_13": {
+        "q11": {
+          "degree": 12,
+          "quotient_and_spectrum_exact": true,
+          "traces_k1_to_4": [
+            0,
+            312,
+            3300,
+            39736
+          ],
+          "vertices": 26
+        },
+        "q13": {
+          "degree": 14,
+          "quotient_and_spectrum_exact": true,
+          "traces_k1_to_4": [
+            0,
+            420,
+            5304,
+            74364
+          ],
+          "vertices": 30
+        },
+        "q2": {
+          "degree": 3,
+          "quotient_and_spectrum_exact": true,
+          "traces_k1_to_4": [
+            0,
+            24,
+            24,
+            136
+          ],
+          "vertices": 8
+        },
+        "q3": {
+          "degree": 4,
+          "quotient_and_spectrum_exact": true,
+          "traces_k1_to_4": [
+            0,
+            40,
+            84,
+            424
+          ],
+          "vertices": 10
+        },
+        "q4": {
+          "degree": 5,
+          "quotient_and_spectrum_exact": true,
+          "traces_k1_to_4": [
+            0,
+            60,
+            192,
+            1068
+          ],
+          "vertices": 12
+        },
+        "q5": {
+          "degree": 6,
+          "quotient_and_spectrum_exact": true,
+          "traces_k1_to_4": [
+            0,
+            84,
+            360,
+            2284
+          ],
+          "vertices": 14
+        },
+        "q6": {
+          "degree": 7,
+          "quotient_and_spectrum_exact": true,
+          "traces_k1_to_4": [
+            0,
+            112,
+            600,
+            4336
+          ],
+          "vertices": 16
+        },
+        "q7": {
+          "degree": 8,
+          "quotient_and_spectrum_exact": true,
+          "traces_k1_to_4": [
+            0,
+            144,
+            924,
+            7536
+          ],
+          "vertices": 18
+        },
+        "q8": {
+          "degree": 9,
+          "quotient_and_spectrum_exact": true,
+          "traces_k1_to_4": [
+            0,
+            180,
+            1344,
+            12244
+          ],
+          "vertices": 20
+        },
+        "q9": {
+          "degree": 10,
+          "quotient_and_spectrum_exact": true,
+          "traces_k1_to_4": [
+            0,
+            220,
+            1872,
+            18868
+          ],
+          "vertices": 22
+        }
+      },
+      "passed": true,
+      "quotient_charpoly": "x^2 - (q - 2)x - (3q - 1)"
+    },
+    "C05_barbell_ramanujan_boundary_and_hankel_laws": {
+      "B0_q_closed": "(-q^4 + 18q^2 - 12q - 2) / (2q^2)",
+      "I_q_closed": "-(q - 1)(4q^2 - 13q + 1) / q^2",
+      "det_H1_closed": "-(q - 1)(q - 2)^2(q + 8)(3q - 1)^2(4q^2 - 13q + 1) / (4q^5)",
+      "first_non_ramanujan_q": 4,
+      "passed": true,
+      "strict_ramanujan_members": [
+        2,
+        3
+      ],
+      "table_q2_to_13": {
+        "q11": {
+          "B0_q": "-12597/242",
+          "I_q": "-3420/121",
+          "det_H1_sign": -1,
+          "ramanujan": false
+        },
+        "q13": {
+          "B0_q": "-25677/338",
+          "I_q": "-6096/169",
+          "det_H1_sign": -1,
+          "ramanujan": false
+        },
+        "q2": {
+          "B0_q": "15/4",
+          "I_q": "9/4",
+          "det_H1_sign": 0,
+          "ramanujan": true
+        },
+        "q3": {
+          "B0_q": "43/18",
+          "I_q": "4/9",
+          "det_H1_sign": 1,
+          "ramanujan": true
+        },
+        "q4": {
+          "B0_q": "-9/16",
+          "I_q": "-39/16",
+          "det_H1_sign": -1,
+          "ramanujan": false
+        },
+        "q5": {
+          "B0_q": "-237/50",
+          "I_q": "-144/25",
+          "det_H1_sign": -1,
+          "ramanujan": false
+        },
+        "q6": {
+          "B0_q": "-361/36",
+          "I_q": "-335/36",
+          "det_H1_sign": -1,
+          "ramanujan": false
+        },
+        "q7": {
+          "B0_q": "-1605/98",
+          "I_q": "-636/49",
+          "det_H1_sign": -1,
+          "ramanujan": false
+        },
+        "q8": {
+          "B0_q": "-1521/64",
+          "I_q": "-1071/64",
+          "det_H1_sign": -1,
+          "ramanujan": false
+        },
+        "q9": {
+          "B0_q": "-5213/162",
+          "I_q": "-1664/81",
+          "det_H1_sign": -1,
+          "ramanujan": false
+        }
+      }
+    },
+    "C06_all_m_and_mixed_confluent_jordan_hankel": {
+      "m3_R2_a_invariance": {
+        "a_0": "3814697265625/9254651051409408",
+        "a_1": "3814697265625/9254651051409408",
+        "a_5/2": "3814697265625/9254651051409408"
+      },
+      "m3_R2_general_quadratic_exact": true,
+      "m4_R2_a0_eq_a1_eq_formula": true,
+      "mixed_321_det_H6": "25/944784",
+      "mixed_32_and_321_exact": true,
+      "passed": true
+    },
+    "C07_cyclic_m3_confluent_and_poly_recovery": {
+      "cyclic_m3_det_H12_a0_and_a1": "-1/281474976710656",
+      "cyclic_m3_recovers_x4_minus_1_16_cubed": true,
+      "m3_R2_recovers_Q_cubed": true,
+      "mixed_32_recovers_exact_charpoly": true,
+      "passed": true
+    },
+    "C08_sato_tate_finite_n_sandwich_bounds": {
+      "closed_block_laplacian_inverse_exact_N2_to_16": true,
+      "passed": true,
+      "rel_gap_strictly_decreasing_N3_to_16_and_lt_5pct": true,
+      "sandwich_samples_w1": {
+        "N10": {
+          "hi_1440_N5_dec8": "0.01440000",
+          "hi_Qodd_dec8": "0.00599400",
+          "lo_bound_dec8": "0.00535337",
+          "rel_sandwich_gap_dec6": "0.119669"
+        },
+        "N16": {
+          "hi_1440_N5_dec8": "0.00137329",
+          "hi_Qodd_dec8": "0.00077399",
+          "lo_bound_dec8": "0.00074183",
+          "rel_sandwich_gap_dec6": "0.043356"
+        },
+        "N3": {
+          "hi_1440_N5_dec8": "5.92592592",
+          "hi_Qodd_dec8": "0.75000000",
+          "lo_bound_dec8": "0.46153846",
+          "rel_sandwich_gap_dec6": "0.625000"
+        },
+        "N6": {
+          "hi_1440_N5_dec8": "0.18518518",
+          "hi_Qodd_dec8": "0.04761904",
+          "lo_bound_dec8": "0.03710247",
+          "rel_sandwich_gap_dec6": "0.283446"
+        }
+      },
+      "sandwich_verified_N2_to_16_three_weights": true
+    },
+    "C09_universal_qodd_dominates_n5_over_1440": {
+      "even_excess_poly": "10 N^4 + 35 N^3 + 50 N^2 + 24 N > 0",
+      "odd_excess_poly_shifted_s_eq_N_minus_3": "10 s^4 + 150 s^3 + 830 s^2 + 1979 s + 1677 >= 1677 > 0",
+      "passed": true,
+      "verified_N2_to_100": true
+    }
+  },
+  "checks_passed": "9/9",
+  "payload_sha256_12": "9da7a4d4fbcf",
+  "suite": "Rank-2 37b1 Quadratic Twists, All-q Barbell Ramanujan Laws, and All-(m_r) Confluent Jordan Hankel & Sato-Tate Sandwich Bounds",
+  "traps": {
+    "T01_wrong_twist_sign_plus23_vs_minus23": {
+      "fired": true,
+      "mismatch_primes_for_plus23_against_minus23": [
+        7,
+        11,
+        19
+      ]
+    },
+    "T02_linearly_dependent_2P1_rejected_by_mod2_certifier": {
+      "fired": true,
+      "witness_found_for_2P1_below_150": false
+    },
+    "T03_naive_q3_non_ramanujan_claim_refuted": {
+      "fired": true,
+      "q3_I_and_B0": [
+        "4/9",
+        "43/18"
+      ],
+      "q4_I_and_B0": [
+        "-39/16",
+        "-9/16"
+      ]
+    },
+    "T04_q2_dirac_collapse_not_ramanujan_failure": {
+      "fired": true,
+      "q2_I_positive": "9/4",
+      "q2_squared_root_discriminant": "0"
+    },
+    "T05_submaximal_confluent_H5_a_noninvariance": {
+      "det_H5_a0": "455556640625/1586874322944",
+      "det_H5_a1": "803896484375/1586874322944",
+      "fired": true
+    },
+    "T06_degree_drop_and_oversized_jordan_collapse": {
+      "det_H5_c2_eq_0": "0",
+      "det_H7_on_M6_spectrum": "0",
+      "fired": true
+    },
+    "T07_cyclic_m3_subthreshold_and_oversize_blindness": {
+      "det_H13": "0",
+      "det_H1_to_H4": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "fired": true
+    },
+    "T08_sato_tate_n2_equality_and_inverted_lower_bound_trap": {
+      "Qodd_bound_strictly_negative_N3_to_16": true,
+      "det_ratio_N2_at_x6": "0",
+      "fired": true
+    }
+  },
+  "traps_fired": "8/8",
+  "verdict": "PASS"
+}
