@@ -1,0 +1,973 @@
+{
+  "checks": {
+    "C01_infinite_cn_i2_cohomological_lift_obstruction": {
+      "closed_form_involution": "(i; a, p, x_L0, x_R0) -> (i; p, a, x_L0, x_R0)",
+      "family_results": {
+        "C_3[I_2]": {
+          "k2_chiral_flip": {
+            "0to1_sep_I": false,
+            "1to0_sep_bare": true,
+            "c2wl_0to1": [
+              false,
+              209,
+              209
+            ],
+            "c2wl_1to0": [
+              true,
+              181,
+              189
+            ]
+          },
+          "nb": 6,
+          "nv": 48,
+          "phi_in_Aut_CFI0": true,
+          "phi_in_Aut_CFI1": false,
+          "phi_involution": true,
+          "phi_maps_0_8_to": [
+            0,
+            5
+          ],
+          "rk_F2_0": 10,
+          "rk_F2_1": 10,
+          "twins": 0
+        },
+        "C_4[I_2]": {
+          "k2_chiral_flip": {
+            "0to1_sep_I": false,
+            "1to0_sep_bare": true,
+            "c2wl_0to1": [
+              false,
+              101,
+              101
+            ],
+            "c2wl_1to0": [
+              true,
+              101,
+              103
+            ]
+          },
+          "nb": 8,
+          "nv": 64,
+          "phi_in_Aut_CFI0": true,
+          "phi_in_Aut_CFI1": false,
+          "phi_involution": true,
+          "phi_maps_0_8_to": [
+            0,
+            5
+          ],
+          "rk_F2_0": 12,
+          "rk_F2_1": 14,
+          "twins": 0
+        },
+        "C_5[I_2]": {
+          "k3_chiral_flip_mod3": {
+            "0to1_sep_I": false,
+            "1to0_vs_0532_sep_bare": true,
+            "1to0_vs_0832_sep_bare": true,
+            "mod_tw_le2": 3,
+            "tw_014_le2": true,
+            "tw_04_le2": false
+          },
+          "nb": 10,
+          "nv": 80,
+          "phi_in_Aut_CFI0": true,
+          "phi_in_Aut_CFI1": false,
+          "phi_involution": true,
+          "phi_maps_0_8_to": [
+            0,
+            5
+          ],
+          "rk_F2_0": 18,
+          "rk_F2_1": 18,
+          "twins": 0
+        },
+        "C_6[I_2]": {
+          "nb": 12,
+          "nv": 96,
+          "phi_in_Aut_CFI0": true,
+          "phi_in_Aut_CFI1": false,
+          "phi_involution": true,
+          "phi_maps_0_8_to": [
+            0,
+            5
+          ],
+          "rk_F2_0": 20,
+          "rk_F2_1": 22,
+          "twins": 0
+        },
+        "C_7[I_2]": {
+          "nb": 14,
+          "nv": 112,
+          "phi_in_Aut_CFI0": true,
+          "phi_in_Aut_CFI1": false,
+          "phi_involution": true,
+          "phi_maps_0_8_to": [
+            0,
+            5
+          ],
+          "rk_F2_0": 26,
+          "rk_F2_1": 26,
+          "twins": 0
+        }
+      },
+      "h1_cocycle_obstruction": "(1+a_0)(1+b_1) transforms under phi to (1+p_0)(1+p_1) not in B^1(G, F_2)",
+      "passed": true
+    },
+    "C02_exact_chiral_gap_2_on_k44_and_reed_muller_uniqueness": {
+      "K_4_4_exact_chiral_gap": 2,
+      "K_4_4_exact_k_star_0to1": 4,
+      "K_4_4_exact_k_star_1to0": 2,
+      "K_4_4_k2_chiral_reversal_1to0_bare": [
+        true,
+        true
+      ],
+      "K_4_4_k3_Aut_orbits_and_all_26_ordered_blind_with_I": [
+        10,
+        13,
+        true
+      ],
+      "K_4_4_k4_witness_A0_0128_inter_vs_A1_g0": [
+        2,
+        [
+          0,
+          4
+        ],
+        true
+      ],
+      "K_4_4_mod_and_f2ranks": [
+        2,
+        12,
+        14
+      ],
+      "disconnected_K4_plus_K4_k1_chiral_0to1_blind_vs_1to0_sep": [
+        true,
+        true
+      ],
+      "passed": true,
+      "reed_muller_dim_eq_m_solutions_1_to_10": [
+        2
+      ]
+    },
+    "C03_zero_base_twin_q3_and_twin_free_taxonomy": {
+      "Q_3_zero_base_twin_chiral_flip": {
+        "0to1_sep_I": false,
+        "1to0_sep_all31_bare": true,
+        "c2wl_0to1": [
+          false,
+          92,
+          92
+        ],
+        "c2wl_1to0": [
+          true,
+          89,
+          97
+        ],
+        "dist2_pair": [
+          0,
+          12
+        ],
+        "mod_tw_le2": 2
+      },
+      "false_twin_regular_unique_degree_4_law": {
+        "K_2_2_2_2_d6_same_vs_antipodal_cn": [
+          [
+            0,
+            32,
+            64
+          ],
+          [
+            48
+          ]
+        ],
+        "d_values_in_4_to_24_escaping_wt2_max_obstruction": [
+          4
+        ],
+        "non_twin_cubic_exception": "d=3, c=2 (Q_3, base_ft=0) satisfies c = 2(d-2) = 2 on 4-cycles"
+      },
+      "passed": true,
+      "taxonomy_10_twin_free_graphs": {
+        "K_2_2_2_2": {
+          "base_false_twins": 4,
+          "non_twin_base_mixing_CFI0": false,
+          "non_twin_base_mixing_CFI1": false,
+          "nv": 256,
+          "rk0": 14,
+          "rk1": 14,
+          "same_vs_antipodal_cn": [
+            [
+              0,
+              32,
+              64
+            ],
+            [
+              48
+            ]
+          ],
+          "twins": 0
+        },
+        "K_2_4_plus_2e": {
+          "base_false_twins": 1,
+          "non_twin_base_mixing_CFI0": true,
+          "non_twin_base_mixing_CFI1": false,
+          "nv": 32,
+          "rk0": 10,
+          "rk1": 10,
+          "twins": 0
+        },
+        "K_2_4_plus_K4": {
+          "base_false_twins": 1,
+          "non_twin_base_mixing_CFI0": false,
+          "non_twin_base_mixing_CFI1": false,
+          "nv": 80,
+          "rk0": 10,
+          "rk1": 10,
+          "twins": 0
+        },
+        "K_4_4": {
+          "base_false_twins": 12,
+          "non_twin_base_mixing_CFI0": true,
+          "non_twin_base_mixing_CFI1": false,
+          "nv": 64,
+          "rk0": 12,
+          "rk1": 14,
+          "twins": 0
+        },
+        "K_4_4_plus_2e": {
+          "base_false_twins": 6,
+          "non_twin_base_mixing_CFI0": false,
+          "non_twin_base_mixing_CFI1": false,
+          "nv": 96,
+          "rk0": 14,
+          "rk1": 14,
+          "twins": 0
+        },
+        "K_5": {
+          "base_false_twins": 0,
+          "non_twin_base_mixing_CFI0": false,
+          "non_twin_base_mixing_CFI1": false,
+          "nv": 40,
+          "rk0": 8,
+          "rk1": 8,
+          "twins": 0
+        },
+        "Octahedron": {
+          "base_false_twins": 3,
+          "non_twin_base_mixing_CFI0": true,
+          "non_twin_base_mixing_CFI1": false,
+          "nv": 48,
+          "rk0": 10,
+          "rk1": 10,
+          "twins": 0
+        },
+        "Petersen": {
+          "base_false_twins": 0,
+          "non_twin_base_mixing_CFI0": false,
+          "non_twin_base_mixing_CFI1": false,
+          "nv": 40,
+          "rk0": 18,
+          "rk1": 18,
+          "twins": 0
+        },
+        "Prism_3": {
+          "base_false_twins": 0,
+          "non_twin_base_mixing_CFI0": false,
+          "non_twin_base_mixing_CFI1": false,
+          "nv": 24,
+          "rk0": 10,
+          "rk1": 10,
+          "twins": 0
+        },
+        "Q_3": {
+          "base_false_twins": 0,
+          "non_twin_base_mixing_CFI0": true,
+          "non_twin_base_mixing_CFI1": false,
+          "nv": 32,
+          "rk0": 12,
+          "rk1": 14,
+          "twins": 0
+        }
+      }
+    },
+    "C04_universal_subdivision_chiral_annihilation": {
+      "SUBDIV_K44_96v_sym_k2_bare": [
+        true,
+        true
+      ],
+      "SUBDIV_Q3_56v_sym_k2_bare": [
+        true,
+        true
+      ],
+      "fiber_recovery_8_graphs": {
+        "C_5[I_2]": {
+          "V_base": 80,
+          "V_edge": 40,
+          "exact_edge_and_bag_recovery": true,
+          "strict_V_base_gt_V_edge": true
+        },
+        "K_2_4_plus_2e": {
+          "V_base": 32,
+          "V_edge": 20,
+          "exact_edge_and_bag_recovery": true,
+          "strict_V_base_gt_V_edge": true
+        },
+        "K_4_4": {
+          "V_base": 64,
+          "V_edge": 32,
+          "exact_edge_and_bag_recovery": true,
+          "strict_V_base_gt_V_edge": true
+        },
+        "K_5": {
+          "V_base": 40,
+          "V_edge": 20,
+          "exact_edge_and_bag_recovery": true,
+          "strict_V_base_gt_V_edge": true
+        },
+        "Octahedron": {
+          "V_base": 48,
+          "V_edge": 24,
+          "exact_edge_and_bag_recovery": true,
+          "strict_V_base_gt_V_edge": true
+        },
+        "Petersen": {
+          "V_base": 40,
+          "V_edge": 30,
+          "exact_edge_and_bag_recovery": true,
+          "strict_V_base_gt_V_edge": true
+        },
+        "Prism_3": {
+          "V_base": 24,
+          "V_edge": 18,
+          "exact_edge_and_bag_recovery": true,
+          "strict_V_base_gt_V_edge": true
+        },
+        "Q_3": {
+          "V_base": 32,
+          "V_edge": 24,
+          "exact_edge_and_bag_recovery": true,
+          "strict_V_base_gt_V_edge": true
+        }
+      },
+      "passed": true,
+      "universal_inequality": "For all d >= 3, 2^(d-1) > d => |V_base| > |V_edge| strictly fixes bipartition"
+    },
+    "C05_p193_redei16_cliff_and_split_contrast": {
+      "193a_m1_split_odd_h_primes": [
+        [
+          -383,
+          17
+        ],
+        [
+          -1319,
+          45
+        ],
+        [
+          -1543,
+          19
+        ],
+        [
+          -2447,
+          37
+        ]
+      ],
+      "193c_m16_inert_1prime_count": 45,
+      "193c_m16_inert_lt1000_checked": 157,
+      "193c_m16_inert_lt1000_hits": [],
+      "193c_m16_inert_v2_le3_count": 151,
+      "p193_degs": [
+        2,
+        5,
+        8
+      ],
+      "passed": true
+    },
+    "C06_universal_odd_vs_even_mf_prime_twist_law": {
+      "even_mf_W_minus1_zero_inert_primes": {
+        "113_d1_m2": {
+          "hits": [],
+          "inert_primes_scanned": 54,
+          "m_f": 2
+        },
+        "113_d2_m2": {
+          "hits": [],
+          "inert_primes_scanned": 54,
+          "m_f": 2
+        },
+        "73a1_m2": {
+          "hits": [],
+          "inert_primes_scanned": 65,
+          "m_f": 2
+        },
+        "89b1_m2": {
+          "hits": [],
+          "inert_primes_scanned": 53,
+          "m_f": 2
+        },
+        "97b_m8": {
+          "hits": [],
+          "inert_primes_scanned": 54,
+          "m_f": 8
+        }
+      },
+      "odd_mf_W_minus1_inert_primes": {
+        "109a1_m1": {
+          "all_div_mf": true,
+          "hits": [
+            [
+              -59,
+              3
+            ],
+            [
+              -67,
+              1
+            ],
+            [
+              -491,
+              9
+            ],
+            [
+              -503,
+              21
+            ],
+            [
+              -739,
+              5
+            ]
+          ],
+          "inert_primes_scanned": 35,
+          "m_f": 1
+        },
+        "109c_m9": {
+          "all_div_mf": true,
+          "hits": [
+            [
+              -199,
+              9
+            ],
+            [
+              -367,
+              9
+            ],
+            [
+              -419,
+              9
+            ],
+            [
+              -1423,
+              9
+            ]
+          ],
+          "inert_primes_scanned": 70,
+          "m_f": 9
+        },
+        "113_d3a_m7": {
+          "all_div_mf": true,
+          "hits": [
+            [
+              -71,
+              7
+            ],
+            [
+              -431,
+              21
+            ],
+            [
+              -1163,
+              7
+            ]
+          ],
+          "inert_primes_scanned": 54,
+          "m_f": 7
+        },
+        "71a_m5": {
+          "all_div_mf": true,
+          "hits": [
+            [
+              -739,
+              5
+            ],
+            [
+              -1367,
+              25
+            ]
+          ],
+          "inert_primes_scanned": 66,
+          "m_f": 5
+        },
+        "71b_m7": {
+          "all_div_mf": true,
+          "hits": [],
+          "inert_primes_scanned": 66,
+          "m_f": 7
+        },
+        "73c_m3": {
+          "all_div_mf": true,
+          "hits": [
+            [
+              -31,
+              3
+            ],
+            [
+              -59,
+              3
+            ],
+            [
+              -307,
+              3
+            ],
+            [
+              -331,
+              3
+            ],
+            [
+              -379,
+              3
+            ],
+            [
+              -431,
+              21
+            ],
+            [
+              -563,
+              9
+            ],
+            [
+              -643,
+              3
+            ],
+            [
+              -751,
+              15
+            ],
+            [
+              -907,
+              3
+            ],
+            [
+              -971,
+              15
+            ],
+            [
+              -1319,
+              45
+            ]
+          ],
+          "inert_primes_scanned": 65,
+          "m_f": 3
+        }
+      },
+      "passed": true,
+      "total_odd_mf_gt1_inert_prime_hits": 21
+    },
+    "C07_first_unsolvable_s9_nonic_hecke_field_p149": {
+      "eisenstein_definition": "m_f = |T_f / (I_E cap T_f)| | m_p (equals gcd_l N(a_l-(l+1)) on Gorenstein/cyclic levels; overshoots on non-Gorenstein Fermat p=257)",
+      "factor_localization": [
+        {
+          "L_nonzero": false,
+          "deg": 3,
+          "m_f": 1,
+          "norms": [
+            29,
+            139,
+            287
+          ]
+        },
+        {
+          "L_nonzero": true,
+          "deg": 9,
+          "m_f": 37,
+          "norms": [
+            2664,
+            8103,
+            5934319
+          ]
+        }
+      ],
+      "factor_poly_fp_p2_non_sqfree_degs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        5
+      ],
+      "galois_Sn_certificate": {
+        "distinct_cycle_types_lt6000": 26,
+        "group": "S_9",
+        "n_cycle_prime": 5,
+        "nm1_cycle_prime": 71,
+        "transposition_power_witnesses": [
+          {
+            "cycle_type": [
+              1,
+              1,
+              2,
+              5
+            ],
+            "prime": 23
+          },
+          {
+            "cycle_type": [
+              1,
+              2,
+              3,
+              3
+            ],
+            "prime": 103
+          },
+          {
+            "cycle_type": [
+              2,
+              7
+            ],
+            "prime": 239
+          }
+        ]
+      },
+      "genus": 12,
+      "ihara_R_poly": [
+        1,
+        1,
+        3,
+        4,
+        9,
+        16,
+        25,
+        36,
+        62,
+        87,
+        124,
+        144,
+        200,
+        256,
+        288,
+        256,
+        384,
+        256,
+        512
+      ],
+      "ihara_fe_exact": true,
+      "m_p": 37,
+      "p": 149,
+      "passed": true,
+      "sturm_real_and_y_in_0_8": [
+        9,
+        9
+      ],
+      "target_poly": [
+        39,
+        68,
+        -76,
+        -137,
+        48,
+        75,
+        -12,
+        -15,
+        1,
+        1
+      ]
+    },
+    "C08_first_unsolvable_s10_decic_hecke_field_p131": {
+      "eisenstein_definition": "m_f = |T_f / (I_E cap T_f)| | m_p (equals gcd_l N(a_l-(l+1)) on Gorenstein/cyclic levels; overshoots on non-Gorenstein Fermat p=257)",
+      "factor_localization": [
+        {
+          "L_nonzero": false,
+          "deg": 1,
+          "m_f": 1,
+          "norms": [
+            3,
+            5
+          ]
+        },
+        {
+          "L_nonzero": true,
+          "deg": 10,
+          "m_f": 65,
+          "norms": [
+            2860,
+            125515
+          ]
+        }
+      ],
+      "factor_poly_fp_p2_non_sqfree_degs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        5
+      ],
+      "galois_Sn_certificate": {
+        "distinct_cycle_types_lt6000": 34,
+        "group": "S_10",
+        "n_cycle_prime": 7,
+        "nm1_cycle_prime": 19,
+        "transposition_power_witnesses": [
+          {
+            "cycle_type": [
+              1,
+              2,
+              7
+            ],
+            "prime": 11
+          },
+          {
+            "cycle_type": [
+              2,
+              3,
+              5
+            ],
+            "prime": 29
+          },
+          {
+            "cycle_type": [
+              1,
+              1,
+              1,
+              2,
+              5
+            ],
+            "prime": 103
+          }
+        ]
+      },
+      "genus": 11,
+      "ihara_R_poly": [
+        1,
+        0,
+        2,
+        2,
+        3,
+        10,
+        6,
+        16,
+        28,
+        24,
+        80,
+        48,
+        112,
+        128,
+        96,
+        320,
+        192,
+        256,
+        512,
+        0,
+        1024
+      ],
+      "ihara_fe_exact": true,
+      "m_p": 65,
+      "p": 131,
+      "passed": true,
+      "sturm_real_and_y_in_0_8": [
+        10,
+        10
+      ],
+      "target_poly": [
+        -32,
+        16,
+        232,
+        28,
+        -270,
+        -18,
+        111,
+        2,
+        -18,
+        0,
+        1
+      ]
+    },
+    "C09_complete_unbroken_c1_to_s10_galois_tower": {
+      "passed": true,
+      "tower_deg_1_to_10": [
+        {
+          "P_at_3": 5,
+          "deg": 1,
+          "group": "C_1",
+          "m_p_and_m_f": 5,
+          "p": 11,
+          "verified": true
+        },
+        {
+          "P_at_3": 11,
+          "deg": 2,
+          "group": "C_2",
+          "m_p_and_m_f": 11,
+          "p": 23,
+          "verified": true
+        },
+        {
+          "P_at_3": 20,
+          "deg": 3,
+          "group": "S_3",
+          "m_p_and_m_f": 10,
+          "p": 41,
+          "verified": true
+        },
+        {
+          "P_at_3": 23,
+          "deg": 4,
+          "group": "S_4",
+          "m_p_and_m_f": 23,
+          "p": 47,
+          "verified": true
+        },
+        {
+          "P_at_3": 58,
+          "deg": 5,
+          "group": "S_5",
+          "m_p_and_m_f": 29,
+          "p": 59,
+          "verified": true
+        },
+        {
+          "P_at_3": 82,
+          "deg": 6,
+          "group": "S_6",
+          "m_p_and_m_f": 41,
+          "p": 83,
+          "verified": true
+        },
+        {
+          "P_at_3": 200,
+          "deg": 7,
+          "group": "S_7",
+          "m_p_and_m_f": 25,
+          "p": 101,
+          "verified": true
+        },
+        {
+          "P_at_3": 496,
+          "deg": 8,
+          "group": "S_8",
+          "m_p_and_m_f": 16,
+          "p": 193,
+          "verified": true
+        },
+        {
+          "P_at_3": 2664,
+          "deg": 9,
+          "group": "S_9",
+          "m_p_and_m_f": 37,
+          "p": 149,
+          "verified": true
+        },
+        {
+          "P_at_3": 2860,
+          "deg": 10,
+          "group": "S_10",
+          "m_p_and_m_f": 65,
+          "p": 131,
+          "verified": true
+        }
+      ]
+    },
+    "C10_unified_registry": {
+      "passed": true,
+      "pillar_1_chiral_cfi_cohomology": "infinite_Cn_I2_H1_obstruction_K44_exact_gap_2_Q3_zero_twins_SUBDIV_annihilation_8of8",
+      "pillar_2_redei16_and_odd_even_mf": "193c_16rank_cliff_vs_193a_4primes_plus_0_even_vs_21of21_odd_mf_inert_primes",
+      "pillar_3_s9_s10_galois_tower": "FIRST_S9_p149_m37_and_FIRST_S10_p131_m65_complete_unbroken_C1_to_S10_tower",
+      "verified_pillars": "9/9"
+    }
+  },
+  "checks_passed": "10/10",
+  "payload_sha256_12": "845bccd966ec",
+  "study": "Exact Cohomological Chiral-CFI Asymmetry & Subdivision Annihilation, 16-Rank Cliff on 193c & Odd/Even m_f Prime-Twist Law, and First S_9 (p=149) & S_{10} (p=131) Unbroken C_1..S_{10} Galois Hecke Tower",
+  "traps": {
+    "T01_cn_i2_phi_fails_to_lift_to_cfi1_all_5_trap": {
+      "fired": true,
+      "n_values": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "T02_k44_exact_chiral_gap_2_k3_blind_k4_separates_trap": {
+      "fired": true,
+      "k_star_0to1_vs_1to0_gap": [
+        4,
+        2,
+        2
+      ]
+    },
+    "T03_q3_zero_base_twins_still_chiral_flips_trap": {
+      "c2wl_0to1_vs_1to0": [
+        [
+          false,
+          92,
+          92
+        ],
+        [
+          true,
+          89,
+          97
+        ]
+      ],
+      "fired": true
+    },
+    "T04_subdiv_annihilates_chiral_gap_on_k44_and_q3_trap": {
+      "fired": true,
+      "graphs_recovered": 8
+    },
+    "T05_193c_16rank_cliff_vs_193a_split_primes_trap": {
+      "193a_split_primes": [
+        [
+          -383,
+          17
+        ],
+        [
+          -1319,
+          45
+        ],
+        [
+          -1543,
+          19
+        ],
+        [
+          -2447,
+          37
+        ]
+      ],
+      "fired": true
+    },
+    "T06_even_mf_forbids_all_inert_primes_across_6_factors_trap": {
+      "even_factors_zero_hits": [
+        "73a1_m2",
+        "89b1_m2",
+        "97b_m8",
+        "113_d1_m2",
+        "113_d2_m2",
+        "193c_m16"
+      ],
+      "fired": true
+    },
+    "T07_odd_mf_enforces_exact_divisibility_21_of_21_primes_trap": {
+      "fired": true,
+      "odd_prime_counts": {
+        "109a1_m1": 5,
+        "109c_m9": 4,
+        "113_d3a_m7": 3,
+        "71a_m5": 2,
+        "71b_m7": 0,
+        "73c_m3": 12
+      }
+    },
+    "T08_p149_s9_ihara_rh_perturbed_poly_trap": {
+      "fired": true,
+      "perturbed_Q2_roots_in_0_8": 3
+    },
+    "T09_p131_s10_ihara_rh_perturbed_poly_trap": {
+      "fired": true,
+      "perturbed_Q2_roots_in_0_8": 6
+    }
+  },
+  "traps_fired": "9/9",
+  "verdict": "PASS"
+}
