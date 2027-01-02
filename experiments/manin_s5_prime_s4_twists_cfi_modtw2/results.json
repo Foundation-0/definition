@@ -1,0 +1,350 @@
+{
+  "checks": {
+    "C01_manin_s2_59_independent_certification_D_m2231_and_genus_factors": {
+      "D_m2231_even_root_num_plus1_yet_w_identically_zero": true,
+      "genus_factors_m23_p97_and_m47_p8_odd_root_num_parity_zeros": true,
+      "honest_verdict_D_m2231": "GENUINE non-parity rank >= 10 twist (eps=+1, L(f,1)!=0; genus factors -23, +97 have eps=-1)",
+      "inert_even_controls_m19_m20_m359_p5_all_nonzero": true,
+      "manin_dim_minus_5_plus_6_and_T2_cp_matches_B59": true,
+      "passed": true,
+      "untwisted_L_f59_1_nonzero": true,
+      "vectors": {
+        "w_m19": [
+          "4",
+          "12",
+          "-10",
+          "0",
+          "-12"
+        ],
+        "w_m2231": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "w_m23": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "w_m359": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "-2"
+        ],
+        "w_p97": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    "C02_fast_congruence_sieve_45k_B47_prime_m15199_and_B59_bounds": {
+      "B47_cands_23_div_h": 187,
+      "B47_vanishing_twists": [
+        {
+          "D": -15199,
+          "e_D": [
+            18,
+            36,
+            36,
+            12,
+            36
+          ],
+          "h": 69,
+          "is_prime": true
+        },
+        {
+          "D": -32959,
+          "e_D": [
+            36,
+            72,
+            72,
+            24,
+            72
+          ],
+          "h": 138,
+          "is_prime": false
+        },
+        {
+          "D": -35583,
+          "e_D": [
+            24,
+            48,
+            48,
+            16,
+            48
+          ],
+          "h": 92,
+          "is_prime": false
+        }
+      ],
+      "B59_cands_29_div_h_and_prime_cands": [
+        119,
+        44
+      ],
+      "B59_prime_vanishing_below_45k": 0,
+      "B59_vanishing_twists": [
+        {
+          "D": -2231,
+          "e_D": [
+            12,
+            24,
+            24,
+            8,
+            24,
+            24
+          ],
+          "h": 58,
+          "is_prime": false
+        },
+        {
+          "D": -25271,
+          "e_D": [
+            36,
+            72,
+            72,
+            24,
+            72,
+            72
+          ],
+          "h": 174,
+          "is_prime": false
+        }
+      ],
+      "passed": true,
+      "sieve_cutoff_absD": 45000
+    },
+    "C03_manin_s2_47_double_certification_prime_D_m15199_S4_rank_ge8": {
+      "D_m15199_pure_prime_inert_even_w_zero": true,
+      "inert_controls_m7_m8_m24_nonzero": true,
+      "manin_dim_minus_4_plus_5_and_T2_cp_matches_B47": true,
+      "passed": true,
+      "untwisted_L_f47_1_nonzero": true,
+      "vectors": {
+        "w_m15199": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "w_m24": [
+          "0",
+          "-2",
+          "0",
+          "-4"
+        ],
+        "w_m7": [
+          "-4",
+          "6",
+          "-2",
+          "-2"
+        ],
+        "w_m8": [
+          "-2",
+          "-2",
+          "2",
+          "-2"
+        ]
+      }
+    },
+    "C04_b71_twin_dk257_cubics_double_certified_separation_m119_m287": {
+      "B71_ogg_I7_and_twin_DK257_factorization": true,
+      "brandt_inert_census_1500_count": 219,
+      "manin_double_certified_m119_71a_only": true,
+      "manin_double_certified_m287_71b_only": true,
+      "manin_split_m7_parity_zero": true,
+      "orth_71a_only_Ds": [
+        -1367,
+        -1271,
+        -739,
+        -671,
+        -119
+      ],
+      "orth_71b_only_Ds": [
+        -287
+      ],
+      "passed": true
+    },
+    "C05_exact_mod_tw_le2_series_parallel_threshold_law": {
+      "K23_separates_at_k0_9_vs_5_refuting_fvs_minus_1": true,
+      "all_7_graphs_exact_mod_tw_le2": true,
+      "passed": true,
+      "table": {
+        "Cube_Q3": {
+          "fvs": 3,
+          "mod_tw_le2": 2,
+          "tw": 3,
+          "witness_del_set": [
+            0,
+            1
+          ]
+        },
+        "K_4": {
+          "fvs": 2,
+          "mod_tw_le2": 1,
+          "tw": 3,
+          "witness_del_set": [
+            0
+          ]
+        },
+        "K_5": {
+          "fvs": 3,
+          "mod_tw_le2": 2,
+          "tw": 4,
+          "witness_del_set": [
+            0,
+            1
+          ]
+        },
+        "K_6": {
+          "fvs": 4,
+          "mod_tw_le2": 3,
+          "tw": 5,
+          "witness_del_set": [
+            0,
+            1,
+            2
+          ]
+        },
+        "K_{2,3}": {
+          "fvs": 2,
+          "mod_tw_le2": 0,
+          "tw": 2,
+          "witness_del_set": []
+        },
+        "K_{3,3}": {
+          "fvs": 2,
+          "mod_tw_le2": 1,
+          "tw": 3,
+          "witness_del_set": [
+            0
+          ]
+        },
+        "Petersen": {
+          "fvs": 3,
+          "mod_tw_le2": 2,
+          "tw": 4,
+          "witness_del_set": [
+            0,
+            2
+          ]
+        }
+      }
+    },
+    "C06_cfi_k33_short_twin_witness_k1_and_k0_tightness": {
+      "k0_tightness_4_eq_4_identical_table": true,
+      "k1_all_24_verts_8_vs_0": [
+        [
+          8
+        ],
+        [
+          0
+        ]
+      ],
+      "passed": true,
+      "perm_invariance_certified": true
+    },
+    "C07_cfi_cube_q3_short_cycle_witness_k2_and_k1_tightness": {
+      "k1_tightness_24_eq_24_refuting_tw_minus_2": true,
+      "k2_from_v0_all_32_pairs_0_vs_4x12": [
+        [
+          0
+        ],
+        [
+          0,
+          12
+        ],
+        4
+      ],
+      "passed": true,
+      "perm_invariance_certified": true
+    },
+    "C08_cfi_petersen_short_parity_witness_k2_and_double_tightness": {
+      "k1_tightness_53_eq_53": true,
+      "k2_adjacent_pair_obstruction_172_eq_172_tw3": true,
+      "k2_from_v0_all_40_pairs_24x8_vs_0": [
+        24,
+        [
+          0,
+          8
+        ],
+        [
+          0
+        ]
+      ],
+      "passed": true,
+      "perm_invariance_certified": true
+    },
+    "C09_cross_theory_brandt_manin_consistency": {
+      "double_certified_vanishing_twists": {
+        "X_0_47_S4_fourfold": "D = -15199 (PRIME, h=69=3*23, rank >= 8)",
+        "X_0_59_S5_fivefold": "D = -2231 (-23*97, h=58=2*29, rank >= 10)",
+        "X_0_71_twin_71a_only": "D = -119 (h=10, 71a rank >= 6, 71b rank 0)",
+        "X_0_71_twin_71b_only": "D = -287 (h=14, 71a rank 0, 71b rank >= 6)"
+      },
+      "levels_47_59_71_brandt_manin_exact_agreement": true,
+      "passed": true
+    },
+    "C10_unified_registry": {
+      "passed": true,
+      "pillar_1_manin_s5": "Manin_S2_59_confirms_D_m2231_genuine_rank_ge10_and_genus_factors_m23_p97_odd_parity",
+      "pillar_2_sieve_and_twins": "B47_PRIME_m15199_rank_ge8_double_certified_B59_0_primes_lt_45k_B71_twins_split_m119_m287",
+      "pillar_3_cfi_mod_tw2": "k_star_eq_mod_tw_le2_7of7_refuting_tw_minus_2_and_fvs_minus_1_with_short_NOR_witnesses",
+      "verified_pillars": "9/9"
+    }
+  },
+  "checks_passed": "10/10",
+  "payload_sha256_12": "a428ac3516ea",
+  "study": "Independent Manin Certification of S_5 D=-2231 & Prime S_4 D=-15199, B_{71} Twin Cubic Separation, & General CFI(G) mod_{tw<=2} Threshold Theorem",
+  "traps": {
+    "T01_odd_root_number_parity_vanishing_trap": {
+      "fired": true,
+      "odd_parity_zeros_certified": true
+    },
+    "T02_non_vanishing_inert_controls_nonzero_in_manin_trap": {
+      "X0_59_and_X0_47_controls_nonzero": true,
+      "fired": true
+    },
+    "T03_b59_prime_discriminant_lower_bound_below_45k_trap": {
+      "fired": true,
+      "prime_29_div_h_cands_tested_and_vanishing": [
+        44,
+        0
+      ]
+    },
+    "T04_b71_twin_dk257_asymmetry_non_swap_trap": {
+      "fired": true,
+      "m119_71a_only_and_m287_71b_only": true
+    },
+    "T05_naive_tw_minus_2_refuted_by_cube_q3_trap": {
+      "Q3_tw3_yet_k1_blind": true,
+      "fired": true
+    },
+    "T06_naive_fvs_minus_1_refuted_by_k23_trap": {
+      "K23_fvs2_yet_k0_separates": true,
+      "fired": true
+    },
+    "T07_petersen_adjacent_k2_k4_minor_obstruction_trap": {
+      "adjacent_pair_blind_while_nonadj_separates": true,
+      "fired": true
+    },
+    "T08_dropping_via_Q1_destroys_petersen_witness_trap": {
+      "fired": true,
+      "without_via_Q1_CFI0_vs_CFI1_nz_counts": [
+        24,
+        24
+      ]
+    }
+  },
+  "traps_fired": "8/8",
+  "verdict": "PASS"
+}
