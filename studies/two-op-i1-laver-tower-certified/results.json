@@ -1,0 +1,504 @@
+{
+  "payload_sha256": "dd4a9471f508f7b709ac3fa322628c40cd0802033746de2dd069212d9792351c",
+  "results": {
+    "C01": {
+      "F_cases": 65536,
+      "idempotents": 41,
+      "solutions": 1,
+      "surviving_diagonal_masks": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    "C02": {
+      "D2": [
+        12,
+        12,
+        16,
+        16
+      ],
+      "D3": [
+        32,
+        32,
+        40,
+        64
+      ]
+    },
+    "C03": {
+      "bounded_row_swap": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "graphs": {
+        "distinct_collapses": 12,
+        "valid_rooted": [
+          1,
+          2,
+          12,
+          192
+        ]
+      },
+      "guarded_vs_full": [
+        0,
+        1
+      ],
+      "projections": [
+        {
+          "joint_outputs": 4,
+          "pairs_per_projection": 1024,
+          "size": 32
+        },
+        {
+          "joint_outputs": 16,
+          "pairs_per_projection": 16384,
+          "size": 128
+        }
+      ]
+    },
+    "C04": [
+      {
+        "homs": 1,
+        "labelings": 1,
+        "m": 1,
+        "n": 2
+      },
+      {
+        "homs": 0,
+        "labelings": 4,
+        "m": 2,
+        "n": 1
+      },
+      {
+        "homs": 2,
+        "labelings": 256,
+        "m": 2,
+        "n": 2
+      },
+      {
+        "homs": 6,
+        "labelings": 262144,
+        "m": 2,
+        "n": 3
+      },
+      {
+        "homs": 0,
+        "labelings": 6561,
+        "m": 3,
+        "n": 2
+      }
+    ],
+    "C05": {
+      "levels": [
+        {
+          "LD_triples": 8,
+          "atom_products": 1,
+          "image_diagonal_size": 1,
+          "image_one_based": [
+            2
+          ],
+          "k": 0,
+          "kernel_size": 4,
+          "lift_rows": 4,
+          "lifts": 2,
+          "n": 1,
+          "period": 1,
+          "size": 2
+        },
+        {
+          "LD_triples": 64,
+          "atom_products": 16,
+          "image_diagonal_size": 2,
+          "image_one_based": [
+            2,
+            4
+          ],
+          "k": 1,
+          "kernel_size": 8,
+          "lift_rows": 16,
+          "lifts": 4,
+          "n": 2,
+          "period": 2,
+          "size": 4
+        },
+        {
+          "LD_triples": 512,
+          "atom_products": 256,
+          "image_diagonal_size": 4,
+          "image_one_based": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "k": 2,
+          "kernel_size": 16,
+          "lift_rows": 64,
+          "lifts": 8,
+          "n": 3,
+          "period": 4,
+          "size": 8
+        },
+        {
+          "LD_triples": 4096,
+          "atom_products": 256,
+          "image_diagonal_size": 4,
+          "image_one_based": [
+            2,
+            12,
+            14,
+            16
+          ],
+          "k": 2,
+          "kernel_size": 64,
+          "lift_rows": 256,
+          "lifts": 16,
+          "n": 4,
+          "period": 4,
+          "size": 16
+        },
+        {
+          "LD_triples": 32768,
+          "atom_products": 4096,
+          "image_diagonal_size": 8,
+          "image_one_based": [
+            2,
+            12,
+            14,
+            16,
+            18,
+            28,
+            30,
+            32
+          ],
+          "k": 3,
+          "kernel_size": 128,
+          "lift_rows": 1024,
+          "lifts": 32,
+          "n": 5,
+          "period": 8,
+          "size": 32
+        },
+        {
+          "LD_triples": 262144,
+          "atom_products": 4096,
+          "image_diagonal_size": 8,
+          "image_one_based": [
+            2,
+            12,
+            14,
+            48,
+            50,
+            60,
+            62,
+            64
+          ],
+          "k": 3,
+          "kernel_size": 512,
+          "lift_rows": 4096,
+          "lifts": 64,
+          "n": 6,
+          "period": 8,
+          "size": 64
+        },
+        {
+          "LD_triples": 2097152,
+          "atom_products": 4096,
+          "image_diagonal_size": 8,
+          "image_one_based": [
+            2,
+            12,
+            14,
+            112,
+            114,
+            124,
+            126,
+            128
+          ],
+          "k": 3,
+          "kernel_size": 2048,
+          "lift_rows": 16384,
+          "lifts": 128,
+          "n": 7,
+          "period": 8,
+          "size": 128
+        },
+        {
+          "LD_triples": 16777216,
+          "atom_products": 4096,
+          "image_diagonal_size": 8,
+          "image_one_based": [
+            2,
+            12,
+            14,
+            240,
+            242,
+            252,
+            254,
+            256
+          ],
+          "k": 3,
+          "kernel_size": 8192,
+          "lift_rows": 65536,
+          "lifts": 256,
+          "n": 8,
+          "period": 8,
+          "size": 256
+        },
+        {
+          "LD_triples": 134217728,
+          "atom_products": 65536,
+          "image_diagonal_size": 16,
+          "image_one_based": [
+            2,
+            12,
+            14,
+            240,
+            242,
+            252,
+            254,
+            256,
+            258,
+            268,
+            270,
+            496,
+            498,
+            508,
+            510,
+            512
+          ],
+          "k": 4,
+          "kernel_size": 16384,
+          "lift_rows": 262144,
+          "lifts": 512,
+          "n": 9,
+          "period": 16,
+          "size": 512
+        }
+      ],
+      "totals": {
+        "LD_triples": 153391688,
+        "lift_rows": 349524,
+        "lifts": 1022
+      }
+    },
+    "C06": [
+      {
+        "fraction": "1/2",
+        "rank": 1
+      },
+      {
+        "fraction": "1/2",
+        "rank": 2
+      },
+      {
+        "fraction": "1/2",
+        "rank": 4
+      },
+      {
+        "fraction": "1/4",
+        "rank": 12
+      },
+      {
+        "fraction": "1/4",
+        "rank": 24
+      },
+      {
+        "fraction": "1/8",
+        "rank": 56
+      },
+      {
+        "fraction": "1/16",
+        "rank": 120
+      },
+      {
+        "fraction": "1/32",
+        "rank": 248
+      },
+      {
+        "fraction": "1/32",
+        "rank": 496
+      }
+    ],
+    "C07": {
+      "SNF_integer": [
+        [
+          5,
+          5
+        ],
+        [
+          1,
+          25
+        ]
+      ],
+      "ratios": [
+        "4",
+        "4",
+        "16"
+      ],
+      "triples": 4680
+    },
+    "C08": {
+      "atom_pairs": 256,
+      "finite_stages": [
+        2,
+        4,
+        16
+      ],
+      "permutation_model_group": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ],
+      "well_founded_group_orders": [
+        1,
+        1
+      ]
+    },
+    "T01": {
+      "weakened_system_masks": [
+        33825,
+        33829,
+        33833,
+        33837,
+        33953,
+        33957,
+        33961,
+        33965,
+        35873,
+        35881,
+        35885,
+        36001,
+        36009,
+        36013
+      ],
+      "with_complement": [
+        33825
+      ]
+    },
+    "T02": {
+      "D3_plus_mask2_atoms": 40,
+      "fused": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "T03": {
+      "column_equality_size": 8,
+      "swap": [
+        0,
+        3,
+        2,
+        1
+      ]
+    },
+    "T04": {
+      "identity_sizes": [
+        2,
+        8
+      ],
+      "pairs": 256
+    },
+    "T05": {
+      "Aczel_bisimulation_classes": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "distinct_Quine_sets_under_Aczel": false
+    },
+    "T06": {
+      "nonsurjections": 21,
+      "sizes": [
+        9,
+        0
+      ]
+    },
+    "T07": [
+      {
+        "outside_index": 0,
+        "product": 0,
+        "pulled_product": 4,
+        "v_index": 1
+      },
+      {
+        "outside_index": 0,
+        "product": 0,
+        "pulled_product": 4,
+        "v_index": 1
+      },
+      {
+        "outside_index": 0,
+        "product": 0,
+        "pulled_product": 4,
+        "v_index": 1
+      },
+      {
+        "outside_index": 0,
+        "product": 0,
+        "pulled_product": 16,
+        "v_index": 1
+      },
+      {
+        "outside_index": 0,
+        "product": 0,
+        "pulled_product": 16,
+        "v_index": 1
+      },
+      {
+        "outside_index": 0,
+        "product": 0,
+        "pulled_product": 64,
+        "v_index": 1
+      },
+      {
+        "outside_index": 0,
+        "product": 0,
+        "pulled_product": 256,
+        "v_index": 1
+      },
+      {
+        "outside_index": 0,
+        "product": 0,
+        "pulled_product": 1024,
+        "v_index": 1
+      },
+      {
+        "outside_index": 0,
+        "product": 0,
+        "pulled_product": 1024,
+        "v_index": 1
+      }
+    ],
+    "T08": {
+      "NOR_difference": 8,
+      "factors_divisible_by_5": [
+        2,
+        1
+      ],
+      "kernel_minus_image": 6
+    }
+  },
+  "scope": "Certified finite checks only",
+  "status": "PASS",
+  "study": "two-op-i1-laver-tower"
+}
