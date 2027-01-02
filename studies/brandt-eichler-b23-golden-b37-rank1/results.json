@@ -1,0 +1,281 @@
+{
+  "checks": {
+    "C01_b37_brandt_decomposition_and_live_point_counts": {
+      "B37_atkin_lehner_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "all_11_primes_symmetric_and_match_live_37a1_37b1": true,
+      "disc_O0_eq_1369": 1369,
+      "h_37_and_units_and_mass": [
+        3,
+        [
+          2,
+          2,
+          2
+        ],
+        "3/2"
+      ],
+      "passed": true,
+      "traces_37a1_rank1": {
+        "11": -5,
+        "13": -2,
+        "17": 0,
+        "19": 0,
+        "2": -2,
+        "23": 2,
+        "29": 6,
+        "3": -3,
+        "31": -4,
+        "5": -2,
+        "7": -1
+      },
+      "traces_37b1_rank0": {
+        "11": 3,
+        "13": -4,
+        "17": 6,
+        "19": 2,
+        "2": 0,
+        "23": 6,
+        "29": -6,
+        "3": 1,
+        "31": -4,
+        "5": 0,
+        "7": -1
+      }
+    },
+    "C02_cayley_circle_w37_and_gross_waldspurger": {
+      "B37_equals_T2_Pi_minus_involution": true,
+      "gross_waldspurger_37a1_period_forced_zero": "0",
+      "gross_waldspurger_37b1_period_nonzero": "2/3",
+      "passed": true,
+      "sign_split_U37_37a1_minus1_vs_37b1_plus1": true
+    },
+    "C03_b23_golden_ratio_abelian_surface_j0_23": {
+      "B23_eq_I3": true,
+      "B2_cuspidal_charpoly_x2_plus_x_minus_1": true,
+      "B2_matrix": [
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          3,
+          0
+        ]
+      ],
+      "W_weighted_self_adjoint_and_commute": true,
+      "all_6_primes_in_Q_sqrt5_and_RP_exact": true,
+      "cuspidal_polys_2_to_13": {
+        "11": {
+          "disc": 20,
+          "rp_exact": true,
+          "s1": -6,
+          "s2": 4
+        },
+        "13": {
+          "disc": 0,
+          "rp_exact": true,
+          "s1": 6,
+          "s2": 9
+        },
+        "2": {
+          "disc": 5,
+          "rp_exact": true,
+          "s1": -1,
+          "s2": -1
+        },
+        "3": {
+          "disc": 20,
+          "rp_exact": true,
+          "s1": 0,
+          "s2": -5
+        },
+        "5": {
+          "disc": 20,
+          "rp_exact": true,
+          "s1": -2,
+          "s2": -4
+        },
+        "7": {
+          "disc": 20,
+          "rp_exact": true,
+          "s1": 2,
+          "s2": -4
+        }
+      },
+      "disc_O0_eq_529": 529,
+      "h_23_units_mass": [
+        3,
+        [
+          4,
+          2,
+          6
+        ],
+        "11/12"
+      ],
+      "passed": true
+    },
+    "C04_two_sided_hasse_weil_hankel_and_mestre_nagao": {
+      "37a1_37b1_J023_two_sided_hankel_pos_d0_to_4": [
+        true,
+        true,
+        true
+      ],
+      "mestre_nagao_37a1_rank1": "-309060604/103488385",
+      "mestre_nagao_37b1_rank0": "10803316057/20056049013",
+      "mestre_nagao_separation_gt_7_2": true,
+      "passed": true,
+      "sato_tate_catalan_benchmark_d_plus_2": true
+    },
+    "C05_stepanov_hasse_on_37a1_supersingular_primes": {
+      "F17_37a1_ss_stepanov": {
+        "actual_S_pos": 8,
+        "deg_Phi": 45,
+        "hasse_order": 3,
+        "nontrivial_bound_S_pos": 15,
+        "ok": true,
+        "p": 17,
+        "points_37a1_supersingular": 18
+      },
+      "F19_37a1_ss_stepanov": {
+        "actual_S_pos": 9,
+        "deg_Phi": 50,
+        "hasse_order": 3,
+        "nontrivial_bound_S_pos": 16,
+        "ok": true,
+        "p": 19,
+        "points_37a1_supersingular": 20
+      },
+      "passed": true
+    },
+    "C06_golden_ratio_sl2_fibonacci_bridge_to_j0_23": {
+      "M_phi_sq_eq_SL2Z_cat_map": true,
+      "cayley_hamilton_B2_minus_3_times_golden_zero": true,
+      "cuspidal_power_traces_eq_signed_Lucas_L0_to_L7": [
+        [
+          2,
+          -1,
+          3,
+          -4,
+          7,
+          -11,
+          18,
+          -29
+        ],
+        true
+      ],
+      "passed": true
+    },
+    "C07_quaternion_rns_split_b23_b37": {
+      "B23_and_B37_split_M2_F13_16of16_hom": true,
+      "passed": true
+    },
+    "C08_unified_registry": {
+      "headline_theorems": {
+        "B23_J023_golden": "from_scratch_B2_charpoly_x2_plus_x_minus_1_and_Lucas_traces",
+        "B37_37a1_vs_37b1": "from_scratch_3x3_Brandt_11of11_live_match_B37_eq_T2_Pi_minus",
+        "Gross_Waldspurger": "rank1_37a1_period_0_forced_vs_rank0_37b1_period_2_3",
+        "Hasse_Weil_and_MN": "exact_Q_two_sided_Hankel_pos_and_Mestre_Nagao_sep_gt_7_2",
+        "Stepanov_on_37a1": "from_scratch_Hasse_aux_poly_at_ss_p17_and_p19"
+      },
+      "passed": true,
+      "verified_pillars": "7/7"
+    }
+  },
+  "checks_passed": "8/8",
+  "payload_sha256_12": "4545c63a8f09",
+  "study": "Higher-Genus Supersingular Brandt-Eichler-Atkin-Lehner Motives: B_{23,inf} Golden-Ratio J_0(23) and B_{37,inf} Rank-1 37a1 vs Rank-0 37b1",
+  "traps": {
+    "T01_nonmaximal_order_b37_disc_4x_inflation_trap": {
+      "closed_suborder": true,
+      "det_nonmax_vs_max": [
+        5476,
+        1369
+      ],
+      "fired": true
+    },
+    "T02_wrong_basepoint_breaks_gross_waldspurger_zero_trap": {
+      "fired": true,
+      "non_rational_e_s1_not_B37_fixed": true,
+      "spurious_nonzero_37a1_inner_prod": "1"
+    },
+    "T03_unweighted_b23_brandt_asymmetry_trap": {
+      "asymmetric_offdiag_entries": [
+        [
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          3
+        ]
+      ],
+      "fired": true
+    },
+    "T04_ramification_radical_b23_and_b37_ell_eq_p_trap": {
+      "fired": true,
+      "ramified_primes": {
+        "23": {
+          "Ip_sq_zero": true,
+          "dim_radical": 2,
+          "rank_mod_p": 2
+        },
+        "37": {
+          "Ip_sq_zero": true,
+          "dim_radical": 2,
+          "rank_mod_p": 2
+        }
+      }
+    },
+    "T05_empirical_hasse_weil_violation_flips_two_sided_hankel_trap": {
+      "fired": true,
+      "two_sided_B_flips_negative_at_d": 1,
+      "unshifted_H_pos_d0_to_4": true
+    },
+    "T06_j0_23_galois_conjugate_rp_violation_trap": {
+      "disc_real_20_yet_8_minus_P1_and_prod": [
+        "-1",
+        "-79/4"
+      ],
+      "fired": true
+    },
+    "T07_single_prime_mestre_nagao_inversion_at_p29_trap": {
+      "fired": true,
+      "p29_rank1_vs_rank0_inverted_sign": [
+        6,
+        -6
+      ]
+    },
+    "T08_37a1_ss_p17_ordinary_deriv_collapse_vs_hasse_trap": {
+      "fired": true,
+      "p17_ord_deriv_zero_while_Hasse_D17_eq_1": true
+    }
+  },
+  "traps_fired": "8/8",
+  "verdict": "PASS"
+}
